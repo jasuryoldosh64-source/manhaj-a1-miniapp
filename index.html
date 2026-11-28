@@ -2,618 +2,1005 @@
 <html lang="uz">
 <head>
   <meta charset="UTF-8" />
-  <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no" />
-  <title>Al-Manhaj A1 — 4 Bosqichli Imtihon</title>
-  <!-- Telegram Web App SDK -->
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Al-Manhaj al-Alamiy A1 — Imtihon Ilovasi</title>
   <script src="https://telegram.org/js/telegram-web-app.js"></script>
-  <!-- Arabcha shrift (Amiri va Noto Sans Arabic) -->
-  <link href="https://fonts.googleapis.com/css2?family=Amiri:wght@400;700&family=Inter:wght@400;600;700&display=swap" rel="stylesheet">
   <style>
     :root {
-      --bg-color: var(--tg-theme-bg-color, #f4f6f9);
-      --text-color: var(--tg-theme-text-color, #1a1d20);
-      --hint-color: var(--tg-theme-hint-color, #6c757d);
-      --btn-color: var(--tg-theme-button-color, #0d9488);
-      --btn-text: var(--tg-theme-button-text-color, #ffffff);
-      --card-bg: var(--tg-theme-secondary-bg-color, #ffffff);
-      --success: #10b981;
-      --danger: #ef4444;
-      --border: rgba(0, 0, 0, 0.08);
+      --bg: #fdfaf0;          /* Mayin sariq-oq fon */
+      --bg-soft: #f7f1dc;     /* Issiq krem */
+      --card: #fffdf7;        /* Ko‘zni og‘ritmaydigan oq-sariq */
+      --card-2: #faf4e1;
+      --text: #242118;        /* To‘q jigarrang-qora matn */
+      --muted: #665f4b;       /* Yordamchi matn */
+      --border: #e6dcb9;      /* Yumshoq hoshiya */
+      --accent: #b4690e;      /* Issiq amber/xantal urg‘u */
+      --accent-soft: #f6e7c8;
+      --ok: #1f6f43;
+      --ok-bg: #e7f5ed;
+      --err: #9e2a2b;
+      --err-bg: #fdecec;
+      --font-scale: 1;
     }
 
-    * {
-      box-sizing: border-box;
-      margin: 0;
-      padding: 0;
-      font-family: 'Inter', sans-serif;
-      -webkit-tap-highlight-color: transparent;
+    body[data-theme="cream"] {
+      --bg: #fbf6e9;
+      --bg-soft: #f2e8cf;
+      --card: #fffcf5;
+      --card-2: #f7efe0;
+      --text: #272219;
+      --muted: #6b614e;
+      --border: #e2d5b8;
+      --accent: #8c5a19;
+      --accent-soft: #f3e4c6;
     }
+
+    body[data-theme="soft-white"] {
+      --bg: #faf9f5;
+      --bg-soft: #f1efe8;
+      --card: #ffffff;
+      --card-2: #f5f3ec;
+      --text: #1f2320;
+      --muted: #5c635e;
+      --border: #dfddd3;
+      --accent: #2f6f5e;
+      --accent-soft: #e2f0ec;
+    }
+
+    * { box-sizing: border-box; }
 
     body {
-      background-color: var(--bg-color);
-      color: var(--text-color);
-      padding: 16px;
+      margin: 0;
+      font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, sans-serif;
+      background: var(--bg);
+      color: var(--text);
+      font-size: calc(15px * var(--font-scale));
+      line-height: 1.5;
       min-height: 100vh;
+    }
+
+    .app {
+      max-width: 760px;
+      margin: 0 auto;
+      padding: 14px 14px 40px;
+    }
+
+    .topbar {
       display: flex;
-      flex-direction: column;
+      align-items: center;
+      justify-content: space-between;
+      gap: 10px;
+      background: var(--card);
+      border: 1px solid var(--border);
+      border-radius: 16px;
+      padding: 12px 14px;
+      margin-bottom: 14px;
+      position: sticky;
+      top: 8px;
+      z-index: 20;
     }
 
-    .arabic {
-      font-family: 'Amiri', serif;
-      direction: rtl;
-      font-size: 1.55rem;
-      line-height: 2.2rem;
-    }
-
-    .header {
-      text-align: center;
-      margin-bottom: 20px;
-    }
-
-    .header h1 {
-      font-size: 1.25rem;
+    .brand-title {
       font-weight: 700;
-      margin-bottom: 4px;
+      font-size: 1.05rem;
     }
 
-    .header p {
-      font-size: 0.85rem;
-      color: var(--hint-color);
+    .brand-sub {
+      font-size: 0.8rem;
+      color: var(--muted);
     }
 
-    /* Bosqichlar kartochkalari */
-    .stage-grid {
-      display: flex;
-      flex-direction: column;
-      gap: 12px;
+    .btn {
+      border: 1px solid var(--border);
+      background: var(--card-2);
+      color: var(--text);
+      padding: 8px 12px;
+      border-radius: 11px;
+      font-size: 0.88rem;
+      font-weight: 600;
+      cursor: pointer;
+      transition: 0.15s ease;
     }
 
-    .stage-card {
-      background: var(--card-bg);
+    .btn:hover { background: var(--accent-soft); }
+
+    .btn.active-filter {
+      background: var(--accent);
+      color: #fffdf9;
+      border-color: var(--accent);
+    }
+
+    .btn-primary {
+      background: var(--accent);
+      color: #fffdf9;
+      border-color: var(--accent);
+    }
+
+    .btn-primary:hover { opacity: 0.93; background: var(--accent); }
+
+    .btn-help {
+      background: var(--accent-soft);
+      color: var(--text);
+      border-color: var(--border);
+    }
+
+    .card {
+      background: var(--card);
+      border: 1px solid var(--border);
+      border-radius: 16px;
+      padding: 16px;
+      margin-bottom: 12px;
+    }
+
+    .vahda-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fill, minmax(220px, 1fr));
+      gap: 10px;
+    }
+
+    .vahda-item {
+      text-align: left;
+      background: var(--card);
       border: 1px solid var(--border);
       border-radius: 14px;
-      padding: 16px;
-      display: flex;
-      justify-content: space-between;
-      align-items: center;
-      cursor: pointer;
-      transition: transform 0.15s ease, box-shadow 0.15s ease;
-      box-shadow: 0 2px 8px rgba(0,0,0,0.04);
-    }
-
-    .stage-card:active {
-      transform: scale(0.98);
-    }
-
-    .stage-card.locked {
-      opacity: 0.55;
-      pointer-events: none;
-    }
-
-    .stage-info h3 {
-      font-size: 1rem;
-      margin-bottom: 4px;
-    }
-
-    .stage-info span {
-      font-size: 0.8rem;
-      color: var(--hint-color);
-    }
-
-    .stage-badge {
-      padding: 6px 12px;
-      border-radius: 20px;
-      font-size: 0.78rem;
-      font-weight: 600;
-      background: rgba(13, 148, 136, 0.12);
-      color: var(--btn-color);
-    }
-
-    .stage-badge.done {
-      background: rgba(16, 185, 129, 0.15);
-      color: var(--success);
-    }
-
-    /* Test oynasi */
-    .quiz-box {
-      display: none;
-      flex-direction: column;
-      gap: 16px;
-    }
-
-    .progress-bar {
-      width: 100%;
-      height: 6px;
-      background: var(--border);
-      border-radius: 6px;
-      overflow: hidden;
-    }
-
-    .progress-fill {
-      height: 100%;
-      background: var(--btn-color);
-      width: 0%;
-      transition: width 0.3s ease;
-    }
-
-    .question-card {
-      background: var(--card-bg);
-      padding: 20px;
-      border-radius: 16px;
-      border: 1px solid var(--border);
-      box-shadow: 0 4px 12px rgba(0,0,0,0.04);
-    }
-
-    .passage-box {
-      background: rgba(13, 148, 136, 0.06);
       padding: 12px;
-      border-radius: 10px;
-      margin-bottom: 14px;
-      border-right: 4px solid var(--btn-color);
+      cursor: pointer;
+      transition: 0.15s ease;
     }
 
-    .options-list {
-      display: flex;
-      flex-direction: column;
+    .vahda-item:hover {
+      border-color: var(--accent);
+      background: var(--bg-soft);
+    }
+
+    .vahda-num {
+      font-size: 0.78rem;
+      font-weight: 700;
+      color: var(--accent);
+      text-transform: uppercase;
+    }
+
+    .vahda-ar {
+      font-size: 1.15rem;
+      font-weight: 700;
+      direction: rtl;
+      text-align: right;
+      margin: 4px 0;
+    }
+
+    .vahda-uz {
+      font-size: 0.88rem;
+      color: var(--muted);
+    }
+
+    .section-tabs {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
       gap: 10px;
-      margin-top: 16px;
+      margin-bottom: 12px;
+    }
+
+    .tab-btn {
+      padding: 12px;
+      border-radius: 14px;
+      border: 1px solid var(--border);
+      background: var(--card);
+      color: var(--text);
+      font-weight: 700;
+      cursor: pointer;
+    }
+
+    .tab-btn.active {
+      background: var(--accent);
+      color: #fffdf9;
+      border-color: var(--accent);
+    }
+
+    .filter-bar {
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      justify-content: space-between;
+      gap: 8px;
+      margin-bottom: 12px;
+    }
+
+    .ar-text {
+      font-size: 1.35rem;
+      line-height: 1.9;
+      direction: rtl;
+      text-align: right;
+      font-weight: 600;
+    }
+
+    .uz-prompt {
+      font-size: 1.08rem;
+      font-weight: 700;
+      margin: 8px 0 12px;
     }
 
     .option-btn {
-      background: var(--bg-color);
-      color: var(--text-color);
-      border: 1px solid var(--border);
-      padding: 14px 16px;
-      border-radius: 12px;
-      text-align: left;
-      font-size: 0.95rem;
-      cursor: pointer;
-      transition: all 0.2s;
-    }
-
-    .option-btn.arabic-opt {
+      display: block;
+      width: 100%;
       text-align: right;
-      font-family: 'Amiri', serif;
-      font-size: 1.35rem;
+      direction: rtl;
+      padding: 11px 14px;
+      margin-bottom: 8px;
+      border-radius: 12px;
+      border: 1px solid var(--border);
+      background: var(--bg);
+      color: var(--text);
+      font-size: 1.05rem;
+      cursor: pointer;
     }
 
     .option-btn.correct {
-      background: var(--success) !important;
-      color: #fff !important;
-      border-color: var(--success);
+      background: var(--ok-bg);
+      border-color: var(--ok);
+      color: var(--ok);
+      font-weight: 700;
     }
 
     .option-btn.wrong {
-      background: var(--danger) !important;
-      color: #fff !important;
-      border-color: var(--danger);
+      background: var(--err-bg);
+      border-color: var(--err);
+      color: var(--err);
+      font-weight: 700;
     }
 
-    /* Gap tuzish (3-bosqich) */
-    .sentence-area {
-      min-height: 54px;
-      border: 2px dashed var(--border);
+    textarea.ar-input {
+      width: 100%;
+      min-height: 86px;
       border-radius: 12px;
-      padding: 10px;
-      display: flex;
-      flex-wrap: wrap;
-      gap: 8px;
+      border: 1px solid var(--border);
+      background: var(--bg);
+      color: var(--text);
+      padding: 12px;
+      font-size: 1.25rem;
       direction: rtl;
-      margin: 12px 0;
-      background: var(--bg-color);
+      text-align: right;
+      resize: vertical;
     }
 
-    .word-bank {
+    .feedback {
+      margin-top: 12px;
+      padding: 12px;
+      border-radius: 12px;
+      border: 1px solid var(--border);
+    }
+
+    .feedback.ok {
+      background: var(--ok-bg);
+      border-color: var(--ok);
+      color: var(--ok);
+    }
+
+    .feedback.err {
+      background: var(--err-bg);
+      border-color: var(--err);
+      color: var(--err);
+    }
+
+    .row-actions {
       display: flex;
       flex-wrap: wrap;
       gap: 8px;
-      direction: rtl;
-      justify-content: center;
       margin-top: 10px;
     }
 
-    .word-chip {
-      background: var(--card-bg);
-      border: 1px solid var(--btn-color);
-      color: var(--text-color);
-      padding: 6px 14px;
-      border-radius: 10px;
-      font-family: 'Amiri', serif;
-      font-size: 1.35rem;
-      cursor: pointer;
-    }
-
-    .feedback-box {
-      padding: 12px;
-      border-radius: 10px;
-      font-size: 0.88rem;
+    .modal-backdrop {
+      position: fixed;
+      inset: 0;
+      background: rgba(25, 20, 10, 0.35);
       display: none;
-      line-height: 1.4;
-    }
-
-    .primary-btn {
-      background: var(--btn-color);
-      color: var(--btn-text);
-      border: none;
+      align-items: center;
+      justify-content: center;
       padding: 14px;
-      border-radius: 12px;
-      font-size: 1rem;
-      font-weight: 600;
-      cursor: pointer;
-      width: 100%;
-      margin-top: 8px;
+      z-index: 50;
     }
 
-    .secondary-btn {
-      background: transparent;
-      color: var(--hint-color);
-      border: 1px solid var(--border);
-      padding: 10px;
-      border-radius: 12px;
-      font-size: 0.9rem;
-      cursor: pointer;
+    .modal-backdrop.open { display: flex; }
+
+    .modal-box {
       width: 100%;
+      max-width: 540px;
+      max-height: 85vh;
+      overflow-y: auto;
+      background: var(--card);
+      border: 1px solid var(--border);
+      border-radius: 18px;
+      padding: 16px;
+    }
+
+    .vocab-list {
+      display: grid;
+      gap: 8px;
+      margin-top: 10px;
+    }
+
+    .vocab-row {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      gap: 10px;
+      padding: 9px 12px;
+      border-radius: 11px;
+      background: var(--bg-soft);
+      border: 1px solid var(--border);
+    }
+
+    .vocab-ar {
+      font-size: 1.15rem;
+      font-weight: 700;
+      direction: rtl;
+    }
+
+    .nav-bar {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      gap: 8px;
+      margin-top: 12px;
+    }
+
+    .pill {
+      display: inline-block;
+      padding: 3px 9px;
+      border-radius: 999px;
+      background: var(--accent-soft);
+      color: var(--accent);
+      font-size: 0.78rem;
+      font-weight: 700;
     }
   </style>
 </head>
-<body>
-
-  <!-- BOSH SAHIFA -->
-  <div id="home-screen">
-    <div class="header">
-      <h1>المنهج العالمي — A1 Imtihon</h1>
-      <p id="user-greeting">Xush kelibsiz! Barcha 4 bosqichni yakunlang</p>
+<body data-theme="warm-yellow">
+  <div class="app">
+    <div class="topbar">
+      <div>
+        <div class="brand-title">Al-Manhaj al-Alamiy • A1</div>
+        <div class="brand-sub" id="breadcrumb">Bosh sahifa — 12 ta vahda</div>
+      </div>
+      <div style="display:flex; gap:8px;">
+        <button class="btn" id="homeBtn" style="display:none;" onclick="goHome()">Bosh menyu</button>
+        <button class="btn" onclick="openModal('settingsModal')">Sozlamalar</button>
+      </div>
     </div>
 
-    <div class="stage-grid" id="stages-container"></div>
+    <div id="viewContainer"></div>
   </div>
 
-  <!-- IMTIHON OYNASI -->
-  <div id="quiz-screen" class="quiz-box">
-    <div style="display:flex; justify-content:space-between; align-items:center;">
-      <span id="stage-title" style="font-weight:700; font-size:0.95rem;"></span>
-      <span id="q-counter" style="font-size:0.85rem; color:var(--hint-color);">1/3</span>
+  <!-- Yordam (Lug'at) Modal -->
+  <div class="modal-backdrop" id="helpModal" onclick="closeOnBackdrop(event, 'helpModal')">
+    <div class="modal-box">
+      <div style="display:flex; justify-content:space-between; align-items:center;">
+        <strong>Yordam — Tarjima uchun lug‘at</strong>
+        <button class="btn" onclick="closeModal('helpModal')">Yopish</button>
+      </div>
+      <div id="helpContent" class="vocab-list"></div>
     </div>
-    <div class="progress-bar"><div class="progress-fill" id="progress-fill"></div></div>
+  </div>
 
-    <div class="question-card" id="question-container"></div>
+  <!-- Sozlamalar Modal -->
+  <div class="modal-backdrop" id="settingsModal" onclick="closeOnBackdrop(event, 'settingsModal')">
+    <div class="modal-box">
+      <div style="display:flex; justify-content:space-between; align-items:center; margin-bottom:12px;">
+        <strong>Sozlamalar</strong>
+        <button class="btn" onclick="closeModal('settingsModal')">Yopish</button>
+      </div>
 
-    <div class="feedback-box" id="feedback-box"></div>
-    <button class="primary-btn" id="next-btn" style="display:none;" onclick="nextQuestion()">Keyingi savol</button>
-    <button class="secondary-btn" onclick="goHome()">← Bosqichlarga qaytish</button>
+      <div class="card" style="margin-bottom:10px;">
+        <div style="font-weight:700; margin-bottom:8px;">Ekran ranglari (ko‘zni og‘ritmaydigan)</div>
+        <div class="row-actions">
+          <button class="btn" onclick="setTheme('warm-yellow')">Issiq sariq-oq</button>
+          <button class="btn" onclick="setTheme('cream')">Mayin krem</button>
+          <button class="btn" onclick="setTheme('soft-white')">Sokin oq</button>
+        </div>
+      </div>
+
+      <div class="card" style="margin-bottom:10px;">
+        <div style="font-weight:700; margin-bottom:8px;">Shrift kattaligi</div>
+        <div class="row-actions">
+          <button class="btn" onclick="setFontScale(0.95)">Kichik</button>
+          <button class="btn" onclick="setFontScale(1)">O‘rta</button>
+          <button class="btn" onclick="setFontScale(1.12)">Katta</button>
+        </div>
+      </div>
+
+      <div class="card" style="margin-bottom:0;">
+        <div style="font-weight:700; margin-bottom:8px;">Natija va xatolarni tozalash</div>
+        <button class="btn" onclick="resetAllData()">Ball va xatolar ro‘yxatini tozalash</button>
+      </div>
+    </div>
   </div>
 
   <script>
-    // Telegram WebApp sozlamalari
-    const tg = window.Telegram?.WebApp;
-    if (tg) {
-      tg.ready();
-      tg.expand();
-      const user = tg.initDataUnsafe?.user;
-      if (user?.first_name) {
-        document.getElementById('user-greeting').innerText = `Assalomu alaykum, ${user.first_name}! 4 bosqichli sinov`;
-      }
+    if (window.Telegram && window.Telegram.WebApp) {
+      window.Telegram.WebApp.ready();
+      window.Telegram.WebApp.expand();
     }
 
-    // Al-Manhaj al-Alamiy A1 imtihon ma'lumotlar bazasi
-    const examData = [
+    const VAHDA_LIST = [
+      { id: 1, ar: "الوَحْدَةُ الأُولَى: التَّحِيَّةُ وَالتَّعَارُفُ", uz: "Salomlashish va tanishish" },
+      { id: 2, ar: "الوَحْدَةُ الثَّانِيَةُ", uz: "2-vahda (kengaytiriladi)" },
+      { id: 3, ar: "الوَحْدَةُ الثَّالِثَةُ", uz: "3-vahda (kengaytiriladi)" },
+      { id: 4, ar: "الوَحْدَةُ الرَّابِعَةُ", uz: "4-vahda (kengaytiriladi)" },
+      { id: 5, ar: "الوَحْدَةُ الخَامِسَةُ", uz: "5-vahda (kengaytiriladi)" },
+      { id: 6, ar: "الوَحْدَةُ السَّادِسَةُ", uz: "6-vahda (kengaytiriladi)" },
+      { id: 7, ar: "الوَحْدَةُ السَّابِعَةُ", uz: "7-vahda (kengaytiriladi)" },
+      { id: 8, ar: "الوَحْدَةُ الثَّامِنَةُ", uz: "8-vahda (kengaytiriladi)" },
+      { id: 9, ar: "الوَحْدَةُ التَّاسِعَةُ", uz: "9-vahda (kengaytiriladi)" },
+      { id: 10, ar: "الوَحْدَةُ العَاشِرَةُ", uz: "10-vahda (kengaytiriladi)" },
+      { id: 11, ar: "الوَحْدَةُ الحَادِيَةَ عَشَرَةَ", uz: "11-vahda (kengaytiriladi)" },
+      { id: 12, ar: "الوَحْدَةُ الثَّانِيَةَ عَشَرَةَ", uz: "12-vahda (kengaytiriladi)" }
+    ];
+
+    const VAHDA_1_VOCAB = [
+      { ar: "مَرْحَبًا", uz: "Salom" },
+      { ar: "أَهْلًا وَسَهْلًا", uz: "Xush kelibsiz" },
+      { ar: "صَبَاحُ الخَيْرِ / صَبَاحُ النُّورِ", uz: "Xayrli tong" },
+      { ar: "مَسَاءُ الخَيْرِ / مَسَاءُ النُّورِ", uz: "Xayrli kech" },
+      { ar: "كَيْفَ حَالُكَ؟ / كَيْفَ حَالُكِ؟", uz: "Ahvolingiz qanday? (m. / f.)" },
+      { ar: "بِخَيْرٍ، وَالحَمْدُ لِلَّهِ", uz: "Yaxshi, alhamdulillah" },
+      { ar: "مَا اسْمُكَ؟ / اسْمِي ...", uz: "Ismingiz nima? / Mening ismim ..." },
+      { ar: "مِنْ أَيْنَ أَنْتَ؟ / أَنَا مِنْ ...", uz: "Qayerdansiz? / Men ...danman" },
+      { ar: "سَعِيدٌ بِلِقَائِكَ / تَشَرَّفْتُ بِكَ", uz: "Siz bilan uchrashganimdan xursandman" },
+      { ar: "مَعَ السَّلَامَةِ / إِلَى اللِّقَاءِ", uz: "Salomat bo‘ling / Ko‘rishguncha" },
+      { ar: "جَامِعَةٌ / مَدْرَسَةٌ", uz: "Universitet / Maktab" },
+      { ar: "طَالِبٌ / طَالِبَةٌ", uz: "Talaba (yigit / qiz)" },
+      { ar: "مُعَلِّمٌ / مُعَلِّمَةٌ", uz: "O‘qituvchi (erkak / ayol)" },
+      { ar: "طَبِيبٌ / طَبِيبَةٌ", uz: "Shifokor (erkak / ayol)" },
+      { ar: "مُدِيرٌ / مُدِيرَةٌ", uz: "Mudir / Mudira" },
+      { ar: "صَدِيقٌ / صَدِيقَةٌ", uz: "Do‘st (erkak / dugona)" },
+      { ar: "مَدِينَةٌ / بَلَدٌ", uz: "Shahar / Davlat" },
+      { ar: "هَذَا / هَذِهِ", uz: "Bu (muzakkar / muannas)" },
+      { ar: "أَنَا / أَنْتَ / أَنْتِ / هُوَ / هِيَ", uz: "Men / Sen (m.) / Sen (f.) / U (m.) / U (f.)" },
+      { ar: "مَنْ / مَا / مَاذَا", uz: "Kim / Nima / Nimani (nima ish)" }
+    ];
+
+    const VAHDA_1_BASE_TESTS = [
       {
-        id: 1,
-        title: "1-bosqich: Lug‘at (المفردات)",
-        desc: "A1 darsligidagi asosiy so‘zlar tarjimasi",
-        questions: [
-          {
-            type: "mcq",
-            prompt: "Ushbu so‘zning o‘zbekcha ma’nosini toping:",
-            arabic: "مُهَنْدِسٌ",
-            options: ["Shifokor", "Muhandis", "O‘qituvchi", "Talaba"],
-            correct: 1,
-            explanation: "مُهَنْدِسٌ (muhandisun) — muhandis. Shifokor — طَبِيبٌ, talaba — طَالِبٌ."
-          },
-          {
-            type: "mcq",
-            prompt: "«Kutubxona» so‘zining arabcha tarjimasi qaysi?",
-            arabic: "",
-            arabicOptions: true,
-            options: ["مَدْرَسَةٌ", "مَكْتَبَةٌ", "مُسْتَشْفَى", "جَامِعَةٌ"],
-            correct: 1,
-            explanation: "مَكْتَبَةٌ (maktabatun) — kutubxona. جَامِعَةٌ esa universitet degani."
-          },
-          {
-            type: "mcq",
-            prompt: "«قَرِيبٌ» so‘zining ziddi (antonimi) qaysi?",
-            arabic: "قَرِيبٌ ≠ ...",
-            arabicOptions: true,
-            options: ["كَبِيرٌ", "جَدِيدٌ", "بَعِيدٌ", "جَمِيلٌ"],
-            correct: 2,
-            explanation: "قَرِيبٌ (yaqin) so‘zining ziddi بَعِيدٌ (uzoq)."
-          }
-        ]
+        q: "«تَحَدَّثَ زَايِدٌ مَعَ مَحْمُودٍ...» matnida Zayd qayerdan?",
+        options: ["مِنَ الإِمَارَاتِ (دُبَي)", "مِنَ الأُرْدُنِّ (عَمَّان)", "مِنْ مِصْرَ (القَاهِرَة)", "مِنْ سُورِيَا (دِمَشْق)"],
+        answer: 0,
+        note: "Matnda Zayd BAAning Dubay shahridan, Mahmud esa Iordaniyaning Amman shahridan."
       },
       {
-        id: 2,
-        title: "2-bosqich: Grammatika (القواعد)",
-        desc: "Jins, ko‘rsatish olmoshlari va e’rob asoslari",
-        questions: [
-          {
-            type: "mcq",
-            prompt: "Nuqtalar o‘rniga mos ko‘rsatish olmoshini qo‘ying:",
-            arabic: "... طَالِبَةٌ مُجْتَهِدَةٌ",
-            arabicOptions: true,
-            options: ["هٰذَا", "هٰذِهِ", "ذٰلِكَ", "هُوَ"],
-            correct: 1,
-            explanation: "«طَالِبَةٌ» muannas (ayol) jinsida bo‘lgani uchun «هٰذِهِ» ishlatiladi."
-          },
-          {
-            type: "mcq",
-            prompt: "Qaysi birikma grammatik jihatdan to‘g‘ri tuzilgan (moslashgan)?",
-            arabic: "",
-            arabicOptions: true,
-            options: ["بَيْتٌ جَدِيدَةٌ", "غُرْفَةٌ وَاسِعٌ", "كِتَابٌ جَدِيدٌ", "سَيَّارَةٌ كَبِيرٌ"],
-            correct: 2,
-            explanation: "Sifat va sifatlanmish jinsda moslashishi shart: كِتَابٌ (muzakkar) + جَدِيدٌ (muzakkar)."
-          },
-          {
-            type: "mcq",
-            prompt: "«أَنَا أَسْكُنُ ... مَدِينَةِ طَشْقَنْدَ» — bo‘sh joyga qaysi harfi jarr mos keladi?",
-            arabic: "",
-            arabicOptions: true,
-            options: ["إِلَى", "فِي", "مِنْ", "عَلَى"],
-            correct: 1,
-            explanation: "«سَكَنَ فِي» (biror joyda yashamoq) fe’li فِي ko‘makchisi bilan keladi."
-          }
-        ]
+        q: "Mahmud qaysi shahardan?",
+        options: ["عَمَّان", "دُبَي", "القَاهِرَة", "الرِّيَاض"],
+        answer: 0,
+        note: "Mahmud: «أَنَا مِنَ الأُرْدُنِّ، مِنْ مَدِينَةِ عَمَّان»."
       },
       {
-        id: 3,
-        title: "3-bosqich: Gap tuzish (تركيب الجمل)",
-        desc: "So‘zlarni to‘g‘ri tartibda joylashtiring",
-        questions: [
-          {
-            type: "order",
-            prompt: "Tarjimasi: «Men universitetda arab tilini o‘rganaman»",
-            words: ["اللُّغَةَ", "أَدْرُسُ", "الْجَامِعَةِ", "الْعَرَبِيَّةَ", "فِي"],
-            correctSentence: "أَدْرُسُ اللُّغَةَ الْعَرَبِيَّةَ فِي الْجَامِعَةِ",
-            explanation: "Fe’l + to‘ldiruvchi + sifat + o‘rin holi: أَدْرُسُ اللُّغَةَ الْعَرَبِيَّةَ فِي الْجَامِعَةِ."
-          },
-          {
-            type: "order",
-            prompt: "Tarjimasi: «Mening otam katta shifoxonada ishlaydi»",
-            words: ["فِي", "يَعْمَلُ", "كَبِيرٍ", "أَبِي", "مُسْتَشْفَى"],
-            correctSentence: "أَبِي يَعْمَلُ فِي مُسْتَشْفَى كَبِيرٍ",
-            explanation: "Ega (أَبِي) + kesim (يَعْمَلُ) + فِي مُسْتَشْفَى كَبِيرٍ."
-          }
-        ]
+        q: "Zaydning do‘sti Yasir qayerdan?",
+        options: ["مِنْ مِصْرَ", "مِنَ الأُرْدُنِّ", "مِنَ الإِمَارَاتِ", "مِنَ السُّعُودِيَّةِ"],
+        answer: 0,
+        note: "Zayd: «هَذَا صَدِيقِي يَاسِرٌ، هُوَ مِنْ مِصْرَ»."
       },
       {
-        id: 4,
-        title: "4-bosqich: O‘qib tushunish (القراءة)",
-        desc: "Matn asosida savollarga javob bering",
-        questions: [
-          {
-            type: "mcq",
-            passage: "اِسْمِي خَالِدٌ. أَنَا مِنْ تُرْكِيَا، وَأَسْكُنُ الْآنَ فِي مَدِينَةِ الْقَاهِرَةِ. أَنَا طَالِبٌ فِي كُلِّيَّةِ اللُّغَاتِ. أَذْهَبُ إِلَى الْجَامِعَةِ فِي السَّاعَةِ الثَّامِنَةِ صَبَاحًا.",
-            prompt: "Xolid universitetga soat nechada boradi?",
-            options: ["Soat 7:00 da", "Soat 8:00 da", "Soat 9:00 da", "Kechqurun"],
-            correct: 1,
-            explanation: "Matnda: «فِي السَّاعَةِ الثَّامِنَةِ صَبَاحًا» (ertalab soat sakkizda) deyilgan."
-          },
-          {
-            type: "mcq",
-            passage: "اِسْمِي خَالِدٌ. أَنَا مِنْ تُرْكِيَا، وَأَسْكُنُ الْآنَ فِي مَدِينَةِ الْقَاهِرَةِ. أَنَا طَالِبٌ فِي كُلِّيَّةِ اللُّغَاتِ.",
-            prompt: "Xolid hozir qayerda yashaydi?",
-            options: ["Turkiyada", "Toshkentda", "Qohirada", "Makka shahrida"],
-            correct: 2,
-            explanation: "«أَسْكُنُ الْآنَ فِي مَدِينَةِ الْقَاهِرَةِ» — Hozir Qohira shahrida yashayman."
-          }
-        ]
+        q: "«طَالِبَةٌ» so‘zi uchun to‘g‘ri ishorani tanlang:",
+        options: ["هَذِهِ طَالِبَةٌ", "هَذَا طَالِبَةٌ", "هَذَا طَالِبٌ", "هَذِهِ طَالِبٌ"],
+        answer: 0,
+        note: "«طَالِبَةٌ» muannas (jinsi ayol) bo‘lgani uchun «هَذِهِ» ishlatiladi."
+      },
+      {
+        q: "«مُعَلِّمٌ» so‘zi uchun to‘g‘ri ishorani tanlang:",
+        options: ["هَذَا مُعَلِّمٌ", "هَذِهِ مُعَلِّمٌ", "هَذِهِ مُعَلِّمَةٌ", "هَذَا مُعَلِّمَةٌ"],
+        answer: 0,
+        note: "«مُعَلِّمٌ» muzakkar (jinsi erkak) bo‘lgani uchun «هَذَا» ishlatiladi."
+      },
+      {
+        q: "«... تَعْمَلُ مُعَلِّمَةً فِي المَدْرَسَةِ» bo‘sh o‘ringa qaysi olmosh mos?",
+        options: ["هِيَ", "هُوَ", "أَنْتَ", "هَذَا"],
+        answer: 0,
+        note: "Ayol kishi haqida gapirilganda «هِيَ» ishlatiladi (masalan, Aisha)."
+      },
+      {
+        q: "«كَيْفَ حَالُكَ؟» savoliga eng mos javob:",
+        options: ["بِخَيْرٍ، وَالحَمْدُ لِلَّهِ", "اسْمِي زَايِدٌ", "مِنَ الأُرْدُنِّ", "مَعَ السَّلَامَةِ"],
+        answer: 0,
+        note: "Hol-ahvol so‘ralganda «بِخَيْرٍ، وَالحَمْدُ لِلَّهِ» deb javob beriladi."
+      },
+      {
+        q: "«مَا اسْمُكَ؟» savolining ma’nosi nima?",
+        options: ["Ismingiz nima?", "Qayerdansiz?", "Ahvolingiz qanday?", "Kim bu?"],
+        answer: 0,
+        note: "«مَا اسْمُكَ؟» — Ismingiz nima? (erkakka qaratilgan)."
+      },
+      {
+        q: "«مَنْ هَذَا؟» savoli nimani bildiradi?",
+        options: ["Bu kim?", "Bu nima?", "Qayerdasiz?", "Xayrli tong"],
+        answer: 0,
+        note: "Insonni so‘rash uchun «مَنْ» (Kim?) ishlatiladi."
+      },
+      {
+        q: "Xayrlashishda ishlatiladigan iborani toping:",
+        options: ["إِلَى اللِّقَاءِ", "صَبَاحُ الخَيْرِ", "أَهْلًا وَسَهْلًا", "مَاذَا تَعْمَلُ؟"],
+        answer: 0,
+        note: "«إِلَى اللِّقَاءِ» va «مَعَ السَّلَامَةِ» xayrlashuv iboralari."
       }
     ];
 
-    // Holat (State)
-    let completedStages = JSON.parse(localStorage.getItem('manhaj_a1_progress') || '[]');
-    let currentStage = null;
-    let qIndex = 0;
-    let score = 0;
-    let selectedWords = [];
+    const VAHDA_1_TRANSLATIONS = [
+      { uz: "Assalomu alaykum.", ar: "السَّلَامُ عَلَيْكُمْ", hint: ["السَّلَامُ عَلَيْكُمْ"] },
+      { uz: "Salom, mening ismim Zayd.", ar: "مَرْحَبًا، اسْمِي زَايِدٌ", hint: ["مَرْحَبًا", "اسْمِي"] },
+      { uz: "Xayrli tong, ey Mahmud!", ar: "صَبَاحُ الخَيْرِ يَا مَحْمُودُ", hint: ["صَبَاحُ الخَيْرِ", "يَا"] },
+      { uz: "Xayrli tong, ey Aisha!", ar: "صَبَاحُ الخَيْرِ يَا عَائِشَةُ", hint: ["صَبَاحُ الخَيْرِ", "يَا"] },
+      { uz: "Ahvolingiz qanday?", ar: "كَيْفَ حَالُكَ؟", hint: ["كَيْفَ حَالُكَ؟"] },
+      { uz: "Yaxshi, alhamdulillah.", ar: "بِخَيْرٍ، وَالحَمْدُ لِلَّهِ", hint: ["بِخَيْرٍ", "وَالحَمْدُ لِلَّهِ"] },
+      { uz: "Ismingiz nima?", ar: "مَا اسْمُكَ؟", hint: ["مَا اسْمُكَ؟"] },
+      { uz: "Mening ismim Mahmud.", ar: "اسْمِي مَحْمُودٌ", hint: ["اسْمِي"] },
+      { uz: "Siz qayerdansiz, ey Mahmud?", ar: "مِنْ أَيْنَ أَنْتَ يَا مَحْمُودُ؟", hint: ["مِنْ أَيْنَ", "أَنْتَ"] },
+      { uz: "Men Iordaniyadanman, Amman shahridan.", ar: "أَنَا مِنَ الأُرْدُنِّ، مِنْ مَدِينَةِ عَمَّان", hint: ["أَنَا", "مِنَ الأُرْدُنِّ", "مَدِينَة"] },
+      { uz: "Men BAAdanman, Dubay shahridan.", ar: "أَنَا مِنَ الإِمَارَاتِ، مِنْ مَدِينَةِ دُبَي", hint: ["أَنَا", "مِنَ الإِمَارَاتِ", "مَدِينَة"] },
+      { uz: "Bu kim?", ar: "مَنْ هَذَا؟", hint: ["مَنْ", "هَذَا"] },
+      { uz: "Bu mening do‘stim Yasir.", ar: "هَذَا صَدِيقِي يَاسِرٌ", hint: ["هَذَا", "صَدِيقِي"] },
+      { uz: "U Misrdan.", ar: "هُوَ مِنْ مِصْرَ", hint: ["هُوَ", "مِنْ مِصْرَ"] },
+      { uz: "Xush kelibsiz.", ar: "أَهْلًا وَسَهْلًا", hint: ["أَهْلًا وَسَهْلًا"] },
+      { uz: "Siz bilan uchrashganimdan xursandman.", ar: "سَعِيدٌ بِلِقَائِكَ", hint: ["سَعِيدٌ بِلِقَائِكَ", "تَشَرَّفْتُ بِكَ"] },
+      { uz: "Men ham, salomat bo‘ling.", ar: "وَأَنَا أَيْضًا، مَعَ السَّلَامَةِ", hint: ["مَعَ السَّلَامَةِ"] },
+      { uz: "Ko‘rishguncha.", ar: "إِلَى اللِّقَاءِ", hint: ["إِلَى اللِّقَاءِ"] },
+      { uz: "Bu talaba (yigit).", ar: "هَذَا طَالِبٌ", hint: ["هَذَا", "طَالِبٌ"] },
+      { uz: "Bu talaba (qiz).", ar: "هَذِهِ طَالِبَةٌ", hint: ["هَذِهِ", "طَالِبَةٌ"] },
+      { uz: "Men universitetda o‘qituvchi bo‘lib ishlayman.", ar: "أَعْمَلُ مُعَلِّمًا فِي الجَامِعَةِ", hint: ["مُعَلِّمٌ", "جَامِعَة"] },
+      { uz: "Men maktabda o‘qituvchiman (ayol).", ar: "أَعْمَلُ مُعَلِّمَةً فِي المَدْرَسَةِ", hint: ["مُعَلِّمَةٌ", "مَدْرَسَة"] },
+      { uz: "Men Qohira shahridanman.", ar: "أَنَا مِنْ مَدِينَةِ القَاهِرَةِ", hint: ["أَنَا", "مَدِينَة"] },
+      { uz: "U (qiz) Damashqdan.", ar: "هِيَ مِنْ دِمَشْقَ", hint: ["هِيَ"] },
+      { uz: "Bu kitob.", ar: "هَذَا كِتَابٌ", hint: ["هَذَا"] }
+    ];
 
-    function renderHome() {
-      const container = document.getElementById('stages-container');
-      container.innerHTML = '';
+    function getTestsForVahda(vahdaId) {
+      if (vahdaId !== 1) {
+        return Array.from({ length: 100 }, (_, i) => ({
+          id: i,
+          q: `${vahdaId}-vahda mashq savoli #${i + 1} (darslik matni kiritilgach yangilanadi)`,
+          options: ["1-variant", "2-variant", "3-variant", "4-variant"],
+          answer: i % 4,
+          note: `${vahdaId}-vahda uchun tayyor shablon.`
+        }));
+      }
 
-      examData.forEach((stage, idx) => {
-        const isDone = completedStages.includes(stage.id);
-        const isUnlocked = idx === 0 || completedStages.includes(examData[idx - 1].id);
-
-        const card = document.createElement('div');
-        card.className = `stage-card ${!isUnlocked ? 'locked' : ''}`;
-        card.onclick = () => startStage(stage);
-
-        card.innerHTML = `
-          <div class="stage-info">
-            <h3>${stage.title}</h3>
-            <span>${stage.desc}</span>
-          </div>
-          <div class="stage-badge ${isDone ? 'done' : ''}">
-            ${isDone ? '✓ O‘tildi' : (isUnlocked ? 'Boshlash' : '🔒 Qulf')}
-          </div>
-        `;
-        container.appendChild(card);
+      return Array.from({ length: 100 }, (_, i) => {
+        const base = VAHDA_1_BASE_TESTS[i % VAHDA_1_BASE_TESTS.length];
+        return {
+          id: i,
+          q: i < VAHDA_1_BASE_TESTS.length ? base.q : `[${i + 1}/100] ${base.q}`,
+          options: base.options,
+          answer: base.answer,
+          note: base.note
+        };
       });
     }
 
-    function startStage(stage) {
-      currentStage = stage;
-      qIndex = 0;
-      score = 0;
-      document.getElementById('home-screen').style.display = 'none';
-      document.getElementById('quiz-screen').style.display = 'flex';
-      document.getElementById('stage-title').innerText = stage.title;
-      renderQuestion();
+    function getTranslationsForVahda(vahdaId) {
+      if (vahdaId !== 1) {
+        return Array.from({ length: 100 }, (_, i) => ({
+          id: i,
+          uz: `${vahdaId}-vahda tarjima gapi #${i + 1}`,
+          ar: "مَرْحَبًا",
+          hint: ["مَرْحَبًا"]
+        }));
+      }
+
+      return Array.from({ length: 100 }, (_, i) => {
+        const item = VAHDA_1_TRANSLATIONS[i % VAHDA_1_TRANSLATIONS.length];
+        return {
+          id: i,
+          uz: item.uz,
+          ar: item.ar,
+          hint: item.hint
+        };
+      });
     }
 
-    function renderQuestion() {
-      const q = currentStage.questions[qIndex];
-      const total = currentStage.questions.length;
-      document.getElementById('q-counter').innerText = `${qIndex + 1}/${total}`;
-      document.getElementById('progress-fill').style.width = `${((qIndex) / total) * 100}%`;
-      document.getElementById('feedback-box').style.display = 'none';
-      document.getElementById('next-btn').style.display = 'none';
+    function normalizeArabic(str) {
+      return (str || "")
+        .replace(/[\u064B-\u065F\u0670]/g, "")
+        .replace(/[إأآا]/g, "ا")
+        .replace(/ى/g, "ي")
+        .replace(/ة/g, "ه")
+        .replace(/[؟?!.,،؛:]/g, "")
+        .replace(/\s+/g, " ")
+        .trim()
+        .toLowerCase();
+    }
 
-      const container = document.getElementById('question-container');
-      container.innerHTML = '';
-
-      if (q.passage) {
-        container.innerHTML += `<div class="passage-box arabic">${q.passage}</div>`;
-      }
-
-      container.innerHTML += `<p style="font-weight:600; margin-bottom:8px;">${q.prompt}</p>`;
-
-      if (q.arabic) {
-        container.innerHTML += `<div class="arabic" style="text-align:center; margin:12px 0; font-weight:700;">${q.arabic}</div>`;
-      }
-
-      if (q.type === 'mcq') {
-        const optList = document.createElement('div');
-        optList.className = 'options-list';
-        q.options.forEach((opt, i) => {
-          const btn = document.createElement('button');
-          btn.className = `option-btn ${q.arabicOptions ? 'arabic-opt' : ''}`;
-          btn.innerText = opt;
-          btn.onclick = () => checkMcq(i, btn, optList);
-          optList.appendChild(btn);
-        });
-        container.appendChild(optList);
-      } else if (q.type === 'order') {
-        selectedWords = [];
-        const sentenceArea = document.createElement('div');
-        sentenceArea.className = 'sentence-area';
-        sentenceArea.id = 'sentence-area';
-
-        const wordBank = document.createElement('div');
-        wordBank.className = 'word-bank';
-        wordBank.id = 'word-bank';
-
-        q.words.forEach((w, idx) => {
-          const chip = document.createElement('button');
-          chip.className = 'word-chip';
-          chip.innerText = w;
-          chip.onclick = () => toggleWord(w, chip, sentenceArea);
-          wordBank.appendChild(chip);
-        });
-
-        const checkBtn = document.createElement('button');
-        checkBtn.className = 'primary-btn';
-        checkBtn.id = 'check-order-btn';
-        checkBtn.innerText = 'Tekshirish';
-        checkBtn.onclick = () => checkOrder(q, checkBtn);
-
-        container.appendChild(sentenceArea);
-        container.appendChild(wordBank);
-        container.appendChild(checkBtn);
+    function loadMistakes() {
+      try {
+        const parsed = JSON.parse(localStorage.getItem("manhaj_a1_mistakes") || "{}");
+        return {
+          test: parsed.test || {},
+          translate: parsed.translate || {}
+        };
+      } catch {
+        return { test: {}, translate: {} };
       }
     }
 
-    function checkMcq(selectedIdx, btn, optList) {
-      const q = currentStage.questions[qIndex];
-      const buttons = optList.querySelectorAll('.option-btn');
-      buttons.forEach(b => b.disabled = true);
-
-      const isCorrect = selectedIdx === q.correct;
-      if (isCorrect) {
-        btn.classList.add('correct');
-        score++;
-        tg?.HapticFeedback?.notificationOccurred('success');
-      } else {
-        btn.classList.add('wrong');
-        buttons[q.correct].classList.add('correct');
-        tg?.HapticFeedback?.notificationOccurred('error');
-      }
-
-      showFeedback(isCorrect, q.explanation);
+    function saveMistakes() {
+      localStorage.setItem("manhaj_a1_mistakes", JSON.stringify(state.mistakes));
     }
 
-    function toggleWord(word, chip, sentenceArea) {
-      if (chip.style.visibility === 'hidden') return;
-      chip.style.visibility = 'hidden';
-      selectedWords.push({ word, chip });
-
-      const activeChip = document.createElement('button');
-      activeChip.className = 'word-chip';
-      activeChip.innerText = word;
-      activeChip.onclick = () => {
-        activeChip.remove();
-        chip.style.visibility = 'visible';
-        selectedWords = selectedWords.filter(item => item.chip !== chip);
-      };
-      sentenceArea.appendChild(activeChip);
+    function getMistakeList(kind, vahdaId) {
+      const key = `${vahdaId}`;
+      return state.mistakes[kind][key] || [];
     }
 
-    function checkOrder(q, checkBtn) {
-      const userSentence = selectedWords.map(item => item.word).join(' ');
-      if (!userSentence) return;
-      checkBtn.disabled = true;
-
-      const isCorrect = userSentence === q.correctSentence;
-      if (isCorrect) {
-        score++;
-        tg?.HapticFeedback?.notificationOccurred('success');
-      } else {
-        tg?.HapticFeedback?.notificationOccurred('error');
-      }
-
-      showFeedback(isCorrect, `To‘g‘ri gap: <span class="arabic" style="font-size:1.2rem;">${q.correctSentence}</span><br>${q.explanation}`);
-    }
-
-    function showFeedback(isCorrect, text) {
-      const fb = document.getElementById('feedback-box');
-      fb.style.display = 'block';
-      fb.style.background = isCorrect ? 'rgba(16, 185, 129, 0.12)' : 'rgba(239, 68, 68, 0.12)';
-      fb.style.color = isCorrect ? '#065f46' : '#991b1b';
-      fb.innerHTML = `<strong>${isCorrect ? 'To‘g‘ri!' : 'Xato!'}</strong> ${text}`;
-      document.getElementById('next-btn').style.display = 'block';
-    }
-
-    function nextQuestion() {
-      qIndex++;
-      if (qIndex < currentStage.questions.length) {
-        renderQuestion();
-      } else {
-        finishStage();
+    function addMistake(kind, vahdaId, index) {
+      const key = `${vahdaId}`;
+      const list = state.mistakes[kind][key] || [];
+      if (!list.includes(index)) {
+        list.push(index);
+        state.mistakes[kind][key] = list;
+        saveMistakes();
       }
     }
 
-    function finishStage() {
-      document.getElementById('progress-fill').style.width = '100%';
-      const total = currentStage.questions.length;
-      const passed = score >= Math.ceil(total * 0.6);
+    function removeMistake(kind, vahdaId, index) {
+      const key = `${vahdaId}`;
+      const list = state.mistakes[kind][key] || [];
+      state.mistakes[kind][key] = list.filter(item => item !== index);
+      saveMistakes();
+    }
 
-      if (passed && !completedStages.includes(currentStage.id)) {
-        completedStages.push(currentStage.id);
-        localStorage.setItem('manhaj_a1_progress', JSON.stringify(completedStages));
-      }
+    const state = {
+      view: "home",
+      vahdaId: 1,
+      section: "test",          // "test" | "translate"
+      filterMode: "all",        // "all" | "mistakes"
+      cursor: 0,                // faol ro'yxat ichidagi pozitsiya
+      selectedOption: null,
+      trResult: null,
+      score: Number(localStorage.getItem("manhaj_a1_score") || 0),
+      mistakes: loadMistakes(),
+      theme: localStorage.getItem("manhaj_a1_theme") || "warm-yellow",
+      fontScale: Number(localStorage.getItem("manhaj_a1_font") || 1)
+    };
 
-      const container = document.getElementById('question-container');
-      container.innerHTML = `
-        <div style="text-align:center; padding: 10px 0;">
-          <h2 style="margin-bottom:8px;">${passed ? '🎉 Bosqich yakunlandi!' : '🔄 Qayta urinib ko‘ring'}</h2>
-          <p style="font-size:1.1rem; margin-bottom:12px;">Natija: <strong>${score} / ${total}</strong></p>
-          <p style="font-size:0.88rem; color:var(--hint-color);">
-            ${passed ? 'Keyingi bosqich ochildi!' : 'Keyingi bosqichga o‘tish uchun kamida 60% ball to‘plang.'}
-          </p>
-        </div>
-      `;
-      document.getElementById('feedback-box').style.display = 'none';
-      document.getElementById('next-btn').style.display = 'none';
+    function applyPreferences() {
+      document.body.setAttribute("data-theme", state.theme);
+      document.documentElement.style.setProperty("--font-scale", String(state.fontScale));
+      localStorage.setItem("manhaj_a1_theme", state.theme);
+      localStorage.setItem("manhaj_a1_font", String(state.fontScale));
+    }
+
+    function setTheme(theme) {
+      state.theme = theme;
+      applyPreferences();
+    }
+
+    function setFontScale(scale) {
+      state.fontScale = scale;
+      applyPreferences();
+    }
+
+    function resetAllData() {
+      state.score = 0;
+      state.mistakes = { test: {}, translate: {} };
+      state.cursor = 0;
+      state.selectedOption = null;
+      state.trResult = null;
+      localStorage.setItem("manhaj_a1_score", "0");
+      saveMistakes();
+      render();
+    }
+
+    function openModal(id) {
+      document.getElementById(id).classList.add("open");
+    }
+
+    function closeModal(id) {
+      document.getElementById(id).classList.remove("open");
+    }
+
+    function closeOnBackdrop(e, id) {
+      if (e.target.id === id) closeModal(id);
     }
 
     function goHome() {
-      document.getElementById('quiz-screen').style.display = 'none';
-      document.getElementById('home-screen').style.display = 'block';
-      renderHome();
+      state.view = "home";
+      render();
     }
 
-    renderHome();
+    function openVahda(id) {
+      state.view = "vahda";
+      state.vahdaId = id;
+      state.section = "test";
+      state.filterMode = "all";
+      state.cursor = 0;
+      state.selectedOption = null;
+      state.trResult = null;
+      render();
+    }
+
+    function switchSection(sec) {
+      state.section = sec;
+      state.cursor = 0;
+      state.selectedOption = null;
+      state.trResult = null;
+      render();
+    }
+
+    function setFilterMode(mode) {
+      state.filterMode = mode;
+      state.cursor = 0;
+      state.selectedOption = null;
+      state.trResult = null;
+      render();
+    }
+
+    function getActiveIndices(kind) {
+      if (state.filterMode === "mistakes") {
+        return getMistakeList(kind, state.vahdaId);
+      }
+      return Array.from({ length: 100 }, (_, i) => i);
+    }
+
+    function selectTestOption(idx) {
+      if (state.selectedOption !== null) return;
+      const indices = getActiveIndices("test");
+      const realIndex = indices[state.cursor];
+      const tests = getTestsForVahda(state.vahdaId);
+      const item = tests[realIndex];
+
+      state.selectedOption = idx;
+      if (idx === item.answer) {
+        state.score += 1;
+        localStorage.setItem("manhaj_a1_score", String(state.score));
+        removeMistake("test", state.vahdaId, realIndex);
+      } else {
+        addMistake("test", state.vahdaId, realIndex);
+      }
+      render();
+    }
+
+    function moveQuestion(delta) {
+      const indices = getActiveIndices(state.section);
+      if (!indices.length) {
+        state.cursor = 0;
+      } else {
+        state.cursor = (state.cursor + delta + indices.length) % indices.length;
+      }
+      state.selectedOption = null;
+      state.trResult = null;
+      render();
+    }
+
+    function checkTranslation() {
+      const indices = getActiveIndices("translate");
+      const realIndex = indices[state.cursor];
+      const items = getTranslationsForVahda(state.vahdaId);
+      const current = items[realIndex];
+
+      const inputEl = document.getElementById("arAnswerInput");
+      const userAr = inputEl ? inputEl.value : "";
+
+      const isCorrect = normalizeArabic(userAr) === normalizeArabic(current.ar);
+      if (isCorrect) {
+        if (state.trResult !== "ok") {
+          state.score += 1;
+          localStorage.setItem("manhaj_a1_score", String(state.score));
+        }
+        removeMistake("translate", state.vahdaId, realIndex);
+        state.trResult = "ok";
+      } else {
+        addMistake("translate", state.vahdaId, realIndex);
+        state.trResult = "err";
+      }
+      render();
+    }
+
+    function openHelpModal() {
+      const container = document.getElementById("helpContent");
+      const indices = getActiveIndices("translate");
+      const realIndex = indices[state.cursor] ?? 0;
+      const items = getTranslationsForVahda(state.vahdaId);
+      const current = items[realIndex];
+
+      const relevant = VAHDA_1_VOCAB.filter(v =>
+        (current.hint || []).some(h => normalizeArabic(v.ar).includes(normalizeArabic(h)) || normalizeArabic(h).includes(normalizeArabic(v.ar)))
+      );
+      const listToShow = relevant.length ? relevant : VAHDA_1_VOCAB.slice(0, 10);
+
+      container.innerHTML = listToShow.map(v => `
+        <div class="vocab-row">
+          <span>${v.uz}</span>
+          <span class="vocab-ar">${v.ar}</span>
+        </div>
+      `).join("");
+
+      openModal("helpModal");
+    }
+
+    function render() {
+      const homeBtn = document.getElementById("homeBtn");
+      const breadcrumb = document.getElementById("breadcrumb");
+      const view = document.getElementById("viewContainer");
+
+      if (state.view === "home") {
+        homeBtn.style.display = "none";
+        breadcrumb.textContent = `Bosh sahifa • Ball: ${state.score}`;
+
+        view.innerHTML = `
+          <div class="card">
+            <div style="display:flex; justify-content:space-between; align-items:center; flex-wrap:wrap; gap:8px;">
+              <div>
+                <span class="pill">A1 DARAJA</span>
+                <h2 style="margin:6px 0 2px; font-size:1.25rem;">Al-Manhaj al-Alamiy — 12 ta vahda</h2>
+                <div style="color:var(--muted); font-size:0.9rem;">Har bir vahdada: 1) 100 ta test va 2) 100 ta o‘zbekcha gapni arabchaga yozish + lug‘at yordami + xatolar ustida ishlash.</div>
+              </div>
+              <div class="pill">Jami ball: ${state.score}</div>
+            </div>
+          </div>
+
+          <div class="vahda-grid">
+            ${VAHDA_LIST.map(v => {
+              const tErr = getMistakeList("test", v.id).length;
+              const trErr = getMistakeList("translate", v.id).length;
+              const totalErr = tErr + trErr;
+              return `
+                <button class="vahda-item" onclick="openVahda(${v.id})">
+                  <div style="display:flex; justify-content:space-between; align-items:center;">
+                    <span class="vahda-num">${v.id}-vahda</span>
+                    ${totalErr > 0 ? `<span class="pill" style="background:var(--err-bg); color:var(--err);">Xato: ${totalErr}</span>` : ""}
+                  </div>
+                  <div class="vahda-ar">${v.ar}</div>
+                  <div class="vahda-uz">${v.uz}</div>
+                </button>
+              `;
+            }).join("")}
+          </div>
+        `;
+        return;
+      }
+
+      const vahda = VAHDA_LIST.find(v => v.id === state.vahdaId) || VAHDA_LIST[0];
+      const testMistakesCount = getMistakeList("test", vahda.id).length;
+      const trMistakesCount = getMistakeList("translate", vahda.id).length;
+      const activeMistakeCount = state.section === "test" ? testMistakesCount : trMistakesCount;
+
+      homeBtn.style.display = "inline-block";
+      breadcrumb.textContent = `${vahda.id}-vahda • Ball: ${state.score}`;
+
+      let bodyHtml = `
+        <div class="card">
+          <div class="ar-text">${vahda.ar}</div>
+          <div style="color:var(--muted); margin-top:4px;">${vahda.uz}</div>
+        </div>
+
+        <div class="section-tabs">
+          <button class="tab-btn ${state.section === "test" ? "active" : ""}" onclick="switchSection('test')">
+            1-bo‘lim: 100 ta test ${testMistakesCount ? `(${testMistakesCount})` : ""}
+          </button>
+          <button class="tab-btn ${state.section === "translate" ? "active" : ""}" onclick="switchSection('translate')">
+            2-bo‘lim: 100 ta gap yozish ${trMistakesCount ? `(${trMistakesCount})` : ""}
+          </button>
+        </div>
+
+        <div class="filter-bar">
+          <div class="row-actions" style="margin-top:0;">
+            <button class="btn ${state.filterMode === "all" ? "active-filter" : ""}" onclick="setFilterMode('all')">
+              Barcha 100 ta
+            </button>
+            <button class="btn ${state.filterMode === "mistakes" ? "active-filter" : ""}" onclick="setFilterMode('mistakes')">
+              Faqat xatolar (${activeMistakeCount})
+            </button>
+          </div>
+          <span class="pill">Ball: ${state.score}</span>
+        </div>
+      `;
+
+      const indices = getActiveIndices(state.section);
+
+      if (state.filterMode === "mistakes" && !indices.length) {
+        bodyHtml += `
+          <div class="card">
+            <strong>Bu bo‘limda hozircha xatolar yo‘q!</strong>
+            <div style="color:var(--muted); margin-top:6px;">
+              Barcha savollarni ishlash uchun «Barcha 100 ta» rejimiga qayting.
+            </div>
+            <div class="row-actions">
+              <button class="btn btn-primary" onclick="setFilterMode('all')">Barcha 100 taga qaytish</button>
+            </div>
+          </div>
+        `;
+        view.innerHTML = bodyHtml;
+        return;
+      }
+
+      const safeCursor = Math.min(state.cursor, indices.length - 1);
+      state.cursor = Math.max(0, safeCursor);
+      const realIndex = indices[state.cursor];
+
+      if (state.section === "test") {
+        const tests = getTestsForVahda(state.vahdaId);
+        const t = tests[realIndex];
+
+        bodyHtml += `
+          <div class="card">
+            <div style="display:flex; justify-content:space-between; align-items:center; margin-bottom:8px;">
+              <span class="pill">
+                ${state.filterMode === "mistakes"
+                  ? `Xato ${state.cursor + 1} / ${indices.length} (#${realIndex + 1})`
+                  : `Test ${realIndex + 1} / 100`}
+              </span>
+              <span style="color:var(--muted); font-size:0.85rem;">Xatolar: ${testMistakesCount}</span>
+            </div>
+            <div style="font-weight:700; margin-bottom:12px;">${t.q}</div>
+
+            ${t.options.map((opt, idx) => {
+              let cls = "option-btn";
+              if (state.selectedOption !== null) {
+                if (idx === t.answer) cls += " correct";
+                else if (idx === state.selectedOption) cls += " wrong";
+              }
+              return `<button class="${cls}" onclick="selectTestOption(${idx})">${opt}</button>`;
+            }).join("")}
+
+            ${state.selectedOption !== null ? `
+              <div class="feedback ${state.selectedOption === t.answer ? "ok" : "err"}">
+                <strong>${state.selectedOption === t.answer ? "To‘g‘ri! (Xatolar ro‘yxatidan chiqarildi)" : "Xato! (Xatolar ro‘yxatiga qo‘shildi)"}</strong>
+                <div style="margin-top:4px;">${t.note}</div>
+              </div>
+            ` : ""}
+
+            <div class="nav-bar">
+              <button class="btn" onclick="moveQuestion(-1)">← Oldingi</button>
+              <button class="btn btn-primary" onclick="moveQuestion(1)">Keyingi →</button>
+            </div>
+          </div>
+        `;
+      } else {
+        const items = getTranslationsForVahda(state.vahdaId);
+        const cur = items[realIndex];
+
+        bodyHtml += `
+          <div class="card">
+            <div style="display:flex; justify-content:space-between; align-items:center;">
+              <span class="pill">
+                ${state.filterMode === "mistakes"
+                  ? `Xato gap ${state.cursor + 1} / ${indices.length} (#${realIndex + 1})`
+                  : `Gap ${realIndex + 1} / 100`}
+              </span>
+              <button class="btn btn-help" onclick="openHelpModal()">Yordam (Lug‘at)</button>
+            </div>
+
+            <div class="uz-prompt">${cur.uz}</div>
+
+            <textarea id="arAnswerInput" class="ar-input" placeholder="Arabcha javobni shu yerga yozing..."></textarea>
+
+            <div class="row-actions">
+              <button class="btn btn-primary" onclick="checkTranslation()">Tekshirish</button>
+              <button class="btn btn-help" onclick="openHelpModal()">Yordam</button>
+            </div>
+
+            ${state.trResult === "ok" ? `
+              <div class="feedback ok">
+                <strong>To‘g‘ri!</strong>
+                <div class="ar-text" style="font-size:1.15rem; margin-top:4px;">${cur.ar}</div>
+              </div>
+            ` : ""}
+
+            ${state.trResult === "err" ? `
+              <div class="feedback err">
+                <strong>Qayta urinib ko‘ring. (Xatolar ro‘yxatiga qo‘shildi)</strong> To‘g‘ri javob:
+                <div class="ar-text" style="font-size:1.15rem; margin-top:4px;">${cur.ar}</div>
+              </div>
+            ` : ""}
+
+            <div class="nav-bar">
+              <button class="btn" onclick="moveQuestion(-1)">← Oldingi</button>
+              <button class="btn btn-primary" onclick="moveQuestion(1)">Keyingi →</button>
+            </div>
+          </div>
+        `;
+      }
+
+      view.innerHTML = bodyHtml;
+    }
+
+    applyPreferences();
+    render();
   </script>
 </body>
 </html>
