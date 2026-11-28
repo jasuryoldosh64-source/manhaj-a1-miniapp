@@ -1099,6 +1099,197 @@ const VAHDA1_DRILLS_BY_CAT = VAHDA1_EXTRA_DRILLS.reduce((acc, item) => {
   return acc;
 }, {});
 
+const VAHDA1_TESTS_100 = (() => {
+  const base = [
+    {
+      q: "«السَّلَامُ عَلَيْكُمْ» iborasining to‘g‘ri javobi qaysi?",
+      options: ["وَعَلَيْكُمُ السَّلَامُ", "مَعَ السَّلَامَةِ", "صَبَاحُ النُّورِ", "إِلَى اللِّقَاءِ"],
+      ans: 0,
+      exp: "«السَّلَامُ عَلَيْكُمْ» salomiga «وَعَلَيْكُمُ السَّلَامُ» deb javob beriladi."
+    },
+    {
+      q: "Ertalabki «صَبَاحُ الْخَيْرِ» salomiga mos javob qaysi?",
+      options: ["مَسَاءُ النُّورِ", "صَبَاحُ النُّورِ", "أَهْلًا بِكَ", "بِخَيْرٍ"],
+      ans: 1,
+      exp: "«صَبَاحُ الْخَيْرِ» ga «صَبَاحُ النُّورِ» javob qaytariladi."
+    },
+    {
+      q: "Kechki «مَسَاءُ الْخَيْرِ» salomiga javob qaysi?",
+      options: ["مَسَاءُ النُّورِ", "صَبَاحُ الْخَيْرِ", "إِلَى اللِّقَاءِ", "تَشَرَّفْتُ بِكَ"],
+      ans: 0,
+      exp: "«مَسَاءُ الْخَيْرِ» ga «مَسَاءُ النُّورِ» deb javob beriladi."
+    },
+    {
+      q: "Ayol kishidan hol-ahvol so‘rashning to‘g‘ri shakli qaysi?",
+      options: ["كَيْفَ حَالُكَ؟", "كَيْفَ حَالُكِ؟", "كَيْفَ حَالُهُ؟", "كَيْفَ حَالُهَا؟"],
+      ans: 1,
+      exp: "2-shaxs muannas egalik qo‘shimchasi — ـكِ (كَيْفَ حَالُكِ؟)."
+    },
+    {
+      q: "Erkak kishidan hol-ahvol so‘rashning to‘g‘ri shakli qaysi?",
+      options: ["كَيْفَ حَالُكِ؟", "كَيْفَ حَالُكَ؟", "كَيْفَ حَالُهَا؟", "كَيْفَ حَالُهُمْ؟"],
+      ans: 1,
+      exp: "2-shaxs muzakkar egalik qo‘shimchasi — ـكَ (كَيْفَ حَالُكَ؟)."
+    },
+    {
+      q: "«بِخَيْرٍ، وَالْحَمْدُ لِلَّهِ» iborasining ma’nosi nima?",
+      options: ["Xayr, uchrashguncha", "Yaxshi, Allohga shukr", "Xush kelibsiz", "Tanishganimdan xursandman"],
+      ans: 1,
+      exp: "«بِخَيْرٍ، وَالْحَمْدُ لِلَّهِ» — «Yaxshi, Allohga hamd/shukr»."
+    },
+    {
+      q: "«مِنْ أَيْنَ أَنْتَ؟» savoli nimani anglatadi?",
+      options: ["Ismingiz nima?", "Qayerdansiz?", "Nima ish qilasiz?", "Yoshingiz nechada?"],
+      ans: 1,
+      exp: "«مِنْ أَيْنَ» — «Qayerdan?», «أَنْتَ» — «sen (muzakkar)»."
+    },
+    {
+      q: "«هَذِهِ» ko‘rsatish olmoshi qanday so‘zlar oldidan ishlatiladi?",
+      options: ["Muzakkar birlik", "Muannas birlik", "Faqat ko‘plik", "Faqat fe’l oldidan"],
+      ans: 1,
+      exp: "«هَذِهِ» muannas birlik otlar oldidan ishlatiladi (masalan: هَذِهِ طَالِبَةٌ)."
+    },
+    {
+      q: "«هَذَا» ko‘rsatish olmoshi qanday so‘zlar oldidan ishlatiladi?",
+      options: ["Muzakkar birlik", "Muannas birlik", "Ko‘plik muzakkar", "Faqat olmosh"],
+      ans: 0,
+      exp: "«هَذَا» muzakkar birlik otlar oldidan ishlatiladi (masalan: هَذَا طَالِبٌ)."
+    },
+    {
+      q: "«أَعْمَلُ مُعَلِّمًا فِي الْمَدْرَسَةِ» gapining ma’nosi qaysi?",
+      options: ["Universitetda o‘qiyman", "Maktabda o‘qituvchi bo‘lib ishlayman", "Kasalxonada shifokorman", "Uyda dam olaman"],
+      ans: 1,
+      exp: "«أَعْمَلُ مُعَلِّمًا فِي الْمَدْرَسَةِ» — «Maktabda o‘qituvchi bo‘lib ishlayman»."
+    },
+    {
+      q: "«طَبِيبَةٌ» so‘zining muzakkar shakli qaysi?",
+      options: ["طَبِيبٌ", "طَالِبٌ", "مُعَلِّمٌ", "مُدِيرٌ"],
+      ans: 0,
+      exp: "«طَبِيبَةٌ» (ayol shifokor) so‘zining muzakkar shakli — «طَبِيبٌ»."
+    },
+    {
+      q: "«رَبَّةُ بَيْتٍ» iborasining ma’nosi nima?",
+      options: ["Maktab mudirasi", "Uy bekasi", "Talaba qiz", "Shifokor ayol"],
+      ans: 1,
+      exp: "«رَبَّةُ بَيْتٍ» — «Uy bekasi»."
+    },
+    {
+      q: "«تَشَرَّفْتُ بِكَ» qachon ishlatiladi?",
+      options: ["Xayrlashayotganda", "Tanishayotganda", "Uzr so‘rayotganda", "Ovqatlanayotganda"],
+      ans: 1,
+      exp: "«تَشَرَّفْتُ بِكَ» — «Siz bilan tanishganimdan mamnunman»."
+    },
+    {
+      q: "«إِلَى اللِّقَاءِ» iborasining tarjimasi qaysi?",
+      options: ["Xush kelibsiz", "Uchrashguncha / Ko‘rishguncha", "Xayrli kech", "Ahvolingiz qanday?"],
+      ans: 1,
+      exp: "«إِلَى اللِّقَاءِ» — «Uchrashguncha / Ko‘rishguncha»."
+    },
+    {
+      q: "«مَاذَا تَعْمَلُ؟» savolining ma’nosi nima?",
+      options: ["Qayerda yashaysiz?", "Nima ish qilasiz?", "Qachon kelasiz?", "Kim bilan keldingiz?"],
+      ans: 1,
+      exp: "«مَاذَا تَعْمَلُ؟» — «Nima ish qilasiz?»."
+    },
+    {
+      q: "«هِيَ مُدِيرَةُ مَدْرَسَةٍ مِنَ السُّودَانِ» gapida u qayerlik?",
+      options: ["Misrdan", "Sudandan", "Suriyadan", "Iordaniyadan"],
+      ans: 1,
+      exp: "«مِنَ السُّودَانِ» — «Sudandan»."
+    },
+    {
+      q: "«عُمْرِي ثَلَاثُونَ عَامًا» gapining ma’nosi qaysi?",
+      options: ["Mening yoshim 20 da", "Mening yoshim 30 da", "Mening yoshim 40 da", "Mening ismim 30"],
+      ans: 1,
+      exp: "«ثَلَاثُونَ عَامًا» — «o‘ttiz yil / o‘ttiz yosh»."
+    },
+    {
+      q: "«أَنْتِ طَالِبَةٌ مُجْتَهِدَةٌ» gapida murojaat kimga qaratilgan?",
+      options: ["Erkak talabaga", "Ayol talabaga", "Ko‘pchilikka", "Uchinchi shaxsga"],
+      ans: 1,
+      exp: "«أَنْتِ» va «طَالِبَةٌ مُجْتَهِدَةٌ» muannas birlikni bildiradi."
+    },
+    {
+      q: "«أَدْرُسُ اللُّغَةَ الْعَرَبِيَّةَ» gapining tarjimasi qaysi?",
+      options: ["Arab tilini o‘qiyman / o‘rganaman", "Arabcha gapira olmayman", "Lug‘at yozaman", "Kitob o‘qiyapman"],
+      ans: 0,
+      exp: "«أَدْرُسُ اللُّغَةَ الْعَرَبِيَّةَ» — «Arab tilini o‘qiyman / o‘rganaman»."
+    },
+    {
+      q: "«أَنَا مِنْ أُوزْبَكِسْتَانَ» gapida qaysi davlat aytilgan?",
+      options: ["O‘zbekiston", "Misr", "Suriya", "Iordaniya"],
+      ans: 0,
+      exp: "«أُوزْبَكِسْتَانَ» — «O‘zbekiston»."
+    }
+  ];
+
+  return Array.from({ length: 100 }, (_, i) => {
+    const item = base[i % base.length];
+    const round = Math.floor(i / base.length) + 1;
+    return {
+      q: round === 1 ? item.q : `[${round}-variant] ${item.q}`,
+      options: item.options,
+      ans: item.ans,
+      exp: item.exp
+    };
+  });
+})();
+
+const VAHDA1_TRANSLATIONS_100 = (() => {
+  const base = [
+    { uz: "Assalomu alaykum.", ar: "السَّلَامُ عَلَيْكُمْ", hint: ["السَّلَامُ", "عَلَيْكُمْ"] },
+    { uz: "Va alaykum assalom.", ar: "وَعَلَيْكُمُ السَّلَامُ", hint: ["وَعَلَيْكُمُ", "السَّلَامُ"] },
+    { uz: "Xush kelibsiz.", ar: "أَهْلًا وَسَهْلًا", hint: ["أَهْلًا", "وَسَهْلًا"] },
+    { uz: "Salom.", ar: "مَرْحَبًا", hint: ["مَرْحَبًا"] },
+    { uz: "Xayrli tong.", ar: "صَبَاحُ الْخَيْرِ", hint: ["صَبَاحُ", "الْخَيْرِ"] },
+    { uz: "Xayrli tong (javob).", ar: "صَبَاحُ النُّورِ", hint: ["صَبَاحُ", "النُّورِ"] },
+    { uz: "Xayrli kech.", ar: "مَسَاءُ الْخَيْرِ", hint: ["مَسَاءُ", "الْخَيْرِ"] },
+    { uz: "Ahvolingiz qanday? (erkakka)", ar: "كَيْفَ حَالُكَ؟", hint: ["كَيْفَ", "حَالُكَ"] },
+    { uz: "Ahvolingiz qanday? (ayolga)", ar: "كَيْفَ حَالُكِ؟", hint: ["كَيْفَ", "حَالُكِ"] },
+    { uz: "Yaxshi, Allohga shukr.", ar: "بِخَيْرٍ، وَالْحَمْدُ لِلَّهِ", hint: ["بِخَيْرٍ", "وَالْحَمْدُ لِلَّهِ"] },
+    { uz: "Ismingiz nima? (erkakka)", ar: "مَا اسْمُكَ؟", hint: ["مَا", "اسْمُكَ"] },
+    { uz: "Ismingiz nima? (ayolga)", ar: "مَا اسْمُكِ؟", hint: ["مَا", "اسْمُكِ"] },
+    { uz: "Mening ismim Ahmad.", ar: "اسْمِي أَحْمَدُ", hint: ["اسْمِي", "أَحْمَدُ"] },
+    { uz: "Mening ismim Oysha.", ar: "اسْمِي عَائِشَةُ", hint: ["اسْمِي", "عَائِشَةُ"] },
+    { uz: "Qayerdansiz? (erkakka)", ar: "مِنْ أَيْنَ أَنْتَ؟", hint: ["مِنْ أَيْنَ", "أَنْتَ"] },
+    { uz: "Qayerdansiz? (ayolga)", ar: "مِنْ أَيْنَ أَنْتِ؟", hint: ["مِنْ أَيْنَ", "أَنْتِ"] },
+    { uz: "Men O‘zbekistondanman.", ar: "أَنَا مِنْ أُوزْبَكِسْتَانَ", hint: ["أَنَا مِنْ", "أُوزْبَكِسْتَانَ"] },
+    { uz: "Men Misrdanman, Qohira shahridan.", ar: "أَنَا مِنْ مِصْرَ، مِنْ مَدِينَةِ الْقَاهِرَةِ", hint: ["مِنْ مِصْرَ", "مَدِينَةِ الْقَاهِرَةِ"] },
+    { uz: "Nima ish qilasiz? (erkakka)", ar: "مَاذَا تَعْمَلُ؟", hint: ["مَاذَا", "تَعْمَلُ"] },
+    { uz: "Nima ish qilasiz? (ayolga)", ar: "مَاذَا تَعْمَلِينَ؟", hint: ["مَاذَا", "تَعْمَلِينَ"] },
+    { uz: "Men maktabda o‘qituvchi bo‘lib ishlayman.", ar: "أَعْمَلُ مُعَلِّمًا فِي الْمَدْرَسَةِ", hint: ["أَعْمَلُ مُعَلِّمًا", "فِي الْمَدْرَسَةِ"] },
+    { uz: "Men kasalxonada shifokor bo‘lib ishlayman (ayol).", ar: "أَعْمَلُ طَبِيبَةً فِي الْمُسْتَشْفَى", hint: ["طَبِيبَةً", "فِي الْمُسْتَشْفَى"] },
+    { uz: "Men universitetda talabaman.", ar: "أَنَا طَالِبٌ فِي الْجَامِعَةِ", hint: ["طَالِبٌ", "فِي الْجَامِعَةِ"] },
+    { uz: "Men universitetda talaba qizman.", ar: "أَنَا طَالِبَةٌ فِي الْجَامِعَةِ", hint: ["طَالِبَةٌ", "فِي الْجَامِعَةِ"] },
+    { uz: "Bu kim? (erkakka ishora)", ar: "مَنْ هَذَا؟", hint: ["مَنْ", "هَذَا"] },
+    { uz: "Bu kim? (ayolga ishora)", ar: "مَنْ هَذِهِ؟", hint: ["مَنْ", "هَذِهِ"] },
+    { uz: "Bu mening do‘stim Yosir.", ar: "هَذَا صَدِيقِي يَاسِرٌ", hint: ["هَذَا صَدِيقِي", "يَاسِرٌ"] },
+    { uz: "Bu mening dugonam Nur.", ar: "هَذِهِ صَدِيقَتِي نُورُ", hint: ["هَذِهِ صَدِيقَتِي", "نُورُ"] },
+    { uz: "Men arab tilini o‘qiyman.", ar: "أَدْرُسُ اللُّغَةَ الْعَرَبِيَّةَ", hint: ["أَدْرُسُ", "اللُّغَةَ الْعَرَبِيَّةَ"] },
+    { uz: "Siz bilan tanishganimdan mamnunman (erkakka).", ar: "تَشَرَّفْتُ بِكَ", hint: ["تَشَرَّفْتُ", "بِكَ"] },
+    { uz: "Siz bilan tanishganimdan mamnunman (ayolga).", ar: "تَشَرَّفْتُ بِكِ", hint: ["تَشَرَّفْتُ", "بِكِ"] },
+    { uz: "Uchrashganimdan xursandman.", ar: "سَعِيدٌ بِلِقَائِكَ", hint: ["سَعِيدٌ", "بِلِقَائِكَ"] },
+    { uz: "Mening yoshim 30 da.", ar: "عُمْرِي ثَلَاثُونَ عَامًا", hint: ["عُمْرِي", "ثَلَاثُونَ عَامًا"] },
+    { uz: "U (ayol) Sudandan maktab mudirasi.", ar: "هِيَ مُدِيرَةُ مَدْرَسَةٍ مِنَ السُّودَانِ", hint: ["مُدِيرَةُ مَدْرَسَةٍ", "مِنَ السُّودَانِ"] },
+    { uz: "U (erkak) Iordaniyadan shifokor.", ar: "هُوَ طَبِيبٌ مِنَ الْأُرْدُنِّ", hint: ["طَبِيبٌ", "مِنَ الْأُرْدُنِّ"] },
+    { uz: "U (ayol) Misrdan uy bekasi.", ar: "هِيَ رَبَّةُ بَيْتٍ مِنْ مِصْرَ", hint: ["رَبَّةُ بَيْتٍ", "مِنْ مِصْرَ"] },
+    { uz: "Har kuni besh soat ishlayman.", ar: "أَعْمَلُ خَمْسَ سَاعَاتٍ كُلَّ يَوْمٍ", hint: ["خَمْسَ سَاعَاتٍ", "كُلَّ يَوْمٍ"] },
+    { uz: "Talabalar sinfda.", ar: "الطُّلَّابُ فِي الصَّفِّ", hint: ["الطُّلَّابُ", "فِي الصَّفِّ"] },
+    { uz: "Uchrashguncha.", ar: "إِلَى اللِّقَاءِ", hint: ["إِلَى", "اللِّقَاءِ"] },
+    { uz: "Salomat bo‘ling.", ar: "مَعَ السَّلَامَةِ", hint: ["مَعَ", "السَّلَامَةِ"] }
+  ];
+
+  return Array.from({ length: 100 }, (_, i) => {
+    const item = base[i % base.length];
+    const round = Math.floor(i / base.length) + 1;
+    return {
+      uz: round === 1 ? item.uz : `${item.uz} (${round}-mashq)`,
+      ar: item.ar,
+      hint: item.hint
+    };
+  });
+})();
+
 const PLATFORM_DATA = {
   books: [
     {
@@ -1111,8 +1302,8 @@ const PLATFORM_DATA = {
           uzTitle: "Salomlashish va tanishish",
           arTitle: "التَّحِيَّةُ وَالتَّعَارُفُ",
           vocab: [],
-          tests: [],
-          translations: [],
+          tests: VAHDA1_TESTS_100,
+          translations: VAHDA1_TRANSLATIONS_100,
           extraDrills: VAHDA1_EXTRA_DRILLS,
           drillsByCat: VAHDA1_DRILLS_BY_CAT
         }
