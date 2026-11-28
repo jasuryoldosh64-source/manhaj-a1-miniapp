@@ -1,36 +1,44 @@
 <!DOCTYPE html>
-<html lang="uz" data-theme="yellow">
+<html lang="uz" data-theme="paper" data-font="amiri">
 <head>
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no" />
   <title>Al-Manhaj al-Alamiy — Arab tili platformasi</title>
   <script src="https://telegram.org/js/telegram-web-app.js"></script>
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Amiri:ital,wght@0,400;0,700;1,400&family=Noto+Naskh+Arabic:wght@400;600;700&family=Plus+Jakarta+Sans:wght@400;500;600;700;800&display=swap" rel="stylesheet" />
   <style>
-    :root[data-theme="yellow"] {
-      --bg: #FAF5E8;
-      --surface: #FFFDF7;
-      --surface-2: #F2E9D2;
-      --border: #DFCFA8;
-      --text: #221B14;
-      --muted: #665746;
+    /* 1. Qog'oz / Mutolaa (ko'zni og'ritmaydigan yumshoq sariq-qog'oz rang) */
+    :root[data-theme="paper"] {
+      --bg: #F6EFE0;
+      --surface: #FCF8EE;
+      --surface-2: #EFE4CC;
+      --border: #DCCAA6;
+      --text: #271E14;
+      --muted: #6C5A44;
       --accent: #1E6B3A;
-      --accent-soft: #DCFCE7;
-      --gold: #A15C07;
-      --gold-soft: #FEF3C7;
+      --accent-hover: #16542D;
+      --accent-soft: #E2F3E8;
+      --gold: #9A580A;
+      --gold-soft: #F9EBC8;
       --ok-bg: #DCFCE7;
       --ok-text: #14532D;
       --err-bg: #FEE2E2;
       --err-text: #7F1D1D;
+      --shadow: 0 2px 10px rgba(66, 46, 20, 0.05);
     }
 
+    /* 2. Oq (standart oq varaq, yashil urg'u) */
     :root[data-theme="white"] {
-      --bg: #F4F6F9;
+      --bg: #F5F7FA;
       --surface: #FFFFFF;
-      --surface-2: #EEF2F6;
-      --border: #D8E0E8;
-      --text: #161E29;
-      --muted: #586677;
+      --surface-2: #EDF1F6;
+      --border: #D9E1EA;
+      --text: #161F2C;
+      --muted: #5C6A7D;
       --accent: #1E6B3A;
+      --accent-hover: #16542D;
       --accent-soft: #DCFCE7;
       --gold: #1D4ED8;
       --gold-soft: #DBEAFE;
@@ -38,6 +46,75 @@
       --ok-text: #14532D;
       --err-bg: #FEE2E2;
       --err-text: #7F1D1D;
+      --shadow: 0 2px 10px rgba(15, 23, 42, 0.05);
+    }
+
+    /* 3. Tungi (to'q yashil mutolaa foni, kechqurun ko'zni qiynamaydi) */
+    :root[data-theme="night"] {
+      --bg: #0E1B16;
+      --surface: #152720;
+      --surface-2: #1D352B;
+      --border: #2A4B3D;
+      --text: #EBF5EF;
+      --muted: #9CB8AA;
+      --accent: #34B368;
+      --accent-hover: #279354;
+      --accent-soft: rgba(52, 179, 104, 0.16);
+      --gold: #EAB308;
+      --gold-soft: rgba(234, 179, 8, 0.15);
+      --ok-bg: rgba(34, 197, 94, 0.18);
+      --ok-text: #86EFAC;
+      --err-bg: rgba(239, 68, 68, 0.18);
+      --err-text: #FCA5A5;
+      --shadow: 0 4px 16px rgba(0, 0, 0, 0.28);
+    }
+
+    /* 4. Grafit (to'q kulrang fon, sokin mutolaa) */
+    :root[data-theme="graphite"] {
+      --bg: #17191C;
+      --surface: #202328;
+      --surface-2: #2A2E35;
+      --border: #3A3F48;
+      --text: #F1F3F5;
+      --muted: #A4ACB9;
+      --accent: #60A5FA;
+      --accent-hover: #3B82F6;
+      --accent-soft: rgba(96, 165, 250, 0.16);
+      --gold: #FBBF24;
+      --gold-soft: rgba(251, 191, 36, 0.15);
+      --ok-bg: rgba(34, 197, 94, 0.18);
+      --ok-text: #86EFAC;
+      --err-bg: rgba(239, 68, 68, 0.18);
+      --err-text: #FCA5A5;
+      --shadow: 0 4px 16px rgba(0, 0, 0, 0.32);
+    }
+
+    /* 5. Yuqori kontrast (aniq o'qish uchun kontrastli muhit) */
+    :root[data-theme="contrast"] {
+      --bg: #FFFFFF;
+      --surface: #FFFFFF;
+      --surface-2: #F3F4F6;
+      --border: #111827;
+      --text: #000000;
+      --muted: #1F2937;
+      --accent: #065F46;
+      --accent-hover: #064E3B;
+      --accent-soft: #D1FAE5;
+      --gold: #92400E;
+      --gold-soft: #FEF3C7;
+      --ok-bg: #D1FAE5;
+      --ok-text: #064E3B;
+      --err-bg: #FEE2E2;
+      --err-text: #7F1D1D;
+      --shadow: none;
+    }
+
+    /* Arab shrifti sozlamalari */
+    :root[data-font="amiri"] {
+      --ar-font: "Amiri", "Noto Naskh Arabic", serif;
+    }
+    :root[data-font="naskh"] {
+      --ar-font: "Noto Naskh Arabic", "Amiri", serif;
     }
 
     * { box-sizing: border-box; -webkit-tap-highlight-color: transparent; }
@@ -45,11 +122,16 @@
     body {
       margin: 0;
       padding: 0;
-      font-family: system-ui, -apple-system, sans-serif;
+      font-family: "Plus Jakarta Sans", system-ui, -apple-system, sans-serif;
       background: var(--bg);
       color: var(--text);
-      line-height: 1.45;
-      padding-bottom: 24px;
+      line-height: 1.5;
+      padding-bottom: 36px;
+      transition: background-color 0.2s ease, color 0.2s ease;
+    }
+
+    .ar-text, .preview-ar, .ar-big, textarea.ar-input, .q-text, .opt-btn, .vocab-chip {
+      font-family: var(--ar-font), "Plus Jakarta Sans", system-ui, sans-serif;
     }
 
     .topbar {
@@ -63,6 +145,7 @@
       align-items: center;
       justify-content: space-between;
       gap: 10px;
+      box-shadow: var(--shadow);
     }
 
     .topbar-left {
@@ -72,12 +155,19 @@
       min-width: 0;
     }
 
+    .topbar-actions {
+      display: flex;
+      align-items: center;
+      gap: 8px;
+      flex-shrink: 0;
+    }
+
     .back-btn {
       background: var(--surface-2);
       border: 1px solid var(--border);
       color: var(--text);
       border-radius: 10px;
-      padding: 6px 11px;
+      padding: 7px 12px;
       font-size: 13px;
       font-weight: 700;
       cursor: pointer;
@@ -87,21 +177,22 @@
     .brand-wrap {
       display: flex;
       align-items: center;
-      gap: 9px;
+      gap: 10px;
       min-width: 0;
     }
 
     .brand-icon {
-      width: 34px;
-      height: 34px;
-      border-radius: 10px;
+      width: 36px;
+      height: 36px;
+      border-radius: 11px;
       background: var(--accent);
       color: #fff;
       display: flex;
       align-items: center;
       justify-content: center;
-      font-weight: 900;
-      font-size: 16px;
+      font-family: var(--ar-font), serif;
+      font-weight: 700;
+      font-size: 20px;
       flex-shrink: 0;
     }
 
@@ -116,9 +207,12 @@
     .brand-sub {
       font-size: 11px;
       color: var(--muted);
+      white-space: nowrap;
+      overflow: hidden;
+      text-overflow: ellipsis;
     }
 
-    .theme-btn {
+    .top-action-btn {
       background: var(--surface-2);
       border: 1px solid var(--border);
       color: var(--text);
@@ -127,7 +221,13 @@
       font-size: 12px;
       font-weight: 700;
       cursor: pointer;
-      flex-shrink: 0;
+      display: inline-flex;
+      align-items: center;
+      gap: 5px;
+    }
+
+    .top-action-btn:hover, .back-btn:hover, .btn.secondary:hover {
+      border-color: var(--accent);
     }
 
     .container {
@@ -137,28 +237,38 @@
     }
 
     .screen { display: none; }
-    .screen.active { display: block; }
+    .screen.active { display: block; animation: fadeIn 0.16s ease; }
+
+    @keyframes fadeIn {
+      from { opacity: 0.5; transform: translateY(3px); }
+      to { opacity: 1; transform: translateY(0); }
+    }
 
     .section-head {
-      margin-bottom: 12px;
+      display: flex;
+      align-items: flex-end;
+      justify-content: space-between;
+      flex-wrap: wrap;
+      gap: 8px;
+      margin-bottom: 14px;
     }
 
     .section-title {
-      font-size: 17px;
-      font-weight: 900;
+      font-size: 18px;
+      font-weight: 800;
       margin: 0;
-      letter-spacing: 0.3px;
+      letter-spacing: -0.2px;
     }
 
     .section-sub {
-      font-size: 12px;
+      font-size: 12.5px;
       color: var(--muted);
-      margin: 2px 0 0;
+      margin: 3px 0 0;
     }
 
     .levels-grid {
       display: grid;
-      grid-template-columns: repeat(auto-fill, minmax(185px, 1fr));
+      grid-template-columns: repeat(auto-fill, minmax(195px, 1fr));
       gap: 12px;
     }
 
@@ -170,13 +280,19 @@
       display: flex;
       flex-direction: column;
       justify-content: space-between;
-      transition: transform 0.14s ease, box-shadow 0.14s ease;
+      box-shadow: var(--shadow);
+      transition: transform 0.15s ease, border-color 0.15s ease;
+    }
+
+    .level-card:not(.locked):hover {
+      transform: translateY(-2px);
+      border-color: var(--accent);
     }
 
     .level-card.locked { opacity: 0.72; }
 
     .level-banner {
-      padding: 14px 14px 12px;
+      padding: 14px 15px 12px;
       color: #fff;
     }
 
@@ -184,7 +300,7 @@
       display: inline-block;
       font-size: 11px;
       font-weight: 700;
-      padding: 2px 8px;
+      padding: 2px 9px;
       border-radius: 999px;
       background: rgba(255, 255, 255, 0.22);
       margin-bottom: 6px;
@@ -192,17 +308,17 @@
 
     .level-code {
       font-size: 30px;
-      font-weight: 900;
+      font-weight: 800;
       line-height: 1.05;
     }
 
     .level-body {
-      padding: 12px 14px 14px;
+      padding: 13px 15px 15px;
       display: flex;
       flex-direction: column;
       flex: 1;
       justify-content: space-between;
-      gap: 10px;
+      gap: 11px;
     }
 
     .meta-pills {
@@ -214,7 +330,7 @@
     .m-pill {
       font-size: 11px;
       font-weight: 700;
-      padding: 3px 7px;
+      padding: 3px 8px;
       border-radius: 7px;
       background: var(--surface-2);
       color: var(--text);
@@ -230,7 +346,7 @@
     .level-desc {
       font-size: 12px;
       color: var(--muted);
-      margin: 0;
+      margin: 8px 0 0;
     }
 
     .progress-track {
@@ -256,6 +372,7 @@
       cursor: pointer;
       background: var(--accent);
       color: #fff;
+      font-family: inherit;
     }
 
     .level-card.locked .level-btn {
@@ -274,11 +391,18 @@
       align-items: center;
       gap: 14px;
       cursor: pointer;
+      box-shadow: var(--shadow);
+      transition: border-color 0.15s ease, transform 0.14s ease;
+    }
+
+    .vahda-card:hover {
+      border-color: var(--accent);
+      transform: translateY(-1px);
     }
 
     .vahda-preview {
-      width: 112px;
-      min-width: 112px;
+      width: 118px;
+      min-width: 118px;
       border-radius: 12px;
       background: var(--surface-2);
       border: 1px solid var(--border);
@@ -299,8 +423,8 @@
     }
 
     .preview-ar {
-      font-size: 15px;
-      font-weight: 800;
+      font-size: 17px;
+      font-weight: 700;
       color: var(--accent);
       direction: rtl;
       text-align: center;
@@ -326,16 +450,16 @@
       background: var(--accent);
       color: #fff;
       text-align: center;
-      font-size: 10px;
+      font-size: 10.5px;
       font-weight: 800;
-      padding: 3px 6px;
+      padding: 3.5px 6px;
       border-radius: 6px;
     }
 
     .vahda-info { flex: 1; min-width: 0; }
     .vahda-title { font-size: 15px; font-weight: 800; margin-bottom: 2px; }
-    .vahda-sub { font-size: 12px; color: var(--muted); margin-bottom: 6px; }
-    .vahda-meta { font-size: 11px; font-weight: 700; color: var(--gold); }
+    .vahda-sub { font-size: 14px; color: var(--muted); margin-bottom: 6px; }
+    .vahda-meta { font-size: 11.5px; font-weight: 700; color: var(--gold); }
 
     .card {
       background: var(--surface);
@@ -343,13 +467,14 @@
       border-radius: 16px;
       padding: 16px;
       margin-bottom: 12px;
+      box-shadow: var(--shadow);
     }
 
     .pill {
       display: inline-block;
       font-size: 11px;
       font-weight: 800;
-      padding: 3px 9px;
+      padding: 3px 10px;
       border-radius: 999px;
       background: var(--accent-soft);
       color: var(--accent);
@@ -368,17 +493,19 @@
     }
 
     .q-text {
-      font-size: 17px;
-      font-weight: 800;
+      font-size: 18px;
+      font-weight: 700;
       margin-bottom: 14px;
+      line-height: 1.65;
     }
 
     .ar-big {
-      font-size: 22px;
+      font-size: 25px;
       direction: rtl;
       text-align: right;
-      font-weight: 800;
-      margin-top: 4px;
+      font-weight: 700;
+      margin-top: 6px;
+      line-height: 1.85;
     }
 
     .opt-btn {
@@ -388,18 +515,24 @@
       border: 1.5px solid var(--border);
       border-radius: 12px;
       padding: 12px 14px;
-      font-size: 14px;
+      font-size: 15px;
       font-weight: 600;
       color: var(--text);
       margin-bottom: 9px;
       cursor: pointer;
+      line-height: 1.6;
+      transition: border-color 0.14s ease, background-color 0.14s ease;
+    }
+
+    .opt-btn:hover:not(:disabled) {
+      border-color: var(--accent);
     }
 
     .opt-btn.correct {
       background: var(--ok-bg);
       border-color: var(--ok-text);
       color: var(--ok-text);
-      font-weight: 800;
+      font-weight: 700;
     }
 
     .opt-btn.wrong {
@@ -410,10 +543,10 @@
 
     .box-note {
       background: var(--surface-2);
-      border-left: 3px solid var(--accent);
-      padding: 11px 13px;
+      border-left: 3.5px solid var(--accent);
+      padding: 12px 14px;
       border-radius: 10px;
-      font-size: 13px;
+      font-size: 13.5px;
       margin-top: 12px;
       display: none;
     }
@@ -433,7 +566,7 @@
       background: var(--surface-2);
       border: 1px solid var(--border);
       border-radius: 12px;
-      padding: 11px;
+      padding: 12px;
       margin-bottom: 12px;
       display: none;
     }
@@ -444,6 +577,7 @@
       color: var(--muted);
       margin-bottom: 6px;
       text-transform: uppercase;
+      letter-spacing: 0.4px;
     }
 
     .vocab-chip {
@@ -451,23 +585,29 @@
       background: var(--surface);
       border: 1px solid var(--border);
       border-radius: 8px;
-      padding: 4px 9px;
+      padding: 5px 10px;
       margin: 3px;
-      font-size: 13px;
+      font-size: 14px;
     }
 
     textarea.ar-input {
       width: 100%;
-      min-height: 86px;
+      min-height: 92px;
       border-radius: 12px;
       border: 1.5px solid var(--border);
       background: var(--surface-2);
       color: var(--text);
-      padding: 12px;
-      font-size: 19px;
+      padding: 12px 14px;
+      font-size: 22px;
+      line-height: 1.75;
       direction: rtl;
-      font-family: inherit;
       margin-bottom: 10px;
+      resize: vertical;
+    }
+
+    textarea.ar-input:focus {
+      outline: none;
+      border-color: var(--accent);
     }
 
     .btn-row {
@@ -485,12 +625,21 @@
       font-size: 13px;
       font-weight: 800;
       cursor: pointer;
+      font-family: "Plus Jakarta Sans", system-ui, sans-serif;
+    }
+
+    .btn:hover:not(:disabled) {
+      background: var(--accent-hover);
     }
 
     .btn.secondary {
       background: var(--surface-2);
       color: var(--text);
       border: 1px solid var(--border);
+    }
+
+    .btn.secondary:hover:not(:disabled) {
+      background: var(--surface-2);
     }
 
     .btn:disabled { opacity: 0.45; cursor: not-allowed; }
@@ -505,18 +654,149 @@
     }
 
     .jump-input {
-      width: 64px;
-      padding: 5px 8px;
+      width: 68px;
+      padding: 6px 8px;
       border-radius: 8px;
       border: 1px solid var(--border);
       background: var(--surface-2);
       color: var(--text);
       font-weight: 700;
+      font-family: inherit;
     }
 
-    @media (max-width: 480px) {
-      .vahda-preview { width: 96px; min-width: 96px; }
+    /* SOZLAMALAR EKRANI */
+    .settings-grid {
+      display: grid;
+      grid-template-columns: 1fr;
+      gap: 10px;
+      margin-top: 8px;
+    }
+
+    .theme-option-card {
+      background: var(--surface-2);
+      border: 2px solid var(--border);
+      border-radius: 14px;
+      padding: 13px 14px;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 12px;
+      cursor: pointer;
+      transition: border-color 0.15s ease, transform 0.12s ease;
+    }
+
+    .theme-option-card:hover {
+      border-color: var(--accent);
+    }
+
+    .theme-option-card.active {
+      border-color: var(--accent);
+      background: var(--surface);
+      box-shadow: var(--shadow);
+    }
+
+    .theme-left {
+      display: flex;
+      align-items: center;
+      gap: 12px;
+      min-width: 0;
+    }
+
+    .mini-book-preview {
+      width: 96px;
+      min-width: 96px;
+      border-radius: 10px;
+      padding: 7px 8px;
+      border: 1px solid rgba(0, 0, 0, 0.14);
+      display: flex;
+      flex-direction: column;
+      gap: 4px;
+    }
+
+    .mini-book-badge {
+      font-size: 9px;
+      font-weight: 800;
+      text-transform: uppercase;
+      opacity: 0.78;
+    }
+
+    .mini-book-ar {
+      font-family: var(--ar-font), serif;
+      font-size: 16px;
+      font-weight: 700;
+      direction: rtl;
+      text-align: center;
+      line-height: 1.3;
+    }
+
+    .mini-book-line {
+      height: 4px;
+      border-radius: 999px;
+      opacity: 0.75;
+    }
+
+    .theme-name {
+      font-size: 15px;
+      font-weight: 800;
+    }
+
+    .theme-desc {
+      font-size: 12px;
+      color: var(--muted);
+      margin-top: 2px;
+    }
+
+    .active-badge {
+      font-size: 12px;
+      font-weight: 800;
+      color: var(--accent);
+      white-space: nowrap;
+    }
+
+    .font-choice-row {
+      display: grid;
+      grid-template-columns: repeat(2, 1fr);
+      gap: 10px;
+      margin-top: 8px;
+    }
+
+    .font-choice-btn {
+      background: var(--surface-2);
+      border: 2px solid var(--border);
+      border-radius: 12px;
+      padding: 12px;
+      color: var(--text);
+      cursor: pointer;
+      text-align: left;
+      font-family: inherit;
+    }
+
+    .font-choice-btn.active {
+      border-color: var(--accent);
+      background: var(--surface);
+    }
+
+    .font-sample-ar {
+      display: block;
+      font-size: 20px;
+      margin-top: 4px;
+      direction: rtl;
+      color: var(--accent);
+    }
+
+    .font-choice-btn[data-f="amiri"] .font-sample-ar {
+      font-family: "Amiri", serif;
+    }
+
+    .font-choice-btn[data-f="naskh"] .font-sample-ar {
+      font-family: "Noto Naskh Arabic", serif;
+    }
+
+    @media (max-width: 520px) {
+      .vahda-preview { width: 98px; min-width: 98px; }
       .levels-grid { grid-template-columns: repeat(2, 1fr); gap: 10px; }
+      .brand-sub { display: none; }
+      .font-choice-row { grid-template-columns: 1fr; }
     }
   </style>
 </head>
@@ -533,15 +813,20 @@
         </div>
       </div>
     </div>
-    <button class="theme-btn" id="themeBtn" onclick="toggleTheme()">☀️ Oq rejim</button>
+    <div class="topbar-actions">
+      <button class="top-action-btn" id="quickPaperBtn" onclick="quickCycleComfortTheme()" title="Ko'zni og'ritmaydigan mutolaa rejimi">📜 Mutolaa</button>
+      <button class="top-action-btn" id="openSettingsBtn" onclick="openSettings()">⚙️ Sozlamalar</button>
+    </div>
   </div>
 
   <div class="container">
     <!-- 1-EKRAN: DARAJALAR -->
     <div class="screen active" id="screenBooks">
       <div class="section-head">
-        <h2 class="section-title">DARAJALAR</h2>
-        <p class="section-sub">Bosqich va kitobni tanlang — har bir daraja 12 vahda, testlar va tarjimalarni o‘z ichiga oladi.</p>
+        <div>
+          <h2 class="section-title">DARAJALAR</h2>
+          <p class="section-sub">Bosqich va kitobni tanlang — har bir daraja 12 vahda, testlar va tarjimalarni o‘z ichiga oladi.</p>
+        </div>
       </div>
       <div class="levels-grid" id="booksGrid"></div>
     </div>
@@ -549,8 +834,10 @@
     <!-- 2-EKRAN: VAHDA RO'YXATI -->
     <div class="screen" id="screenVahdas">
       <div class="section-head">
-        <h2 class="section-title" id="vahdasHeader">A1 DARAJASI</h2>
-        <p class="section-sub">Vahdani tanlang (1–12)</p>
+        <div>
+          <h2 class="section-title" id="vahdasHeader">A1 DARAJASI</h2>
+          <p class="section-sub">Vahdani tanlang (1–12)</p>
+        </div>
       </div>
       <div id="vahdasList"></div>
     </div>
@@ -560,7 +847,7 @@
       <div class="card">
         <span class="pill" id="modeBadge">A1 • 1-Vahda</span>
         <h2 class="section-title" id="modeTitle">Salomlashish va tanishish</h2>
-        <p class="section-sub" id="modeArTitle" style="font-size:16px;font-weight:700;color:var(--accent);direction:rtl;text-align:right;"></p>
+        <p class="section-sub ar-text" id="modeArTitle" style="font-size:19px;font-weight:700;color:var(--accent);direction:rtl;text-align:right;margin-top:6px;"></p>
       </div>
 
       <div class="vahda-card" onclick="startTests()">
@@ -635,12 +922,84 @@
         <div class="box-note" id="trAnswerBox"></div>
       </div>
     </div>
+
+    <!-- 6-EKRAN: SOZLAMALAR (RANGLAR VA SHRIFTLAR) -->
+    <div class="screen" id="screenSettings">
+      <div class="card">
+        <span class="pill">Mutolaa va ko‘rinish</span>
+        <h2 class="section-title">Fon rangini tanlang</h2>
+        <p class="section-sub">Ko‘zni charchatmaydigan yumshoq qog‘oz (sariq) rejim, oq, tungi, grafit va yuqori kontrast rejimlardan birini tanlang.</p>
+
+        <div class="settings-grid" id="themeOptionsList"></div>
+      </div>
+
+      <div class="card">
+        <h2 class="section-title">Arabcha shrift uslubi</h2>
+        <p class="section-sub">Kitobiy nasx (Amiri) yoki zamonaviy ekranga mos nasx (Noto Naskh Arabic) shriftini tanlang.</p>
+
+        <div class="font-choice-row">
+          <button class="font-choice-btn" id="fontBtnAmiri" data-f="amiri" onclick="setFontChoice('amiri')">
+            <div style="font-size:13px;font-weight:800;">Amiri (Kitobiy nasx)</div>
+            <div style="font-size:11px;color:var(--muted);">An’anaviy bosma kitob ko‘rinishi</div>
+            <span class="font-sample-ar">السَّلَامُ عَلَيْكُمْ وَرَحْمَةُ اللَّهِ</span>
+          </button>
+          <button class="font-choice-btn" id="fontBtnNaskh" data-f="naskh" onclick="setFontChoice('naskh')">
+            <div style="font-size:13px;font-weight:800;">Noto Naskh Arabic (Ravon)</div>
+            <div style="font-size:11px;color:var(--muted);">Ekranda tiniq va ixcham o‘qilish</div>
+            <span class="font-sample-ar">السَّلَامُ عَلَيْكُمْ وَرَحْمَةُ اللَّهِ</span>
+          </button>
+        </div>
+      </div>
+    </div>
   </div>
 
   <script src="data.js"></script>
   <script>
     const tg = window.Telegram && window.Telegram.WebApp;
     if (tg) { tg.ready(); tg.expand(); }
+
+    const THEME_OPTIONS = [
+      {
+        id: "paper",
+        name: "Mutolaa (Yumshoq qog‘oz)",
+        desc: "Ko‘zni og‘ritmaydigan iliq qog‘oz rangi, uzoq mutolaa uchun qulay.",
+        miniBg: "#F6EFE0",
+        miniText: "#271E14",
+        miniAccent: "#1E6B3A"
+      },
+      {
+        id: "white",
+        name: "Oq",
+        desc: "Standart oq varaq, yashil urg‘u.",
+        miniBg: "#FFFFFF",
+        miniText: "#161F2C",
+        miniAccent: "#1E6B3A"
+      },
+      {
+        id: "night",
+        name: "Tungi",
+        desc: "To‘q yashil fon. Kechqurun ko‘zni qiynamaydi.",
+        miniBg: "#12241D",
+        miniText: "#EBF5EF",
+        miniAccent: "#34B368"
+      },
+      {
+        id: "graphite",
+        name: "Grafit",
+        desc: "To‘q kulrang fon, sokin mutolaa.",
+        miniBg: "#202328",
+        miniText: "#F1F3F5",
+        miniAccent: "#60A5FA"
+      },
+      {
+        id: "contrast",
+        name: "Yuqori kontrast",
+        desc: "Oq fon, qora matn, aniq chegaralar.",
+        miniBg: "#FFFFFF",
+        miniText: "#000000",
+        miniAccent: "#065F46"
+      }
+    ];
 
     const LEVEL_META = {
       A1: { badge: "Boshlang‘ich", color: "#15803D", words: "1-kitob", desc: "Boshlang‘ich muloqot, kundalik lug‘at va asosiy grammatika." },
@@ -657,16 +1016,85 @@
     let tIndex = 0, tScore = 0, tAnswered = false;
     let trIndex = 0;
 
-    function toggleTheme() {
-      const root = document.documentElement;
-      const btn = document.getElementById("themeBtn");
-      if (root.getAttribute("data-theme") === "yellow") {
-        root.setAttribute("data-theme", "white");
-        btn.textContent = "📜 Sariq rejim";
+    function loadSavedPrefs() {
+      const savedTheme = localStorage.getItem("manhaj_theme") || "paper";
+      const savedFont = localStorage.getItem("manhaj_font") || "amiri";
+      applyTheme(savedTheme, false);
+      applyFont(savedFont, false);
+    }
+
+    function applyTheme(themeId, save = true) {
+      const valid = THEME_OPTIONS.some(t => t.id === themeId) ? themeId : "paper";
+      document.documentElement.setAttribute("data-theme", valid);
+      if (save) localStorage.setItem("manhaj_theme", valid);
+
+      const quickBtn = document.getElementById("quickPaperBtn");
+      if (valid === "paper") {
+        quickBtn.textContent = "🌙 Tungi";
+        quickBtn.title = "Tungi rejimga o'tish";
+      } else if (valid === "night") {
+        quickBtn.textContent = "📜 Mutolaa";
+        quickBtn.title = "Ko'zni og'ritmaydigan mutolaa rejimiga qaytish";
       } else {
-        root.setAttribute("data-theme", "yellow");
-        btn.textContent = "☀️ Oq rejim";
+        quickBtn.textContent = "📜 Mutolaa";
+        quickBtn.title = "Yumshoq mutolaa rejimiga o'tish";
       }
+      renderThemeOptions();
+    }
+
+    function quickCycleComfortTheme() {
+      const current = document.documentElement.getAttribute("data-theme");
+      if (current === "paper") {
+        applyTheme("night");
+      } else {
+        applyTheme("paper");
+      }
+    }
+
+    function applyFont(fontId, save = true) {
+      const valid = (fontId === "naskh" || fontId === "amiri") ? fontId : "amiri";
+      document.documentElement.setAttribute("data-font", valid);
+      if (save) localStorage.setItem("manhaj_font", valid);
+      document.getElementById("fontBtnAmiri").classList.toggle("active", valid === "amiri");
+      document.getElementById("fontBtnNaskh").classList.toggle("active", valid === "naskh");
+    }
+
+    function setFontChoice(fontId) {
+      applyFont(fontId, true);
+    }
+
+    function renderThemeOptions() {
+      const current = document.documentElement.getAttribute("data-theme");
+      const wrap = document.getElementById("themeOptionsList");
+      if (!wrap) return;
+      wrap.innerHTML = "";
+      THEME_OPTIONS.forEach(opt => {
+        const isActive = opt.id === current;
+        const card = document.createElement("div");
+        card.className = "theme-option-card" + (isActive ? " active" : "");
+        card.innerHTML = `
+          <div class="theme-left">
+            <div class="mini-book-preview" style="background:${opt.miniBg};color:${opt.miniText};">
+              <div class="mini-book-badge">MUTOLAA</div>
+              <div class="mini-book-ar">كِتَابٌ</div>
+              <div class="mini-book-line" style="background:${opt.miniAccent};width:75%;"></div>
+            </div>
+            <div>
+              <div class="theme-name">${opt.name}</div>
+              <div class="theme-desc">${opt.desc}</div>
+            </div>
+          </div>
+          <div class="active-badge">${isActive ? "✓ Hozirgi" : "Tanlash"}</div>
+        `;
+        card.onclick = () => applyTheme(opt.id, true);
+        wrap.appendChild(card);
+      });
+    }
+
+    function openSettings() {
+      if (historyStack[historyStack.length - 1] === "screenSettings") return;
+      renderThemeOptions();
+      navigate("screenSettings", "Sozlamalar", "Ranglar va arabcha shrift");
     }
 
     function showScreen(id, titleText, subText) {
@@ -692,6 +1120,10 @@
         showScreen(prev, `${currentBook.level} — Vahdalar`, currentBook.title);
       } else if (prev === "screenModes") {
         showScreen(prev, `${currentVahda.id}-Vahda`, currentVahda.uzTitle);
+      } else if (prev === "screenTestRun") {
+        showScreen(prev, `${currentVahda.id}-Vahda: Testlar`, currentVahda.uzTitle);
+      } else if (prev === "screenTransRun") {
+        showScreen(prev, `${currentVahda.id}-Vahda: Tarjima`, currentVahda.uzTitle);
       }
     }
 
@@ -718,7 +1150,7 @@
                   <span class="m-pill">${meta.words}</span>
                   <span class="m-pill ${book.active ? "open" : ""}">${book.active ? "Sizga ochiq" : "Tez kunda"}</span>
                 </div>
-                <p class="level-desc" style="margin-top:8px;">${meta.desc}</p>
+                <p class="level-desc">${meta.desc}</p>
               </div>
               <div>
                 <div style="display:flex;justify-content:space-between;font-size:11px;color:var(--muted);margin-bottom:4px;">
@@ -763,7 +1195,7 @@
           </div>
           <div class="vahda-info">
             <div class="vahda-title">${v.id}-Vahda: ${v.uzTitle}</div>
-            <div class="vahda-sub">${v.arTitle}</div>
+            <div class="vahda-sub ar-text">${v.arTitle}</div>
             <div class="vahda-meta">Test: ${tLen} ta • Tarjima: ${trLen} ta</div>
           </div>
         `;
@@ -855,7 +1287,7 @@
     /* TARJIMA LOGIKASI + HARAKATSIZ SOLISHTIRISH + LUG'AT YORDAMI */
     function normalizeArabic(str) {
       return (str || "")
-        .replace(/[ً-ٰٟ]/g, "") // harakatlarni olib tashlash
+        .replace(/[ً-ٰٟ]/g, "")
         .replace(/[أإآ]/g, "ا")
         .replace(/ة/g, "ه")
         .replace(/ى/g, "ي")
@@ -939,7 +1371,7 @@
         ansBox.innerHTML = `
           <div><b>🔍 Yozganingiz bilan solishtiring:</b></div>
           <div style="font-size:12px;color:var(--muted);margin-top:4px;">Sizning javobingiz:</div>
-          <div class="ar-big" style="font-size:19px;">${userRaw}</div>
+          <div class="ar-big" style="font-size:20px;">${userRaw}</div>
           <div style="font-size:12px;color:var(--muted);margin-top:8px;">To‘g‘ri namunaviy tarjima:</div>
           <div class="ar-big">${item.ar}</div>
         `;
@@ -963,6 +1395,7 @@
       }
     }
 
+    loadSavedPrefs();
     renderBooks();
   </script>
 </body>
