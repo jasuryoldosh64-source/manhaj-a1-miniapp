@@ -1,4 +1,4 @@
-// Al-Manhaj al-Alamiy — Ma'lumotlar bazasi (data.js & datas.js mos)
+// Al-Manhaj al-Alamiy — To'liq va xatosiz data.js
 const VAHDA1_EXTRA_DRILLS_BASE = [
   {
     "id": 1,
@@ -473,7 +473,7 @@ const VAHDA1_EXTRA_DRILLS_BASE = [
     "vocabHint": [
       "فِي — -da (ichida)"
     ],
-    "grammarHint": "O‘rin-joy bildirish uchun فِي предлоги qo‘llanadi."
+    "grammarHint": "O‘rin-joy bildirish uchun فِي predlogi qo‘llanadi."
   },
   {
     "id": 41,
@@ -506,7 +506,7 @@ const VAHDA1_EXTRA_DRILLS_BASE = [
     "vocabHint": [
       "بِكَ → بِكِ"
     ],
-    "grammarHint": "بِ предлогига qo‘shilgan olmosh ـكِ bo‘ladi."
+    "grammarHint": "بِ predlogiga qo‘shilgan olmosh ـكِ bo‘ladi."
   },
   {
     "id": 44,
@@ -1092,3 +1092,36 @@ const VAHDA1_EXTRA_DRILLS = [
   ...VAHDA1_EXTRA_DRILLS_BASE,
   ...buildSections12To15ForVahda1(81)
 ];
+
+const VAHDA1_DRILLS_BY_CAT = VAHDA1_EXTRA_DRILLS.reduce((acc, item) => {
+  if (!acc[item.cat]) acc[item.cat] = [];
+  acc[item.cat].push(item);
+  return acc;
+}, {});
+
+const PLATFORM_DATA = {
+  books: [
+    {
+      level: "A1",
+      title: "Al-Manhaj al-Alamiy (1-kitob)",
+      active: true,
+      vahdas: [
+        {
+          id: 1,
+          uzTitle: "Salomlashish va tanishish",
+          arTitle: "التَّحِيَّةُ وَالتَّعَارُفُ",
+          vocab: [],
+          tests: [],
+          translations: [],
+          extraDrills: VAHDA1_EXTRA_DRILLS,
+          drillsByCat: VAHDA1_DRILLS_BY_CAT
+        }
+      ]
+    },
+    { level: "A2", title: "Al-Manhaj al-Alamiy (2-kitob)", active: false, vahdas: [] },
+    { level: "B1", title: "Al-Manhaj al-Alamiy (3-kitob)", active: false, vahdas: [] },
+    { level: "B2", title: "Al-Manhaj al-Alamiy (4-kitob)", active: false, vahdas: [] },
+    { level: "C1", title: "Al-Manhaj al-Alamiy (5-kitob)", active: false, vahdas: [] },
+    { level: "C2", title: "Al-Manhaj al-Alamiy (6-kitob)", active: false, vahdas: [] }
+  ]
+};
