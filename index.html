@@ -129,6 +129,7 @@
       cursor: pointer; margin-top: 4px;
     }
     .submit-green:hover { background: #145334; }
+    .submit-green:disabled { opacity: 0.6; cursor: wait; }
 
     .helper-foot {
       text-align: center; font-size: 12.5px; color: #6B7280; margin-top: 13px; line-height: 1.55;
@@ -195,13 +196,10 @@
       </div>
     </div>
     <div class="topbar-actions">
-      <!-- Kirishdan oldin -->
       <button class="nav-btn" id="btnTopLogin" onclick="showAuthScreen('login')">Kirish</button>
       <button class="nav-btn light" id="btnTopReg" onclick="showAuthScreen('register')">Ro‘yxatdan o‘tish</button>
 
-      <!-- Kirgandan keyin -->
       <button class="nav-btn light" id="btnTopCourses" style="display:none;" onclick="openInnerPage('home')">Mening kurslarim</button>
-      <!-- Faqat jasuryusuf@gmail.com admin kirganda ko'rinadi -->
       <button class="nav-btn gold" id="btnTopAdmin" style="display:none;" onclick="openInnerPage('admin')">Admin panel (<span id="pendingCount">0</span>)</button>
       <span class="user-badge" id="btnTopUser" style="display:none;">👤 <span id="topUserLabel"></span></span>
       <button class="nav-btn" id="btnTopLogout" style="display:none;" onclick="logoutAll()">Chiqish</button>
@@ -226,7 +224,7 @@
         <button class="seg-tab" id="tabLoginBtn" onclick="switchAuthMode('login')">Kirish</button>
       </div>
 
-      <!-- RO'YXATDAN O'TISH (BOSHQA FOYDALANUVCHILAR UCHUN) -->
+      <!-- RO'YXATDAN O'TISH -->
       <div id="boxRegister">
         <div class="f-group">
           <label class="f-label">Ismingiz</label>
@@ -236,7 +234,7 @@
           <label class="f-label">Email manzilingiz</label>
           <input type="email" id="regEmailInput" class="f-input-yellow" placeholder="name@gmail.com" />
         </div>
-        <button class="submit-green" onclick="submitEmailRequest()">Ro‘yxatdan o‘tish (Admin’ga yuborish)</button>
+        <button class="submit-green" id="btnSubmitReq" onclick="submitEmailRequest()">Ro‘yxatdan o‘tish (Admin’ga yuborish)</button>
 
         <!-- Admin ruxsat bergandan keyin ochiladigan Telefon + Parol qismi -->
         <div id="phonePassSetupArea" style="display:none; margin-top:16px; padding-top:14px; border-top:1px dashed #D1D5DB;">
@@ -251,7 +249,7 @@
             <label class="f-label">Parol (kamida 6 belgi)</label>
             <input type="password" id="setupPassInput" class="f-input-yellow" placeholder="••••••••" />
           </div>
-          <button class="submit-green" onclick="savePhoneAndEnter()">Telefon va parolni saqlab kirish</button>
+          <button class="submit-green" id="btnSavePhone" onclick="savePhoneAndEnter()">Telefon va parolni saqlab kirish</button>
         </div>
 
         <div class="helper-foot">
@@ -260,7 +258,7 @@
         <div class="msg-box" id="regMessage"></div>
       </div>
 
-      <!-- KIRISH (ADMIN YOKI RUXSAT BERILGAN FOYDALANUVCHI) -->
+      <!-- KIRISH -->
       <div id="boxLogin" style="display:none;">
         <div class="f-group">
           <label class="f-label">Email yoki telefon raqam</label>
@@ -270,7 +268,7 @@
           <label class="f-label">Parol</label>
           <input type="password" id="loginPassInput" class="f-input-yellow" placeholder="••••••••" />
         </div>
-        <button class="submit-green" onclick="loginAccount()">Kirish</button>
+        <button class="submit-green" id="btnLoginSubmit" onclick="loginAccount()">Kirish</button>
         <div class="helper-foot">
           Foydalanuvchi akkaunti faqat admin ruxsatidan keyin faollashadi va bitta qurilmaga bog‘lanadi.
         </div>
@@ -292,7 +290,7 @@
       <div class="card">
         <h3 style="margin:0 0 8px; font-size:16px;">Mening kurslarim</h3>
         <p style="margin:0; font-size:13.5px; color:var(--muted);">
-          Kirish va admin nazorati tayyor. Keyingi bosqichda 1-bo‘lim va boshqa bo‘limlarni ulaymiz.
+          Firebase Realtime Database ulangan. Endi bosqichma-bosqich 1-bo‘lim va boshqa bo‘limlarni ulaymiz.
         </p>
       </div>
     </div>
@@ -300,10 +298,15 @@
     <!-- FAQAT ADMIN (jasuryusuf@gmail.com) UCHUN KO'RINADIGAN PANEL -->
     <div class="page-view" id="viewAdmin">
       <div class="card">
-        <span class="pill warn">Admin Boshqaruvi</span>
-        <h2 style="margin:0 0 4px; font-size:19px;">Ro‘yxatdan o‘tganlar va Ruxsatlar</h2>
+        <div style="display:flex; justify-content:space-between; align-items:center; flex-wrap:wrap; gap:8px; margin-bottom:8px;">
+          <div>
+            <span class="pill warn">Admin Boshqaruvi • Firebase</span>
+            <h2 style="margin:0; font-size:19px;">Ro‘yxatdan o‘tganlar va Ruxsatlar</h2>
+          </div>
+          <button class="btn secondary" onclick="syncUsersFromCloud(true)">🔄 Yangilash</button>
+        </div>
         <p style="margin:0 0 14px; font-size:12.5px; color:var(--muted);">
-          So‘rov yuborganlarga ruxsat bering; ruxsat berganingizdan keyin ular telefon va parol kiritib bitta qurilmaga bog‘lanadi.
+          Boshqa qurilmalardan kelgan so‘rovlar avtomatik yangilanib turadi.
         </p>
         <div id="adminRequestsList"></div>
       </div>
@@ -333,14 +336,16 @@
   </div>
 
   <script>
+    const FIREBASE_DB_URL = "https://arab-tili-palatform-default-rtdb.firebaseio.com";
+
     const ADMIN_ACCOUNT = {
       email: "jasuryusuf@gmail.com",
       pass: "yusuf0505",
       name: "Jasur Yusuf (Admin)"
     };
-    const USERS_STORE = "manhaj_auth_users_v4";
-    const SESS_STORE = "manhaj_auth_session_v4";
-    const DEV_STORE = "manhaj_auth_device_v4";
+    const USERS_STORE = "manhaj_auth_users_v6";
+    const SESS_STORE = "manhaj_auth_session_v6";
+    const DEV_STORE = "manhaj_auth_device_v6";
 
     function getDeviceId() {
       let id = localStorage.getItem(DEV_STORE);
@@ -352,12 +357,11 @@
     }
     const MY_DEVICE = getDeviceId();
 
-    function readUsers() {
+    function readLocalUsers() {
       try { return JSON.parse(localStorage.getItem(USERS_STORE) || "[]"); } catch (e) { return []; }
     }
-    function writeUsers(list) {
+    function writeLocalUsers(list) {
       localStorage.setItem(USERS_STORE, JSON.stringify(list));
-      refreshHeader();
     }
     function readSession() {
       try { return JSON.parse(localStorage.getItem(SESS_STORE) || "null"); } catch (e) { return null; }
@@ -376,6 +380,58 @@
       return "H_" + (h >>> 0).toString(16);
     }
     function cleanDigits(p) { return (p || "").replace(/[^\d]/g, ""); }
+    function emailKey(email) {
+      return email.toLowerCase().replace(/[^a-z0-9]/g, "_");
+    }
+
+    async function fetchAllUsers() {
+      try {
+        const res = await fetch(`${FIREBASE_DB_URL}/users.json`);
+        const data = await res.json();
+        if (!data) {
+          writeLocalUsers([]);
+          return [];
+        }
+        const list = Object.values(data).sort((a, b) => (b.createdAtMs || 0) - (a.createdAtMs || 0));
+        writeLocalUsers(list);
+        return list;
+      } catch (e) {
+        return readLocalUsers();
+      }
+    }
+
+    async function saveUserRecord(userObj) {
+      const list = readLocalUsers();
+      const idx = list.findIndex(u => u.email === userObj.email);
+      if (idx >= 0) list[idx] = userObj;
+      else list.unshift(userObj);
+      writeLocalUsers(list);
+
+      const key = emailKey(userObj.email);
+      await fetch(`${FIREBASE_DB_URL}/users/${key}.json`, {
+        method: "PUT",
+        headers: { "Content-Type": "application/json" },
+        body: JSON.stringify(userObj)
+      });
+      refreshHeader();
+    }
+
+    async function deleteUserRecord(email) {
+      const list = readLocalUsers().filter(u => u.email !== email);
+      writeLocalUsers(list);
+
+      const key = emailKey(email);
+      await fetch(`${FIREBASE_DB_URL}/users/${key}.json`, {
+        method: "DELETE"
+      });
+      refreshHeader();
+    }
+
+    async function syncUsersFromCloud(reRenderAdmin = false) {
+      await fetchAllUsers();
+      refreshHeader();
+      if (reRenderAdmin) renderAdminRequests();
+    }
 
     function switchAuthMode(mode) {
       const isReg = mode === "register";
@@ -404,10 +460,9 @@
       openInnerPage(page);
     }
 
-    function openInnerPage(page) {
+    async function openInnerPage(page) {
       const sess = readSession();
       if (!sess) { showAuthScreen("register"); return; }
-      // Admin sahifasiga faqat jasuryusuf@gmail.com kira oladi
       if (page === "admin" && (sess.role !== "admin" || sess.email !== ADMIN_ACCOUNT.email)) {
         page = "home";
       }
@@ -418,7 +473,7 @@
 
       if (page === "admin") {
         document.getElementById("viewAdmin").classList.add("active");
-        renderAdminRequests();
+        await syncUsersFromCloud(true);
       } else if (page === "settings") {
         document.getElementById("viewSettings").classList.add("active");
         renderThemeCards();
@@ -430,99 +485,108 @@
       }
     }
 
-    // Boshqa foydalanuvchilar faqat ro'yxatdan o'tish orqali so'rov yuboradi
-    function submitEmailRequest() {
+    async function submitEmailRequest() {
       const name = document.getElementById("regNameInput").value.trim();
       const email = document.getElementById("regEmailInput").value.trim().toLowerCase();
       const msg = document.getElementById("regMessage");
+      const btn = document.getElementById("btnSubmitReq");
 
       if (!name || !email || !email.includes("@")) {
         msg.className = "msg-box err";
         msg.textContent = "Iltimos, ismingizni va to‘g‘ri email manzilni kiriting.";
         return;
       }
-
       if (email === ADMIN_ACCOUNT.email) {
         msg.className = "msg-box warn";
         msg.textContent = "Bu email admin hisobiga tegishli. «Kirish» bo‘limidan kiring.";
         return;
       }
 
-      const users = readUsers();
-      const found = users.find(u => u.email === email);
+      btn.disabled = true;
+      try {
+        const users = await fetchAllUsers();
+        const found = users.find(u => u.email === email);
 
-      if (found) {
-        if (found.status === "approved") {
-          document.getElementById("phonePassSetupArea").style.display = "block";
-          msg.className = "msg-box ok";
-          msg.textContent = "✅ Admin ruxsat bergan! Telefon raqami va parol kiriting.";
+        if (found) {
+          if (found.status === "approved") {
+            document.getElementById("phonePassSetupArea").style.display = "block";
+            msg.className = "msg-box ok";
+            msg.textContent = "✅ Admin ruxsat bergan! Endi telefon raqami va parol kiriting.";
+            return;
+          }
+          if (found.status === "active") {
+            msg.className = "msg-box ok";
+            msg.textContent = "Hisobingiz faollashtirilgan. «Kirish» tabidan telefon va parol bilan kiring.";
+            return;
+          }
+          msg.className = "msg-box warn";
+          msg.textContent = "⏳ So‘rovingiz adminga yuborilgan. Admin ruxsat berishini kuting.";
           return;
         }
-        if (found.status === "active") {
-          msg.className = "msg-box ok";
-          msg.textContent = "Hisobingiz faollashtirilgan. «Kirish» tabidan telefon va parol bilan kiring.";
-          return;
-        }
-        msg.className = "msg-box warn";
-        msg.textContent = "⏳ So‘rovingiz yuborilgan. Admin ruxsat berishini kuting.";
-        return;
+
+        const newUser = {
+          id: "USR-" + Date.now().toString(36).toUpperCase(),
+          name,
+          email,
+          status: "pending_admin",
+          phone: "",
+          passHash: "",
+          boundDeviceId: "",
+          createdAtMs: Date.now(),
+          time: new Date().toLocaleString("uz-UZ")
+        };
+        await saveUserRecord(newUser);
+
+        msg.className = "msg-box ok";
+        msg.innerHTML = `<b>✅ Ro‘yxatdan o‘tish so‘rovi yuborildi!</b><br>Email: <b>${email}</b>. Admin ruxsat bergach shu yerda telefon raqam va parol o‘rnatasiz.`;
+      } finally {
+        btn.disabled = false;
       }
-
-      users.unshift({
-        id: "USR-" + Date.now().toString(36).toUpperCase(),
-        name,
-        email,
-        status: "pending_admin",
-        phone: "",
-        passHash: "",
-        boundDeviceId: "",
-        time: new Date().toLocaleString("uz-UZ")
-      });
-      writeUsers(users);
-
-      msg.className = "msg-box ok";
-      msg.innerHTML = `<b>✅ Ro‘yxatdan o‘tish so‘rovi yuborildi!</b><br>Email: <b>${email}</b>. Admin ruxsat bergach shu yerda telefon raqam va parol o‘rnatasiz.`;
     }
 
-    // Admin ruxsat bergach foydalanuvchi telefon + parol o'rnatadi va bitta qurilmaga bog'lanadi
-    function savePhoneAndEnter() {
+    async function savePhoneAndEnter() {
       const email = document.getElementById("regEmailInput").value.trim().toLowerCase();
       const phone = cleanDigits(document.getElementById("setupPhoneInput").value);
       const pass = document.getElementById("setupPassInput").value;
       const msg = document.getElementById("regMessage");
+      const btn = document.getElementById("btnSavePhone");
 
-      const users = readUsers();
-      const idx = users.findIndex(u => u.email === email);
+      btn.disabled = true;
+      try {
+        const users = await fetchAllUsers();
+        const user = users.find(u => u.email === email);
 
-      if (idx === -1 || users[idx].status !== "approved") {
-        msg.className = "msg-box err";
-        msg.textContent = "Avval ushbu emailga admin ruxsat berilgan bo‘lishi kerak.";
-        return;
+        if (!user || user.status !== "approved") {
+          msg.className = "msg-box err";
+          msg.textContent = "Avval ushbu emailga admin ruxsat berilgan bo‘lishi kerak.";
+          return;
+        }
+        if (phone.length < 7 || pass.length < 6) {
+          msg.className = "msg-box err";
+          msg.textContent = "Telefon raqam kamida 7 raqam va parol kamida 6 belgidan iborat bo‘lsin.";
+          return;
+        }
+
+        user.phone = phone;
+        user.passHash = hashText(pass);
+        user.status = "active";
+        user.boundDeviceId = MY_DEVICE;
+        await saveUserRecord(user);
+
+        writeSession({ role: "user", userId: user.id, name: user.name, email: user.email });
+        enterApp("home");
+      } finally {
+        btn.disabled = false;
       }
-      if (phone.length < 7 || pass.length < 6) {
-        msg.className = "msg-box err";
-        msg.textContent = "Telefon raqam kamida 7 raqam va parol kamida 6 belgidan iborat bo‘lsin.";
-        return;
-      }
-
-      users[idx].phone = phone;
-      users[idx].passHash = hashText(pass);
-      users[idx].status = "active";
-      users[idx].boundDeviceId = MY_DEVICE;
-      writeUsers(users);
-
-      writeSession({ role: "user", userId: users[idx].id, name: users[idx].name, email: users[idx].email });
-      enterApp("home");
     }
 
-    // Kirish: faqat jasuryusuf@gmail.com (yusuf0505) admin sifatida, boshqalar esa admin ruxsatidan keyin
-    function loginAccount() {
+    async function loginAccount() {
       const idVal = document.getElementById("loginIdInput").value.trim();
       const pass = document.getElementById("loginPassInput").value;
       const msg = document.getElementById("loginMessage");
+      const btn = document.getElementById("btnLoginSubmit");
       const lowId = idVal.toLowerCase();
 
-      // 1. Faqat sizning admin login/parolingiz
       if (lowId === ADMIN_ACCOUNT.email && pass === ADMIN_ACCOUNT.pass) {
         writeSession({
           role: "admin",
@@ -533,41 +597,46 @@
         return;
       }
 
-      // 2. Boshqa foydalanuvchilar (faqat admin ruxsat bergan va faollashtirilgan bo'lsa)
-      const digits = cleanDigits(idVal);
-      const user = readUsers().find(u => (digits.length >= 7 && u.phone === digits) || (u.email === lowId));
+      btn.disabled = true;
+      try {
+        const users = await fetchAllUsers();
+        const digits = cleanDigits(idVal);
+        const user = users.find(u => (digits.length >= 7 && u.phone === digits) || (u.email === lowId));
 
-      if (!user) {
-        msg.className = "msg-box err";
-        msg.textContent = "Akkaunt topilmadi yoki login/parol noto‘g‘ri.";
-        return;
-      }
-      if (user.status === "pending_admin") {
-        msg.className = "msg-box warn";
-        msg.textContent = "⏳ Sizga hali admin ruxsat bermagan.";
-        return;
-      }
-      if (user.status === "approved" && !user.passHash) {
-        switchAuthMode("register");
-        document.getElementById("regEmailInput").value = user.email;
-        document.getElementById("phonePassSetupArea").style.display = "block";
-        document.getElementById("regMessage").className = "msg-box ok";
-        document.getElementById("regMessage").textContent = "✅ Admin ruxsat bergan! Telefon raqami va parol kiriting.";
-        return;
-      }
-      if (user.passHash !== hashText(pass)) {
-        msg.className = "msg-box err";
-        msg.textContent = "Parol noto‘g‘ri.";
-        return;
-      }
-      if (user.boundDeviceId && user.boundDeviceId !== MY_DEVICE) {
-        msg.className = "msg-box err";
-        msg.innerHTML = `<b>⛔ Kirish mumkin emas!</b> Bu akkaunt faqat <b>${user.boundDeviceId}</b> qurilmasiga bog‘langan. Joriy qurilma: <b>${MY_DEVICE}</b>.`;
-        return;
-      }
+        if (!user) {
+          msg.className = "msg-box err";
+          msg.textContent = "Akkaunt topilmadi yoki login/parol noto‘g‘ri.";
+          return;
+        }
+        if (user.status === "pending_admin") {
+          msg.className = "msg-box warn";
+          msg.textContent = "⏳ Sizga hali admin ruxsat bermagan.";
+          return;
+        }
+        if (user.status === "approved" && !user.passHash) {
+          switchAuthMode("register");
+          document.getElementById("regEmailInput").value = user.email;
+          document.getElementById("phonePassSetupArea").style.display = "block";
+          document.getElementById("regMessage").className = "msg-box ok";
+          document.getElementById("regMessage").textContent = "✅ Admin ruxsat bergan! Telefon raqami va parol kiriting.";
+          return;
+        }
+        if (user.passHash !== hashText(pass)) {
+          msg.className = "msg-box err";
+          msg.textContent = "Parol noto‘g‘ri.";
+          return;
+        }
+        if (user.boundDeviceId && user.boundDeviceId !== MY_DEVICE) {
+          msg.className = "msg-box err";
+          msg.innerHTML = `<b>⛔ Kirish mumkin emas!</b> Bu akkaunt faqat <b>${user.boundDeviceId}</b> qurilmasiga bog‘langan. Joriy qurilma: <b>${MY_DEVICE}</b>.`;
+          return;
+        }
 
-      writeSession({ role: "user", userId: user.id, name: user.name, email: user.email });
-      enterApp("home");
+        writeSession({ role: "user", userId: user.id, name: user.name, email: user.email });
+        enterApp("home");
+      } finally {
+        btn.disabled = false;
+      }
     }
 
     function logoutAll() {
@@ -575,16 +644,26 @@
       showAuthScreen("register");
     }
 
-    function approveRequest(uid) {
-      writeUsers(readUsers().map(u => u.id === uid ? { ...u, status: "approved" } : u));
+    async function approveRequest(email) {
+      const users = await fetchAllUsers();
+      const user = users.find(u => u.email === email);
+      if (!user) return;
+      user.status = "approved";
+      await saveUserRecord(user);
       renderAdminRequests();
     }
-    function freeDevice(uid) {
-      writeUsers(readUsers().map(u => u.id === uid ? { ...u, boundDeviceId: "" } : u));
+
+    async function freeDevice(email) {
+      const users = await fetchAllUsers();
+      const user = users.find(u => u.email === email);
+      if (!user) return;
+      user.boundDeviceId = "";
+      await saveUserRecord(user);
       renderAdminRequests();
     }
-    function removeRequest(uid) {
-      writeUsers(readUsers().filter(u => u.id !== uid));
+
+    async function removeRequest(email) {
+      await deleteUserRecord(email);
       renderAdminRequests();
     }
 
@@ -593,7 +672,7 @@
       if (!sess || sess.role !== "admin" || sess.email !== ADMIN_ACCOUNT.email) return;
 
       const wrap = document.getElementById("adminRequestsList");
-      const users = readUsers();
+      const users = readLocalUsers();
       if (!users.length) {
         wrap.innerHTML = `<div class="msg-box warn" style="display:block;">Hozircha ro‘yxatdan o‘tganlar yo‘q.</div>`;
         return;
@@ -616,9 +695,9 @@
             </div>
           </div>
           <div class="btn-row">
-            ${u.status === "pending_admin" ? `<button class="btn" onclick="approveRequest('${u.id}')">✓ Ruxsat berish</button>` : ""}
-            ${u.boundDeviceId ? `<button class="btn secondary" onclick="freeDevice('${u.id}')">📱 Qurilmani bo‘shatish</button>` : ""}
-            <button class="btn danger" onclick="removeRequest('${u.id}')">O‘chirish</button>
+            ${u.status === "pending_admin" ? `<button class="btn" onclick="approveRequest('${u.email}')">✓ Ruxsat berish</button>` : ""}
+            ${u.boundDeviceId ? `<button class="btn secondary" onclick="freeDevice('${u.email}')">📱 Qurilmani bo‘shatish</button>` : ""}
+            <button class="btn danger" onclick="removeRequest('${u.email}')">O‘chirish</button>
           </div>
         `;
         wrap.appendChild(div);
@@ -627,7 +706,7 @@
 
     function refreshHeader() {
       document.getElementById("deviceIdBadge").textContent = MY_DEVICE;
-      const pending = readUsers().filter(u => u.status === "pending_admin").length;
+      const pending = readLocalUsers().filter(u => u.status === "pending_admin").length;
       document.getElementById("pendingCount").textContent = pending;
 
       const sess = readSession();
@@ -653,6 +732,14 @@
       }
     }
 
+    setInterval(() => {
+      const sess = readSession();
+      if (sess && sess.role === "admin" && sess.email === ADMIN_ACCOUNT.email) {
+        const isAdminView = document.getElementById("viewAdmin").classList.contains("active");
+        syncUsersFromCloud(isAdminView);
+      }
+    }, 6000);
+
     const THEMES = [
       { id: "paper", name: "Mutolaa (Yumshoq qog‘oz)" },
       { id: "white", name: "Oq" },
@@ -662,12 +749,12 @@
     ];
     function setThemeChoice(id) {
       document.documentElement.setAttribute("data-theme", id);
-      localStorage.setItem("manhaj_t_v4", id);
+      localStorage.setItem("manhaj_t_v6", id);
       renderThemeCards();
     }
     function setFontChoice(f) {
       document.documentElement.setAttribute("data-font", f);
-      localStorage.setItem("manhaj_f_v4", f);
+      localStorage.setItem("manhaj_f_v6", f);
       document.getElementById("fBtnAmiri").classList.toggle("active", f === "amiri");
       document.getElementById("fBtnNaskh").classList.toggle("active", f === "naskh");
     }
@@ -684,9 +771,10 @@
       });
     }
 
-    setThemeChoice(localStorage.getItem("manhaj_t_v4") || "paper");
-    setFontChoice(localStorage.getItem("manhaj_f_v4") || "amiri");
+    setThemeChoice(localStorage.getItem("manhaj_t_v6") || "paper");
+    setFontChoice(localStorage.getItem("manhaj_f_v6") || "amiri");
     refreshHeader();
+    syncUsersFromCloud(false);
 
     const activeSess = readSession();
     if (activeSess) {
