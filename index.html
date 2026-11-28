@@ -279,7 +279,7 @@
       <div class="card">
         <h3 style="margin:0 0 8px; font-size:16px;">Mening kurslarim</h3>
         <p style="margin:0; font-size:13.5px; color:var(--muted);">
-          Kirish va umumiy baza tayyor. Keyingi bosqichda 1-bo‘lim va boshqa bo‘limlarni ulaymiz.
+          Telegram bot (@Miftah_arabic_test_bot) va Firebase bazasi ulangan. Keyingi bosqichda 1-bo‘lim va boshqa bo‘limlarni ulaymiz.
         </p>
       </div>
     </div>
@@ -288,7 +288,7 @@
       <div class="card">
         <div style="display:flex; justify-content:space-between; align-items:center; flex-wrap:wrap; gap:8px; margin-bottom:8px;">
           <div>
-            <span class="pill warn">Admin Boshqaruvi • Firebase</span>
+            <span class="pill warn">Admin Boshqaruvi • Firebase + Telegram Bot</span>
             <h2 style="margin:0; font-size:19px;">Ro‘yxatdan o‘tganlar va Ruxsatlar</h2>
           </div>
           <div class="btn-row">
@@ -297,7 +297,7 @@
           </div>
         </div>
         <p style="margin:0 0 14px; font-size:12.5px; color:var(--muted);">
-          Boshqa qurilmalarda ham aynan shu yangilangan fayl ochiq bo‘lishi kerak.
+          Yangi so‘rov tushganda Telegram’ga xabar boradi va shu yerda ruxsat berishingiz mumkin.
         </p>
         <div id="adminRequestsList"></div>
       </div>
@@ -327,15 +327,17 @@
 
   <script>
     const FIREBASE_DB_URL = "https://arab-tili-palatform-default-rtdb.firebaseio.com";
+    const TG_BOT_TOKEN = "9298349563:AAGpLfa3IUTAc37Y56AiuYKNcsDD9sTcSa8";
+    const TG_ADMIN_CHAT_ID = "1678122431";
 
     const ADMIN_ACCOUNT = {
       email: "jasuryusuf@gmail.com",
       pass: "yusuf0505",
       name: "Jasur Yusuf (Admin)"
     };
-    const USERS_STORE = "manhaj_auth_users_v7";
-    const SESS_STORE = "manhaj_auth_session_v7";
-    const DEV_STORE = "manhaj_auth_device_v7";
+    const USERS_STORE = "manhaj_auth_users_v8";
+    const SESS_STORE = "manhaj_auth_session_v8";
+    const DEV_STORE = "manhaj_auth_device_v8";
 
     let isSyncing = false;
 
@@ -396,6 +398,20 @@
       } finally {
         clearTimeout(timer);
       }
+    }
+
+    async function notifyTelegramAdmin(text) {
+      if (!TG_BOT_TOKEN || !TG_ADMIN_CHAT_ID) return;
+      try {
+        await fetchWithTimeout(`https://api.telegram.org/bot${TG_BOT_TOKEN}/sendMessage`, {
+          method: "POST",
+          headers: { "Content-Type": "application/json" },
+          body: JSON.stringify({
+            chat_id: TG_ADMIN_CHAT_ID,
+            text
+          })
+        }, 5000);
+      } catch (e) {}
     }
 
     async function fetchAllUsers() {
@@ -461,16 +477,15 @@
 
     async function cleanInvalidRecords() {
       try {
-        await fetchWithTimeout(`${FIREBASE_DB_URL}/users.json`, {}, 5000)
-          .then(r => r.json())
-          .then(async data => {
-            if (!data || typeof data !== "object") return;
-            for (const [k, val] of Object.entries(data)) {
-              if (!isValidUser(val)) {
-                await fetchWithTimeout(`${FIREBASE_DB_URL}/users/${k}.json`, { method: "DELETE" }, 4000);
-              }
+        const res = await fetchWithTimeout(`${FIREBASE_DB_URL}/users.json`, {}, 5000);
+        const data = await res.json();
+        if (data && typeof data === "object") {
+          for (const [k, val] of Object.entries(data)) {
+            if (!isValidUser(val)) {
+              await fetchWithTimeout(`${FIREBASE_DB_URL}/users/${k}.json`, { method: "DELETE" }, 4000);
             }
-          });
+          }
+        }
       } catch (e) {}
       await syncUsersFromCloud(true);
     }
@@ -582,6 +597,7 @@
           return;
         }
 
+        const timeStr = new Date().toLocaleString("uz-UZ");
         const newUser = {
           id: "USR-" + Date.now().toString(36).toUpperCase(),
           name,
@@ -591,9 +607,16 @@
           passHash: "",
           boundDeviceId: "",
           createdAtMs: Date.now(),
-          time: new Date().toLocaleString("uz-UZ")
+          time: timeStr
         };
         await saveUserRecord(newUser);
+        await notifyTelegramAdmin(
+          `📩 Yangi ro‘yxatdan o‘tish so‘rovi (Al-Manhaj al-Alamiy)\n\n` +
+          `👤 Ism: ${name}\n` +
+          `✉️ Email: ${email}\n` +
+          `📱 Qurilma: ${MY_DEVICE}\n` +
+          `🕒 Vaqt: ${timeStr}`
+        );
 
         msg.className = "msg-box ok";
         msg.innerHTML = `<b>✅ Ro‘yxatdan o‘tish so‘rovi yuborildi!</b><br>Email: <b>${email}</b>. Admin ruxsat bergach shu yerda telefon raqam va parol o‘rnatasiz.`;
@@ -630,6 +653,13 @@
         user.status = "active";
         user.boundDeviceId = MY_DEVICE;
         await saveUserRecord(user);
+        await notifyTelegramAdmin(
+          `🔒 Foydalanuvchi qurilmaga bog‘landi\n\n` +
+          `👤 Ism: ${user.name}\n` +
+          `✉️ Email: ${user.email}\n` +
+          `📞 Tel: ${phone}\n` +
+          `📱 Qurilma: ${MY_DEVICE}`
+        );
 
         writeSession({ role: "user", userId: user.id, name: user.name, email: user.email });
         enterApp("home");
@@ -708,6 +738,7 @@
       if (!user) return;
       user.status = "approved";
       await saveUserRecord(user);
+      await notifyTelegramAdmin(`✅ Ruxsat berildi: ${user.name} (${user.email})`);
       renderAdminRequests();
     }
 
@@ -790,7 +821,6 @@
       }
     }
 
-    // Har 12 soniyada faqat Admin sahifasi ochiq bo'lsa sekin yangilaydi (qotmasligi uchun)
     setInterval(() => {
       const sess = readSession();
       if (sess && sess.role === "admin" && sess.email === ADMIN_ACCOUNT.email) {
@@ -809,12 +839,12 @@
     ];
     function setThemeChoice(id) {
       document.documentElement.setAttribute("data-theme", id);
-      localStorage.setItem("manhaj_t_v7", id);
+      localStorage.setItem("manhaj_t_v8", id);
       renderThemeCards();
     }
     function setFontChoice(f) {
       document.documentElement.setAttribute("data-font", f);
-      localStorage.setItem("manhaj_f_v7", f);
+      localStorage.setItem("manhaj_f_v8", f);
       document.getElementById("fBtnAmiri").classList.toggle("active", f === "amiri");
       document.getElementById("fBtnNaskh").classList.toggle("active", f === "naskh");
     }
@@ -831,8 +861,8 @@
       });
     }
 
-    setThemeChoice(localStorage.getItem("manhaj_t_v7") || "paper");
-    setFontChoice(localStorage.getItem("manhaj_f_v7") || "amiri");
+    setThemeChoice(localStorage.getItem("manhaj_t_v8") || "paper");
+    setFontChoice(localStorage.getItem("manhaj_f_v8") || "amiri");
     refreshHeader();
     syncUsersFromCloud(false);
 
