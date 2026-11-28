@@ -3,7 +3,7 @@
 <head>
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-  <title>Al-Manhaj al-Alamiy (A1–C2) — Imtihon Ilovasi</title>
+  <title>Al-Manhaj al-Alamiy (A1–C2) — Xalqaro Imtihon Platformasi</title>
   <script src="https://telegram.org/js/telegram-web-app.js"></script>
   <style>
     :root {
@@ -62,7 +62,7 @@
     .app {
       max-width: 780px;
       margin: 0 auto;
-      padding: 14px 14px 44px;
+      padding: 14px 14px 48px;
     }
 
     .topbar {
@@ -80,15 +80,8 @@
       z-index: 20;
     }
 
-    .brand-title {
-      font-weight: 700;
-      font-size: 1.05rem;
-    }
-
-    .brand-sub {
-      font-size: 0.8rem;
-      color: var(--muted);
-    }
+    .brand-title { font-weight: 700; font-size: 1.05rem; }
+    .brand-sub { font-size: 0.8rem; color: var(--muted); }
 
     .btn {
       border: 1px solid var(--border);
@@ -96,33 +89,17 @@
       color: var(--text);
       padding: 8px 12px;
       border-radius: 11px;
-      font-size: 0.88rem;
+      font-size: 0.86rem;
       font-weight: 600;
       cursor: pointer;
       transition: 0.15s ease;
     }
 
     .btn:hover { background: var(--accent-soft); }
-
-    .btn.active-filter {
-      background: var(--accent);
-      color: #fffdf9;
-      border-color: var(--accent);
-    }
-
-    .btn-primary {
-      background: var(--accent);
-      color: #fffdf9;
-      border-color: var(--accent);
-    }
-
+    .btn.active-filter { background: var(--accent); color: #fffdf9; border-color: var(--accent); }
+    .btn-primary { background: var(--accent); color: #fffdf9; border-color: var(--accent); }
     .btn-primary:hover { opacity: 0.93; background: var(--accent); }
-
-    .btn-help {
-      background: var(--accent-soft);
-      color: var(--text);
-      border-color: var(--border);
-    }
+    .btn-help { background: var(--accent-soft); color: var(--text); border-color: var(--border); }
 
     .card {
       background: var(--card);
@@ -130,6 +107,25 @@
       border-radius: 16px;
       padding: 16px;
       margin-bottom: 12px;
+    }
+
+    .stats-strip {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 8px;
+      margin-top: 10px;
+    }
+
+    .pill {
+      display: inline-flex;
+      align-items: center;
+      gap: 4px;
+      padding: 4px 10px;
+      border-radius: 999px;
+      background: var(--accent-soft);
+      color: var(--accent);
+      font-size: 0.78rem;
+      font-weight: 700;
     }
 
     .level-grid, .vahda-grid {
@@ -154,14 +150,14 @@
     }
 
     .tag-label {
-      font-size: 0.78rem;
+      font-size: 0.76rem;
       font-weight: 700;
       color: var(--accent);
       text-transform: uppercase;
     }
 
     .ar-heading {
-      font-size: 1.2rem;
+      font-size: 1.18rem;
       font-weight: 700;
       direction: rtl;
       text-align: right;
@@ -169,9 +165,22 @@
       line-height: 1.7;
     }
 
-    .sub-uz {
-      font-size: 0.88rem;
-      color: var(--muted);
+    .sub-uz { font-size: 0.86rem; color: var(--muted); }
+
+    .progress-wrap {
+      width: 100%;
+      height: 7px;
+      background: var(--bg-soft);
+      border-radius: 999px;
+      overflow: hidden;
+      margin-top: 8px;
+      border: 1px solid var(--border);
+    }
+
+    .progress-fill {
+      height: 100%;
+      background: var(--accent);
+      transition: width 0.25s ease;
     }
 
     .section-tabs {
@@ -207,7 +216,7 @@
     }
 
     .ar-text {
-      font-size: 1.35rem;
+      font-size: 1.32rem;
       line-height: 1.9;
       direction: rtl;
       text-align: right;
@@ -215,7 +224,7 @@
     }
 
     .uz-prompt {
-      font-size: 1.1rem;
+      font-size: 1.08rem;
       font-weight: 700;
       margin: 10px 0 12px;
     }
@@ -235,19 +244,43 @@
       cursor: pointer;
     }
 
-    .option-btn.correct {
-      background: var(--ok-bg);
-      border-color: var(--ok);
-      color: var(--ok);
-      font-weight: 700;
+    .option-btn.correct { background: var(--ok-bg); border-color: var(--ok); color: var(--ok); font-weight: 700; }
+    .option-btn.wrong { background: var(--err-bg); border-color: var(--err); color: var(--err); font-weight: 700; }
+
+    /* Gap yig'ish (Sentence Builder) bloklari */
+    .builder-zone {
+      min-height: 54px;
+      padding: 10px;
+      border-radius: 12px;
+      border: 1px dashed var(--accent);
+      background: var(--bg-soft);
+      display: flex;
+      flex-wrap: wrap;
+      gap: 8px;
+      direction: rtl;
+      margin-bottom: 10px;
     }
 
-    .option-btn.wrong {
-      background: var(--err-bg);
-      border-color: var(--err);
-      color: var(--err);
-      font-weight: 700;
+    .word-bank {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 8px;
+      direction: rtl;
+      margin-bottom: 10px;
     }
+
+    .word-chip {
+      padding: 8px 13px;
+      border-radius: 10px;
+      border: 1px solid var(--border);
+      background: var(--card-2);
+      color: var(--text);
+      font-size: 1.1rem;
+      font-weight: 600;
+      cursor: pointer;
+    }
+
+    .word-chip.used { opacity: 0.35; cursor: default; }
 
     textarea.ar-input {
       width: 100%;
@@ -270,24 +303,10 @@
       border: 1px solid var(--border);
     }
 
-    .feedback.ok {
-      background: var(--ok-bg);
-      border-color: var(--ok);
-      color: var(--ok);
-    }
+    .feedback.ok { background: var(--ok-bg); border-color: var(--ok); color: var(--ok); }
+    .feedback.err { background: var(--err-bg); border-color: var(--err); color: var(--err); }
 
-    .feedback.err {
-      background: var(--err-bg);
-      border-color: var(--err);
-      color: var(--err);
-    }
-
-    .row-actions {
-      display: flex;
-      flex-wrap: wrap;
-      gap: 8px;
-      margin-top: 10px;
-    }
+    .row-actions { display: flex; flex-wrap: wrap; gap: 8px; margin-top: 10px; }
 
     .modal-backdrop {
       position: fixed;
@@ -313,11 +332,7 @@
       padding: 16px;
     }
 
-    .vocab-list {
-      display: grid;
-      gap: 8px;
-      margin-top: 10px;
-    }
+    .vocab-list { display: grid; gap: 8px; margin-top: 10px; }
 
     .vocab-row {
       display: flex;
@@ -330,11 +345,7 @@
       border: 1px solid var(--border);
     }
 
-    .vocab-ar {
-      font-size: 1.15rem;
-      font-weight: 700;
-      direction: rtl;
-    }
+    .vocab-ar { font-size: 1.15rem; font-weight: 700; direction: rtl; }
 
     .nav-bar {
       display: flex;
@@ -343,16 +354,6 @@
       gap: 8px;
       margin-top: 12px;
     }
-
-    .pill {
-      display: inline-block;
-      padding: 3px 9px;
-      border-radius: 999px;
-      background: var(--accent-soft);
-      color: var(--accent);
-      font-size: 0.78rem;
-      font-weight: 700;
-    }
   </style>
 </head>
 <body data-theme="warm-yellow">
@@ -360,7 +361,7 @@
     <div class="topbar">
       <div>
         <div class="brand-title">Al-Manhaj al-Alamiy</div>
-        <div class="brand-sub" id="breadcrumb">Bosh menyu • A1–C2</div>
+        <div class="brand-sub" id="breadcrumb">CEFR / ACTFL Standarti • A1–C2</div>
       </div>
       <div style="display:flex; gap:8px;">
         <button class="btn" id="backBtn" style="display:none;" onclick="goBack()">← Orqaga</button>
@@ -371,7 +372,7 @@
     <div id="viewContainer"></div>
   </div>
 
-  <!-- Yordam (Faqat shu gapga tegishli mufradotlar — tayyor gap berilmaydi) -->
+  <!-- Yordam (Faqat shu gapga oid mufradotlar — tayyor gap berilmaydi) -->
   <div class="modal-backdrop" id="helpModal" onclick="closeOnBackdrop(event, 'helpModal')">
     <div class="modal-box">
       <div style="display:flex; justify-content:space-between; align-items:center;">
@@ -379,7 +380,7 @@
         <button class="btn" onclick="closeModal('helpModal')">Yopish</button>
       </div>
       <div style="color:var(--muted); font-size:0.84rem; margin-top:4px;">
-        Tayyor gap ko‘rsatilmaydi — faqat so‘z/ibora mufradotlari beriladi.
+        Xalqaro imtihon qoidasi: tayyor gap berilmaydi — faqat so‘z/ibora mufradotlari ko‘rsatiladi.
       </div>
       <div id="helpContent" class="vocab-list"></div>
     </div>
@@ -412,8 +413,8 @@
       </div>
 
       <div class="card" style="margin-bottom:0;">
-        <div style="font-weight:700; margin-bottom:8px;">Natija va xatolarni tozalash</div>
-        <button class="btn" onclick="resetAllData()">Ball va xatolar ro‘yxatini tozalash</button>
+        <div style="font-weight:700; margin-bottom:8px;">Progress va xatolarni boshqarish</div>
+        <button class="btn" onclick="resetAllData()">Barcha ball, progress va xatolarni tozalash</button>
       </div>
     </div>
   </div>
@@ -425,12 +426,12 @@
     }
 
     const LEVELS = [
-      { code: "A1", title: "A1 — Boshlang‘ich daraja", desc: "Al-Manhaj al-Alamiy A1 (12 vahda)" },
-      { code: "A2", title: "A2 — Elementar daraja", desc: "Al-Manhaj al-Alamiy A2 (12 vahda)" },
-      { code: "B1", title: "B1 — O‘rta daraja", desc: "Al-Manhaj al-Alamiy B1 (12 vahda)" },
-      { code: "B2", title: "B2 — O‘rtadan yuqori daraja", desc: "Al-Manhaj al-Alamiy B2 (12 vahda)" },
-      { code: "C1", title: "C1 — Ilg‘or daraja", desc: "Al-Manhaj al-Alamiy C1 (12 vahda)" },
-      { code: "C2", title: "C2 — Mukammal daraja", desc: "Al-Manhaj al-Alamiy C2 (12 vahda)" }
+      { code: "A1", cefr: "CEFR A1 • ACTFL Novice", title: "A1 — Boshlang‘ich daraja", desc: "Salomlashish, tanishish va kundalik iboralar (12 vahda)" },
+      { code: "A2", cefr: "CEFR A2 • ACTFL Novice High", title: "A2 — Elementar daraja", desc: "Kundalik hayot, xarid, vaqt va oddiy muloqot (12 vahda)" },
+      { code: "B1", cefr: "CEFR B1 • ACTFL Intermediate", title: "B1 — O‘rta daraja", desc: "Sayohat, voqealarni hikoya qilish va fikr bildirish (12 vahda)" },
+      { code: "B2", cefr: "CEFR B2 • ACTFL Intermediate High", title: "B2 — O‘rtadan yuqori daraja", desc: "Matbuot, bahs-munozara va murakkab matnlar (12 vahda)" },
+      { code: "C1", cefr: "CEFR C1 • ACTFL Advanced", title: "C1 — Ilg‘or daraja", desc: "Ilmiy, rasmiy va adabiy uslublar (12 vahda)" },
+      { code: "C2", cefr: "CEFR C2 • ACTFL Superior", title: "C2 — Mukammal daraja", desc: "Yuqori darajadagi notiqlik va nozik ma’nolar (12 vahda)" }
     ];
 
     const ORDINAL_AR = [
@@ -439,7 +440,6 @@
       "التَّاسِعَةُ", "العَاشِرَةُ", "الحَادِيَةَ عَشَرَةَ", "الثَّانِيَةَ عَشَرَةَ"
     ];
 
-    // Har daraja uchun 12 ta vahda (arabcha vahda nomi boshida)
     function getVahdasForLevel(levelCode) {
       return Array.from({ length: 12 }, (_, idx) => {
         const num = idx + 1;
@@ -458,14 +458,13 @@
       });
     }
 
-    // Faqat mufradotlar (so'z/ibora -> ma'nosi), tayyor gap emas
     const VAHDA_1_MUFRADOT = [
       { ar: "السَّلَامُ عَلَيْكُمْ", uz: "Assalomu alaykum" },
       { ar: "مَرْحَبًا", uz: "Salom" },
       { ar: "اسْمِي", uz: "Mening ismim" },
       { ar: "مَا اسْمُكَ؟", uz: "Ismingiz nima? (m.)" },
       { ar: "صَبَاحُ الخَيْرِ", uz: "Xayrli tong" },
-      { ar: "يَا", uz: "Ey (nidо harfi)" },
+      { ar: "يَا", uz: "Ey (nido harfi)" },
       { ar: "كَيْفَ حَالُكَ؟", uz: "Ahvolingiz qanday? (m.)" },
       { ar: "بِخَيْرٍ", uz: "Yaxshi" },
       { ar: "وَالحَمْدُ لِلَّهِ", uz: "Va alhamdulillah" },
@@ -495,70 +494,91 @@
       { ar: "أَعْمَلُ", uz: "Ishlayman" }
     ];
 
+    // Xalqaro CEFR / ACTFL uslubidagi aralash savol turlari:
+    // type: "mcq" (Vaziyat / O'qib tushunish), "cloze" (Bo'sh joy), "error" (Xatoni topish), "builder" (So'zlardan gap yig'ish)
     const VAHDA_1_BASE_TESTS = [
       {
-        q: "«تَحَدَّثَ زَايِدٌ مَعَ مَحْمُودٍ...» matnida Zayd qayerdan?",
-        options: ["مِنَ الإِمَارَاتِ (دُبَي)", "مِنَ الأُرْدُنِّ (عَمَّان)", "مِنْ مِصْرَ (القَاهِرَة)", "مِنْ سُورِيَا (دِمَشْق)"],
+        type: "mcq",
+        badge: "ACTFL • Vaziyatga javob",
+        q: "Suhbatdoshingiz sizga: «صَبَاحُ الخَيْرِ» dedi. Xalqaro adabiy arab tilida eng tabiiy javob qaysi?",
+        options: ["صَبَاحُ النُّورِ", "مَعَ السَّلَامَةِ", "مِنَ الأُرْدُنِّ", "اسْمِي زَايِدٌ"],
         answer: 0,
-        note: "Zayd Dubay (BAA) shahridan, Mahmud esa Amman (Iordaniya) shahridan."
+        note: "«صَبَاحُ الخَيْرِ» salomiga «صَبَاحُ النُّورِ» deb javob beriladi."
       },
       {
-        q: "Mahmud qaysi shahardan?",
-        options: ["عَمَّان", "دُبَي", "القَاهِرَة", "الرِّيَاض"],
+        type: "cloze",
+        badge: "CEFR • Kontekstli bo‘sh joy",
+        q: "Gapdagi bo‘sh joyni to‘ldiring: «___ طَالِبَةٌ فِي الجَامِعَةِ»",
+        options: ["هَذِهِ", "هَذَا", "هُوَ", "أَنْتَ"],
         answer: 0,
-        note: "Mahmud: «أَنَا مِنَ الأُرْدُنِّ، مِنْ مَدِينَةِ عَمَّان»."
+        note: "«طَالِبَةٌ» muannas bo‘lgani uchun «هَذِهِ» ko‘rsatish olmoshi mos keladi."
       },
       {
-        q: "Zaydning do‘sti Yasir qayerdan?",
-        options: ["مِنْ مِصْرَ", "مِنَ الأُرْدُنِّ", "مِنَ الإِمَارَاتِ", "مِنَ السُّعُودِيَّةِ"],
-        answer: 0,
-        note: "Zayd: «هَذَا صَدِيقِي يَاسِرٌ، هُوَ مِنْ مِصْرَ»."
+        type: "builder",
+        badge: "CEFR • So‘zlardan gap yig‘ish",
+        q: "Berilgan bo‘laklardan to‘g‘ri arabcha gap tuzing: «Men Iordaniyadanman»",
+        tokens: ["الأُرْدُنِّ", "أَنَا", "مِنَ"],
+        target: "أَنَا مِنَ الأُرْدُنِّ",
+        note: "To‘g‘ri tartib: أَنَا مِنَ الأُرْدُنِّ."
       },
       {
-        q: "«طَالِبَةٌ» so‘zi uchun to‘g‘ri ishorani tanlang:",
-        options: ["هَذِهِ طَالِبَةٌ", "هَذَا طَالِبَةٌ", "هَذَا طَالِبٌ", "هَذِهِ طَالِبٌ"],
+        type: "error",
+        badge: "CEFR • Xatoni topish",
+        q: "Quyidagi gaplardan qaysi birida jins mosligi xato berilgan?",
+        options: ["هَذَا مُعَلِّمَةٌ نَشِيطَةٌ", "هَذَا مُعَلِّمٌ نَشِيطٌ", "هَذِهِ طَالِبَةٌ ذَكِيَّةٌ", "هَذَا صَدِيقِي يَاسِرٌ"],
         answer: 0,
-        note: "«طَالِبَةٌ» muannas bo‘lgani uchun «هَذِهِ» ishlatiladi."
+        note: "«مُعَلِّمَةٌ» muannas so‘z, shuning uchun «هَذَا» emas, «هَذِهِ» bo‘lishi kerak."
       },
       {
-        q: "«مُعَلِّمٌ» so‘zi uchun to‘g‘ri ishorani tanlang:",
-        options: ["هَذَا مُعَلِّمٌ", "هَذِهِ مُعَلِّمٌ", "هَذِهِ مُعَلِّمَةٌ", "هَذَا مُعَلِّمَةٌ"],
+        type: "mcq",
+        badge: "CEFR • O‘qib tushunish",
+        q: "«هَذَا صَدِيقِي يَاسِرٌ، هُوَ مِنْ مِصْرَ» — Yasir qayerdan?",
+        options: ["Misrdan", "Iordaniyadan", "BAAdan", "Suriyadan"],
         answer: 0,
-        note: "«مُعَلِّمٌ» muzakkar bo‘lgani uchun «هَذَا» ishlatiladi."
+        note: "«هُوَ مِنْ مِصْرَ» — U Misrdan."
       },
       {
-        q: "«... تَعْمَلُ مُعَلِّمَةً فِي المَدْرَسَةِ» bo‘sh o‘ringa mos olmosh:",
+        type: "cloze",
+        badge: "CEFR • So‘roq olmoshi",
+        q: "Savolni to‘ldiring: «___ أَنْتَ يَا مَحْمُودُ؟ — أَنَا مِنْ عَمَّان»",
+        options: ["مِنْ أَيْنَ", "مَا اسْمُكَ", "كَيْفَ", "مَنْ هَذَا"],
+        answer: 0,
+        note: "Shahar yoki davlatni so‘rash uchun «مِنْ أَيْنَ» (Qayerdan?) ishlatiladi."
+      },
+      {
+        type: "builder",
+        badge: "CEFR • So‘zlardan gap yig‘ish",
+        q: "So‘zlarni tartiblab gap tuzing: «Siz bilan uchrashganimdan xursandman»",
+        tokens: ["بِلِقَائِكَ", "سَعِيدٌ"],
+        target: "سَعِيدٌ بِلِقَائِكَ",
+        note: "To‘g‘ri tartib: سَعِيدٌ بِلِقَائِكَ."
+      },
+      {
+        type: "mcq",
+        badge: "ACTFL • Muloqot etikasi",
+        q: "Suhbat yakunida xayrlashish uchun qaysi iborani ishlatasiz?",
+        options: ["إِلَى اللِّقَاءِ", "أَهْلًا وَسَهْلًا", "مَا عَمَلُكِ؟", "صَبَاحُ الخَيْرِ"],
+        answer: 0,
+        note: "«إِلَى اللِّقَاءِ» — Ko‘rishguncha."
+      },
+      {
+        type: "cloze",
+        badge: "CEFR • Olmoshlar",
+        q: "Bo‘sh joyni to‘ldiring: «عَائِشَةُ مِنْ مِصْرَ، ___ تَعْمَلُ مُعَلِّمَةً»",
         options: ["هِيَ", "هُوَ", "أَنْتَ", "هَذَا"],
         answer: 0,
-        note: "Ayol kishi haqida gapirilganda «هِيَ» ishlatiladi."
+        note: "Aisha ayol kishi bo‘lgani uchun «هِيَ» olmoshi ishlatiladi."
       },
       {
-        q: "«كَيْفَ حَالُكَ؟» savoliga mos javob:",
-        options: ["بِخَيْرٍ، وَالحَمْدُ لِلَّهِ", "اسْمِي زَايِدٌ", "مِنَ الأُرْدُنِّ", "مَعَ السَّلَامَةِ"],
-        answer: 0,
-        note: "Hol-ahvolga «بِخَيْرٍ، وَالحَمْدُ لِلَّهِ» javob beriladi."
-      },
-      {
-        q: "«مَا اسْمُكَ؟» savolining ma’nosi:",
-        options: ["Ismingiz nima?", "Qayerdansiz?", "Ahvolingiz qanday?", "Kim bu?"],
-        answer: 0,
-        note: "«مَا اسْمُكَ؟» — Ismingiz nima? (erkakka nisbatan)."
-      },
-      {
-        q: "«مَنْ هَذَا؟» savolining ma’nosi:",
-        options: ["Bu kim?", "Bu nima?", "Qayerdasiz?", "Xayrli tong"],
-        answer: 0,
-        note: "Shaxsni so‘rash uchun «مَنْ» (Kim?) ishlatiladi."
-      },
-      {
-        q: "Xayrlashuv iborasini toping:",
-        options: ["إِلَى اللِّقَاءِ", "صَبَاحُ الخَيْرِ", "أَهْلًا وَسَهْلًا", "مَاذَا تَعْمَلُ؟"],
-        answer: 0,
-        note: "«إِلَى اللِّقَاءِ» va «مَعَ السَّلَامَةِ» xayrlashuvda keladi."
+        type: "builder",
+        badge: "CEFR • So‘zlardan gap yig‘ish",
+        q: "So‘zlardan savol tuzing: «Bu kim?»",
+        tokens: ["هَذَا؟", "مَنْ"],
+        target: "مَنْ هَذَا؟",
+        note: "To‘g‘ri tartib: مَنْ هَذَا؟"
       }
     ];
 
-    // Har bir gapda faqat mufradot kalitlari beriladi (tayyor gap emas)
     const VAHDA_1_TRANSLATIONS = [
       { uz: "Assalomu alaykum.", ar: "السَّلَامُ عَلَيْكُمْ", wordKeys: ["السَّلَامُ عَلَيْكُمْ"] },
       { uz: "Salom, mening ismim Zayd.", ar: "مَرْحَبًا، اسْمِي زَايِدٌ", wordKeys: ["مَرْحَبًا", "اسْمِي"] },
@@ -589,15 +609,15 @@
         return Array.from({ length: 100 }, (_, i) => {
           const base = VAHDA_1_BASE_TESTS[i % VAHDA_1_BASE_TESTS.length];
           return {
-            q: i < VAHDA_1_BASE_TESTS.length ? base.q : `[${i + 1}/100] ${base.q}`,
-            options: base.options,
-            answer: base.answer,
-            note: base.note
+            ...base,
+            q: i < VAHDA_1_BASE_TESTS.length ? base.q : `[${i + 1}/100] ${base.q}`
           };
         });
       }
       return Array.from({ length: 100 }, (_, i) => ({
-        q: `${levelCode} • ${vahdaId}-vahda test savoli #${i + 1} (bazaga qo‘shiladi)`,
+        type: "mcq",
+        badge: `${levelCode} • CEFR`,
+        q: `${levelCode} • ${vahdaId}-vahda savol #${i + 1} (darslik kiritilgach yangilanadi)`,
         options: ["1-variant", "2-variant", "3-variant", "4-variant"],
         answer: i % 4,
         note: `${levelCode} ${vahdaId}-vahda uchun tayyor o‘rin.`
@@ -608,11 +628,7 @@
       if (levelCode === "A1" && vahdaId === 1) {
         return Array.from({ length: 100 }, (_, i) => {
           const item = VAHDA_1_TRANSLATIONS[i % VAHDA_1_TRANSLATIONS.length];
-          return {
-            uz: item.uz,
-            ar: item.ar,
-            wordKeys: item.wordKeys
-          };
+          return { uz: item.uz, ar: item.ar, wordKeys: item.wordKeys };
         });
       }
       return Array.from({ length: 100 }, (_, i) => ({
@@ -634,24 +650,72 @@
         .toLowerCase();
     }
 
-    function loadMistakes() {
+    function updateStreak() {
+      const today = new Date().toISOString().slice(0, 10);
+      const lastDay = localStorage.getItem("manhaj_last_day");
+      let streak = Number(localStorage.getItem("manhaj_streak") || 0);
+
+      if (lastDay !== today) {
+        const yesterday = new Date(Date.now() - 86400000).toISOString().slice(0, 10);
+        streak = (lastDay === yesterday) ? streak + 1 : 1;
+        localStorage.setItem("manhaj_last_day", today);
+        localStorage.setItem("manhaj_streak", String(streak));
+      }
+      return streak;
+    }
+
+    function loadStore(key, fallback) {
       try {
-        const parsed = JSON.parse(localStorage.getItem("manhaj_all_mistakes") || "{}");
-        return {
-          test: parsed.test || {},
-          translate: parsed.translate || {}
-        };
+        return JSON.parse(localStorage.getItem(key) || "null") || fallback;
       } catch {
-        return { test: {}, translate: {} };
+        return fallback;
       }
     }
 
-    function saveMistakes() {
-      localStorage.setItem("manhaj_all_mistakes", JSON.stringify(state.mistakes));
-    }
+    const state = {
+      screen: "levels",         // "levels" | "vahdas" | "workspace"
+      levelCode: "A1",
+      vahdaId: 1,
+      section: "test",          // "test" | "translate"
+      filterMode: "all",        // "all" | "sprint" | "mistakes"
+      cursor: 0,
+      selectedOption: null,
+      builtTokens: [],
+      builderChecked: false,
+      trResult: null,
+      trDiffHint: "",
+      score: Number(localStorage.getItem("manhaj_all_score") || 0),
+      streak: updateStreak(),
+      mistakes: loadStore("manhaj_all_mistakes", { test: {}, translate: {} }),
+      completed: loadStore("manhaj_all_completed", { test: {}, translate: {} }),
+      theme: localStorage.getItem("manhaj_all_theme") || "warm-yellow",
+      fontScale: Number(localStorage.getItem("manhaj_all_font") || 1)
+    };
 
     function bucketKey(levelCode, vahdaId) {
       return `${levelCode}_${vahdaId}`;
+    }
+
+    function saveProgress() {
+      localStorage.setItem("manhaj_all_score", String(state.score));
+      localStorage.setItem("manhaj_all_mistakes", JSON.stringify(state.mistakes));
+      localStorage.setItem("manhaj_all_completed", JSON.stringify(state.completed));
+    }
+
+    function markCompleted(kind, levelCode, vahdaId, idx) {
+      const k = bucketKey(levelCode, vahdaId);
+      const arr = state.completed[kind][k] || [];
+      if (!arr.includes(idx)) {
+        arr.push(idx);
+        state.completed[kind][k] = arr;
+      }
+    }
+
+    function getVahdaPercent(levelCode, vahdaId) {
+      const k = bucketKey(levelCode, vahdaId);
+      const tDone = (state.completed.test[k] || []).length;
+      const trDone = (state.completed.translate[k] || []).length;
+      return Math.round(((tDone + trDone) / 200) * 100);
     }
 
     function getMistakeList(kind, levelCode, vahdaId) {
@@ -664,7 +728,6 @@
       if (!arr.includes(idx)) {
         arr.push(idx);
         state.mistakes[kind][k] = arr;
-        saveMistakes();
       }
     }
 
@@ -672,23 +735,7 @@
       const k = bucketKey(levelCode, vahdaId);
       const arr = state.mistakes[kind][k] || [];
       state.mistakes[kind][k] = arr.filter(x => x !== idx);
-      saveMistakes();
     }
-
-    const state = {
-      screen: "levels",         // "levels" | "vahdas" | "workspace"
-      levelCode: "A1",
-      vahdaId: 1,
-      section: "test",          // "test" | "translate"
-      filterMode: "all",        // "all" | "mistakes"
-      cursor: 0,
-      selectedOption: null,
-      trResult: null,
-      score: Number(localStorage.getItem("manhaj_all_score") || 0),
-      mistakes: loadMistakes(),
-      theme: localStorage.getItem("manhaj_all_theme") || "warm-yellow",
-      fontScale: Number(localStorage.getItem("manhaj_all_font") || 1)
-    };
 
     function applyPreferences() {
       document.body.setAttribute("data-theme", state.theme);
@@ -697,55 +744,42 @@
       localStorage.setItem("manhaj_all_font", String(state.fontScale));
     }
 
-    function setTheme(theme) {
-      state.theme = theme;
-      applyPreferences();
-    }
-
-    function setFontScale(scale) {
-      state.fontScale = scale;
-      applyPreferences();
-    }
+    function setTheme(theme) { state.theme = theme; applyPreferences(); }
+    function setFontScale(scale) { state.fontScale = scale; applyPreferences(); }
 
     function resetAllData() {
       state.score = 0;
       state.mistakes = { test: {}, translate: {} };
+      state.completed = { test: {}, translate: {} };
       state.cursor = 0;
       state.selectedOption = null;
+      state.builtTokens = [];
+      state.builderChecked = false;
       state.trResult = null;
-      localStorage.setItem("manhaj_all_score", "0");
-      saveMistakes();
+      saveProgress();
       render();
     }
 
-    function openModal(id) {
-      document.getElementById(id).classList.add("open");
-    }
-
-    function closeModal(id) {
-      document.getElementById(id).classList.remove("open");
-    }
-
-    function closeOnBackdrop(e, id) {
-      if (e.target.id === id) closeModal(id);
-    }
+    function openModal(id) { document.getElementById(id).classList.add("open"); }
+    function closeModal(id) { document.getElementById(id).classList.remove("open"); }
+    function closeOnBackdrop(e, id) { if (e.target.id === id) closeModal(id); }
 
     function goBack() {
-      if (state.screen === "workspace") {
-        state.screen = "vahdas";
-      } else if (state.screen === "vahdas") {
-        state.screen = "levels";
-      }
-      state.selectedOption = null;
-      state.trResult = null;
+      if (state.screen === "workspace") state.screen = "vahdas";
+      else if (state.screen === "vahdas") state.screen = "levels";
+      resetQuestionUi();
       render();
     }
 
-    function selectLevel(code) {
-      state.levelCode = code;
-      state.screen = "vahdas";
-      render();
+    function resetQuestionUi() {
+      state.selectedOption = null;
+      state.builtTokens = [];
+      state.builderChecked = false;
+      state.trResult = null;
+      state.trDiffHint = "";
     }
+
+    function selectLevel(code) { state.levelCode = code; state.screen = "vahdas"; render(); }
 
     function openVahda(id) {
       state.vahdaId = id;
@@ -753,30 +787,30 @@
       state.section = "test";
       state.filterMode = "all";
       state.cursor = 0;
-      state.selectedOption = null;
-      state.trResult = null;
+      resetQuestionUi();
       render();
     }
 
     function switchSection(sec) {
       state.section = sec;
       state.cursor = 0;
-      state.selectedOption = null;
-      state.trResult = null;
+      resetQuestionUi();
       render();
     }
 
     function setFilterMode(mode) {
       state.filterMode = mode;
       state.cursor = 0;
-      state.selectedOption = null;
-      state.trResult = null;
+      resetQuestionUi();
       render();
     }
 
     function getActiveIndices(kind) {
       if (state.filterMode === "mistakes") {
         return getMistakeList(kind, state.levelCode, state.vahdaId);
+      }
+      if (state.filterMode === "sprint") {
+        return Array.from({ length: 10 }, (_, i) => i);
       }
       return Array.from({ length: 100 }, (_, i) => i);
     }
@@ -791,24 +825,62 @@
       state.selectedOption = idx;
       if (idx === item.answer) {
         state.score += 1;
-        localStorage.setItem("manhaj_all_score", String(state.score));
+        markCompleted("test", state.levelCode, state.vahdaId, realIndex);
         removeMistake("test", state.levelCode, state.vahdaId, realIndex);
       } else {
         addMistake("test", state.levelCode, state.vahdaId, realIndex);
       }
+      saveProgress();
+      render();
+    }
+
+    function toggleBuilderToken(tokenIdx) {
+      if (state.builderChecked) return;
+      const pos = state.builtTokens.indexOf(tokenIdx);
+      if (pos >= 0) state.builtTokens.splice(pos, 1);
+      else state.builtTokens.push(tokenIdx);
+      render();
+    }
+
+    function checkBuilderAnswer() {
+      if (state.builderChecked) return;
+      const indices = getActiveIndices("test");
+      const realIndex = indices[state.cursor];
+      const tests = getTestsFor(state.levelCode, state.vahdaId);
+      const item = tests[realIndex];
+
+      const assembled = state.builtTokens.map(i => item.tokens[i]).join(" ");
+      const isOk = normalizeArabic(assembled) === normalizeArabic(item.target);
+
+      state.builderChecked = true;
+      state.selectedOption = isOk ? 1 : 0;
+
+      if (isOk) {
+        state.score += 1;
+        markCompleted("test", state.levelCode, state.vahdaId, realIndex);
+        removeMistake("test", state.levelCode, state.vahdaId, realIndex);
+      } else {
+        addMistake("test", state.levelCode, state.vahdaId, realIndex);
+      }
+      saveProgress();
       render();
     }
 
     function moveQuestion(delta) {
       const indices = getActiveIndices(state.section);
-      if (!indices.length) {
-        state.cursor = 0;
-      } else {
-        state.cursor = (state.cursor + delta + indices.length) % indices.length;
-      }
-      state.selectedOption = null;
-      state.trResult = null;
+      if (!indices.length) state.cursor = 0;
+      else state.cursor = (state.cursor + delta + indices.length) % indices.length;
+      resetQuestionUi();
       render();
+    }
+
+    function analyzeArabicDiff(userAr, targetAr) {
+      const uWords = normalizeArabic(userAr).split(" ").filter(Boolean);
+      const tWords = normalizeArabic(targetAr).split(" ").filter(Boolean);
+      if (!uWords.length) return "Hali javob yozilmadi.";
+      if (uWords.length < tWords.length) return `Gapda ${tWords.length - uWords.length} ta so‘z yetishmayapti.`;
+      if (uWords.length > tWords.length) return "Gapda ortiqcha so‘z bor.";
+      return "So‘zlar soni to‘g‘ri, lekin imlo yoki harf shaklida farq bor.";
     }
 
     function checkTranslation() {
@@ -822,20 +894,20 @@
 
       const isCorrect = normalizeArabic(userAr) === normalizeArabic(current.ar);
       if (isCorrect) {
-        if (state.trResult !== "ok") {
-          state.score += 1;
-          localStorage.setItem("manhaj_all_score", String(state.score));
-        }
+        if (state.trResult !== "ok") state.score += 1;
+        markCompleted("translate", state.levelCode, state.vahdaId, realIndex);
         removeMistake("translate", state.levelCode, state.vahdaId, realIndex);
         state.trResult = "ok";
+        state.trDiffHint = "";
       } else {
         addMistake("translate", state.levelCode, state.vahdaId, realIndex);
         state.trResult = "err";
+        state.trDiffHint = analyzeArabicDiff(userAr, current.ar);
       }
+      saveProgress();
       render();
     }
 
-    // Yordam oynasida faqat berilayotgan gapga tegishli mufradotlar ko'rsatiladi (tayyor gap emas)
     function openHelpModal() {
       const container = document.getElementById("helpContent");
       const indices = getActiveIndices("translate");
@@ -849,7 +921,6 @@
       );
 
       const list = matched.length ? matched : keys.map(k => ({ ar: k, uz: "Shu gapga oid mufradot" }));
-
       container.innerHTML = list.map(v => `
         <div class="vocab-row">
           <span>${v.uz}</span>
@@ -867,25 +938,24 @@
 
       if (state.screen === "levels") {
         backBtn.style.display = "none";
-        breadcrumb.textContent = `Bosh menyu • Ball: ${state.score}`;
+        breadcrumb.textContent = `Xalqaro CEFR / ACTFL tizimi • Ball: ${state.score}`;
 
         view.innerHTML = `
           <div class="card">
-            <div style="display:flex; justify-content:space-between; align-items:center; flex-wrap:wrap; gap:8px;">
-              <div>
-                <span class="pill">MANHAJ AL-ALAMIY</span>
-                <h2 style="margin:6px 0 2px; font-size:1.25rem;">Darajani tanlang (A1 – C2)</h2>
-                <div class="sub-uz">Har bir darajada 12 ta vahda; har bir vahdada 100 ta test va 100 ta gap yozish bo‘limi mavjud.</div>
-              </div>
-              <div class="pill">Ball: ${state.score}</div>
+            <span class="pill">MANHAJ AL-ALAMIY • A1–C2</span>
+            <h2 style="margin:6px 0 2px; font-size:1.22rem;">Xalqaro darajani tanlang</h2>
+            <div class="sub-uz">CEFR va ACTFL standartlari asosida: vaziyatli savollar, kontekstli bo‘sh joy, gap yig‘ish va tarjima mashqlari.</div>
+            <div class="stats-strip">
+              <span class="pill">🔥 Seriya: ${state.streak} kun</span>
+              <span class="pill">⭐ Jami ball: ${state.score}</span>
             </div>
           </div>
 
           <div class="level-grid">
             ${LEVELS.map(lv => `
               <button class="level-item" onclick="selectLevel('${lv.code}')">
-                <div class="tag-label">${lv.code}</div>
-                <div style="font-weight:700; font-size:1.05rem; margin:3px 0;">${lv.title}</div>
+                <div class="tag-label">${lv.cefr}</div>
+                <div style="font-weight:700; font-size:1.05rem; margin:4px 0;">${lv.title}</div>
                 <div class="sub-uz">${lv.desc}</div>
               </button>
             `).join("")}
@@ -896,27 +966,29 @@
 
       if (state.screen === "vahdas") {
         backBtn.style.display = "inline-block";
-        breadcrumb.textContent = `${state.levelCode} • 12 ta vahda • Ball: ${state.score}`;
+        breadcrumb.textContent = `${state.levelCode} • 12 ta vahda • 🔥 ${state.streak} kun`;
         const vahdas = getVahdasForLevel(state.levelCode);
 
         view.innerHTML = `
           <div class="card">
             <span class="pill">${state.levelCode} DARAJA</span>
-            <h2 style="margin:6px 0 2px; font-size:1.2rem;">${state.levelCode} — Vahdalar ro‘yxati</h2>
-            <div class="sub-uz">Vahdani tanlang: ichida 100 ta test va 100 ta gap yozish bo‘limi ochiladi.</div>
+            <h2 style="margin:6px 0 2px; font-size:1.18rem;">${state.levelCode} — Vahdalar ro‘yxati</h2>
+            <div class="sub-uz">Har bir vahdada 100 ta xalqaro formatdagi test va 100 ta gap yozish mashqi mavjud.</div>
           </div>
 
           <div class="vahda-grid">
             ${vahdas.map(v => {
+              const pct = getVahdaPercent(state.levelCode, v.id);
               const errCount = getMistakeList("test", state.levelCode, v.id).length + getMistakeList("translate", state.levelCode, v.id).length;
               return `
                 <button class="vahda-item" onclick="openVahda(${v.id})">
                   <div style="display:flex; justify-content:space-between; align-items:center;">
                     <span class="tag-label">${state.levelCode} • ${v.id}-vahda</span>
-                    ${errCount > 0 ? `<span class="pill" style="background:var(--err-bg); color:var(--err);">Xato: ${errCount}</span>` : ""}
+                    <span class="pill">${pct}%</span>
                   </div>
                   <div class="ar-heading">${v.arTitle}</div>
-                  <div class="sub-uz">${v.uzNote}</div>
+                  <div class="sub-uz">${v.uzNote} ${errCount ? `• Xato: ${errCount}` : ""}</div>
+                  <div class="progress-wrap"><div class="progress-fill" style="width:${pct}%"></div></div>
                 </button>
               `;
             }).join("")}
@@ -925,20 +997,24 @@
         return;
       }
 
-      // workspace
       const vahda = getVahdasForLevel(state.levelCode).find(v => v.id === state.vahdaId);
       const testErrCount = getMistakeList("test", state.levelCode, state.vahdaId).length;
       const trErrCount = getMistakeList("translate", state.levelCode, state.vahdaId).length;
       const activeErrCount = state.section === "test" ? testErrCount : trErrCount;
+      const pct = getVahdaPercent(state.levelCode, state.vahdaId);
 
       backBtn.style.display = "inline-block";
-      breadcrumb.textContent = `${state.levelCode} • ${state.vahdaId}-vahda • Ball: ${state.score}`;
+      breadcrumb.textContent = `${state.levelCode} • ${state.vahdaId}-vahda (${pct}%)`;
 
       let html = `
         <div class="card">
-          <div class="tag-label">${state.levelCode} • ${state.vahdaId}-VAHDA</div>
-          <div class="ar-heading" style="font-size:1.35rem;">${vahda.arTitle}</div>
+          <div style="display:flex; justify-content:space-between; align-items:center;">
+            <span class="tag-label">${state.levelCode} • ${state.vahdaId}-VAHDA</span>
+            <span class="pill">Bajarildi: ${pct}%</span>
+          </div>
+          <div class="ar-heading" style="font-size:1.32rem;">${vahda.arTitle}</div>
           <div class="sub-uz">${vahda.uzNote}</div>
+          <div class="progress-wrap"><div class="progress-fill" style="width:${pct}%"></div></div>
         </div>
 
         <div class="section-tabs">
@@ -955,11 +1031,14 @@
             <button class="btn ${state.filterMode === "all" ? "active-filter" : ""}" onclick="setFilterMode('all')">
               Barcha 100 ta
             </button>
+            <button class="btn ${state.filterMode === "sprint" ? "active-filter" : ""}" onclick="setFilterMode('sprint')">
+              ⚡ 10 talik Sprint
+            </button>
             <button class="btn ${state.filterMode === "mistakes" ? "active-filter" : ""}" onclick="setFilterMode('mistakes')">
               Faqat xatolar (${activeErrCount})
             </button>
           </div>
-          <span class="pill">Ball: ${state.score}</span>
+          <span class="pill">🔥 ${state.streak} kun • ⭐ ${state.score}</span>
         </div>
       `;
 
@@ -969,7 +1048,7 @@
         html += `
           <div class="card">
             <strong>Bu bo‘limda hozircha xatolar yo‘q!</strong>
-            <div class="sub-uz" style="margin-top:4px;">Barcha savollarni ishlash uchun «Barcha 100 ta» rejimiga qayting.</div>
+            <div class="sub-uz" style="margin-top:4px;">Mashqni davom ettirish uchun «Barcha 100 ta» yoki «10 talik Sprint» rejimiga o‘ting.</div>
             <div class="row-actions">
               <button class="btn btn-primary" onclick="setFilterMode('all')">Barcha 100 taga qaytish</button>
             </div>
@@ -986,40 +1065,82 @@
         const tests = getTestsFor(state.levelCode, state.vahdaId);
         const t = tests[realIndex];
 
-        html += `
-          <div class="card">
-            <div style="display:flex; justify-content:space-between; align-items:center; margin-bottom:8px;">
-              <span class="pill">
-                ${state.filterMode === "mistakes"
-                  ? `Xato ${state.cursor + 1} / ${indices.length} (#${realIndex + 1})`
-                  : `Test ${realIndex + 1} / 100`}
-              </span>
-              <span class="sub-uz">Xatolar: ${testErrCount}</span>
-            </div>
-            <div style="font-weight:700; margin-bottom:12px;">${t.q}</div>
+        if (t.type === "builder") {
+          const assembled = state.builtTokens.map(i => t.tokens[i]).join(" ");
+          const isOk = state.selectedOption === 1;
 
-            ${t.options.map((opt, idx) => {
-              let cls = "option-btn";
-              if (state.selectedOption !== null) {
-                if (idx === t.answer) cls += " correct";
-                else if (idx === state.selectedOption) cls += " wrong";
-              }
-              return `<button class="${cls}" onclick="selectTestOption(${idx})">${opt}</button>`;
-            }).join("")}
-
-            ${state.selectedOption !== null ? `
-              <div class="feedback ${state.selectedOption === t.answer ? "ok" : "err"}">
-                <strong>${state.selectedOption === t.answer ? "To‘g‘ri!" : "Xato! (Xatolar ro‘yxatiga qo‘shildi)"}</strong>
-                <div style="margin-top:4px;">${t.note}</div>
+          html += `
+            <div class="card">
+              <div style="display:flex; justify-content:space-between; align-items:center; margin-bottom:8px;">
+                <span class="pill">${t.badge}</span>
+                <span class="sub-uz">${state.cursor + 1} / ${indices.length} (#${realIndex + 1})</span>
               </div>
-            ` : ""}
+              <div style="font-weight:700; margin-bottom:10px;">${t.q}</div>
 
-            <div class="nav-bar">
-              <button class="btn" onclick="moveQuestion(-1)">← Oldingi</button>
-              <button class="btn btn-primary" onclick="moveQuestion(1)">Keyingi →</button>
+              <div class="builder-zone">
+                ${state.builtTokens.length
+                  ? state.builtTokens.map(tokIdx => `<button class="word-chip" onclick="toggleBuilderToken(${tokIdx})">${t.tokens[tokIdx]}</button>`).join("")
+                  : `<span class="sub-uz" style="direction:ltr;">Pastdagi arabcha so‘zlarni ketma-ket bosing...</span>`}
+              </div>
+
+              <div class="word-bank">
+                ${t.tokens.map((tok, tokIdx) => {
+                  const used = state.builtTokens.includes(tokIdx);
+                  return `<button class="word-chip ${used ? "used" : ""}" onclick="toggleBuilderToken(${tokIdx})">${tok}</button>`;
+                }).join("")}
+              </div>
+
+              <div class="row-actions">
+                <button class="btn btn-primary" onclick="checkBuilderAnswer()">Tekshirish</button>
+                <button class="btn" onclick="resetQuestionUi(); render();">Tozalash</button>
+              </div>
+
+              ${state.builderChecked ? `
+                <div class="feedback ${isOk ? "ok" : "err"}">
+                  <strong>${isOk ? "To‘g‘ri!" : "Tartibda xato bor!"}</strong>
+                  <div class="ar-text" style="font-size:1.12rem; margin-top:4px;">${t.target}</div>
+                  <div style="margin-top:4px;">${t.note}</div>
+                </div>
+              ` : ""}
+
+              <div class="nav-bar">
+                <button class="btn" onclick="moveQuestion(-1)">← Oldingi</button>
+                <button class="btn btn-primary" onclick="moveQuestion(1)">Keyingi →</button>
+              </div>
             </div>
-          </div>
-        `;
+          `;
+        } else {
+          html += `
+            <div class="card">
+              <div style="display:flex; justify-content:space-between; align-items:center; margin-bottom:8px;">
+                <span class="pill">${t.badge || "CEFR Test"}</span>
+                <span class="sub-uz">${state.cursor + 1} / ${indices.length} (#${realIndex + 1})</span>
+              </div>
+              <div style="font-weight:700; margin-bottom:12px;">${t.q}</div>
+
+              ${t.options.map((opt, idx) => {
+                let cls = "option-btn";
+                if (state.selectedOption !== null) {
+                  if (idx === t.answer) cls += " correct";
+                  else if (idx === state.selectedOption) cls += " wrong";
+                }
+                return `<button class="${cls}" onclick="selectTestOption(${idx})">${opt}</button>`;
+              }).join("")}
+
+              ${state.selectedOption !== null ? `
+                <div class="feedback ${state.selectedOption === t.answer ? "ok" : "err"}">
+                  <strong>${state.selectedOption === t.answer ? "To‘g‘ri!" : "Xato! (Xatolar ro‘yxatiga qo‘shildi)"}</strong>
+                  <div style="margin-top:4px;">${t.note}</div>
+                </div>
+              ` : ""}
+
+              <div class="nav-bar">
+                <button class="btn" onclick="moveQuestion(-1)">← Oldingi</button>
+                <button class="btn btn-primary" onclick="moveQuestion(1)">Keyingi →</button>
+              </div>
+            </div>
+          `;
+        }
       } else {
         const items = getTranslationsFor(state.levelCode, state.vahdaId);
         const cur = items[realIndex];
@@ -1027,11 +1148,7 @@
         html += `
           <div class="card">
             <div style="display:flex; justify-content:space-between; align-items:center;">
-              <span class="pill">
-                ${state.filterMode === "mistakes"
-                  ? `Xato gap ${state.cursor + 1} / ${indices.length} (#${realIndex + 1})`
-                  : `Gap ${realIndex + 1} / 100`}
-              </span>
+              <span class="pill">ACTFL Yozma tarjima • ${state.cursor + 1} / ${indices.length} (#${realIndex + 1})</span>
               <button class="btn btn-help" onclick="openHelpModal()">Yordam (Mufradot)</button>
             </div>
 
@@ -1053,8 +1170,9 @@
 
             ${state.trResult === "err" ? `
               <div class="feedback err">
-                <strong>Qayta urinib ko‘ring. (Xatolar ro‘yxatiga qo‘shildi)</strong> To‘g‘ri javob:
-                <div class="ar-text" style="font-size:1.15rem; margin-top:4px;">${cur.ar}</div>
+                <strong>Qayta urinib ko‘ring.</strong> ${state.trDiffHint}
+                <div style="margin-top:6px;">To‘g‘ri namuna:</div>
+                <div class="ar-text" style="font-size:1.15rem; margin-top:2px;">${cur.ar}</div>
               </div>
             ` : ""}
 
