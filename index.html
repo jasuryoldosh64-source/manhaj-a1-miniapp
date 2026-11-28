@@ -45,10 +45,8 @@
     body {
       margin: 0; padding: 0; font-family: "Plus Jakarta Sans", system-ui, sans-serif;
       background: var(--bg); color: var(--text); min-height: 100vh;
-      transition: background-color 0.2s ease, color 0.2s ease;
     }
 
-    /* YUQORI PANEL */
     .topbar {
       background: #144A32; color: #FFFFFF; padding: 11px 16px;
       display: flex; align-items: center; justify-content: space-between; gap: 10px;
@@ -74,7 +72,6 @@
       padding: 7px 12px; font-size: 12.5px; font-weight: 800;
     }
 
-    /* KATTA RO'YXATDAN O'TISH / KIRISH EKRANI */
     .auth-hero-wrap {
       min-height: calc(100vh - 60px); display: flex; align-items: center;
       justify-content: center; padding: 20px 14px;
@@ -121,7 +118,6 @@
       border: 1.5px solid #EBD38B; background: #FFF2C2; color: #111827;
       font-size: 15px; font-weight: 600; outline: none;
     }
-    .f-input-yellow:focus, .f-input-plain:focus { border-color: #1B6B44; }
 
     .submit-green {
       width: 100%; padding: 13px 16px; border-radius: 11px; border: none;
@@ -143,7 +139,6 @@
     .msg-box.warn { display: block; background: #FEF3C7; color: #78350F; border: 1px solid #FCD34D; }
     .msg-box.err { display: block; background: #FEE2E2; color: #7F1D1D; border: 1px solid #FCA5A5; }
 
-    /* ICHKI PLATFORM EKRANLARI */
     .inner-container { max-width: 920px; margin: 0 auto; padding: 18px 16px 36px; display: none; }
     .inner-container.active { display: block; }
     .page-view { display: none; }
@@ -186,7 +181,6 @@
 </head>
 <body>
 
-  <!-- YUQORI PANEL -->
   <div class="topbar">
     <div class="topbar-left">
       <div class="brand-icon">ع</div>
@@ -208,7 +202,6 @@
     </div>
   </div>
 
-  <!-- 1) BIRINCHI CHIQADIGAN KATTA RO'YXATDAN O'TISH / KIRISH EKRANI -->
   <div class="auth-hero-wrap" id="authHeroSection">
     <div class="auth-big-card">
       <div class="auth-card-head">
@@ -224,7 +217,6 @@
         <button class="seg-tab" id="tabLoginBtn" onclick="switchAuthMode('login')">Kirish</button>
       </div>
 
-      <!-- RO'YXATDAN O'TISH -->
       <div id="boxRegister">
         <div class="f-group">
           <label class="f-label">Ismingiz</label>
@@ -236,7 +228,6 @@
         </div>
         <button class="submit-green" id="btnSubmitReq" onclick="submitEmailRequest()">Ro‘yxatdan o‘tish (Admin’ga yuborish)</button>
 
-        <!-- Admin ruxsat bergandan keyin ochiladigan Telefon + Parol qismi -->
         <div id="phonePassSetupArea" style="display:none; margin-top:16px; padding-top:14px; border-top:1px dashed #D1D5DB;">
           <div style="font-size:13px; font-weight:800; color:#1B6B44; margin-bottom:10px;">
             ✅ Admin ruxsat berdi! Telefon raqami va parol kiriting:
@@ -258,7 +249,6 @@
         <div class="msg-box" id="regMessage"></div>
       </div>
 
-      <!-- KIRISH -->
       <div id="boxLogin" style="display:none;">
         <div class="f-group">
           <label class="f-label">Email yoki telefon raqam</label>
@@ -277,7 +267,6 @@
     </div>
   </div>
 
-  <!-- 2) ICHIGA KIRGANDAN KEYINGI ASOSIY QISM -->
   <div class="inner-container" id="innerAppSection">
     <div class="page-view active" id="viewHome">
       <div class="card">
@@ -290,12 +279,11 @@
       <div class="card">
         <h3 style="margin:0 0 8px; font-size:16px;">Mening kurslarim</h3>
         <p style="margin:0; font-size:13.5px; color:var(--muted);">
-          Firebase Realtime Database ulangan. Endi bosqichma-bosqich 1-bo‘lim va boshqa bo‘limlarni ulaymiz.
+          Kirish va umumiy baza tayyor. Keyingi bosqichda 1-bo‘lim va boshqa bo‘limlarni ulaymiz.
         </p>
       </div>
     </div>
 
-    <!-- FAQAT ADMIN (jasuryusuf@gmail.com) UCHUN KO'RINADIGAN PANEL -->
     <div class="page-view" id="viewAdmin">
       <div class="card">
         <div style="display:flex; justify-content:space-between; align-items:center; flex-wrap:wrap; gap:8px; margin-bottom:8px;">
@@ -303,16 +291,18 @@
             <span class="pill warn">Admin Boshqaruvi • Firebase</span>
             <h2 style="margin:0; font-size:19px;">Ro‘yxatdan o‘tganlar va Ruxsatlar</h2>
           </div>
-          <button class="btn secondary" onclick="syncUsersFromCloud(true)">🔄 Yangilash</button>
+          <div class="btn-row">
+            <button class="btn secondary" id="btnSyncNow" onclick="syncUsersFromCloud(true)">🔄 Yangilash</button>
+            <button class="btn danger" onclick="cleanInvalidRecords()">🧹 Bo‘sh yozuvlarni tozalash</button>
+          </div>
         </div>
         <p style="margin:0 0 14px; font-size:12.5px; color:var(--muted);">
-          Boshqa qurilmalardan kelgan so‘rovlar avtomatik yangilanib turadi.
+          Boshqa qurilmalarda ham aynan shu yangilangan fayl ochiq bo‘lishi kerak.
         </p>
         <div id="adminRequestsList"></div>
       </div>
     </div>
 
-    <!-- SOZLAMALAR -->
     <div class="page-view" id="viewSettings">
       <div class="card">
         <span class="pill">Ko‘rinish</span>
@@ -343,9 +333,11 @@
       pass: "yusuf0505",
       name: "Jasur Yusuf (Admin)"
     };
-    const USERS_STORE = "manhaj_auth_users_v6";
-    const SESS_STORE = "manhaj_auth_session_v6";
-    const DEV_STORE = "manhaj_auth_device_v6";
+    const USERS_STORE = "manhaj_auth_users_v7";
+    const SESS_STORE = "manhaj_auth_session_v7";
+    const DEV_STORE = "manhaj_auth_device_v7";
+
+    let isSyncing = false;
 
     function getDeviceId() {
       let id = localStorage.getItem(DEV_STORE);
@@ -357,11 +349,23 @@
     }
     const MY_DEVICE = getDeviceId();
 
+    function isValidUser(u) {
+      return Boolean(
+        u &&
+        typeof u === "object" &&
+        typeof u.name === "string" && u.name.trim().length > 0 &&
+        typeof u.email === "string" && u.email.includes("@")
+      );
+    }
+
     function readLocalUsers() {
-      try { return JSON.parse(localStorage.getItem(USERS_STORE) || "[]"); } catch (e) { return []; }
+      try {
+        const arr = JSON.parse(localStorage.getItem(USERS_STORE) || "[]");
+        return Array.isArray(arr) ? arr.filter(isValidUser) : [];
+      } catch (e) { return []; }
     }
     function writeLocalUsers(list) {
-      localStorage.setItem(USERS_STORE, JSON.stringify(list));
+      localStorage.setItem(USERS_STORE, JSON.stringify(list.filter(isValidUser)));
     }
     function readSession() {
       try { return JSON.parse(localStorage.getItem(SESS_STORE) || "null"); } catch (e) { return null; }
@@ -384,15 +388,38 @@
       return email.toLowerCase().replace(/[^a-z0-9]/g, "_");
     }
 
+    async function fetchWithTimeout(url, options = {}, ms = 5000) {
+      const ctrl = new AbortController();
+      const timer = setTimeout(() => ctrl.abort(), ms);
+      try {
+        return await fetch(url, { ...options, signal: ctrl.signal });
+      } finally {
+        clearTimeout(timer);
+      }
+    }
+
     async function fetchAllUsers() {
       try {
-        const res = await fetch(`${FIREBASE_DB_URL}/users.json`);
+        const res = await fetchWithTimeout(`${FIREBASE_DB_URL}/users.json`, {}, 5000);
+        if (!res.ok) return readLocalUsers();
         const data = await res.json();
-        if (!data) {
+        if (!data || typeof data !== "object") {
           writeLocalUsers([]);
           return [];
         }
-        const list = Object.values(data).sort((a, b) => (b.createdAtMs || 0) - (a.createdAtMs || 0));
+        const list = Object.values(data)
+          .filter(isValidUser)
+          .map(u => ({
+            ...u,
+            email: u.email.trim().toLowerCase(),
+            name: u.name.trim(),
+            status: u.status || "pending_admin",
+            phone: u.phone || "",
+            passHash: u.passHash || "",
+            boundDeviceId: u.boundDeviceId || "",
+            time: u.time || ""
+          }))
+          .sort((a, b) => (b.createdAtMs || 0) - (a.createdAtMs || 0));
         writeLocalUsers(list);
         return list;
       } catch (e) {
@@ -401,36 +428,66 @@
     }
 
     async function saveUserRecord(userObj) {
+      if (!isValidUser(userObj)) return;
       const list = readLocalUsers();
       const idx = list.findIndex(u => u.email === userObj.email);
       if (idx >= 0) list[idx] = userObj;
       else list.unshift(userObj);
       writeLocalUsers(list);
-
-      const key = emailKey(userObj.email);
-      await fetch(`${FIREBASE_DB_URL}/users/${key}.json`, {
-        method: "PUT",
-        headers: { "Content-Type": "application/json" },
-        body: JSON.stringify(userObj)
-      });
       refreshHeader();
+
+      try {
+        const key = emailKey(userObj.email);
+        await fetchWithTimeout(`${FIREBASE_DB_URL}/users/${key}.json`, {
+          method: "PUT",
+          headers: { "Content-Type": "application/json" },
+          body: JSON.stringify(userObj)
+        }, 5000);
+      } catch (e) {}
     }
 
     async function deleteUserRecord(email) {
       const list = readLocalUsers().filter(u => u.email !== email);
       writeLocalUsers(list);
-
-      const key = emailKey(email);
-      await fetch(`${FIREBASE_DB_URL}/users/${key}.json`, {
-        method: "DELETE"
-      });
       refreshHeader();
+
+      try {
+        const key = emailKey(email);
+        await fetchWithTimeout(`${FIREBASE_DB_URL}/users/${key}.json`, {
+          method: "DELETE"
+        }, 5000);
+      } catch (e) {}
+    }
+
+    async function cleanInvalidRecords() {
+      try {
+        await fetchWithTimeout(`${FIREBASE_DB_URL}/users.json`, {}, 5000)
+          .then(r => r.json())
+          .then(async data => {
+            if (!data || typeof data !== "object") return;
+            for (const [k, val] of Object.entries(data)) {
+              if (!isValidUser(val)) {
+                await fetchWithTimeout(`${FIREBASE_DB_URL}/users/${k}.json`, { method: "DELETE" }, 4000);
+              }
+            }
+          });
+      } catch (e) {}
+      await syncUsersFromCloud(true);
     }
 
     async function syncUsersFromCloud(reRenderAdmin = false) {
-      await fetchAllUsers();
-      refreshHeader();
-      if (reRenderAdmin) renderAdminRequests();
+      if (isSyncing) return;
+      isSyncing = true;
+      const btn = document.getElementById("btnSyncNow");
+      if (btn) btn.disabled = true;
+      try {
+        await fetchAllUsers();
+        refreshHeader();
+        if (reRenderAdmin) renderAdminRequests();
+      } finally {
+        isSyncing = false;
+        if (btn) btn.disabled = false;
+      }
     }
 
     function switchAuthMode(mode) {
@@ -473,7 +530,8 @@
 
       if (page === "admin") {
         document.getElementById("viewAdmin").classList.add("active");
-        await syncUsersFromCloud(true);
+        renderAdminRequests();
+        syncUsersFromCloud(true);
       } else if (page === "settings") {
         document.getElementById("viewSettings").classList.add("active");
         renderThemeCards();
@@ -691,7 +749,7 @@
             <div style="font-size:15px;font-weight:800;">${u.name} <span style="font-size:12px;color:var(--muted);">(${u.email})</span></div>
             <div style="margin-top:4px;">${badge}</div>
             <div style="font-size:12px;color:var(--muted);margin-top:4px;">
-              Tel: <b>${u.phone || "—"}</b> • Qurilma: <span class="dev-pill">${u.boundDeviceId || "Bog‘lanmagan"}</span> • ${u.time}
+              Tel: <b>${u.phone || "—"}</b> • Qurilma: <span class="dev-pill">${u.boundDeviceId || "Bog‘lanmagan"}</span> • ${u.time || ""}
             </div>
           </div>
           <div class="btn-row">
@@ -732,13 +790,15 @@
       }
     }
 
+    // Har 12 soniyada faqat Admin sahifasi ochiq bo'lsa sekin yangilaydi (qotmasligi uchun)
     setInterval(() => {
       const sess = readSession();
       if (sess && sess.role === "admin" && sess.email === ADMIN_ACCOUNT.email) {
-        const isAdminView = document.getElementById("viewAdmin").classList.contains("active");
-        syncUsersFromCloud(isAdminView);
+        if (document.getElementById("viewAdmin").classList.contains("active")) {
+          syncUsersFromCloud(true);
+        }
       }
-    }, 6000);
+    }, 12000);
 
     const THEMES = [
       { id: "paper", name: "Mutolaa (Yumshoq qog‘oz)" },
@@ -749,12 +809,12 @@
     ];
     function setThemeChoice(id) {
       document.documentElement.setAttribute("data-theme", id);
-      localStorage.setItem("manhaj_t_v6", id);
+      localStorage.setItem("manhaj_t_v7", id);
       renderThemeCards();
     }
     function setFontChoice(f) {
       document.documentElement.setAttribute("data-font", f);
-      localStorage.setItem("manhaj_f_v6", f);
+      localStorage.setItem("manhaj_f_v7", f);
       document.getElementById("fBtnAmiri").classList.toggle("active", f === "amiri");
       document.getElementById("fBtnNaskh").classList.toggle("active", f === "naskh");
     }
@@ -771,8 +831,8 @@
       });
     }
 
-    setThemeChoice(localStorage.getItem("manhaj_t_v6") || "paper");
-    setFontChoice(localStorage.getItem("manhaj_f_v6") || "amiri");
+    setThemeChoice(localStorage.getItem("manhaj_t_v7") || "paper");
+    setFontChoice(localStorage.getItem("manhaj_f_v7") || "amiri");
     refreshHeader();
     syncUsersFromCloud(false);
 
