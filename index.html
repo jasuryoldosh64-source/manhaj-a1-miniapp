@@ -400,6 +400,10 @@
       transform: translateY(-1px);
     }
 
+    .vahda-card.mistakes-card {
+      border-color: rgba(185, 28, 28, 0.35);
+    }
+
     .vahda-preview {
       width: 118px;
       min-width: 118px;
@@ -456,10 +460,15 @@
       border-radius: 6px;
     }
 
+    .preview-cta.err {
+      background: #B91C1C;
+    }
+
     .vahda-info { flex: 1; min-width: 0; }
     .vahda-title { font-size: 15px; font-weight: 800; margin-bottom: 2px; }
-    .vahda-sub { font-size: 14px; color: var(--muted); margin-bottom: 6px; }
+    .vahda-sub { font-size: 13.5px; color: var(--muted); margin-bottom: 6px; }
     .vahda-meta { font-size: 11.5px; font-weight: 700; color: var(--gold); }
+    .vahda-meta.err { color: var(--err-text); }
 
     .card {
       background: var(--surface);
@@ -481,6 +490,11 @@
       margin-bottom: 8px;
     }
 
+    .pill.err {
+      background: var(--err-bg);
+      color: var(--err-text);
+    }
+
     .q-header {
       display: flex;
       justify-content: space-between;
@@ -490,6 +504,7 @@
       font-weight: 700;
       margin-bottom: 10px;
       gap: 8px;
+      flex-wrap: wrap;
     }
 
     .q-text {
@@ -647,10 +662,18 @@
     .jump-bar {
       display: flex;
       align-items: center;
-      gap: 6px;
+      justify-content: space-between;
+      flex-wrap: wrap;
+      gap: 8px;
       margin-bottom: 12px;
       font-size: 12px;
       color: var(--muted);
+    }
+
+    .jump-left {
+      display: flex;
+      align-items: center;
+      gap: 6px;
     }
 
     .jump-input {
@@ -792,6 +815,31 @@
       font-family: "Noto Naskh Arabic", serif;
     }
 
+    /* XATOLAR RO'YXATI */
+    .mistake-item-row {
+      background: var(--surface-2);
+      border: 1px solid var(--border);
+      border-radius: 12px;
+      padding: 11px 13px;
+      margin-bottom: 8px;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 10px;
+    }
+
+    .mistake-item-text {
+      font-size: 14px;
+      font-weight: 700;
+      min-width: 0;
+    }
+
+    .mistake-item-sub {
+      font-size: 12px;
+      color: var(--muted);
+      margin-top: 2px;
+    }
+
     @media (max-width: 520px) {
       .vahda-preview { width: 98px; min-width: 98px; }
       .levels-grid { grid-template-columns: repeat(2, 1fr); gap: 10px; }
@@ -849,7 +897,7 @@
         <p class="section-sub ar-text" id="modeArTitle" style="font-size:19px;font-weight:700;color:var(--accent);direction:rtl;text-align:right;margin-top:6px;"></p>
       </div>
 
-      <div class="vahda-card" onclick="startTests()">
+      <div class="vahda-card" onclick="startTests(false)">
         <div class="vahda-preview">
           <div class="preview-top"><span>TEST</span><span id="prevTestCount">0</span></div>
           <div class="preview-ar">اختبار</div>
@@ -862,7 +910,7 @@
         </div>
       </div>
 
-      <div class="vahda-card" onclick="startTranslations()">
+      <div class="vahda-card" onclick="startTranslations(false)">
         <div class="vahda-preview">
           <div class="preview-top"><span>TARJIMA</span><span id="prevTransCount">0</span></div>
           <div class="preview-ar">ترجمة</div>
@@ -874,15 +922,31 @@
           <div class="vahda-meta" id="transCountInfo">0 ta gap tayyor</div>
         </div>
       </div>
+
+      <div class="vahda-card mistakes-card" onclick="openMistakesHub()">
+        <div class="vahda-preview">
+          <div class="preview-top"><span>XATOLAR</span><span id="prevMistakeCount">0</span></div>
+          <div class="preview-ar" style="color:#B91C1C;">أخطاء</div>
+          <div class="preview-cta err">Tuzatish</div>
+        </div>
+        <div class="vahda-info">
+          <div class="vahda-title">Xatolar ustida ishlash</div>
+          <div class="vahda-sub">Test va tarjimada xato qilgan savol hamda gaplarni alohida qayta yechish</div>
+          <div class="vahda-meta err" id="mistakeCountInfo">Xato test: 0 ta • Xato gap: 0 ta</div>
+        </div>
+      </div>
     </div>
 
     <!-- 4-EKRAN: TEST ISHLASH -->
     <div class="screen" id="screenTestRun">
       <div class="card">
         <div class="jump-bar">
-          <span>Savolga o‘tish:</span>
-          <input type="number" id="testJumpInput" class="jump-input" min="1" placeholder="№" />
-          <button class="btn secondary" style="padding:5px 10px;font-size:12px;" onclick="jumpTest()">O‘tish</button>
+          <div class="jump-left" id="testJumpWrap">
+            <span>Savolga o‘tish:</span>
+            <input type="number" id="testJumpInput" class="jump-input" min="1" placeholder="№" />
+            <button class="btn secondary" style="padding:5px 10px;font-size:12px;" onclick="jumpTest()">O‘tish</button>
+          </div>
+          <span class="pill err" id="testModeTag" style="display:none;margin:0;">Xatolar ustida ishlash</span>
         </div>
         <div class="q-header">
           <span id="tProgress">Savol 1 / 100</span>
@@ -902,9 +966,12 @@
     <div class="screen" id="screenTransRun">
       <div class="card">
         <div class="jump-bar">
-          <span>Gapga o‘tish:</span>
-          <input type="number" id="transJumpInput" class="jump-input" min="1" placeholder="№" />
-          <button class="btn secondary" style="padding:5px 10px;font-size:12px;" onclick="jumpTrans()">O‘tish</button>
+          <div class="jump-left" id="transJumpWrap">
+            <span>Gapga o‘tish:</span>
+            <input type="number" id="transJumpInput" class="jump-input" min="1" placeholder="№" />
+            <button class="btn secondary" style="padding:5px 10px;font-size:12px;" onclick="jumpTrans()">O‘tish</button>
+          </div>
+          <span class="pill err" id="transModeTag" style="display:none;margin:0;">Xatolar ustida ishlash</span>
         </div>
         <div class="q-header">
           <span id="trProgress">Gap 1 / 100</span>
@@ -948,6 +1015,43 @@
             <span class="font-sample-ar">السَّلَامُ عَلَيْكُمْ وَرَحْمَةُ اللَّهِ</span>
           </button>
         </div>
+      </div>
+    </div>
+
+    <!-- 7-EKRAN: XATOLAR BO'LIMI -->
+    <div class="screen" id="screenMistakes">
+      <div class="card">
+        <span class="pill err">Xatolar tahlili</span>
+        <h2 class="section-title" id="mistakesTitle">1-Vahda: Xato qilingan mashqlar</h2>
+        <p class="section-sub">To‘g‘ri yechganingizda mashq avtomatik ravishda xatolar ro‘yxatidan o‘chiriladi.</p>
+      </div>
+
+      <div class="card">
+        <div style="display:flex;justify-content:space-between;align-items:center;gap:10px;flex-wrap:wrap;margin-bottom:10px;">
+          <div>
+            <h3 class="section-title" style="font-size:16px;">Xato test savollari (<span id="mTestCountBadge">0</span>)</h3>
+            <p class="section-sub">Testlar bo‘limida noto‘g‘ri javob berilgan savollar</p>
+          </div>
+          <div class="btn-row">
+            <button class="btn" id="btnRetryTestMistakes" onclick="startTests(true)">Xato testlarni yechish →</button>
+            <button class="btn secondary" id="btnClearTestMistakes" onclick="clearMistakes('tests')">Tozalash</button>
+          </div>
+        </div>
+        <div id="mTestList"></div>
+      </div>
+
+      <div class="card">
+        <div style="display:flex;justify-content:space-between;align-items:center;gap:10px;flex-wrap:wrap;margin-bottom:10px;">
+          <div>
+            <h3 class="section-title" style="font-size:16px;">Xato tarjima gaplari (<span id="mTransCountBadge">0</span>)</h3>
+            <p class="section-sub">Tarjima bo‘limida xato yozilgan gaplar</p>
+          </div>
+          <div class="btn-row">
+            <button class="btn" id="btnRetryTransMistakes" onclick="startTranslations(true)">Xato gaplarni yechish →</button>
+            <button class="btn secondary" id="btnClearTransMistakes" onclick="clearMistakes('translations')">Tozalash</button>
+          </div>
+        </div>
+        <div id="mTransList"></div>
       </div>
     </div>
   </div>
@@ -1012,9 +1116,72 @@
     let historyStack = ["screenBooks"];
     let currentBook = null;
     let currentVahda = null;
+
+    // Test holati
+    let tActiveIndices = [];
+    let tMistakeMode = false;
     let tIndex = 0, tScore = 0, tAnswered = false;
+
+    // Tarjima holati
+    let trActiveIndices = [];
+    let trMistakeMode = false;
     let trIndex = 0;
 
+    /* XATOLAR SAQLASH TIZIMI (localStorage) */
+    function getMistakeStorageKey() {
+      const bLvl = currentBook ? currentBook.level : "A1";
+      const vId = currentVahda ? currentVahda.id : 1;
+      return `manhaj_mistakes_${bLvl}_v${vId}`;
+    }
+
+    function loadMistakes() {
+      try {
+        const raw = localStorage.getItem(getMistakeStorageKey());
+        if (!raw) return { tests: [], translations: [] };
+        const parsed = JSON.parse(raw);
+        return {
+          tests: Array.isArray(parsed.tests) ? parsed.tests : [],
+          translations: Array.isArray(parsed.translations) ? parsed.translations : []
+        };
+      } catch (e) {
+        return { tests: [], translations: [] };
+      }
+    }
+
+    function saveMistakes(data) {
+      localStorage.setItem(getMistakeStorageKey(), JSON.stringify(data));
+      updateModeMistakeCounters();
+    }
+
+    function recordMistake(type, originalIndex) {
+      const data = loadMistakes();
+      if (!data[type].includes(originalIndex)) {
+        data[type].push(originalIndex);
+        data[type].sort((a, b) => a - b);
+        saveMistakes(data);
+      }
+    }
+
+    function removeMistake(type, originalIndex) {
+      const data = loadMistakes();
+      const filtered = data[type].filter(idx => idx !== originalIndex);
+      if (filtered.length !== data[type].length) {
+        data[type] = filtered;
+        saveMistakes(data);
+      }
+    }
+
+    function updateModeMistakeCounters() {
+      if (!currentVahda) return;
+      const data = loadMistakes();
+      const totalM = data.tests.length + data.translations.length;
+      const prevEl = document.getElementById("prevMistakeCount");
+      const infoEl = document.getElementById("mistakeCountInfo");
+      if (prevEl) prevEl.textContent = totalM;
+      if (infoEl) infoEl.textContent = `Xato test: ${data.tests.length} ta • Xato gap: ${data.translations.length} ta`;
+    }
+
+    /* RANG VA SHRIFT SOZLAMALARI */
     function loadSavedPrefs() {
       const savedTheme = localStorage.getItem("manhaj_theme") || "paper";
       const savedFont = localStorage.getItem("manhaj_font") || "amiri";
@@ -1075,6 +1242,7 @@
       navigate("screenSettings", "Sozlamalar", "Ranglar va arabcha shrift");
     }
 
+    /* NAVIGATSIYA */
     function showScreen(id, titleText, subText) {
       document.querySelectorAll(".screen").forEach(s => s.classList.remove("active"));
       document.getElementById(id).classList.add("active");
@@ -1095,9 +1263,14 @@
       if (prev === "screenBooks") {
         showScreen(prev, "Al-Manhaj al-Alamiy", "Arab tili imtihon va mashq platformasi");
       } else if (prev === "screenVahdas") {
+        renderVahdas();
         showScreen(prev, `${currentBook.level} — Vahdalar`, currentBook.title);
       } else if (prev === "screenModes") {
+        updateModeMistakeCounters();
         showScreen(prev, `${currentVahda.id}-Vahda`, currentVahda.uzTitle);
+      } else if (prev === "screenMistakes") {
+        renderMistakesScreen();
+        showScreen(prev, `${currentVahda.id}-Vahda: Xatolar`, currentVahda.uzTitle);
       } else if (prev === "screenTestRun") {
         showScreen(prev, `${currentVahda.id}-Vahda: Testlar`, currentVahda.uzTitle);
       } else if (prev === "screenTransRun") {
@@ -1186,23 +1359,115 @@
           document.getElementById("transCountInfo").textContent = `${trLen} ta gap tayyor`;
           document.getElementById("prevTestCount").textContent = tLen;
           document.getElementById("prevTransCount").textContent = trLen;
+          updateModeMistakeCounters();
           navigate("screenModes", `${v.id}-Vahda`, v.uzTitle);
         };
         list.appendChild(item);
       });
     }
 
+    /* XATOLAR HUB EKRANI */
+    function openMistakesHub() {
+      renderMistakesScreen();
+      navigate("screenMistakes", `${currentVahda.id}-Vahda: Xatolar`, currentVahda.uzTitle);
+    }
+
+    function renderMistakesScreen() {
+      document.getElementById("mistakesTitle").textContent = `${currentVahda.id}-Vahda: Xato qilingan mashqlar`;
+      const data = loadMistakes();
+
+      const validTestIndices = data.tests.filter(i => currentVahda.tests && currentVahda.tests[i]);
+      const validTransIndices = data.translations.filter(i => currentVahda.translations && currentVahda.translations[i]);
+
+      document.getElementById("mTestCountBadge").textContent = validTestIndices.length;
+      document.getElementById("mTransCountBadge").textContent = validTransIndices.length;
+
+      document.getElementById("btnRetryTestMistakes").disabled = validTestIndices.length === 0;
+      document.getElementById("btnClearTestMistakes").disabled = validTestIndices.length === 0;
+      document.getElementById("btnRetryTransMistakes").disabled = validTransIndices.length === 0;
+      document.getElementById("btnClearTransMistakes").disabled = validTransIndices.length === 0;
+
+      const tList = document.getElementById("mTestList");
+      if (!validTestIndices.length) {
+        tList.innerHTML = `<p class="section-sub">Hozircha xato qilingan test savollari yo‘q.</p>`;
+      } else {
+        tList.innerHTML = validTestIndices.map(origIdx => {
+          const qObj = currentVahda.tests[origIdx];
+          return `
+            <div class="mistake-item-row">
+              <div style="min-width:0;">
+                <div class="mistake-item-text">${origIdx + 1}-savol: ${qObj.q}</div>
+              </div>
+              <button class="btn secondary" style="padding:6px 10px;font-size:12px;flex-shrink:0;" onclick="startSingleMistake('tests', ${origIdx})">Yechish</button>
+            </div>
+          `;
+        }).join("");
+      }
+
+      const trList = document.getElementById("mTransList");
+      if (!validTransIndices.length) {
+        trList.innerHTML = `<p class="section-sub">Hozircha xato qilingan tarjima gaplari yo‘q.</p>`;
+      } else {
+        trList.innerHTML = validTransIndices.map(origIdx => {
+          const trObj = currentVahda.translations[origIdx];
+          return `
+            <div class="mistake-item-row">
+              <div style="min-width:0;">
+                <div class="mistake-item-text">${origIdx + 1}-gap: ${trObj.uz}</div>
+              </div>
+              <button class="btn secondary" style="padding:6px 10px;font-size:12px;flex-shrink:0;" onclick="startSingleMistake('translations', ${origIdx})">Yechish</button>
+            </div>
+          `;
+        }).join("");
+      }
+    }
+
+    function clearMistakes(type) {
+      const data = loadMistakes();
+      data[type] = [];
+      saveMistakes(data);
+      renderMistakesScreen();
+    }
+
+    function startSingleMistake(type, origIdx) {
+      if (type === "tests") {
+        startTests(true, origIdx);
+      } else {
+        startTranslations(true, origIdx);
+      }
+    }
+
     /* TEST LOGIKASI */
-    function startTests() {
-      if (!currentVahda.tests || !currentVahda.tests.length) return alert("Bu vahdaga hali test qo‘shilmagan.");
-      tIndex = 0; tScore = 0;
-      navigate("screenTestRun", `${currentVahda.id}-Vahda: Testlar`, currentVahda.uzTitle);
+    function startTests(onlyMistakes = false, startOrigIdx = null) {
+      if (!currentVahda.tests || !currentVahda.tests.length) {
+        return alert("Bu vahdaga hali test qo‘shilmagan.");
+      }
+      tMistakeMode = !!onlyMistakes;
+      if (tMistakeMode) {
+        const saved = loadMistakes().tests.filter(i => currentVahda.tests[i]);
+        if (!saved.length) return alert("Xato qilingan test savollari yo‘q!");
+        tActiveIndices = saved;
+        const pos = startOrigIdx !== null ? tActiveIndices.indexOf(startOrigIdx) : 0;
+        tIndex = pos >= 0 ? pos : 0;
+      } else {
+        tActiveIndices = currentVahda.tests.map((_, i) => i);
+        tIndex = 0;
+      }
+      tScore = 0;
+      document.getElementById("testJumpWrap").style.display = tMistakeMode ? "none" : "flex";
+      document.getElementById("testModeTag").style.display = tMistakeMode ? "inline-block" : "none";
+      navigate(
+        "screenTestRun",
+        tMistakeMode ? `${currentVahda.id}-Vahda: Xato testlar` : `${currentVahda.id}-Vahda: Testlar`,
+        currentVahda.uzTitle
+      );
       renderTestQuestion();
     }
 
     function jumpTest() {
+      if (tMistakeMode) return;
       const val = parseInt(document.getElementById("testJumpInput").value, 10);
-      if (val >= 1 && val <= currentVahda.tests.length) {
+      if (val >= 1 && val <= tActiveIndices.length) {
         tIndex = val - 1;
         renderTestQuestion();
       }
@@ -1210,16 +1475,19 @@
 
     function renderTestQuestion() {
       tAnswered = false;
-      const item = currentVahda.tests[tIndex];
-      document.getElementById("tProgress").textContent = `Savol ${tIndex + 1} / ${currentVahda.tests.length}`;
+      const origIdx = tActiveIndices[tIndex];
+      const item = currentVahda.tests[origIdx];
+      document.getElementById("tProgress").textContent = tMistakeMode
+        ? `Xato savol ${tIndex + 1} / ${tActiveIndices.length} (Asl №${origIdx + 1})`
+        : `Savol ${tIndex + 1} / ${tActiveIndices.length}`;
       document.getElementById("tScore").textContent = `To‘g‘ri: ${tScore}`;
-      document.getElementById("tQuestion").textContent = `${tIndex + 1}. ${item.q}`;
+      document.getElementById("tQuestion").textContent = `${origIdx + 1}. ${item.q}`;
       const exp = document.getElementById("tExplain");
       exp.style.display = "none";
       document.getElementById("tPrevBtn").disabled = tIndex === 0;
       const nextBtn = document.getElementById("tNextBtn");
       nextBtn.disabled = true;
-      nextBtn.textContent = tIndex === currentVahda.tests.length - 1 ? "Yakunlash" : "Keyingi savol →";
+      nextBtn.textContent = tIndex === tActiveIndices.length - 1 ? "Yakunlash" : "Keyingi savol →";
 
       const box = document.getElementById("tOptions");
       box.innerHTML = "";
@@ -1234,8 +1502,13 @@
             btn.disabled = true;
             if (idx === item.ans) btn.classList.add("correct");
           });
-          if (i === item.ans) tScore++;
-          else b.classList.add("wrong");
+          if (i === item.ans) {
+            tScore++;
+            removeMistake("tests", origIdx);
+          } else {
+            b.classList.add("wrong");
+            recordMistake("tests", origIdx);
+          }
           document.getElementById("tScore").textContent = `To‘g‘ri: ${tScore}`;
           exp.style.display = "block";
           exp.textContent = "Izoh: " + item.exp;
@@ -1253,11 +1526,15 @@
     }
 
     function nextTest() {
-      if (tIndex + 1 < currentVahda.tests.length) {
+      if (tIndex + 1 < tActiveIndices.length) {
         tIndex++;
         renderTestQuestion();
       } else {
-        alert(`Test yakunlandi! Natija: ${tScore} / ${currentVahda.tests.length}`);
+        alert(
+          tMistakeMode
+            ? `Xato testlar mashqi yakunlandi! To‘g‘ri javoblar: ${tScore} / ${tActiveIndices.length}`
+            : `Test yakunlandi! Natija: ${tScore} / ${tActiveIndices.length}`
+        );
         goBack();
       }
     }
@@ -1282,7 +1559,6 @@
         return item.hint.split(/[|،,]/).map(s => s.trim()).filter(Boolean);
       }
 
-      // Agar item.hint bo'sh bo'lsa, faqat shu gapning arabcha javobidagi so'zlarni lug'atdan moslab oladi
       const normSentence = normalizeArabic(item.ar || "");
       const vocabMap = new Map();
       if (currentVahda && Array.isArray(currentVahda.vocab)) {
@@ -1301,27 +1577,51 @@
       return words.length ? words : ["Bu gap uchun alohida yordamchi so‘z kiritilmagan"];
     }
 
-    function startTranslations() {
-      if (!currentVahda.translations || !currentVahda.translations.length) return alert("Bu vahdaga hali tarjima gaplari qo‘shilmagan.");
-      trIndex = 0;
-      navigate("screenTransRun", `${currentVahda.id}-Vahda: Tarjima`, currentVahda.uzTitle);
+    function startTranslations(onlyMistakes = false, startOrigIdx = null) {
+      if (!currentVahda.translations || !currentVahda.translations.length) {
+        return alert("Bu vahdaga hali tarjima gaplari qo‘shilmagan.");
+      }
+      trMistakeMode = !!onlyMistakes;
+      if (trMistakeMode) {
+        const saved = loadMistakes().translations.filter(i => currentVahda.translations[i]);
+        if (!saved.length) return alert("Xato qilingan tarjima gaplari yo‘q!");
+        trActiveIndices = saved;
+        const pos = startOrigIdx !== null ? trActiveIndices.indexOf(startOrigIdx) : 0;
+        trIndex = pos >= 0 ? pos : 0;
+      } else {
+        trActiveIndices = currentVahda.translations.map((_, i) => i);
+        trIndex = 0;
+      }
+      document.getElementById("transJumpWrap").style.display = trMistakeMode ? "none" : "flex";
+      document.getElementById("transModeTag").style.display = trMistakeMode ? "inline-block" : "none";
+      navigate(
+        "screenTransRun",
+        trMistakeMode ? `${currentVahda.id}-Vahda: Xato gaplar` : `${currentVahda.id}-Vahda: Tarjima`,
+        currentVahda.uzTitle
+      );
       renderTranslation();
     }
 
     function jumpTrans() {
+      if (trMistakeMode) return;
       const val = parseInt(document.getElementById("transJumpInput").value, 10);
-      if (val >= 1 && val <= currentVahda.translations.length) {
+      if (val >= 1 && val <= trActiveIndices.length) {
         trIndex = val - 1;
         renderTranslation();
       }
     }
 
     function renderTranslation() {
-      const item = currentVahda.translations[trIndex];
-      document.getElementById("trProgress").textContent = `Gap ${trIndex + 1} / ${currentVahda.translations.length}`;
-      document.getElementById("trUzbek").textContent = `${trIndex + 1}. ${item.uz}`;
+      const origIdx = trActiveIndices[trIndex];
+      const item = currentVahda.translations[origIdx];
+      document.getElementById("trProgress").textContent = trMistakeMode
+        ? `Xato gap ${trIndex + 1} / ${trActiveIndices.length} (Asl №${origIdx + 1})`
+        : `Gap ${trIndex + 1} / ${trActiveIndices.length}`;
+      document.getElementById("trUzbek").textContent = `${origIdx + 1}. ${item.uz}`;
       document.getElementById("trInput").value = "";
       document.getElementById("trPrevBtn").disabled = trIndex === 0;
+      document.getElementById("trNextBtn").textContent =
+        trIndex === trActiveIndices.length - 1 ? "Yakunlash" : "Keyingi gap →";
 
       const ansBox = document.getElementById("trAnswerBox");
       ansBox.style.display = "none";
@@ -1332,7 +1632,7 @@
 
       const sentenceHints = buildSentenceHints(item);
       vp.innerHTML =
-        `<div class="vocab-title">Shu gap uchun yordamchi so‘zlar (${trIndex + 1}-gap):</div>` +
+        `<div class="vocab-title">Shu gap uchun yordamchi so‘zlar (${origIdx + 1}-gap):</div>` +
         sentenceHints.map(h => `<span class="vocab-chip">${h}</span>`).join("");
     }
 
@@ -1342,7 +1642,8 @@
     }
 
     function checkTranslation() {
-      const item = currentVahda.translations[trIndex];
+      const origIdx = trActiveIndices[trIndex];
+      const item = currentVahda.translations[origIdx];
       const userRaw = document.getElementById("trInput").value.trim();
       const ansBox = document.getElementById("trAnswerBox");
       ansBox.style.display = "block";
@@ -1358,6 +1659,7 @@
 
       const isExact = normalizeArabic(userRaw) === normalizeArabic(item.ar);
       if (isExact) {
+        removeMistake("translations", origIdx);
         ansBox.className = "box-note ok";
         ansBox.innerHTML = `
           <div><b>✅ Barakalla! Tarjimangiz to‘g‘ri!</b></div>
@@ -1365,9 +1667,10 @@
           <div class="ar-big">${item.ar}</div>
         `;
       } else {
+        recordMistake("translations", origIdx);
         ansBox.className = "box-note warn";
         ansBox.innerHTML = `
-          <div><b>🔍 Yozganingiz bilan solishtiring:</b></div>
+          <div><b>🔍 Yozganingiz bilan solishtiring (Xatolar bo‘limiga saqlandi):</b></div>
           <div style="font-size:12px;color:var(--muted);margin-top:4px;">Sizning javobingiz:</div>
           <div class="ar-big" style="font-size:20px;">${userRaw}</div>
           <div style="font-size:12px;color:var(--muted);margin-top:8px;">To‘g‘ri namunaviy tarjima:</div>
@@ -1384,11 +1687,15 @@
     }
 
     function nextTranslation() {
-      if (trIndex + 1 < currentVahda.translations.length) {
+      if (trIndex + 1 < trActiveIndices.length) {
         trIndex++;
         renderTranslation();
       } else {
-        alert("Barcha 100 ta tarjima mashqi yakunlandi!");
+        alert(
+          trMistakeMode
+            ? "Xato tarjima gaplari mashqi yakunlandi!"
+            : "Barcha 100 ta tarjima mashqi yakunlandi!"
+        );
         goBack();
       }
     }
