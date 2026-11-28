@@ -1,900 +1,783 @@
 <!DOCTYPE html>
-<html lang="uz" data-theme="paper">
+<html lang="uz">
 <head>
-  <meta charset="UTF-8" />
-  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-  <title>Al-Manhajul Alamiy — Arab tili darslari va mashqlari</title>
-  <script src="https://telegram.org/js/telegram-web-app.js"></script>
-  <style>
-    :root {
-      --bg-page: #faf8f2;
-      --bg-surface: #ffffff;
-      --bg-subtle: #f1ede2;
-      --text-main: #1d2420;
-      --text-muted: #5f6b64;
-      --border-color: #e4dfd1;
-      --primary: #14533c;
-      --primary-hover: #0e3f2d;
-      --primary-soft: #e6f2ed;
-      --badge-gold: #f5e6b3;
-      --badge-gold-text: #6e5208;
-      --shadow: 0 8px 24px rgba(20, 40, 30, 0.06);
-    }
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Al-Minhaj Al-A1 — 1-Vahda: Salomlashish va Tanishish (100 Test & 100 Tarjima)</title>
+<style>
+  :root {
+    --bg: #f4f7f6;
+    --card: #ffffff;
+    --primary: #0f4c5c;
+    --primary-light: #e6f0f2;
+    --accent: #d97706;
+    --accent-light: #fef3c7;
+    --success: #059669;
+    --success-bg: #d1fae5;
+    --danger: #dc2626;
+    --danger-bg: #fee2e2;
+    --text: #1e293b;
+    --muted: #64748b;
+    --border: #cbd5e1;
+    --radius: 12px;
+  }
 
-    [data-theme="white"] {
-      --bg-page: #ffffff;
-      --bg-surface: #ffffff;
-      --bg-subtle: #f4f6f5;
-      --text-main: #111827;
-      --text-muted: #6b7280;
-      --border-color: #e5e7eb;
-    }
+  * {
+    box-sizing: border-box;
+    margin: 0;
+    padding: 0;
+  }
 
-    [data-theme="paper"] {
-      --bg-page: #f7f3e8;
-      --bg-surface: #fffdf8;
-      --bg-subtle: #ede6d3;
-      --text-main: #231f1a;
-      --text-muted: #6b6257;
-      --border-color: #dfd6c3;
-    }
+  body {
+    font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, "Noto Sans Arabic", sans-serif;
+    background-color: var(--bg);
+    color: var(--text);
+    line-height: 1.55;
+    padding-bottom: 60px;
+  }
 
-    [data-theme="dark"] {
-      --bg-page: #111a16;
-      --bg-surface: #182520;
-      --bg-subtle: #21322b;
-      --text-main: #eef4f0;
-      --text-muted: #9eb0a6;
-      --border-color: #2b3f36;
-      --primary: #2ca374;
-      --primary-hover: #35b884;
-      --primary-soft: #1d3b2f;
-      --shadow: 0 8px 24px rgba(0, 0, 0, 0.35);
-    }
+  .ar {
+    font-family: "Noto Naskh Arabic", "Geeza Pro", "Traditional Arabic", "Tahoma", sans-serif;
+    direction: rtl;
+    unicode-bidi: isolate;
+  }
 
-    [data-theme="graphite"] {
-      --bg-page: #18181b;
-      --bg-surface: #222226;
-      --bg-subtle: #2d2d32;
-      --text-main: #f4f4f5;
-      --text-muted: #a1a1aa;
-      --border-color: #38383f;
-      --primary: #34a878;
-      --primary-hover: #3ebd89;
-      --primary-soft: #233830;
-      --shadow: 0 8px 24px rgba(0, 0, 0, 0.4);
-    }
+  header {
+    background: linear-gradient(135deg, var(--primary) 0%, #1b6b7e 100%);
+    color: #fff;
+    padding: 20px 18px;
+    position: sticky;
+    top: 0;
+    z-index: 100;
+    box-shadow: 0 4px 16px rgba(15, 76, 92, 0.18);
+  }
 
-    * {
-      box-sizing: border-box;
-      margin: 0;
-      padding: 0;
-    }
+  .header-inner {
+    max-width: 980px;
+    margin: 0 auto;
+  }
 
-    body {
-      font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, Inter, sans-serif;
-      background-color: var(--bg-page);
-      color: var(--text-main);
-      line-height: 1.5;
-      transition: background-color 0.25s ease, color 0.25s ease;
-    }
+  .header-top {
+    display: flex;
+    flex-wrap: wrap;
+    justify-content: space-between;
+    align-items: center;
+    gap: 12px;
+    margin-bottom: 14px;
+  }
 
-    /* Top Header */
-    .topbar {
-      background-color: #124835;
-      color: #ffffff;
-      padding: 14px 20px;
-      position: sticky;
-      top: 0;
-      z-index: 50;
-      box-shadow: 0 2px 12px rgba(0, 0, 0, 0.12);
-    }
+  header h1 {
+    font-size: 1.25rem;
+    font-weight: 700;
+  }
 
-    .topbar-inner {
-      max-width: 1240px;
-      margin: 0 auto;
-      display: flex;
-      align-items: center;
-      justify-content: space-between;
-      gap: 16px;
-      flex-wrap: wrap;
-    }
+  header p {
+    font-size: 0.88rem;
+    opacity: 0.9;
+  }
 
-    .brand {
-      display: flex;
-      align-items: center;
-      gap: 12px;
-      cursor: pointer;
-    }
+  .stats-bar {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 10px;
+    font-size: 0.82rem;
+  }
 
-    .brand-icon {
-      width: 40px;
-      height: 40px;
-      border-radius: 50%;
-      background: #f5d77f;
-      color: #124835;
-      display: flex;
-      align-items: center;
-      justify-content: center;
-      font-size: 20px;
-      font-weight: bold;
-    }
+  .stat-pill {
+    background: rgba(255, 255, 255, 0.16);
+    padding: 5px 12px;
+    border-radius: 999px;
+    font-weight: 600;
+  }
 
-    .brand-title {
-      font-size: 17px;
-      font-weight: 700;
-      line-height: 1.2;
-    }
+  .nav-tabs {
+    display: flex;
+    gap: 8px;
+  }
 
-    .brand-sub {
-      font-size: 12px;
-      color: #b7d7ca;
-    }
+  .tab-btn {
+    flex: 1;
+    padding: 10px 14px;
+    border: none;
+    border-radius: 10px;
+    font-size: 0.92rem;
+    font-weight: 600;
+    cursor: pointer;
+    background: rgba(255, 255, 255, 0.14);
+    color: #fff;
+    transition: all 0.2s ease;
+  }
 
-    .nav-links {
-      display: flex;
-      align-items: center;
-      gap: 8px;
-    }
+  .tab-btn.active {
+    background: #fff;
+    color: var(--primary);
+    box-shadow: 0 2px 8px rgba(0, 0, 0, 0.12);
+  }
 
-    .nav-btn {
-      background: transparent;
-      border: none;
-      color: #d6ebe2;
-      padding: 7px 14px;
-      border-radius: 8px;
-      font-size: 14px;
-      font-weight: 500;
-      cursor: pointer;
-      transition: 0.2s;
-    }
+  .container {
+    max-width: 980px;
+    margin: 20px auto 0;
+    padding: 0 14px;
+  }
 
-    .nav-btn:hover, .nav-btn.active {
-      background: rgba(255, 255, 255, 0.14);
-      color: #ffffff;
-    }
+  .controls-bar {
+    background: var(--card);
+    border: 1px solid var(--border);
+    border-radius: var(--radius);
+    padding: 14px 16px;
+    margin-bottom: 18px;
+    display: flex;
+    flex-wrap: wrap;
+    justify-content: space-between;
+    align-items: center;
+    gap: 12px;
+  }
 
-    .theme-switcher {
-      display: flex;
-      align-items: center;
-      gap: 6px;
-      background: rgba(0, 0, 0, 0.22);
-      padding: 4px;
-      border-radius: 10px;
-    }
+  .filter-group {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 6px;
+  }
 
-    .theme-btn {
-      border: none;
-      background: transparent;
-      color: #d6ebe2;
-      font-size: 12px;
-      padding: 5px 10px;
-      border-radius: 7px;
-      cursor: pointer;
-      font-weight: 500;
-    }
+  .filter-btn {
+    padding: 6px 12px;
+    border-radius: 8px;
+    border: 1px solid var(--border);
+    background: #fff;
+    color: var(--text);
+    font-size: 0.82rem;
+    font-weight: 600;
+    cursor: pointer;
+  }
 
-    .theme-btn.active {
-      background: #ffffff;
-      color: #124835;
-      font-weight: 600;
-    }
+  .filter-btn.active {
+    background: var(--primary);
+    color: #fff;
+    border-color: var(--primary);
+  }
 
-    /* Main Container */
-    .container {
-      max-width: 1240px;
-      margin: 0 auto;
-      padding: 24px 20px 60px;
-    }
+  .action-btn {
+    padding: 8px 14px;
+    border-radius: 8px;
+    border: none;
+    font-size: 0.84rem;
+    font-weight: 600;
+    cursor: pointer;
+    transition: opacity 0.15s;
+  }
 
-    .continue-bar {
-      display: inline-flex;
-      align-items: center;
-      gap: 8px;
-      background: #124835;
-      color: #ffffff;
-      padding: 10px 18px;
-      border-radius: 10px;
-      font-size: 14px;
-      font-weight: 600;
-      border: none;
-      cursor: pointer;
-      margin-bottom: 24px;
-      transition: transform 0.15s ease, background 0.2s;
-    }
+  .action-btn:hover {
+    opacity: 0.9;
+  }
 
-    .continue-bar:hover {
-      background: #0d3627;
-      transform: translateY(-1px);
-    }
+  .btn-primary {
+    background: var(--primary);
+    color: #fff;
+  }
 
-    .section-label {
-      font-size: 12px;
-      font-weight: 700;
-      letter-spacing: 0.08em;
-      text-transform: uppercase;
-      color: var(--text-muted);
-      margin-bottom: 16px;
-    }
+  .btn-secondary {
+    background: #e2e8f0;
+    color: var(--text);
+  }
 
-    /* 6-Level Grid */
-    .levels-grid {
-      display: grid;
-      grid-template-columns: repeat(auto-fill, minmax(230px, 1fr));
-      gap: 18px;
-    }
+  .btn-help {
+    background: var(--accent-light);
+    color: #92400e;
+    border: 1px solid #f59e0b;
+  }
 
-    .level-card {
-      background: var(--bg-surface);
-      border: 1px solid var(--border-color);
-      border-radius: 18px;
-      overflow: hidden;
-      display: flex;
-      flex-direction: column;
-      box-shadow: var(--shadow);
-      transition: transform 0.2s ease, box-shadow 0.2s ease;
-    }
+  .btn-check {
+    background: var(--success);
+    color: #fff;
+  }
 
-    .level-card:hover {
-      transform: translateY(-4px);
-    }
+  .section-panel {
+    display: none;
+  }
 
-    .level-banner {
-      padding: 16px 18px 22px;
-      color: #ffffff;
-      position: relative;
-      min-height: 126px;
-      display: flex;
-      flex-direction: column;
-      justify-content: space-between;
-    }
+  .section-panel.active {
+    display: block;
+  }
 
-    .level-banner-top {
-      display: flex;
-      justify-content: space-between;
-      align-items: center;
-      font-size: 12px;
-      opacity: 0.92;
-      font-weight: 500;
-    }
+  .item-card {
+    background: var(--card);
+    border: 1px solid var(--border);
+    border-radius: var(--radius);
+    padding: 18px;
+    margin-bottom: 14px;
+    box-shadow: 0 2px 6px rgba(15, 23, 42, 0.04);
+  }
 
-    .arabic-badge {
-      font-family: "Amiri", "Traditional Arabic", serif;
-      font-size: 14px;
-      background: rgba(255, 255, 255, 0.18);
-      padding: 2px 10px;
-      border-radius: 20px;
-    }
+  .item-header {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    margin-bottom: 10px;
+    gap: 10px;
+  }
 
-    .level-code {
-      font-size: 40px;
-      font-weight: 800;
-      text-align: center;
-      letter-spacing: -0.02em;
-      margin-top: 6px;
-    }
+  .item-badge {
+    font-size: 0.78rem;
+    font-weight: 700;
+    padding: 3px 10px;
+    border-radius: 999px;
+    background: var(--primary-light);
+    color: var(--primary);
+  }
 
-    .level-body {
-      padding: 16px 18px 18px;
-      display: flex;
-      flex-direction: column;
-      flex: 1;
-      gap: 12px;
-    }
+  .item-question {
+    font-size: 1.04rem;
+    font-weight: 600;
+    margin-bottom: 14px;
+  }
 
-    .chips-row {
-      display: flex;
-      flex-wrap: wrap;
-      gap: 6px;
-    }
+  .item-question .ar {
+    font-size: 1.28rem;
+    font-weight: 700;
+    line-height: 1.9;
+  }
 
-    .chip {
-      font-size: 11px;
-      font-weight: 600;
-      padding: 4px 9px;
-      border-radius: 6px;
-      background: var(--bg-subtle);
-      color: var(--text-main);
-    }
+  .options-grid {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(220px, 1fr));
+    gap: 10px;
+  }
 
-    .chip-gold {
-      background: var(--badge-gold);
-      color: var(--badge-gold-text);
-    }
+  .option-btn {
+    text-align: left;
+    padding: 11px 14px;
+    border: 1.5px solid var(--border);
+    border-radius: 10px;
+    background: #fff;
+    font-size: 0.95rem;
+    cursor: pointer;
+    transition: all 0.15s ease;
+  }
 
-    .chip-open {
-      background: var(--primary-soft);
-      color: var(--primary);
-    }
+  .option-btn .ar {
+    font-size: 1.18rem;
+  }
 
-    .level-desc {
-      font-size: 13px;
-      color: var(--text-muted);
-      flex: 1;
-    }
+  .option-btn:hover {
+    border-color: var(--primary);
+    background: var(--primary-light);
+  }
 
-    .progress-wrap {
-      margin-top: 4px;
-    }
+  .option-btn.selected {
+    border-color: var(--primary);
+    background: var(--primary-light);
+    font-weight: 700;
+  }
 
-    .progress-meta {
-      display: flex;
-      justify-content: space-between;
-      font-size: 11px;
-      color: var(--text-muted);
-      margin-bottom: 5px;
-      font-weight: 600;
-    }
+  .option-btn.correct {
+    border-color: var(--success);
+    background: var(--success-bg);
+    color: #065f46;
+    font-weight: 700;
+  }
 
-    .progress-track {
-      height: 6px;
-      background: var(--bg-subtle);
-      border-radius: 999px;
-      overflow: hidden;
-    }
+  .option-btn.wrong {
+    border-color: var(--danger);
+    background: var(--danger-bg);
+    color: #991b1b;
+  }
 
-    .progress-fill {
-      height: 100%;
-      background: var(--primary);
-      border-radius: 999px;
-      transition: width 0.3s ease;
-    }
+  .translation-input {
+    width: 100%;
+    padding: 12px 14px;
+    border: 1.5px solid var(--border);
+    border-radius: 10px;
+    font-size: 1.22rem;
+    line-height: 1.85;
+    margin-bottom: 10px;
+    background: #fcfdfd;
+  }
 
-    .card-btn {
-      width: 100%;
-      padding: 11px 14px;
-      border: none;
-      border-radius: 10px;
-      background: var(--primary);
-      color: #ffffff;
-      font-size: 13px;
-      font-weight: 600;
-      cursor: pointer;
-      transition: background 0.2s;
-      margin-top: 4px;
-    }
+  .translation-input:focus {
+    outline: none;
+    border-color: var(--primary);
+    background: #fff;
+  }
 
-    .card-btn:hover {
-      background: var(--primary-hover);
-    }
+  .card-actions {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 8px;
+    margin-top: 6px;
+  }
 
-    /* Units (Vahdalar) View */
-    .hidden {
-      display: none !important;
-    }
+  .help-box {
+    margin-top: 12px;
+    padding: 14px;
+    border-radius: 10px;
+    background: #fffbeb;
+    border: 1px solid #fcd34d;
+    display: none;
+  }
 
-    .view-header {
-      display: flex;
-      align-items: center;
-      justify-content: space-between;
-      flex-wrap: wrap;
-      gap: 12px;
-      margin-bottom: 20px;
-      padding-bottom: 16px;
-      border-bottom: 1px solid var(--border-color);
-    }
+  .help-box.show {
+    display: block;
+  }
 
-    .back-btn {
-      background: var(--bg-surface);
-      border: 1px solid var(--border-color);
-      color: var(--text-main);
-      padding: 8px 14px;
-      border-radius: 10px;
-      font-size: 13px;
-      font-weight: 600;
-      cursor: pointer;
-    }
+  .help-title {
+    font-size: 0.85rem;
+    font-weight: 700;
+    color: #92400e;
+    margin-bottom: 8px;
+  }
 
-    .units-grid {
-      display: grid;
-      grid-template-columns: repeat(auto-fill, minmax(290px, 1fr));
-      gap: 16px;
-    }
+  .vocab-chips {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 8px;
+    margin-bottom: 8px;
+  }
 
-    .unit-card {
-      background: var(--bg-surface);
-      border: 1px solid var(--border-color);
-      border-radius: 14px;
-      padding: 18px;
-      box-shadow: var(--shadow);
-      display: flex;
-      flex-direction: column;
-      gap: 12px;
-    }
+  .vocab-chip {
+    background: #fff;
+    border: 1px solid #f59e0b;
+    border-radius: 8px;
+    padding: 5px 10px;
+    font-size: 0.88rem;
+  }
 
-    .unit-top {
-      display: flex;
-      justify-content: space-between;
-      align-items: flex-start;
-      gap: 10px;
-    }
+  .vocab-chip .ar {
+    font-size: 1.12rem;
+    font-weight: 700;
+    color: var(--primary);
+    margin-left: 4px;
+  }
 
-    .unit-num {
-      font-size: 12px;
-      font-weight: 700;
-      color: var(--primary);
-      text-transform: uppercase;
-    }
+  .hint-text {
+    font-size: 0.85rem;
+    color: #78350f;
+  }
 
-    .unit-title-uz {
-      font-size: 16px;
-      font-weight: 700;
-      margin-top: 2px;
-    }
+  .feedback-box {
+    margin-top: 12px;
+    padding: 12px 14px;
+    border-radius: 10px;
+    font-size: 0.9rem;
+    display: none;
+  }
 
-    .unit-title-ar {
-      font-family: "Amiri", "Traditional Arabic", serif;
-      font-size: 20px;
-      color: var(--text-main);
-      direction: rtl;
-    }
+  .feedback-box.show {
+    display: block;
+  }
 
-    .unit-actions {
-      display: grid;
-      grid-template-columns: repeat(3, 1fr);
-      gap: 8px;
-      margin-top: 4px;
-    }
+  .feedback-box.ok {
+    background: var(--success-bg);
+    color: #064e3b;
+    border: 1px solid #6ee7b7;
+  }
 
-    .mode-btn {
-      background: var(--bg-subtle);
-      border: 1px solid var(--border-color);
-      color: var(--text-main);
-      padding: 8px 6px;
-      border-radius: 8px;
-      font-size: 12px;
-      font-weight: 600;
-      cursor: pointer;
-      text-align: center;
-      transition: 0.15s;
-    }
+  .feedback-box.err {
+    background: var(--danger-bg);
+    color: #7f1d1d;
+    border: 1px solid #fca5a5;
+  }
 
-    .mode-btn:hover {
-      background: var(--primary);
-      color: #ffffff;
-      border-color: var(--primary);
-    }
+  .feedback-box.info {
+    background: var(--primary-light);
+    color: var(--primary);
+    border: 1px solid #99c2cc;
+  }
 
-    /* Practice Workspace */
-    .workspace-box {
-      max-width: 680px;
-      margin: 0 auto;
-      background: var(--bg-surface);
-      border: 1px solid var(--border-color);
-      border-radius: 18px;
-      padding: 24px;
-      box-shadow: var(--shadow);
-    }
+  .pagination {
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    gap: 10px;
+    margin-top: 20px;
+    flex-wrap: wrap;
+  }
 
-    .arabic-word {
-      font-family: "Amiri", "Traditional Arabic", serif;
-      font-size: 36px;
-      text-align: center;
-      direction: rtl;
-      margin: 18px 0;
-      color: var(--text-main);
-    }
+  .page-btn {
+    padding: 8px 14px;
+    border-radius: 8px;
+    border: 1px solid var(--border);
+    background: #fff;
+    font-weight: 600;
+    cursor: pointer;
+  }
 
-    .uzbek-meaning {
-      font-size: 18px;
-      text-align: center;
-      color: var(--text-muted);
-      margin-bottom: 20px;
-    }
+  .page-btn.active {
+    background: var(--primary);
+    color: #fff;
+    border-color: var(--primary);
+  }
 
-    .options-list {
-      display: flex;
-      flex-direction: column;
-      gap: 10px;
-      margin-top: 16px;
+  @media (max-width: 600px) {
+    header h1 {
+      font-size: 1.06rem;
     }
-
-    .option-btn {
-      padding: 13px 16px;
-      border-radius: 12px;
-      border: 1px solid var(--border-color);
-      background: var(--bg-subtle);
-      color: var(--text-main);
-      font-size: 15px;
-      text-align: left;
-      cursor: pointer;
-      font-weight: 500;
+    .tab-btn {
+      font-size: 0.84rem;
+      padding: 9px 10px;
     }
-
-    .option-btn.correct {
-      background: #198754;
-      color: #ffffff;
-      border-color: #198754;
-    }
-
-    .option-btn.wrong {
-      background: #dc3545;
-      color: #ffffff;
-      border-color: #dc3545;
-    }
-
-    .text-input {
-      width: 100%;
-      padding: 14px;
-      border-radius: 12px;
-      border: 1px solid var(--border-color);
-      background: var(--bg-page);
-      color: var(--text-main);
-      font-size: 18px;
-      direction: rtl;
-      text-align: right;
-      margin-top: 12px;
-    }
-
-    .feedback-msg {
-      margin-top: 14px;
-      padding: 12px 14px;
-      border-radius: 10px;
-      font-size: 14px;
-      font-weight: 600;
-    }
-  </style>
+  }
+</style>
 </head>
 <body>
 
-  <!-- Top Navbar -->
-  <header class="topbar">
-    <div class="topbar-inner">
-      <div class="brand" onclick="showLevelsView()">
-        <div class="brand-icon">☪</div>
-        <div>
-          <div class="brand-title">Al-Manhajul Alamiy</div>
-          <div class="brand-sub">Bo‘limli lug‘at va mashqlar platformasi</div>
-        </div>
+<header>
+  <div class="header-inner">
+    <div class="header-top">
+      <div>
+        <h1>Al-Minhaj Al-A1 — 1-Vahda: <span class="ar">التَّحِيَّةُ وَالتَّعَارُفُ</span></h1>
+        <p>Salomlashish va Tanishish • 100 ta Test Savoli + 100 ta O‘zbekcha → Arabcha Tarjima + Lug‘at Yordami</p>
       </div>
-
-      <nav class="nav-links">
-        <button class="nav-btn active" id="navLevels" onclick="showLevelsView()">Darajalar</button>
-        <button class="nav-btn" id="navUnits" onclick="if(state.currentLevel) showUnitsView(state.currentLevel)">Bo‘limlar</button>
-      </nav>
-
-      <div class="theme-switcher" title="Mavzuni tanlash">
-        <button class="theme-btn" data-theme-val="white" onclick="setTheme('white')">Oq</button>
-        <button class="theme-btn active" data-theme-val="paper" onclick="setTheme('paper')">Qog‘oz</button>
-        <button class="theme-btn" data-theme-val="dark" onclick="setTheme('dark')">Tungi</button>
-        <button class="theme-btn" data-theme-val="graphite" onclick="setTheme('graphite')">Grafit</button>
+      <div class="stats-bar">
+        <div class="stat-pill" id="stat-test">Test: 0 / 100</div>
+        <div class="stat-pill" id="stat-trans">Tarjima: 0 / 100</div>
+        <div class="stat-pill" id="stat-score">Umumiy ball: 0</div>
       </div>
     </div>
-  </header>
+    <div class="nav-tabs">
+      <button class="tab-btn active" id="tab-test" onclick="switchTab('test')">100 ta Test Savoli</button>
+      <button class="tab-btn" id="tab-trans" onclick="switchTab('trans')">100 ta Gap Tarjimasi (O‘zb → Arab)</button>
+    </div>
+  </div>
+</header>
 
-  <main class="container">
-    <!-- VIEW 1: 6 LEVELS GRID -->
-    <section id="levelsView">
-      <button class="continue-bar" id="continueBtn" onclick="continueLastSession()">
-        Davom etish →
-      </button>
-
-      <div class="section-label">DARAJALAR (AL-MANHAJUL ALAMIY)</div>
-      <div class="levels-grid" id="levelsGrid"></div>
-    </section>
-
-    <!-- VIEW 2: UNITS (VAHDALAR) LIST FOR SELECTED LEVEL -->
-    <section id="unitsView" class="hidden">
-      <div class="view-header">
-        <div>
-          <button class="back-btn" onclick="showLevelsView()">← Darajalarga qaytish</button>
-          <h2 id="unitsHeading" style="margin-top: 12px; font-size: 22px;"></h2>
-          <p id="unitsSubheading" style="color: var(--text-muted); font-size: 14px;"></p>
-        </div>
+<div class="container">
+  <!-- TEST SECTION -->
+  <section id="section-test" class="section-panel active">
+    <div class="controls-bar">
+      <div class="filter-group" id="test-filters">
+        <button class="filter-btn active" onclick="setTestFilter('all', this)">Barchasi (1–100)</button>
+        <button class="filter-btn" onclick="setTestFilter('vocab', this)">Lug‘at va Iboralar</button>
+        <button class="filter-btn" onclick="setTestFilter('grammar', this)">Qoidalar (هذا/هذه/الضمائر)</button>
+        <button class="filter-btn" onclick="setTestFilter('reading', this)">Matn va Tushunish</button>
       </div>
-      <div class="units-grid" id="unitsGrid"></div>
-    </section>
-
-    <!-- VIEW 3: PRACTICE WORKSPACE (FLASHCARDS / QUIZ / TRANSLATION) -->
-    <section id="practiceView" class="hidden">
-      <div class="view-header">
-        <button class="back-btn" onclick="showUnitsView(state.currentLevel)">← Bo‘limlarga qaytish</button>
-        <div id="practiceTitle" style="font-weight: 700; font-size: 16px;"></div>
+      <div class="card-actions">
+        <button class="action-btn btn-check" onclick="gradeAllTests()">Natijani Hisoblash</button>
+        <button class="action-btn btn-secondary" onclick="resetTests()">Qayta Boshlash</button>
       </div>
-      <div class="workspace-box" id="workspaceContent"></div>
-    </section>
-  </main>
+    </div>
+    <div id="test-list"></div>
+    <div class="pagination" id="test-pagination"></div>
+  </section>
 
-  <!-- Load Structured Data -->
-  <script src="data.js"></script>
+  <!-- TRANSLATION SECTION -->
+  <section id="section-trans" class="section-panel">
+    <div class="controls-bar">
+      <div class="filter-group" id="trans-filters">
+        <button class="filter-btn active" onclick="setTransFilter('all', this)">Barchasi (1–100)</button>
+        <button class="filter-btn" onclick="setTransFilter('salom', this)">Salomlashish</button>
+        <button class="filter-btn" onclick="setTransFilter('tanishuv', this)">Ism va Davlat</button>
+        <button class="filter-btn" onclick="setTransFilter('kasb', this)">Kasb va Yosh</button>
+        <button class="filter-btn" onclick="setTransFilter('ishora', this)">Ishora va Olmosh</button>
+      </div>
+      <div class="card-actions">
+        <button class="action-btn btn-check" onclick="checkAllTranslations()">Barchasini Tekshirish</button>
+        <button class="action-btn btn-secondary" onclick="resetTranslations()">Tozalash</button>
+      </div>
+    </div>
+    <div id="trans-list"></div>
+    <div class="pagination" id="trans-pagination"></div>
+  </section>
+</div>
 
-  <script>
-    // Telegram WebApp integration if opened inside Telegram
-    if (window.Telegram && window.Telegram.WebApp) {
-      window.Telegram.WebApp.ready();
-      window.Telegram.WebApp.expand();
+<script src="datas.js"></script>
+<script>
+  const ITEMS_PER_PAGE = 20;
+  let currentTab = "test";
+  let testFilter = "all";
+  let transFilter = "all";
+  let testPage = 1;
+  let transPage = 1;
+
+  const userTestAnswers = {};
+  const testChecked = {};
+  const userTransInputs = {};
+  const transChecked = {};
+  const helpVisible = {};
+
+  function normalizeArabic(str) {
+    if (!str) return "";
+    return str
+      .replace(/[\u064B-\u065F\u0670]/g, "") // remove tashkil
+      .replace(/[إأآا]/g, "ا")
+      .replace(/ى/g, "ي")
+      .replace(/ة/g, "ه")
+      .replace(/[؟?.,،!؛:]/g, "")
+      .replace(/\s+/g, " ")
+      .trim();
+  }
+
+  function switchTab(tab) {
+    currentTab = tab;
+    document.getElementById("tab-test").classList.toggle("active", tab === "test");
+    document.getElementById("tab-trans").classList.toggle("active", tab === "trans");
+    document.getElementById("section-test").classList.toggle("active", tab === "test");
+    document.getElementById("section-trans").classList.toggle("active", tab === "trans");
+    updateStats();
+  }
+
+  function setTestFilter(filter, btn) {
+    testFilter = filter;
+    testPage = 1;
+    document.querySelectorAll("#test-filters .filter-btn").forEach(b => b.classList.remove("active"));
+    btn.classList.add("active");
+    renderTests();
+  }
+
+  function setTransFilter(filter, btn) {
+    transFilter = filter;
+    transPage = 1;
+    document.querySelectorAll("#trans-filters .filter-btn").forEach(b => b.classList.remove("active"));
+    btn.classList.add("active");
+    renderTranslations();
+  }
+
+  function getFilteredTests() {
+    if (testFilter === "all") return VAHDA1_TESTS;
+    return VAHDA1_TESTS.filter(item => item.category === testFilter);
+  }
+
+  function getFilteredTranslations() {
+    if (transFilter === "all") return VAHDA1_TRANSLATIONS;
+    return VAHDA1_TRANSLATIONS.filter(item => item.category === transFilter);
+  }
+
+  function selectOption(testId, optIdx) {
+    userTestAnswers[testId] = optIdx;
+    renderTests();
+    updateStats();
+  }
+
+  function gradeSingleTest(testId) {
+    testChecked[testId] = true;
+    renderTests();
+    updateStats();
+  }
+
+  function gradeAllTests() {
+    getFilteredTests().forEach(item => {
+      testChecked[item.id] = true;
+    });
+    renderTests();
+    updateStats();
+  }
+
+  function resetTests() {
+    Object.keys(userTestAnswers).forEach(k => delete userTestAnswers[k]);
+    Object.keys(testChecked).forEach(k => delete testChecked[k]);
+    renderTests();
+    updateStats();
+  }
+
+  function toggleHelp(key) {
+    helpVisible[key] = !helpVisible[key];
+    const box = document.getElementById("help-" + key);
+    if (box) {
+      box.classList.toggle("show", helpVisible[key]);
     }
+  }
 
-    const STORAGE_KEY = "manhaj_alami_progress_v1";
+  function onTransInput(id, val) {
+    userTransInputs[id] = val;
+    updateStats();
+  }
 
-    const state = {
-      currentLevel: null,
-      currentUnit: null,
-      currentMode: null,
-      itemIndex: 0,
-      progress: JSON.parse(localStorage.getItem(STORAGE_KEY) || '{"completedUnits": [], "lastSession": null}')
-    };
-
-    function saveProgress() {
-      localStorage.setItem(STORAGE_KEY, JSON.stringify(state.progress));
+  function checkSingleTranslation(id) {
+    const item = VAHDA1_TRANSLATIONS.find(x => x.id === id);
+    const val = (userTransInputs[id] || "").trim();
+    const fb = document.getElementById("fb-trans-" + id);
+    if (!val) {
+      fb.className = "feedback-box show info";
+      fb.innerHTML = "Avval arabcha tarjimani yozing yoki <b>Yordam</b> tugmasidan foydalaning.";
+      return;
     }
+    transChecked[id] = true;
+    const normUser = normalizeArabic(val);
+    const isMatch = item.accepted.some(acc => normalizeArabic(acc) === normUser);
 
-    function setTheme(themeName) {
-      document.documentElement.setAttribute("data-theme", themeName);
-      document.querySelectorAll(".theme-btn").forEach(btn => {
-        btn.classList.toggle("active", btn.dataset.themeVal === themeName);
-      });
+    if (isMatch) {
+      fb.className = "feedback-box show ok";
+      fb.innerHTML = `<b>To‘g‘ri!</b> Namuna (harakatli): <span class="ar" style="font-size:1.2rem;">${item.arabic}</span>`;
+    } else {
+      fb.className = "feedback-box show err";
+      fb.innerHTML = `<b>Qayta tekshiring.</b> To‘g‘ri javob: <span class="ar" style="font-size:1.2rem;"><b>${item.arabic}</b></span> — <i>${item.note}</i>`;
     }
+    updateStats();
+  }
 
-    function countLevelStats(level) {
-      let totalWords = 0;
-      level.units.forEach(u => totalWords += u.vocabulary.length);
-      const completedCount = level.units.filter(u =>
-        state.progress.completedUnits.includes(`${level.id}_${u.id}`)
-      ).length;
-      return {
-        totalUnits: level.units.length,
-        totalWords,
-        completedCount
-      };
-    }
+  function showTranslationAnswer(id) {
+    const item = VAHDA1_TRANSLATIONS.find(x => x.id === id);
+    const fb = document.getElementById("fb-trans-" + id);
+    fb.className = "feedback-box show info";
+    fb.innerHTML = `Namuna javob: <span class="ar" style="font-size:1.22rem;"><b>${item.arabic}</b></span> (${item.translit}) — ${item.note}`;
+  }
 
-    function renderLevels() {
-      const grid = document.getElementById("levelsGrid");
-      grid.innerHTML = "";
-
-      MANHAJ_DATA.levels.forEach(level => {
-        const stats = countLevelStats(level);
-        const pct = stats.totalUnits > 0 ? Math.round((stats.completedCount / stats.totalUnits) * 100) : 0;
-
-        const card = document.createElement("div");
-        card.className = "level-card";
-        card.innerHTML = `
-          <div class="level-banner" style="background: ${level.gradient};">
-            <div class="level-banner-top">
-              <span>${level.stageUz}</span>
-              <span class="arabic-badge">${level.stageAr}</span>
-            </div>
-            <div class="level-code">${level.code}</div>
-          </div>
-          <div class="level-body">
-            <div class="chips-row">
-              <span class="chip">${stats.totalUnits} ta bo‘lim</span>
-              <span class="chip">${stats.totalWords} ta so‘z</span>
-              <span class="chip chip-gold">Bepul mashqlar</span>
-              <span class="chip chip-open">✓ Sizga ochiq</span>
-            </div>
-            <p class="level-desc">${level.description}</p>
-            <div class="progress-wrap">
-              <div class="progress-meta">
-                <span>O‘zlashtirish</span>
-                <span>${stats.completedCount}/${stats.totalUnits} bo‘lim</span>
-              </div>
-              <div class="progress-track">
-                <div class="progress-fill" style="width: ${pct}%;"></div>
-              </div>
-            </div>
-            <button class="card-btn" onclick="showUnitsView('${level.id}')">
-              Bo‘limlarni ochish
-            </button>
-          </div>
-        `;
-        grid.appendChild(card);
-      });
-
-      // Update Continue button label
-      const contBtn = document.getElementById("continueBtn");
-      if (state.progress.lastSession) {
-        const { levelId, unitTitle } = state.progress.lastSession;
-        contBtn.textContent = `Davom etish: ${levelId.toUpperCase()} — ${unitTitle} →`;
-      } else {
-        contBtn.textContent = "Davom etish: A1 — 1-vahda →";
+  function checkAllTranslations() {
+    getFilteredTranslations().forEach(item => {
+      if ((userTransInputs[item.id] || "").trim()) {
+        checkSingleTranslation(item.id);
       }
-    }
+    });
+  }
 
-    function showLevelsView() {
-      document.getElementById("levelsView").classList.remove("hidden");
-      document.getElementById("unitsView").classList.add("hidden");
-      document.getElementById("practiceView").classList.add("hidden");
-      document.getElementById("navLevels").classList.add("active");
-      document.getElementById("navUnits").classList.remove("active");
-      renderLevels();
-    }
+  function resetTranslations() {
+    Object.keys(userTransInputs).forEach(k => delete userTransInputs[k]);
+    Object.keys(transChecked).forEach(k => delete transChecked[k]);
+    renderTranslations();
+    updateStats();
+  }
 
-    function showUnitsView(levelId) {
-      const level = MANHAJ_DATA.levels.find(l => l.id === levelId);
-      if (!level) return;
+  function renderTests() {
+    const list = getFilteredTests();
+    const totalPages = Math.max(1, Math.ceil(list.length / ITEMS_PER_PAGE));
+    if (testPage > totalPages) testPage = totalPages;
+    const start = (testPage - 1) * ITEMS_PER_PAGE;
+    const slice = list.slice(start, start + ITEMS_PER_PAGE);
 
-      state.currentLevel = levelId;
-      document.getElementById("levelsView").classList.add("hidden");
-      document.getElementById("unitsView").classList.remove("hidden");
-      document.getElementById("practiceView").classList.add("hidden");
-      document.getElementById("navLevels").classList.remove("active");
-      document.getElementById("navUnits").classList.add("active");
+    const container = document.getElementById("test-list");
+    container.innerHTML = slice.map(item => {
+      const selected = userTestAnswers[item.id];
+      const checked = !!testChecked[item.id];
+      const helpKey = "test-" + item.id;
+      const isHelpOpen = !!helpVisible[helpKey];
 
-      document.getElementById("unitsHeading").textContent = `${level.code} — ${level.stageUz} (${level.stageAr})`;
-      document.getElementById("unitsSubheading").textContent = level.description;
-
-      const unitsGrid = document.getElementById("unitsGrid");
-      unitsGrid.innerHTML = "";
-
-      level.units.forEach((unit, idx) => {
-        const isDone = state.progress.completedUnits.includes(`${level.id}_${unit.id}`);
-        const card = document.createElement("div");
-        card.className = "unit-card";
-        card.innerHTML = `
-          <div class="unit-top">
-            <div>
-              <div class="unit-num">${idx + 1}-vahda ${isDone ? "✓ Bajarilgan" : ""}</div>
-              <div class="unit-title-uz">${unit.titleUz}</div>
-            </div>
-            <div class="unit-title-ar">${unit.titleAr}</div>
-          </div>
-          <div class="chips-row">
-            <span class="chip">${unit.vocabulary.length} ta so‘z</span>
-            <span class="chip">${unit.quizzes.length} ta test</span>
-            <span class="chip">${unit.translations.length} ta tarjima</span>
-          </div>
-          <div class="unit-actions">
-            <button class="mode-btn" onclick="startPractice('${level.id}', '${unit.id}', 'cards')">Kartochka</button>
-            <button class="mode-btn" onclick="startPractice('${level.id}', '${unit.id}', 'quiz')">Test</button>
-            <button class="mode-btn" onclick="startPractice('${level.id}', '${unit.id}', 'translate')">Tarjima</button>
-          </div>
-        `;
-        unitsGrid.appendChild(card);
-      });
-    }
-
-    function continueLastSession() {
-      if (state.progress.lastSession) {
-        const { levelId, unitId, mode } = state.progress.lastSession;
-        startPractice(levelId, unitId, mode || "cards");
-      } else {
-        startPractice("a1", "u1", "cards");
-      }
-    }
-
-    function startPractice(levelId, unitId, mode) {
-      const level = MANHAJ_DATA.levels.find(l => l.id === levelId);
-      const unit = level?.units.find(u => u.id === unitId);
-      if (!unit) return;
-
-      state.currentLevel = levelId;
-      state.currentUnit = unitId;
-      state.currentMode = mode;
-      state.itemIndex = 0;
-
-      state.progress.lastSession = {
-        levelId,
-        unitId,
-        unitTitle: unit.titleUz,
-        mode
-      };
-      saveProgress();
-
-      document.getElementById("levelsView").classList.add("hidden");
-      document.getElementById("unitsView").classList.add("hidden");
-      document.getElementById("practiceView").classList.remove("hidden");
-
-      const modeLabels = { cards: "Lug‘at kartochkalari", quiz: "Test mashqi", translate: "Gap tarjimasi" };
-      document.getElementById("practiceTitle").textContent = `${level.code} • ${unit.titleUz} • ${modeLabels[mode]}`;
-
-      renderPracticeStep();
-    }
-
-    function markUnitCompleted() {
-      const key = `${state.currentLevel}_${state.currentUnit}`;
-      if (!state.progress.completedUnits.includes(key)) {
-        state.progress.completedUnits.push(key);
-        saveProgress();
-      }
-    }
-
-    function renderPracticeStep() {
-      const level = MANHAJ_DATA.levels.find(l => l.id === state.currentLevel);
-      const unit = level.units.find(u => u.id === state.currentUnit);
-      const box = document.getElementById("workspaceContent");
-
-      if (state.currentMode === "cards") {
-        const list = unit.vocabulary;
-        if (state.itemIndex >= list.length) {
-          markUnitCompleted();
-          box.innerHTML = `
-            <h3 style="text-align:center;">Barakalla! Ushbu vahda so‘zlari yakunlandi.</h3>
-            <button class="card-btn" style="margin-top:16px;" onclick="showUnitsView('${level.id}')">Bo‘limlarga qaytish</button>
-          `;
-          return;
+      const optionsHtml = item.options.map((opt, idx) => {
+        let cls = "option-btn";
+        if (selected === idx) cls += " selected";
+        if (checked) {
+          if (idx === item.answer) cls += " correct";
+          else if (selected === idx) cls += " wrong";
         }
-        const item = list[state.itemIndex];
-        box.innerHTML = `
-          <div style="font-size:12px; color:var(--text-muted); text-align:center;">
-            So‘z ${state.itemIndex + 1} / ${list.length}
-          </div>
-          <div class="arabic-word">${item.ar}</div>
-          <div class="uzbek-meaning">${item.uz}</div>
-          ${item.exampleAr ? `<p style="text-align:center; direction:rtl; font-size:18px; margin-bottom:16px; color:var(--primary);">${item.exampleAr}</p>` : ""}
-          <button class="card-btn" onclick="state.itemIndex++; renderPracticeStep();">Keyingi so‘z →</button>
-        `;
-      } else if (state.currentMode === "quiz") {
-        const list = unit.quizzes;
-        if (state.itemIndex >= list.length) {
-          markUnitCompleted();
-          box.innerHTML = `
-            <h3 style="text-align:center;">Test yakunlandi!</h3>
-            <button class="card-btn" style="margin-top:16px;" onclick="showUnitsView('${level.id}')">Bo‘limlarga qaytish</button>
-          `;
-          return;
-        }
-        const q = list[state.itemIndex];
-        box.innerHTML = `
-          <div style="font-size:12px; color:var(--text-muted);">Savol ${state.itemIndex + 1} / ${list.length}</div>
-          <h3 style="margin-top:10px; font-size:18px;">${q.question}</h3>
-          <div class="options-list" id="quizOptions"></div>
-          <div id="quizFeedback"></div>
-        `;
-        const optContainer = document.getElementById("quizOptions");
-        q.options.forEach((opt, idx) => {
-          const btn = document.createElement("button");
-          btn.className = "option-btn";
-          btn.textContent = opt;
-          btn.onclick = () => {
-            document.querySelectorAll(".option-btn").forEach(b => b.disabled = true);
-            const fb = document.getElementById("quizFeedback");
-            if (idx === q.answerIndex) {
-              btn.classList.add("correct");
-              fb.innerHTML = `<div class="feedback-msg" style="background:#d1e7dd; color:#0f5132;">To‘g‘ri! ${q.explanation || ""}</div>`;
-            } else {
-              btn.classList.add("wrong");
-              optContainer.children[q.answerIndex].classList.add("correct");
-              fb.innerHTML = `<div class="feedback-msg" style="background:#f8d7da; color:#842029;">Noto‘g‘ri. To‘g‘ri javob belgilandi.</div>`;
-            }
-            const nextBtn = document.createElement("button");
-            nextBtn.className = "card-btn";
-            nextBtn.style.marginTop = "12px";
-            nextBtn.textContent = "Keyingi savol →";
-            nextBtn.onclick = () => { state.itemIndex++; renderPracticeStep(); };
-            fb.appendChild(nextBtn);
-          };
-          optContainer.appendChild(btn);
-        });
-      } else if (state.currentMode === "translate") {
-        const list = unit.translations;
-        if (state.itemIndex >= list.length) {
-          markUnitCompleted();
-          box.innerHTML = `
-            <h3 style="text-align:center;">Tarjima mashqi yakunlandi!</h3>
-            <button class="card-btn" style="margin-top:16px;" onclick="showUnitsView('${level.id}')">Bo‘limlarga qaytish</button>
-          `;
-          return;
-        }
-        const t = list[state.itemIndex];
-        box.innerHTML = `
-          <div style="font-size:12px; color:var(--text-muted);">Gap ${state.itemIndex + 1} / ${list.length}</div>
-          <p style="margin-top:10px; font-size:13px; color:var(--text-muted);">Quyidagi gapni arab tiliga tarjima qiling:</p>
-          <h3 style="margin-top:6px; font-size:19px;">"${t.uz}"</h3>
-          <input type="text" id="transInput" class="text-input" placeholder="اكتب الترجمة هنا..." />
-          <button class="card-btn" style="margin-top:12px;" onclick="checkTranslation()">Tekshirish</button>
-          <div id="transFeedback"></div>
-        `;
-      }
-    }
+        const optContent = item.isArabicOptions ? `<span class="ar">${opt}</span>` : opt;
+        return `<button class="${cls}" onclick="selectOption(${item.id}, ${idx})"><b>${String.fromCharCode(65 + idx)}.</b> ${optContent}</button>`;
+      }).join("");
 
-    function checkTranslation() {
-      const level = MANHAJ_DATA.levels.find(l => l.id === state.currentLevel);
-      const unit = level.units.find(u => u.id === state.currentUnit);
-      const t = unit.translations[state.itemIndex];
-      const fb = document.getElementById("transFeedback");
-      fb.innerHTML = `
-        <div class="feedback-msg" style="background:var(--primary-soft); color:var(--text-main);">
-          <div style="font-size:12px; color:var(--text-muted); margin-bottom:4px;">Namuna javob (tashkil bilan):</div>
-          <div style="font-family:'Amiri',serif; font-size:24px; direction:rtl;">${t.ar}</div>
+      const vocabHtml = item.vocab.map(v =>
+        `<div class="vocab-chip"><span class="ar">${v.ar}</span> — ${v.uz}</div>`
+      ).join("");
+
+      let fbHtml = "";
+      if (checked) {
+        const isRight = selected === item.answer;
+        fbHtml = `<div class="feedback-box show ${isRight ? "ok" : "err"}">
+          <b>${isRight ? "To‘g‘ri!" : "Noto‘g‘ri."}</b> ${item.explanation}
+        </div>`;
+      }
+
+      return `
+        <div class="item-card">
+          <div class="item-header">
+            <span class="item-badge">Test #${item.id} • ${item.categoryLabel}</span>
+            <button class="action-btn btn-help" onclick="toggleHelp('${helpKey}')">Yordam (Lug‘at)</button>
+          </div>
+          <div class="item-question">${item.question}</div>
+          <div class="options-grid">${optionsHtml}</div>
+          <div class="card-actions" style="margin-top:12px;">
+            <button class="action-btn btn-primary" onclick="gradeSingleTest(${item.id})">Tekshirish</button>
+          </div>
+          <div class="help-box ${isHelpOpen ? "show" : ""}" id="help-${helpKey}">
+            <div class="help-title">Savolga oid lug‘at va qoida yordami:</div>
+            <div class="vocab-chips">${vocabHtml}</div>
+            <div class="hint-text">${item.hint}</div>
+          </div>
+          ${fbHtml}
         </div>
-        <button class="card-btn" style="margin-top:12px;" onclick="state.itemIndex++; renderPracticeStep();">Keyingi gap →</button>
       `;
-    }
+    }).join("");
 
-    // Initialize on load
-    renderLevels();
-  </script>
+    renderPagination("test-pagination", totalPages, testPage, p => {
+      testPage = p;
+      renderTests();
+      window.scrollTo({ top: 0, behavior: "smooth" });
+    });
+  }
+
+  function renderTranslations() {
+    const list = getFilteredTranslations();
+    const totalPages = Math.max(1, Math.ceil(list.length / ITEMS_PER_PAGE));
+    if (transPage > totalPages) transPage = totalPages;
+    const start = (transPage - 1) * ITEMS_PER_PAGE;
+    const slice = list.slice(start, start + ITEMS_PER_PAGE);
+
+    const container = document.getElementById("trans-list");
+    container.innerHTML = slice.map(item => {
+      const val = userTransInputs[item.id] || "";
+      const helpKey = "trans-" + item.id;
+      const isHelpOpen = !!helpVisible[helpKey];
+
+      const vocabHtml = item.vocab.map(v =>
+        `<div class="vocab-chip"><span class="ar">${v.ar}</span> — ${v.uz}</div>`
+      ).join("");
+
+      return `
+        <div class="item-card">
+          <div class="item-header">
+            <span class="item-badge">Gap #${item.id} • ${item.categoryLabel}</span>
+            <button class="action-btn btn-help" onclick="toggleHelp('${helpKey}')">Yordam</button>
+          </div>
+          <div class="item-question"><b>O‘zbekcha:</b> ${item.uzbek}</div>
+          <input
+            type="text"
+            class="translation-input ar"
+            placeholder="اكتب الترجمة العربية هنا..."
+            value="${val.replace(/"/g, "&quot;")}"
+            oninput="onTransInput(${item.id}, this.value)"
+          />
+          <div class="card-actions">
+            <button class="action-btn btn-check" onclick="checkSingleTranslation(${item.id})">Tekshirish</button>
+            <button class="action-btn btn-secondary" onclick="showTranslationAnswer(${item.id})">Javobni ko‘rish</button>
+          </div>
+          <div class="help-box ${isHelpOpen ? "show" : ""}" id="help-${helpKey}">
+            <div class="help-title">Gap tuzish uchun tayanch lug‘atlar:</div>
+            <div class="vocab-chips">${vocabHtml}</div>
+            <div class="hint-text"><b>Tuzilma maslahati:</b> ${item.hint}</div>
+          </div>
+          <div class="feedback-box" id="fb-trans-${item.id}"></div>
+        </div>
+      `;
+    }).join("");
+
+    renderPagination("trans-pagination", totalPages, transPage, p => {
+      transPage = p;
+      renderTranslations();
+      window.scrollTo({ top: 0, behavior: "smooth" });
+    });
+  }
+
+  function renderPagination(elId, totalPages, activePage, onSelect) {
+    const el = document.getElementById(elId);
+    let html = "";
+    for (let i = 1; i <= totalPages; i++) {
+      html += `<button class="page-btn ${i === activePage ? "active" : ""}" onclick="(${onSelect.toString()})(${i})">${i}-bet</button>`;
+    }
+    el.innerHTML = html;
+  }
+
+  function updateStats() {
+    const answeredTests = Object.keys(userTestAnswers).length;
+    let correctTests = 0;
+    Object.keys(userTestAnswers).forEach(id => {
+      const item = VAHDA1_TESTS.find(t => t.id === Number(id));
+      if (item && userTestAnswers[id] === item.answer) correctTests++;
+    });
+
+    const filledTrans = Object.values(userTransInputs).filter(v => v && v.trim().length > 0).length;
+    let correctTrans = 0;
+    Object.keys(transChecked).forEach(id => {
+      const item = VAHDA1_TRANSLATIONS.find(t => t.id === Number(id));
+      const val = (userTransInputs[id] || "").trim();
+      if (item && val && item.accepted.some(acc => normalizeArabic(acc) === normalizeArabic(val))) {
+        correctTrans++;
+      }
+    });
+
+    document.getElementById("stat-test").textContent = `Test: ${answeredTests}/100 (To‘g‘ri: ${correctTests})`;
+    document.getElementById("stat-trans").textContent = `Tarjima: ${filledTrans}/100 (To‘g‘ri: ${correctTrans})`;
+    document.getElementById("stat-score").textContent = `Umumiy to‘g‘ri: ${correctTests + correctTrans} / 200`;
+  }
+
+  renderTests();
+  renderTranslations();
+  updateStats();
+</script>
 </body>
 </html>
