@@ -220,11 +220,11 @@
       <div id="boxRegister">
         <div class="f-group">
           <label class="f-label">Ismingiz</label>
-          <input type="text" id="regNameInput" class="f-input-plain" placeholder="Masalan: Gulnora" />
+          <input type="text" id="regNameInput" class="f-input-plain" placeholder="Falonchi" value="" autocomplete="off" />
         </div>
         <div class="f-group">
           <label class="f-label">Email manzilingiz</label>
-          <input type="email" id="regEmailInput" class="f-input-yellow" placeholder="name@gmail.com" />
+          <input type="email" id="regEmailInput" class="f-input-yellow" placeholder="name@gmail.com" value="" autocomplete="off" />
         </div>
         <button class="submit-green" id="btnSubmitReq" onclick="submitEmailRequest()">Ro‘yxatdan o‘tish (Admin’ga yuborish)</button>
 
@@ -234,11 +234,11 @@
           </div>
           <div class="f-group">
             <label class="f-label">Telefon raqam</label>
-            <input type="tel" id="setupPhoneInput" class="f-input-yellow" placeholder="970335525" />
+            <input type="tel" id="setupPhoneInput" class="f-input-yellow" placeholder="991234567" value="" autocomplete="off" />
           </div>
           <div class="f-group">
             <label class="f-label">Parol (kamida 6 belgi)</label>
-            <input type="password" id="setupPassInput" class="f-input-yellow" placeholder="••••••••" />
+            <input type="password" id="setupPassInput" class="f-input-yellow" placeholder="••••••••" value="" autocomplete="new-password" />
           </div>
           <button class="submit-green" id="btnSavePhone" onclick="savePhoneAndEnter()">Telefon va parolni saqlab kirish</button>
         </div>
@@ -252,11 +252,11 @@
       <div id="boxLogin" style="display:none;">
         <div class="f-group">
           <label class="f-label">Email yoki telefon raqam</label>
-          <input type="text" id="loginIdInput" class="f-input-yellow" placeholder="Email yoki telefon raqam" />
+          <input type="text" id="loginIdInput" class="f-input-yellow" placeholder="Email yoki 991234567" value="" autocomplete="off" />
         </div>
         <div class="f-group">
           <label class="f-label">Parol</label>
-          <input type="password" id="loginPassInput" class="f-input-yellow" placeholder="••••••••" />
+          <input type="password" id="loginPassInput" class="f-input-yellow" placeholder="••••••••" value="" autocomplete="current-password" />
         </div>
         <button class="submit-green" id="btnLoginSubmit" onclick="loginAccount()">Kirish</button>
         <div class="helper-foot">
@@ -271,7 +271,7 @@
     <div class="page-view active" id="viewHome">
       <div class="card">
         <span class="pill ok" id="homeRolePill">Faol hisob</span>
-        <h2 style="margin:0 0 6px; font-size:20px;">Xush kelibsiz, <span id="homeWelcomeName">Foydalanuvchi</span>!</h2>
+        <h2 style="margin:0 0 6px; font-size:20px;">Xush kelibsiz, <span id="homeWelcomeName">Falonchi</span>!</h2>
         <p style="margin:0; font-size:13px; color:var(--muted);">
           Qurilma ID: <span class="dev-pill" id="homeDeviceBadge">DEV-...</span>
         </p>
@@ -335,11 +335,18 @@
       pass: "yusuf0505",
       name: "Jasur Yusuf (Admin)"
     };
-    const USERS_STORE = "manhaj_auth_users_v13";
-    const SESS_STORE = "manhaj_auth_session_v13";
-    const DEV_STORE = "manhaj_auth_device_v13";
+    const USERS_STORE = "manhaj_auth_users_v14";
+    const SESS_STORE = "manhaj_auth_session_v14";
+    const DEV_STORE = "manhaj_auth_device_v14";
 
     let isSyncing = false;
+
+    function clearFormInputs() {
+      ["regNameInput", "regEmailInput", "setupPhoneInput", "setupPassInput", "loginIdInput", "loginPassInput"].forEach(id => {
+        const el = document.getElementById(id);
+        if (el) el.value = "";
+      });
+    }
 
     function getDeviceId() {
       let id = localStorage.getItem(DEV_STORE);
@@ -541,6 +548,7 @@
     function showAuthScreen(mode = "register") {
       document.getElementById("authHeroSection").style.display = "flex";
       document.getElementById("innerAppSection").classList.remove("active");
+      clearFormInputs();
       switchAuthMode(mode);
     }
 
@@ -849,12 +857,12 @@
     ];
     function setThemeChoice(id) {
       document.documentElement.setAttribute("data-theme", id);
-      localStorage.setItem("manhaj_t_v13", id);
+      localStorage.setItem("manhaj_t_v14", id);
       renderThemeCards();
     }
     function setFontChoice(f) {
       document.documentElement.setAttribute("data-font", f);
-      localStorage.setItem("manhaj_f_v13", f);
+      localStorage.setItem("manhaj_f_v14", f);
       document.getElementById("fBtnAmiri").classList.toggle("active", f === "amiri");
       document.getElementById("fBtnNaskh").classList.toggle("active", f === "naskh");
     }
@@ -871,8 +879,9 @@
       });
     }
 
-    setThemeChoice(localStorage.getItem("manhaj_t_v13") || "paper");
-    setFontChoice(localStorage.getItem("manhaj_f_v13") || "amiri");
+    setThemeChoice(localStorage.getItem("manhaj_t_v14") || "paper");
+    setFontChoice(localStorage.getItem("manhaj_f_v14") || "amiri");
+    clearFormInputs();
     refreshHeader();
     syncAllSources(false);
 
