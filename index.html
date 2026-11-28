@@ -47,7 +47,6 @@
       line-height: 1.5;
     }
 
-    /* Yuqori boshqaruv paneli */
     .topbar {
       position: sticky;
       top: 0;
@@ -116,7 +115,6 @@
       margin: 0 0 14px;
     }
 
-    /* Kitoblar grid */
     .grid-2 {
       display: grid;
       grid-template-columns: repeat(2, 1fr);
@@ -171,7 +169,6 @@
       color: var(--muted);
     }
 
-    /* Vahda ro'yxati */
     .vahda-item {
       background: var(--surface);
       border: 1px solid var(--border);
@@ -203,7 +200,6 @@
       margin-top: 3px;
     }
 
-    /* Bo'lim tugmalari */
     .mode-card {
       cursor: pointer;
       display: flex;
@@ -214,10 +210,8 @@
 
     .mode-card.rev-card {
       border-color: var(--err-text);
-      background: var(--surface);
     }
 
-    /* Test va mashq ko'rinishi */
     .q-header {
       display: flex;
       justify-content: space-between;
@@ -292,7 +286,6 @@
       display: none;
     }
 
-    /* 2 bosqichli Yordam paneli */
     .help-panel {
       background: var(--surface-2);
       border: 1px solid var(--border);
@@ -402,14 +395,14 @@
   </div>
 
   <div class="container">
-    <!-- 1-EKRAN: KITOBLAR (A1 - C2) -->
+    <!-- 1-EKRAN: KITOBLAR -->
     <div class="screen active" id="screenBooks">
       <h2 class="section-title">Kitobni tanlang</h2>
       <p class="section-sub">Har bir daraja 12 ta vahda, testlar va tarjima mashqlaridan iborat.</p>
       <div class="grid-2" id="booksGrid"></div>
     </div>
 
-    <!-- 2-EKRAN: 12 TA VAHDA -->
+    <!-- 2-EKRAN: VAHDA RO'YXATI -->
     <div class="screen" id="screenVahdas">
       <h2 class="section-title" id="vahdasHeader">A1 Darajasi</h2>
       <p class="section-sub">Vahdani tanlang (1–12)</p>
@@ -424,7 +417,6 @@
         <p class="section-sub" id="modeSub">Mashq turini tanlang</p>
       </div>
 
-      <!-- 1-bo'lim: Testlar -->
       <div class="card mode-card" onclick="startTests()">
         <div>
           <div class="vahda-title">1-bo‘lim: 📝 Testlar</div>
@@ -433,7 +425,6 @@
         <span class="pill">Boshlash →</span>
       </div>
 
-      <!-- 2-bo'lim: Tarjima mashqlari -->
       <div class="card mode-card" onclick="startTranslations()">
         <div>
           <div class="vahda-title">2-bo‘lim: ✍️ Tarjima mashqlari (O‘z → Ar)</div>
@@ -442,7 +433,6 @@
         <span class="pill">Boshlash →</span>
       </div>
 
-      <!-- 3-bo'lim: Maxsus Imtihon Usullari (80 ta mashq) -->
       <div class="card mode-card" onclick="openExtraCategories()">
         <div>
           <div class="vahda-title">3-bo‘lim: 🎯 Maxsus Imtihon Usullari</div>
@@ -451,7 +441,6 @@
         <span class="pill">Tanlash →</span>
       </div>
 
-      <!-- 4-bo'lim: Xatolarni Qayta Ishlash (المُراجَعَةُ) -->
       <div class="card mode-card rev-card" onclick="openReviewScreen()">
         <div>
           <div class="vahda-title">4-bo‘lim: 🔁 Xatolarni Qayta Ishlash (المُراجَعَةُ)</div>
@@ -464,7 +453,7 @@
     <!-- 3B-EKRAN: MAXSUS IMTIHON USULLARI KATEGORIYALARI -->
     <div class="screen" id="screenExtraCats">
       <h2 class="section-title">Maxsus Imtihon Usullari</h2>
-      <p class="section-sub">Yo‘nalishni tanlang (har birida 20 tadan mashq)</p>
+      <p class="section-sub">Yo‘nalishni tanlang</p>
       <div id="extraCatList"></div>
     </div>
 
@@ -482,7 +471,7 @@
     <div class="screen" id="screenTestRun">
       <div class="card">
         <div class="q-header">
-          <span id="tProgress">Savol 1 / 20</span>
+          <span id="tProgress">Savol 1 / 10</span>
           <button class="btn help-btn" id="tHelpBtn" onclick="advanceHelp('t')">💡 Yordam (1/2)</button>
         </div>
         <div class="help-panel" id="tHelpPanel">
@@ -521,7 +510,7 @@
       </div>
     </div>
 
-    <!-- 7-EKRAN: MAXSUS IMTIHON MASHQINI ISHLASH -->
+    <!-- 7-EKRAN: MAXSUS IMTIHON MASHQI -->
     <div class="screen" id="screenExtraRun">
       <div class="card">
         <div class="q-header">
@@ -547,12 +536,153 @@
     </div>
   </div>
 
-  <!-- data.js yoki datas.js yuklanishi -->
-  <script src="datas.js"></script>
-  <script src="data.js"></script>
+  <!-- Tashqi fayllar bo'lsa yuklanadi, bo'lmasa ichki namuna baza ishlaydi -->
+  <script src="datas.js" onerror="void(0)"></script>
+  <script src="data.js" onerror="void(0)"></script>
   <script>
     const tg = window.Telegram && window.Telegram.WebApp;
     if (tg) { tg.ready(); tg.expand(); }
+
+    const VAHDA1_EXTRA_DRILLS = window.VAHDA1_EXTRA_DRILLS || [
+      // 1. Tashkil va Imlo Diktanti (namuna)
+      {
+        type: "dictation",
+        instruction: "Quyidagi gapni to‘liq tashkil (harakat, tanvin, shadda) va to‘g‘ri imlo bilan yozing:",
+        prompt: "السَّلَامُ عَلَيْكُمْ، أَنَا طَالِبٌ مِنَ أُوزْبَكِسْتَانَ.",
+        answer: "السَّلَامُ عَلَيْكُمْ، أَنَا طَالِبٌ مِنَ أُوزْبَكِسْتَانَ.",
+        vocab: [{ ar: "طَالِبٌ", uz: "talaba" }, { ar: "مِنْ", uz: "-dan" }],
+        hint: "طَالِبٌ oxirida raf' tanvini (ـٌ), عَلَيْكُمْ da sukun va fatha mosligiga e'tibor bering."
+      },
+      {
+        type: "dictation",
+        instruction: "Harakatlar va shaddaga e'tibor berib yozing:",
+        prompt: "مَا اسْمُكِ؟ أَنَا مُدَرِّسَةٌ فِي الْجَامِعَةِ.",
+        answer: "مَا اسْمُكِ؟ أَنَا مُدَرِّسَةٌ فِي الْجَامِعَةِ.",
+        vocab: [{ ar: "مَا اسْمُكِ؟", uz: "Isming nima? (ayolga)" }, { ar: "مُدَرِّسَةٌ", uz: "o‘qituvchi (ayol)" }],
+        hint: "اسْمُكِ da hamzatul vasl (الـ yo‘q), مُدَرِّسَةٌ da رَ harfi mushaddad (shaddali)."
+      },
+      // 2. Gap Tartiblash va Bo'sh Joyni To'ldirish
+      {
+        type: "reorder",
+        instruction: "Aralash so‘zlardan to‘g‘ri gap tuzing:",
+        prompt: "مِنْ / أَنْتَ / أَيْنَ / ؟",
+        answer: "مِنْ أَيْنَ أَنْتَ؟",
+        vocab: [{ ar: "مِنْ أَيْنَ", uz: "Qayerdan" }, { ar: "أَنْتَ", uz: "sen (erkak)" }],
+        hint: "So‘roq gap: مِنْ أَيْنَ + أَنْتَ؟"
+      },
+      {
+        type: "reorder",
+        instruction: "Bo‘sh o‘rinni mos so‘z bilan to‘ldirib, to‘liq gapni yozing:",
+        prompt: "هَذِهِ أُخْتِي، ... طَبِيبَةٌ.",
+        answer: "هَذِهِ أُخْتِي، هِيَ طَبِيبَةٌ.",
+        vocab: [{ ar: "هِيَ", uz: "u (ayol)" }, { ar: "طَبِيبَةٌ", uz: "shifokor (ayol)" }],
+        hint: "Muannas shaxs uchun هِيَ olmoshi ishlatiladi."
+      },
+      // 3. Jins va Olmosh Almashtirish
+      {
+        type: "gender",
+        instruction: "Gapni muannas jinsga o‘zgartirib yozing:",
+        prompt: "هَذَا أَخِي، هُوَ مُهَنْدِسٌ.",
+        answer: "هَذِهِ أُخْتِي، هِيَ مُهَنْدِسَةٌ.",
+        vocab: [{ ar: "هَذِهِ", uz: "bu (muannas)" }, { ar: "أُخْتِي", uz: "singlim/opam" }, { ar: "مُهَنْدِسَةٌ", uz: "muhandis (ayol)" }],
+        hint: "هَذَا → هَذِهِ, أَخِي → أُخْتِي, هُوَ → هِيَ, مُهَنْدِسٌ → مُهَنْدِسَةٌ."
+      },
+      {
+        type: "gender",
+        instruction: "Muzakkar shaxsga qaratilgan gapni muannas shaxsga moslang:",
+        prompt: "كَيْفَ حَالُكَ يَا أَخِي؟",
+        answer: "كَيْفَ حَالُكِ يَا أُخْتِي؟",
+        vocab: [{ ar: "ـكِ", uz: "sening (ayolga)" }, { ar: "أُخْتِي", uz: "singlim/opam" }],
+        hint: "ـكَ (erkak) o‘rniga ـِكِ (ayol) qo‘yiladi."
+      },
+      // 4. Kartochka va Savol-Javob
+      {
+        type: "cards",
+        instruction: "Kartochka ma'lumoti asosida gap tuzing: [Ism: زَيْدٌ | Davlat: مِصْرُ | Kasb: طَبِيبٌ]",
+        prompt: "زَيْدٌ • مِصْرُ • طَبِيبٌ",
+        answer: "هَذَا زَيْدٌ، هُوَ مِنْ مِصْرَ وَهُوَ طَبِيبٌ.",
+        vocab: [{ ar: "مِنْ مِصْرَ", uz: "Misrdan" }, { ar: "طَبِيبٌ", uz: "shifokor" }],
+        hint: "هَذَا + ism, مِنْ مِصْرَ, وَهُوَ + kasb."
+      },
+      {
+        type: "cards",
+        instruction: "Kartochka asosida «U qayerdan?» savoliga javob yozing: [Ism: لَيْلَى | Shahar: تَاشْقَنْدُ]",
+        prompt: "مِنْ أَيْنَ لَيْلَى؟ — (تَاشْقَنْدُ)",
+        answer: "هِيَ مِنْ تَاشْقَنْدَ.",
+        vocab: [{ ar: "هِيَ", uz: "u (ayol)" }, { ar: "مِنْ", uz: "-dan" }],
+        hint: "هِيَ مِنْ + shahar nomi."
+      }
+    ];
+
+    const FALLBACK_DATA = {
+      books: [
+        {
+          level: "A1",
+          title: "Al-Manhaj al-Alamiy",
+          active: true,
+          vahdas: [
+            {
+              id: 1,
+              uzTitle: "Salomlashish va tanishuv",
+              arTitle: "التَّحِيَّةُ وَالتَّعَارُفُ",
+              vocab: [
+                { ar: "اِسْمٌ", uz: "ism" },
+                { ar: "طَالِبٌ / طَالِبَةٌ", uz: "talaba" },
+                { ar: "مِنْ", uz: "-dan" },
+                { ar: "مُدَرِّسٌ / مُدَرِّسَةٌ", uz: "o‘qituvchi" }
+              ],
+              tests: [
+                {
+                  q: "Ayol kishidan ismini so‘rash uchun qaysi ibora to‘g‘ri?",
+                  options: ["مَا اسْمُكَ؟", "مَا اسْمُكِ؟", "مَا اسْمُهُ؟", "مَا اسْمُهَا؟"],
+                  ans: 1,
+                  exp: "Muannas (ayol) shaxsga nisbatan qo‘shimcha ـِكِ bo‘ladi: مَا اسْمُكِ؟",
+                  hint: "Ayol kishiga qaratilgan olmosh qo‘shimchasini tanlang."
+                },
+                {
+                  q: "«Men O‘zbekistondanman» jumlasining to‘g‘ri tarjimasi:",
+                  options: ["أَنَا فِي أُوزْبَكِسْتَانَ", "أَنَا مِنْ أُوزْبَكِسْتَانَ", "أَنَا إِلَى أُوزْبَكِسْتَانَ", "أَنَا أُوزْبَكِسْتَانُ"],
+                  ans: 1,
+                  exp: "«-dan» ma'nosida مِنْ ko‘makchisi ishlatiladi.",
+                  hint: "«-dan» ma'nosidagi harfi jarrani toping."
+                }
+              ],
+              translations: [
+                {
+                  uz: "Assalomu alaykum, mening ismim Ahmad. Sening isming nima? (erkak kishiga)",
+                  ar: "السَّلَامُ عَلَيْكُمْ، اِسْمِي أَحْمَدُ. مَا اسْمُكَ؟",
+                  hint: "اِسْمِي + ism. Erkak kishi uchun: مَا اسْمُكَ؟"
+                },
+                {
+                  uz: "Sen qayerdansan? — Men O‘zbekistondanman.",
+                  ar: "مِنْ أَيْنَ أَنْتَ؟ — أَنَا مِنْ أُوزْبَكِسْتَانَ.",
+                  hint: "مِنْ أَيْنَ أَنْتَ؟ — أَنَا مِنْ..."
+                }
+              ],
+              extraDrills: VAHDA1_EXTRA_DRILLS
+            },
+            ...Array.from({ length: 11 }, (_, i) => ({
+              id: i + 2,
+              uzTitle: `${i + 2}-mavzu`,
+              arTitle: "الْوَحْدَةُ",
+              vocab: [],
+              tests: [],
+              translations: [],
+              extraDrills: []
+            }))
+          ]
+        },
+        { level: "A2", title: "Al-Manhaj al-Alamiy", active: false, vahdas: [] },
+        { level: "B1", title: "Al-Manhaj al-Alamiy", active: false, vahdas: [] },
+        { level: "B2", title: "Al-Manhaj al-Alamiy", active: false, vahdas: [] },
+        { level: "C1", title: "Al-Manhaj al-Alamiy", active: false, vahdas: [] },
+        { level: "C2", title: "Al-Manhaj al-Alamiy", active: false, vahdas: [] }
+      ]
+    };
+
+    const DATA = (typeof PLATFORM_DATA !== "undefined" && PLATFORM_DATA && Array.isArray(PLATFORM_DATA.books))
+      ? PLATFORM_DATA
+      : FALLBACK_DATA;
 
     const STORAGE_KEY = "manhaj_mistakes_v2";
     let mistakes = loadMistakes();
@@ -561,22 +691,18 @@
     let currentBook = null;
     let currentVahda = null;
 
-    // Test holati
     let activeTestList = [];
     let isReviewTest = false;
     let tIndex = 0, tScore = 0, tAnswered = false;
 
-    // Tarjima holati
     let activeTransList = [];
     let isReviewTrans = false;
     let trIndex = 0;
 
-    // Maxsus mashqlar holati
     let activeExtraList = [];
     let isReviewExtra = false;
     let exIndex = 0;
 
-    // 2 bosqichli yordam qadami (0 = yopiq, 1 = 1-bosqich, 2 = 2-bosqich)
     let helpStage = { t: 0, tr: 0, ex: 0 };
 
     const EXTRA_CATEGORIES = [
@@ -613,9 +739,7 @@
     function getExtraDrillsForVahda(v = currentVahda) {
       if (!v) return [];
       if (Array.isArray(v.extraDrills) && v.extraDrills.length) return v.extraDrills;
-      if (currentBook && currentBook.level === "A1" && v.id === 1 && typeof VAHDA1_EXTRA_DRILLS !== "undefined") {
-        return VAHDA1_EXTRA_DRILLS;
-      }
+      if (currentBook && currentBook.level === "A1" && v.id === 1) return VAHDA1_EXTRA_DRILLS;
       return [];
     }
 
@@ -683,7 +807,6 @@
       showScreen(prev, titles[prev] || "Al-Manhaj al-Alamiy");
     }
 
-    /* 2 BOSQICHLI YORDAM LOGIKASI */
     function resetHelp(prefix, step1Html, step2Html) {
       helpStage[prefix] = 0;
       const panel = document.getElementById(prefix + "HelpPanel");
@@ -717,23 +840,18 @@
     }
 
     function formatVocabHtml(vocabList) {
-      const list = vocabList && vocabList.length ? vocabList : (currentVahda.vocab || []).slice(0, 8);
-      if (!list.length) return "Ushbu mavzu bo‘yicha asosiy so‘zlarga e'tibor bering.";
+      const list = (vocabList && vocabList.length) ? vocabList : ((currentVahda && currentVahda.vocab) || []).slice(0, 8);
+      if (!list.length) return "Mavzudagi asosiy so‘zlarga e'tibor bering.";
       return list.map(w => typeof w === "string"
         ? `<span class="vocab-chip">${w}</span>`
         : `<span class="vocab-chip"><b>${w.ar}</b> — ${w.uz}</span>`
       ).join("");
     }
 
-    /* 1-EKRAN: KITOBLAR */
     function renderBooks() {
       const grid = document.getElementById("booksGrid");
       grid.innerHTML = "";
-      if (typeof PLATFORM_DATA === "undefined") {
-        grid.innerHTML = "<div class='card'>Ma'lumotlar fayli (datas.js / data.js) topilmadi.</div>";
-        return;
-      }
-      PLATFORM_DATA.books.forEach(book => {
+      DATA.books.forEach(book => {
         const div = document.createElement("div");
         div.className = "card book-card" + (book.active ? "" : " locked");
         div.innerHTML = `
@@ -752,14 +870,15 @@
       });
     }
 
-    /* 2-EKRAN: VAHDA RO'YXATI */
     function renderVahdas() {
       document.getElementById("vahdasHeader").textContent = `${currentBook.level} — ${currentBook.title}`;
       const list = document.getElementById("vahdasList");
       list.innerHTML = "";
-      currentBook.vahdas.forEach(v => {
+      (currentBook.vahdas || []).forEach(v => {
         const extras = getExtraDrillsForVahda(v);
-        const hasContent = (v.tests && v.tests.length > 0) || (v.translations && v.translations.length > 0) || extras.length > 0;
+        const tLen = (v.tests || []).length;
+        const trLen = (v.translations || []).length;
+        const hasContent = tLen > 0 || trLen > 0 || extras.length > 0;
         const m = getTotalMistakesCount(`${currentBook.level}_v${v.id}`);
 
         const div = document.createElement("div");
@@ -768,7 +887,7 @@
           <div>
             <div class="vahda-title">${v.id}-Vahda: ${v.uzTitle}</div>
             <div class="vahda-ar">${v.arTitle}</div>
-            <div class="vahda-stats">Test: ${v.tests.length} • Tarjima: ${v.translations.length} • Maxsus: ${extras.length}</div>
+            <div class="vahda-stats">Test: ${tLen} • Tarjima: ${trLen} • Maxsus: ${extras.length}</div>
           </div>
           <span class="pill ${m.total > 0 ? "err" : ""}">${m.total > 0 ? `${m.total} xato` : (hasContent ? "Kirish" : "Bo‘sh")}</span>
         `;
@@ -781,16 +900,17 @@
       });
     }
 
-    /* 3-EKRAN: BO'LIMLAR STATISTIKASI */
     function refreshModeStats() {
       const v = currentVahda;
       const extras = getExtraDrillsForVahda(v);
+      const tLen = (v.tests || []).length;
+      const trLen = (v.translations || []).length;
       const m = getTotalMistakesCount();
 
       document.getElementById("modeBadge").textContent = `${currentBook.level} • ${v.id}-Vahda`;
       document.getElementById("modeTitle").textContent = `${v.uzTitle} (${v.arTitle})`;
-      document.getElementById("testCountInfo").textContent = `${v.tests.length} ta savol tayyor`;
-      document.getElementById("transCountInfo").textContent = `${v.translations.length} ta gap tayyor`;
+      document.getElementById("testCountInfo").textContent = `${tLen} ta savol tayyor`;
+      document.getElementById("transCountInfo").textContent = `${trLen} ta gap tayyor`;
       document.getElementById("extraCountInfo").textContent = `${extras.length} ta mashq (4 yo‘nalishda)`;
 
       document.getElementById("reviewBadge").textContent = `${m.total} ta`;
@@ -799,7 +919,6 @@
         : "Barcha mashqlar to‘g‘ri ishlangan";
     }
 
-    /* 3B-EKRAN: MAXSUS IMTIHON USULLARI */
     function openExtraCategories() {
       const allExtras = getExtraDrillsForVahda();
       if (!allExtras.length) return alert("Bu vahdaga hali maxsus mashqlar qo‘shilmagan.");
@@ -807,7 +926,6 @@
       const container = document.getElementById("extraCatList");
       container.innerHTML = "";
 
-      // Barchasini aralashtirib/ketma-ket ishlash tugmasi
       const allCard = document.createElement("div");
       allCard.className = "card mode-card";
       allCard.innerHTML = `
@@ -844,7 +962,6 @@
       navigate("screenExtraCats", `${currentVahda.id}-Vahda: Maxsus usullar`);
     }
 
-    /* 4-BO'LIM: XATOLARNI QAYTA ISHLASH (المُراجَعَةُ) */
     function openReviewScreen() {
       const m = getTotalMistakesCount();
       if (m.total === 0) return alert("Ushbu vahdada saqlangan xatolar yo‘q!");
@@ -906,10 +1023,9 @@
       });
     }
 
-    /* 1-BO'LIM: TEST LOGIKASI */
     function startTests(customList = null, isReview = false) {
       if (!customList) {
-        if (!currentVahda.tests.length) return alert("Bu vahdaga hali test qo‘shilmagan.");
+        if (!(currentVahda.tests || []).length) return alert("Bu vahdaga hali test qo‘shilmagan.");
         activeTestList = currentVahda.tests.map((data, idx) => ({ origIndex: idx, data }));
         isReviewTest = false;
       } else {
@@ -931,7 +1047,7 @@
       resetHelp(
         "t",
         formatVocabHtml(item.vocab),
-        item.hint || item.grammarHint || "Jins (muzakkar/muannas), olmosh va ko‘makchi harflar (مِنْ, فِي) mosligiga e'tibor bering."
+        item.hint || item.grammarHint || "Jins (muzakkar/muannas), olmosh va ko‘makchi harflar mosligiga e'tibor bering."
       );
 
       const exp = document.getElementById("tExplain");
@@ -979,10 +1095,9 @@
       }
     }
 
-    /* 2-BO'LIM: TARJIMA LOGIKASI */
     function startTranslations(customList = null, isReview = false) {
       if (!customList) {
-        if (!currentVahda.translations.length) return alert("Bu vahdaga hali tarjima gaplari qo‘shilmagan.");
+        if (!(currentVahda.translations || []).length) return alert("Bu vahdaga hali tarjima gaplari qo‘shilmagan.");
         activeTransList = currentVahda.translations.map((data, idx) => ({ origIndex: idx, data }));
         isReviewTrans = false;
       } else {
@@ -1004,7 +1119,7 @@
       resetHelp(
         "tr",
         formatVocabHtml(item.vocab),
-        item.pattern || item.hint || "Gap qolipi: [Olmosh / Ko‘rsatish olmoshi] + [Ism / Sifat / Nisbat] (so‘z oxiridagi tanvin va harakatlarga e'tibor bering)."
+        item.pattern || item.hint || "Gap qolipi: [Olmosh / Ko‘rsatish olmoshi] + [Ism / Sifat / Nisbat]."
       );
 
       document.getElementById("trAnswerBox").style.display = "none";
@@ -1039,7 +1154,6 @@
       }
     }
 
-    /* 3-BO'LIM: MAXSUS IMTIHON USULLARI LOGIKASI */
     function startExtraDrills(list, isReview = false) {
       activeExtraList = list;
       isReviewExtra = isReview;
@@ -1073,7 +1187,7 @@
       resetHelp(
         "ex",
         formatVocabHtml(item.vocab),
-        item.hint || item.pattern || item.exp || "Harakatlar (ـُ, ـَ, ـِ), tanvin (ـٌ, ـًا, ـٍ), shadda (ـّ) hamda muzakkar/muannas mosligiga diqqat qiling."
+        item.hint || item.pattern || item.exp || "Harakatlar (ـُ, ـَ, ـِ), tanvin, shadda va jins mosligiga e'tibor bering."
       );
     }
 
