@@ -139,6 +139,19 @@
     }
     .help-btn.active { background: var(--gold-soft); border-color: var(--gold); color: var(--gold); }
 
+    .test-toolbar {
+      display: flex; flex-wrap: wrap; gap: 7px; margin-bottom: 12px; padding-bottom: 10px;
+      border-bottom: 1px solid var(--border);
+    }
+    .test-stats-strip {
+      display: flex; flex-wrap: wrap; gap: 8px; margin-bottom: 12px; font-size: 12px; font-weight: 700;
+    }
+    .stat-chip {
+      background: var(--surface-2); border: 1px solid var(--border); border-radius: 8px; padding: 4px 10px;
+    }
+    .stat-chip.ok { background: var(--ok-bg); color: var(--ok-text); border-color: transparent; }
+    .stat-chip.err { background: var(--err-bg); color: var(--err-text); border-color: transparent; }
+
     .vocab-panel {
       background: var(--surface-2); border: 1px solid var(--border); border-radius: 12px;
       padding: 11px 12px; margin-bottom: 10px; display: none;
@@ -252,17 +265,28 @@
       <div id="sectionsListWrap"></div>
     </div>
 
-    <!-- 4-EKRAN: TEST ISHLASH -->
+    <!-- 4-EKRAN: TEST ISHLASH (YANGILANGAN) -->
     <div class="screen" id="screenTestRun">
       <div class="card">
+        <div class="test-toolbar">
+          <button class="help-btn" id="tMistakesOnlyBtn" onclick="toggleTestMistakesOnly()">❌ Xatolarim (0)</button>
+          <button class="help-btn" id="tHideTashkilBtn" onclick="toggleTestTashkil()">🔡 Tashkilni yashirish</button>
+          <button class="help-btn" onclick="shuffleTestQuestions()">🔀 Aralashtirish</button>
+          <button class="help-btn" onclick="resetTestSession()">↺ Qayta boshlash</button>
+        </div>
         <div class="jump-bar">
           <span>Savolga o‘tish:</span>
           <input type="number" id="testJumpInput" class="jump-input" min="1" placeholder="№" />
           <button class="btn secondary" style="padding:5px 10px;font-size:12px;" onclick="jumpTest()">O‘tish</button>
         </div>
+        <div class="test-stats-strip">
+          <span class="stat-chip ok" id="tScore">To‘g‘ri: 0</span>
+          <span class="stat-chip err" id="tWrongCount">Xato: 0</span>
+          <span class="stat-chip" id="tPercent">Natija: 0%</span>
+        </div>
         <div class="q-header">
-          <span id="tProgress">Savol 1 / 125</span>
-          <span id="tScore">To‘g‘ri: 0</span>
+          <span id="tProgress">Savol 1 / 100</span>
+          <span id="tModeBadge">Rejim: Barcha testlar</span>
         </div>
         <div class="q-text" id="tQuestion"></div>
         <div id="tOptions"></div>
@@ -387,7 +411,7 @@
     if (tg) { tg.ready(); tg.expand(); }
 
     const SECTION_DEFS = [
-      { id: "tests", num: 1, ar: "اخْتِبَارٌ", title: "1-bo‘lim: Testlar bo‘limi", desc: "Lug‘at, matn, grammatika va imlo bo‘yicha variantli testlar", cta: "Boshlash" },
+      { id: "tests", num: 1, ar: "اخْتِبَارٌ", title: "1-bo‘lim: Testlar bo‘limi", desc: "Lug‘at, matn, grammatika va imlo bo‘yicha variantli testlar (Xatolar + Tashkil rejimi)", cta: "Boshlash" },
       { id: "translations", num: 2, ar: "تَرْجَمَةٌ", title: "2-bo‘lim: Tarjima mashqlari (O‘zbekcha → Arabcha)", desc: "2 ta alohida Yordam tugmasi (Lug‘at va Qoida) va tekshirish", cta: "Mashq" },
       { id: "tashkil", num: 3, ar: "تَشْكِيلٌ", title: "3-bo‘lim: Tashkil va Imlo Diktanti", desc: "Harakatsiz berilgan so‘z va jumlalarga to‘liq harakat (fatha, kasra, damma, shadda, tanvin) qo‘yish", cta: "100 ta mashq" },
       { id: "order", num: 4, ar: "تَرْتِيبٌ", title: "4-bo‘lim: Gap Tartiblash va Bo‘sh Joy", desc: "Aralash so‘zlardan to‘g‘ri arabcha gap tuzish va tushirib qoldirilgan bo‘lakni to‘ldirish", cta: "100 ta mashq" },
@@ -424,7 +448,13 @@
 
     let historyStack = ["screenBooks"];
     let currentBook = null, currentVahda = null;
-    let tIndex = 0, tScore = 0, tAnswered = false;
+
+    // 1-bo'lim (Testlar) holati
+    let tSessionList = [];
+    let tIndex = 0, tScore = 0, tWrong = 0, tAnswered = false;
+    let tOnlyMistakes = false, tHideTashkil = false;
+    let tAnsweredMap = {}; // { [origIndex]: { chosen, isCorrect } }
+
     let trIndex = 0;
     let drCat = "", drList = [], drIndex = 0, sprintInterval = null, sprintSec = 15;
 
@@ -442,6 +472,13 @@
       if (!currentBook || !currentVahda) return [];
       const prefix = `${currentBook.level}_V${currentVahda.id}_`;
       return getMistakes().filter(m => m.uid.startsWith(prefix));
+    }
+
+    function stripTashkil(str) {
+      return (str || "").replace(/[\u064B-\u065F\u0670]/g, "");
+    }
+    function formatTestText(str) {
+      return tHideTashkil ? stripTashkil(str) : str;
     }
 
     function applyTheme(themeId, save = true) {
@@ -605,55 +642,161 @@
       return (str || "").replace(/[ً-ٰٟ]/g, "").replace(/[أإآ]/g, "ا").replace(/ة/g, "ه").replace(/ى/g, "ي").replace(/[؟?!.,،؛:"'()\-]/g, "").replace(/\s+/g, " ").trim();
     }
 
-    /* 1-BO'LIM: TESTLAR */
-    function startTests() {
+    /* 1-BO'LIM: TESTLAR (TAKOMILLASHGAN: XATOLAR + TASHKIL + SHUFFLE) */
+    function getTestMistakeCount() {
+      return getVahdaMistakes().filter(m => m.type === "test").length;
+    }
+    function buildTestSessionList() {
+      const all = (currentVahda.tests || []).map((item, origIdx) => ({ item, origIdx }));
+      if (!tOnlyMistakes) return all;
+      const mistakeIndices = new Set(
+        getVahdaMistakes().filter(m => m.type === "test").map(m => m.index)
+      );
+      return all.filter(entry => mistakeIndices.has(entry.origIdx));
+    }
+    function updateTestToolbarButtons() {
+      const mBtn = document.getElementById("tMistakesOnlyBtn");
+      const tashkilBtn = document.getElementById("tHideTashkilBtn");
+      const mCount = getTestMistakeCount();
+      mBtn.textContent = tOnlyMistakes ? "📚 Barcha testlar" : `❌ Xatolarim (${mCount})`;
+      mBtn.classList.toggle("active", tOnlyMistakes);
+      tashkilBtn.textContent = tHideTashkil ? "🔤 Tashkilni ko‘rsatish" : "🔡 Tashkilni yashirish";
+      tashkilBtn.classList.toggle("active", tHideTashkil);
+      document.getElementById("tModeBadge").textContent = tOnlyMistakes ? "Rejim: Xato testlar" : "Rejim: Barcha testlar";
+    }
+    function updateTestStats() {
+      const total = currentVahda.tests.length;
+      const pct = total > 0 ? Math.round((tScore / total) * 100) : 0;
+      document.getElementById("tScore").textContent = `To‘g‘ri: ${tScore}`;
+      document.getElementById("tWrongCount").textContent = `Xato: ${tWrong}`;
+      document.getElementById("tPercent").textContent = `Natija: ${pct}%`;
+    }
+    function startTests(startAtOrigIdx = null) {
       if (!currentVahda.tests || !currentVahda.tests.length) return alert("Bu vahdaga hali test qo‘shilmagan.");
-      tIndex = 0; tScore = 0;
+      tOnlyMistakes = false;
+      tIndex = 0; tScore = 0; tWrong = 0;
+      tAnsweredMap = {};
+      tSessionList = buildTestSessionList();
+      if (startAtOrigIdx !== null) {
+        const found = tSessionList.findIndex(x => x.origIdx === startAtOrigIdx);
+        if (found >= 0) tIndex = found;
+      }
       navigate("screenTestRun", `${currentVahda.id}-Vahda: Testlar`, currentVahda.uzTitle);
+      renderTestQuestion();
+    }
+    function toggleTestMistakesOnly() {
+      if (!tOnlyMistakes && getTestMistakeCount() === 0) {
+        return alert("Bu vahdada hozircha xato testlar yo‘q!");
+      }
+      tOnlyMistakes = !tOnlyMistakes;
+      tSessionList = buildTestSessionList();
+      tIndex = 0;
+      renderTestQuestion();
+    }
+    function toggleTestTashkil() {
+      tHideTashkil = !tHideTashkil;
+      renderTestQuestion();
+    }
+    function shuffleTestQuestions() {
+      for (let i = tSessionList.length - 1; i > 0; i--) {
+        const j = Math.floor(Math.random() * (i + 1));
+        [tSessionList[i], tSessionList[j]] = [tSessionList[j], tSessionList[i]];
+      }
+      tIndex = 0;
+      renderTestQuestion();
+    }
+    function resetTestSession() {
+      tIndex = 0; tScore = 0; tWrong = 0;
+      tAnsweredMap = {};
+      tSessionList = buildTestSessionList();
       renderTestQuestion();
     }
     function jumpTest() {
       const val = parseInt(document.getElementById("testJumpInput").value, 10);
-      if (val >= 1 && val <= currentVahda.tests.length) { tIndex = val - 1; renderTestQuestion(); }
+      if (val >= 1 && val <= tSessionList.length) { tIndex = val - 1; renderTestQuestion(); }
     }
     function renderTestQuestion() {
-      tAnswered = false;
-      const item = currentVahda.tests[tIndex];
-      document.getElementById("tProgress").textContent = `Savol ${tIndex + 1} / ${currentVahda.tests.length}`;
-      document.getElementById("tScore").textContent = `To‘g‘ri: ${tScore}`;
-      document.getElementById("tQuestion").textContent = `${tIndex + 1}. ${item.q}`;
-      document.getElementById("tExplain").style.display = "none";
+      updateTestToolbarButtons();
+      updateTestStats();
+
+      if (!tSessionList.length) {
+        document.getElementById("tProgress").textContent = "Savol 0 / 0";
+        document.getElementById("tQuestion").textContent = "Xato testlar qolmadi! Ajoyib natija.";
+        document.getElementById("tOptions").innerHTML = `<button class="btn" onclick="toggleTestMistakesOnly()">Barcha testlarga qaytish</button>`;
+        document.getElementById("tExplain").style.display = "none";
+        document.getElementById("tPrevBtn").disabled = true;
+        document.getElementById("tNextBtn").disabled = true;
+        return;
+      }
+
+      if (tIndex >= tSessionList.length) tIndex = tSessionList.length - 1;
+      const entry = tSessionList[tIndex];
+      const item = entry.item;
+      const prevAns = tAnsweredMap[entry.origIdx];
+      tAnswered = Boolean(prevAns);
+
+      document.getElementById("tProgress").textContent = `Savol ${tIndex + 1} / ${tSessionList.length}`;
+      document.getElementById("tQuestion").textContent = `${tIndex + 1}. ${formatTestText(item.q)}`;
+      const exp = document.getElementById("tExplain");
+      exp.style.display = tAnswered ? "block" : "none";
+      if (tAnswered) {
+        exp.className = prevAns.isCorrect ? "box-note ok" : "box-note warn";
+        exp.textContent = `${prevAns.isCorrect ? "✅ To‘g‘ri! " : "❌ Noto‘g‘ri! "}Izoh: ${formatTestText(item.exp)}`;
+      }
+
       document.getElementById("tPrevBtn").disabled = tIndex === 0;
       const nextBtn = document.getElementById("tNextBtn");
-      nextBtn.disabled = true;
-      nextBtn.textContent = tIndex === currentVahda.tests.length - 1 ? "Yakunlash" : "Keyingi savol →";
+      nextBtn.disabled = !tAnswered && tIndex < tSessionList.length - 1 ? true : !tAnswered;
+      nextBtn.textContent = tIndex === tSessionList.length - 1 ? "Yakunlash" : "Keyingi savol →";
+
       const box = document.getElementById("tOptions");
       box.innerHTML = "";
       item.options.forEach((opt, i) => {
         const b = document.createElement("button");
         b.className = "opt-btn";
-        b.textContent = opt;
+        b.textContent = formatTestText(opt);
+        if (tAnswered) {
+          b.disabled = true;
+          if (i === item.ans) b.classList.add("correct");
+          else if (i === prevAns.chosen) b.classList.add("wrong");
+        }
         b.onclick = () => {
           if (tAnswered) return;
           tAnswered = true;
-          document.querySelectorAll(".opt-btn").forEach((btn, idx) => { btn.disabled = true; if (idx === item.ans) btn.classList.add("correct"); });
-          const uid = `${currentBook.level}_V${currentVahda.id}_TEST_${tIndex}`;
-          if (i === item.ans) { tScore++; removeMistake(uid); }
-          else {
+          const isCorrect = i === item.ans;
+          tAnsweredMap[entry.origIdx] = { chosen: i, isCorrect };
+          document.querySelectorAll(".opt-btn").forEach((btn, idx) => {
+            btn.disabled = true;
+            if (idx === item.ans) btn.classList.add("correct");
+          });
+          const uid = `${currentBook.level}_V${currentVahda.id}_TEST_${entry.origIdx}`;
+          if (isCorrect) {
+            tScore++;
+            removeMistake(uid);
+          } else {
+            tWrong++;
             b.classList.add("wrong");
-            addMistake({ uid, type: "test", typeLabel: "1-bo‘lim: Test", index: tIndex, question: item.q, userAns: opt, correctAns: item.options[item.ans] });
+            addMistake({ uid, type: "test", typeLabel: "1-bo‘lim: Test", index: entry.origIdx, question: item.q, userAns: opt, correctAns: item.options[item.ans] });
           }
-          document.getElementById("tScore").textContent = `To‘g‘ri: ${tScore}`;
-          const exp = document.getElementById("tExplain");
+          updateTestStats();
+          updateTestToolbarButtons();
           exp.style.display = "block";
-          exp.textContent = "Izoh: " + item.exp;
+          exp.className = isCorrect ? "box-note ok" : "box-note warn";
+          exp.textContent = `${isCorrect ? "✅ To‘g‘ri! " : "❌ Noto‘g‘ri! "}Izoh: ${formatTestText(item.exp)}`;
           nextBtn.disabled = false;
         };
         box.appendChild(b);
       });
     }
     function prevTest() { if (tIndex > 0) { tIndex--; renderTestQuestion(); } }
-    function nextTest() { if (tIndex + 1 < currentVahda.tests.length) { tIndex++; renderTestQuestion(); } else { alert(`Test yakunlandi! Natija: ${tScore} / ${currentVahda.tests.length}`); goBack(); } }
+    function nextTest() {
+      if (tIndex + 1 < tSessionList.length) { tIndex++; renderTestQuestion(); }
+      else {
+        const pct = currentVahda.tests.length ? Math.round((tScore / currentVahda.tests.length) * 100) : 0;
+        alert(`Test yakunlandi! To‘g‘ri: ${tScore}, Xato: ${tWrong} (${pct}%)`);
+        goBack();
+      }
+    }
 
     /* 2-BO'LIM: TARJIMA + 2 TA ALOHIDA YORDAM TUGMASI */
     function buildGrammarPatternHint(arText) {
@@ -895,7 +1038,14 @@
     function retryMistake(uid) {
       const m = getMistakes().find(x => x.uid === uid);
       if (!m) return;
-      if (m.type === "test") { tIndex = m.index; navigate("screenTestRun", `${currentVahda.id}-Vahda: Test (Xato)`, currentVahda.uzTitle); renderTestQuestion(); }
+      if (m.type === "test") {
+        tOnlyMistakes = false;
+        tSessionList = buildTestSessionList();
+        const found = tSessionList.findIndex(x => x.origIdx === m.index);
+        tIndex = found >= 0 ? found : 0;
+        navigate("screenTestRun", `${currentVahda.id}-Vahda: Test (Xato)`, currentVahda.uzTitle);
+        renderTestQuestion();
+      }
       else if (m.type === "trans") { trIndex = m.index; navigate("screenTransRun", `${currentVahda.id}-Vahda: Tarjima (Xato)`, currentVahda.uzTitle); renderTranslation(); }
       else if (m.type === "drill") {
         const items = getCategoryItems(currentVahda, m.catId);
