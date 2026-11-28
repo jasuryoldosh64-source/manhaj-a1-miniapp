@@ -244,7 +244,7 @@
         </div>
 
         <div class="helper-foot">
-          Avval ro‘yxatdan o‘tib so‘rov yuboring. Admin ruxsat bergach telefon raqam va parol o‘rnatib, bitta qurilmadan kirasiz.
+          Avval ro‘yxatdan o‘tib so‘rov yuboring. Admin ruxsat bergach shu yerda telefon raqam va parol o‘rnatib, bitta qurilmadan kirasiz.
         </div>
         <div class="msg-box" id="regMessage"></div>
       </div>
@@ -335,9 +335,9 @@
       pass: "yusuf0505",
       name: "Jasur Yusuf (Admin)"
     };
-    const USERS_STORE = "manhaj_auth_users_v11";
-    const SESS_STORE = "manhaj_auth_session_v11";
-    const DEV_STORE = "manhaj_auth_device_v11";
+    const USERS_STORE = "manhaj_auth_users_v12";
+    const SESS_STORE = "manhaj_auth_session_v12";
+    const DEV_STORE = "manhaj_auth_device_v12";
 
     let isSyncing = false;
 
@@ -413,24 +413,56 @@
       } catch (e) {}
     }
 
-    // Telegram botga admin yuborgan "/ruxsat email@..." va "/ochir email@..." buyruqlarini o'qish
+    // Telegram botga yuborilgan "/ruxsat email" buyruqlari va botning "✅ TASDIQLANDI: email" javoblarini o'qish
     async function processBotAdminCommands(mergedMap) {
       try {
-        const res = await fetchWithTimeout(`https://api.telegram.org/bot${TG_BOT_TOKEN}/getUpdates?limit=50`, {}, 4500);
+        const res = await fetchWithTimeout(`https://api.telegram.org/bot${TG_BOT_TOKEN}/getUpdates?limit=100`, {}, 4500);
         if (!res.ok) return;
         const json = await res.json();
         if (!json.ok || !Array.isArray(json.result)) return;
 
         for (const upd of json.result) {
           const msg = upd?.message;
-          if (!msg || String(msg.chat?.id) !== String(TG_ADMIN_CHAT_ID)) continue;
+          if (!msg) continue;
           const txt = (msg.text || "").trim();
 
           const approveMatch = txt.match(/^\/ruxsat(?:@\w+)?\s+([^\s]+@[^\s]+)/i);
           if (approveMatch) {
             const em = approveMatch[1].trim().toLowerCase();
             const existing = mergedMap.get(em);
-            if (!existing) {
+            const rec = existing
+              ? { ...existing, status: existing.status === "active" ? "active" : "approved" }
+              : {
+                  id: "USR-" + emailKey(em),
+                  name: em.split("@")[0],
+                  email: em,
+                  status: "approved",
+                  phone: "",
+                  passHash: "",
+                  boundDeviceId: "",
+                  createdAtMs: (msg.date || Math.floor(Date.now() / 1000)) * 1000,
+                  time: new Date((msg.date || Math.floor(Date.now() / 1000)) * 1000).toLocaleString("uz-UZ")
+                };
+            mergedMap.set(em, rec);
+
+            // Bazaga ham saqlab qo'yishga urinish
+            try {
+              await fetchWithTimeout(`${FIREBASE_DB_URL}/users/${emailKey(em)}.json`, {
+                method: "PUT",
+                headers: { "Content-Type": "application/json" },
+                body: JSON.stringify(rec)
+              }, 3000);
+            } catch (e) {}
+          }
+
+          const confirmedMatch = txt.match(/TASDIQLANDI:\s*([^\s\n]+@[^\s\n]+)/i);
+          if (confirmedMatch) {
+            const em = confirmedMatch[1].trim().toLowerCase();
+            const existing = mergedMap.get(em);
+            if (existing && existing.status === "pending_admin") {
+              existing.status = "approved";
+              mergedMap.set(em, existing);
+            } else if (!existing) {
               mergedMap.set(em, {
                 id: "USR-" + emailKey(em),
                 name: em.split("@")[0],
@@ -439,12 +471,9 @@
                 phone: "",
                 passHash: "",
                 boundDeviceId: "",
-                createdAtMs: (msg.date || Math.floor(Date.now() / 1000)) * 1000,
-                time: new Date((msg.date || Math.floor(Date.now() / 1000)) * 1000).toLocaleString("uz-UZ")
+                createdAtMs: Date.now(),
+                time: new Date().toLocaleString("uz-UZ")
               });
-            } else if (existing.status === "pending_admin") {
-              existing.status = "approved";
-              mergedMap.set(em, existing);
             }
           }
 
@@ -464,7 +493,7 @@
       localList.forEach(u => mergedMap.set(u.email, u));
 
       try {
-        const res = await fetchWithTimeout(`${FIREBASE_DB_URL}/users.json`, {}, 4500);
+        const res = await fetchWithTimeout(`${FIREBASE_DB_URL}/users.json`, {}, 4000);
         if (res.ok) {
           const data = await res.json();
           if (statusPill) {
@@ -489,12 +518,12 @@
             });
           }
         } else if (statusPill) {
-          statusPill.textContent = `Firebase xato (${res.status}) • Telegram faol`;
+          statusPill.textContent = `Firebase (${res.status}) • Telegram faol`;
           statusPill.className = "pill warn";
         }
       } catch (e) {
         if (statusPill) {
-          statusPill.textContent = "Offline / Telegram buyruqlari faol";
+          statusPill.textContent = "Telegram sinxronlash faol";
           statusPill.className = "pill warn";
         }
       }
@@ -521,7 +550,7 @@
           method: "PUT",
           headers: { "Content-Type": "application/json" },
           body: JSON.stringify(userObj)
-        }, 4500);
+        }, 4000);
       } catch (e) {}
     }
 
@@ -534,7 +563,7 @@
         const key = emailKey(email);
         await fetchWithTimeout(`${FIREBASE_DB_URL}/users/${key}.json`, {
           method: "DELETE"
-        }, 4500);
+        }, 4000);
       } catch (e) {}
     }
 
@@ -542,12 +571,12 @@
       const validLocal = readLocalUsers().filter(isValidUser);
       writeLocalUsers(validLocal);
       try {
-        const res = await fetchWithTimeout(`${FIREBASE_DB_URL}/users.json`, {}, 4500);
+        const res = await fetchWithTimeout(`${FIREBASE_DB_URL}/users.json`, {}, 4000);
         const data = await res.json();
         if (data && typeof data === "object") {
           for (const [k, val] of Object.entries(data)) {
             if (!isValidUser(val)) {
-              await fetchWithTimeout(`${FIREBASE_DB_URL}/users/${k}.json`, { method: "DELETE" }, 4000);
+              await fetchWithTimeout(`${FIREBASE_DB_URL}/users/${k}.json`, { method: "DELETE" }, 3500);
             }
           }
         }
@@ -808,7 +837,7 @@
       if (!user) return;
       user.status = "approved";
       await saveUserRecord(user);
-      await notifyTelegramAdmin(`✅ Ruxsat berildi: ${user.name} (${user.email})`);
+      await notifyTelegramAdmin(`✅ TASDIQLANDI: ${user.email}`);
       renderAdminRequests();
     }
 
@@ -900,12 +929,12 @@
     ];
     function setThemeChoice(id) {
       document.documentElement.setAttribute("data-theme", id);
-      localStorage.setItem("manhaj_t_v11", id);
+      localStorage.setItem("manhaj_t_v12", id);
       renderThemeCards();
     }
     function setFontChoice(f) {
       document.documentElement.setAttribute("data-font", f);
-      localStorage.setItem("manhaj_f_v11", f);
+      localStorage.setItem("manhaj_f_v12", f);
       document.getElementById("fBtnAmiri").classList.toggle("active", f === "amiri");
       document.getElementById("fBtnNaskh").classList.toggle("active", f === "naskh");
     }
@@ -922,8 +951,8 @@
       });
     }
 
-    setThemeChoice(localStorage.getItem("manhaj_t_v11") || "paper");
-    setFontChoice(localStorage.getItem("manhaj_f_v11") || "amiri");
+    setThemeChoice(localStorage.getItem("manhaj_t_v12") || "paper");
+    setFontChoice(localStorage.getItem("manhaj_f_v12") || "amiri");
     refreshHeader();
     syncAllSources(false);
 
