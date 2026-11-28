@@ -3,46 +3,40 @@
 <head>
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no" />
-  <title>Al-Manhaj al-Alamiy — Arab tili platformasi</title>
-  <script src="https://telegram.org/js/telegram-web-app.js"></script>
+  <title>Al-Manhaj al-Alamiy — Ro‘yxatdan o‘tish va Kirish</title>
   <link rel="preconnect" href="https://fonts.googleapis.com" />
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
-  <link href="https://fonts.googleapis.com/css2?family=Amiri:ital,wght@0,400;0,700;1,400&family=Noto+Naskh+Arabic:wght@400;600;700&family=Plus+Jakarta+Sans:wght@400;500;600;700;800&display=swap" rel="stylesheet" />
+  <link href="https://fonts.googleapis.com/css2?family=Amiri:wght@400;700&family=Noto+Naskh+Arabic:wght@400;600;700&family=Plus+Jakarta+Sans:wght@400;500;600;700;800&display=swap" rel="stylesheet" />
   <style>
     :root[data-theme="paper"] {
       --bg: #F6EFE0; --surface: #FCF8EE; --surface-2: #EFE4CC; --border: #DCCAA6;
-      --text: #271E14; --muted: #6C5A44; --accent: #1E6B3A; --accent-hover: #16542D;
-      --accent-soft: #E2F3E8; --gold: #9A580A; --gold-soft: #F9EBC8;
-      --ok-bg: #DCFCE7; --ok-text: #14532D; --err-bg: #FEE2E2; --err-text: #7F1D1D;
-      --shadow: 0 2px 10px rgba(66, 46, 20, 0.05);
+      --text: #271E14; --muted: #6C5A44; --accent: #1B6B44; --accent-soft: #E2F3E8;
+      --gold: #9A580A; --gold-soft: #F9EBC8; --ok-bg: #DCFCE7; --ok-text: #14532D;
+      --err-bg: #FEE2E2; --err-text: #7F1D1D; --shadow: 0 4px 18px rgba(66, 46, 20, 0.07);
     }
     :root[data-theme="white"] {
       --bg: #F5F7FA; --surface: #FFFFFF; --surface-2: #EDF1F6; --border: #D9E1EA;
-      --text: #161F2C; --muted: #5C6A7D; --accent: #1E6B3A; --accent-hover: #16542D;
-      --accent-soft: #DCFCE7; --gold: #1D4ED8; --gold-soft: #DBEAFE;
-      --ok-bg: #DCFCE7; --ok-text: #14532D; --err-bg: #FEE2E2; --err-text: #7F1D1D;
-      --shadow: 0 2px 10px rgba(15, 23, 42, 0.05);
+      --text: #161F2C; --muted: #5C6A7D; --accent: #1B6B44; --accent-soft: #DCFCE7;
+      --gold: #1D4ED8; --gold-soft: #DBEAFE; --ok-bg: #DCFCE7; --ok-text: #14532D;
+      --err-bg: #FEE2E2; --err-text: #7F1D1D; --shadow: 0 4px 18px rgba(15, 23, 42, 0.06);
     }
     :root[data-theme="night"] {
       --bg: #0E1B16; --surface: #152720; --surface-2: #1D352B; --border: #2A4B3D;
-      --text: #EBF5EF; --muted: #9CB8AA; --accent: #34B368; --accent-hover: #279354;
-      --accent-soft: rgba(52, 179, 104, 0.16); --gold: #EAB308; --gold-soft: rgba(234, 179, 8, 0.15);
-      --ok-bg: rgba(34, 197, 94, 0.18); --ok-text: #86EFAC; --err-bg: rgba(239, 68, 68, 0.18); --err-text: #FCA5A5;
-      --shadow: 0 4px 16px rgba(0, 0, 0, 0.28);
+      --text: #EBF5EF; --muted: #9CB8AA; --accent: #34B368; --accent-soft: rgba(52, 179, 104, 0.16);
+      --gold: #EAB308; --gold-soft: rgba(234, 179, 8, 0.15); --ok-bg: rgba(34, 197, 94, 0.18);
+      --ok-text: #86EFAC; --err-bg: rgba(239, 68, 68, 0.18); --err-text: #FCA5A5; --shadow: 0 6px 20px rgba(0, 0, 0, 0.3);
     }
     :root[data-theme="graphite"] {
       --bg: #17191C; --surface: #202328; --surface-2: #2A2E35; --border: #3A3F48;
-      --text: #F1F3F5; --muted: #A4ACB9; --accent: #60A5FA; --accent-hover: #3B82F6;
-      --accent-soft: rgba(96, 165, 250, 0.16); --gold: #FBBF24; --gold-soft: rgba(251, 191, 36, 0.15);
-      --ok-bg: rgba(34, 197, 94, 0.18); --ok-text: #86EFAC; --err-bg: rgba(239, 68, 68, 0.18); --err-text: #FCA5A5;
-      --shadow: 0 4px 16px rgba(0, 0, 0, 0.32);
+      --text: #F1F3F5; --muted: #A4ACB9; --accent: #60A5FA; --accent-soft: rgba(96, 165, 250, 0.16);
+      --gold: #FBBF24; --gold-soft: rgba(251, 191, 36, 0.15); --ok-bg: rgba(34, 197, 94, 0.18);
+      --ok-text: #86EFAC; --err-bg: rgba(239, 68, 68, 0.18); --err-text: #FCA5A5; --shadow: 0 6px 20px rgba(0, 0, 0, 0.35);
     }
     :root[data-theme="contrast"] {
       --bg: #FFFFFF; --surface: #FFFFFF; --surface-2: #F3F4F6; --border: #111827;
-      --text: #000000; --muted: #1F2937; --accent: #065F46; --accent-hover: #064E3B;
-      --accent-soft: #D1FAE5; --gold: #92400E; --gold-soft: #FEF3C7;
-      --ok-bg: #D1FAE5; --ok-text: #064E3B; --err-bg: #FEE2E2; --err-text: #7F1D1D;
-      --shadow: none;
+      --text: #000000; --muted: #1F2937; --accent: #065F46; --accent-soft: #D1FAE5;
+      --gold: #92400E; --gold-soft: #FEF3C7; --ok-bg: #D1FAE5; --ok-text: #064E3B;
+      --err-bg: #FEE2E2; --err-text: #7F1D1D; --shadow: none;
     }
     :root[data-font="amiri"] { --ar-font: "Amiri", "Noto Naskh Arabic", serif; }
     :root[data-font="naskh"] { --ar-font: "Noto Naskh Arabic", "Amiri", serif; }
@@ -50,1016 +44,662 @@
     * { box-sizing: border-box; -webkit-tap-highlight-color: transparent; }
     body {
       margin: 0; padding: 0; font-family: "Plus Jakarta Sans", system-ui, sans-serif;
-      background: var(--bg); color: var(--text); line-height: 1.5; padding-bottom: 36px;
+      background: var(--bg); color: var(--text); min-height: 100vh;
       transition: background-color 0.2s ease, color 0.2s ease;
     }
-    .ar-text, .preview-ar, .ar-big, textarea.ar-input, .q-text, .opt-btn, .vocab-chip, .wb-chip {
-      font-family: var(--ar-font), "Plus Jakarta Sans", system-ui, sans-serif;
-    }
+
+    /* YUQORI PANEL */
     .topbar {
-      position: sticky; top: 0; z-index: 25; background: var(--surface);
-      border-bottom: 1px solid var(--border); padding: 11px 16px;
+      background: #144A32; color: #FFFFFF; padding: 11px 16px;
       display: flex; align-items: center; justify-content: space-between; gap: 10px;
-      box-shadow: var(--shadow);
+      flex-wrap: wrap; box-shadow: 0 2px 12px rgba(0,0,0,0.14);
     }
-    .topbar-left { display: flex; align-items: center; gap: 10px; min-width: 0; }
-    .topbar-actions { display: flex; align-items: center; gap: 8px; flex-shrink: 0; }
-    .back-btn, .top-action-btn {
-      background: var(--surface-2); border: 1px solid var(--border); color: var(--text);
-      border-radius: 10px; padding: 7px 12px; font-size: 12.5px; font-weight: 700; cursor: pointer;
-    }
-    .back-btn { display: none; }
-    .brand-wrap { display: flex; align-items: center; gap: 10px; min-width: 0; }
+    .topbar-left { display: flex; align-items: center; gap: 10px; }
     .brand-icon {
-      width: 36px; height: 36px; border-radius: 11px; background: var(--accent); color: #fff;
+      width: 36px; height: 36px; border-radius: 50%; background: #E9C46A; color: #144A32;
       display: flex; align-items: center; justify-content: center;
-      font-family: var(--ar-font), serif; font-weight: 700; font-size: 20px; flex-shrink: 0;
+      font-family: var(--ar-font), serif; font-weight: 700; font-size: 20px;
     }
-    .brand-title { font-size: 15px; font-weight: 800; white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
-    .brand-sub { font-size: 11px; color: var(--muted); white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
-    .container { max-width: 920px; margin: 0 auto; padding: 16px; }
-    .screen { display: none; }
-    .screen.active { display: block; animation: fadeIn 0.16s ease; }
-    @keyframes fadeIn { from { opacity: 0.5; transform: translateY(3px); } to { opacity: 1; transform: translateY(0); } }
+    .brand-title { font-size: 15px; font-weight: 800; }
+    .brand-sub { font-size: 11px; color: rgba(255,255,255,0.78); }
+    .topbar-actions { display: flex; align-items: center; gap: 8px; flex-wrap: wrap; }
+    .nav-btn {
+      background: rgba(255,255,255,0.13); border: 1px solid rgba(255,255,255,0.24);
+      color: #fff; border-radius: 9px; padding: 7px 12px; font-size: 12.5px; font-weight: 700; cursor: pointer;
+    }
+    .nav-btn.light { background: #fff; color: #144A32; border-color: #fff; font-weight: 800; }
+    .nav-btn.gold { background: #E9C46A; color: #1E180B; border-color: #E9C46A; font-weight: 800; }
+    .user-badge {
+      background: rgba(255,255,255,0.16); color: #fff; border-radius: 9px;
+      padding: 7px 12px; font-size: 12.5px; font-weight: 800;
+    }
 
-    .section-head { display: flex; align-items: flex-end; justify-content: space-between; flex-wrap: wrap; gap: 8px; margin-bottom: 14px; }
-    .section-title { font-size: 18px; font-weight: 800; margin: 0; }
-    .section-sub { font-size: 12.5px; color: var(--muted); margin: 3px 0 0; }
+    /* KATTA ASOSIY RO'YXATDAN O'TISH / KIRISH EKRANI */
+    .auth-hero-wrap {
+      min-height: calc(100vh - 60px); display: flex; align-items: center;
+      justify-content: center; padding: 20px 14px;
+    }
+    .auth-big-card {
+      width: 100%; max-width: 470px; background: #FFFDF7; color: #1E241E;
+      border: 1px solid #E5D9BE; border-radius: 22px; padding: 24px 24px 26px;
+      box-shadow: 0 18px 40px rgba(20, 74, 50, 0.12);
+    }
+    .auth-card-head {
+      display: flex; align-items: center; justify-content: space-between; margin-bottom: 16px;
+    }
+    .auth-card-brand { display: flex; align-items: center; gap: 11px; }
+    .auth-moon {
+      width: 38px; height: 38px; border-radius: 50%; background: #E9C46A; color: #144A32;
+      display: flex; align-items: center; justify-content: center;
+      font-family: var(--ar-font), serif; font-size: 20px; font-weight: 700;
+    }
+    .auth-card-title { font-size: 21px; font-weight: 800; color: #15221A; }
+    .dev-pill {
+      font-family: monospace; font-size: 11px; background: #F1EFE8; color: #374151;
+      padding: 4px 8px; border-radius: 8px; border: 1px solid #E5E7EB;
+    }
 
-    .levels-grid { display: grid; grid-template-columns: repeat(auto-fill, minmax(195px, 1fr)); gap: 12px; }
-    .level-card {
+    .seg-bar {
+      display: grid; grid-template-columns: 1fr 1fr; background: #F1EFE8;
+      border-radius: 12px; padding: 4px; gap: 4px; margin-bottom: 18px;
+    }
+    .seg-tab {
+      border: none; background: transparent; padding: 10px 12px; border-radius: 9px;
+      font-size: 13.5px; font-weight: 800; color: #4B5563; cursor: pointer;
+    }
+    .seg-tab.active { background: #FFFFFF; color: #111827; box-shadow: 0 2px 6px rgba(0,0,0,0.08); }
+
+    .f-group { margin-bottom: 13px; }
+    .f-label { display: block; font-size: 13px; font-weight: 700; color: #374151; margin-bottom: 6px; }
+    .f-input-plain {
+      width: 100%; padding: 12px 14px; border-radius: 10px;
+      border: 1.5px solid #D1D5DB; background: #FFFFFF; color: #111827;
+      font-size: 14.5px; outline: none;
+    }
+    .f-input-yellow {
+      width: 100%; padding: 12px 14px; border-radius: 10px;
+      border: 1.5px solid #EBD38B; background: #FFF2C2; color: #111827;
+      font-size: 15px; font-weight: 600; outline: none;
+    }
+    .f-input-yellow:focus, .f-input-plain:focus { border-color: #1B6B44; }
+
+    .submit-green {
+      width: 100%; padding: 13px 16px; border-radius: 11px; border: none;
+      background: #1B6B44; color: #FFFFFF; font-size: 15px; font-weight: 800;
+      cursor: pointer; margin-top: 4px;
+    }
+    .submit-green:hover { background: #145334; }
+
+    .helper-foot {
+      text-align: center; font-size: 12.5px; color: #6B7280; margin-top: 13px; line-height: 1.55;
+    }
+    .helper-foot a { color: #1B6B44; font-weight: 800; text-decoration: underline; cursor: pointer; }
+
+    .msg-box {
+      display: none; margin-top: 12px; padding: 11px 13px; border-radius: 10px;
+      font-size: 13px; line-height: 1.5;
+    }
+    .msg-box.ok { display: block; background: #DCFCE7; color: #14532D; border: 1px solid #86EFAC; }
+    .msg-box.warn { display: block; background: #FEF3C7; color: #78350F; border: 1px solid #FCD34D; }
+    .msg-box.err { display: block; background: #FEE2E2; color: #7F1D1D; border: 1px solid #FCA5A5; }
+
+    /* ICHKI PLATFORM EKRANLARI */
+    .inner-container { max-width: 920px; margin: 0 auto; padding: 18px 16px 36px; display: none; }
+    .inner-container.active { display: block; }
+    .page-view { display: none; }
+    .page-view.active { display: block; }
+
+    .card {
       background: var(--surface); border: 1px solid var(--border); border-radius: 18px;
-      overflow: hidden; display: flex; flex-direction: column; justify-content: space-between;
-      box-shadow: var(--shadow); cursor: pointer;
+      padding: 18px; margin-bottom: 14px; box-shadow: var(--shadow);
     }
-    .level-card.locked { opacity: 0.72; cursor: default; }
-    .level-banner { padding: 14px 15px 12px; color: #fff; }
-    .level-tag { display: inline-block; font-size: 11px; font-weight: 700; padding: 2px 9px; border-radius: 999px; background: rgba(255,255,255,0.22); margin-bottom: 6px; }
-    .level-code { font-size: 30px; font-weight: 800; line-height: 1.05; }
-    .level-body { padding: 13px 15px 15px; display: flex; flex-direction: column; flex: 1; justify-content: space-between; gap: 11px; }
-    .meta-pills { display: flex; flex-wrap: wrap; gap: 5px; }
-    .m-pill { font-size: 11px; font-weight: 700; padding: 3px 8px; border-radius: 7px; background: var(--surface-2); border: 1px solid var(--border); }
-    .m-pill.open { background: var(--accent-soft); color: var(--accent); border-color: transparent; }
-    .level-desc { font-size: 12px; color: var(--muted); margin: 8px 0 0; }
-    .progress-track { height: 6px; background: var(--surface-2); border-radius: 999px; overflow: hidden; }
-    .progress-fill { height: 100%; background: var(--accent); }
-    .level-btn { width: 100%; border: none; border-radius: 11px; padding: 10px 12px; font-size: 13px; font-weight: 800; cursor: pointer; background: var(--accent); color: #fff; }
-    .level-card.locked .level-btn { background: var(--surface-2); color: var(--muted); border: 1px solid var(--border); }
+    .pill {
+      display: inline-block; font-size: 11px; font-weight: 800; padding: 3px 10px;
+      border-radius: 999px; background: var(--accent-soft); color: var(--accent); margin-bottom: 8px;
+    }
+    .pill.warn { background: var(--gold-soft); color: var(--gold); }
+    .pill.ok { background: var(--ok-bg); color: var(--ok-text); }
 
-    .vahda-card {
-      background: var(--surface); border: 1px solid var(--border); border-radius: 16px;
-      padding: 12px; margin-bottom: 10px; display: flex; align-items: center; gap: 14px;
-      cursor: pointer; box-shadow: var(--shadow); transition: border-color 0.15s ease, transform 0.12s ease;
+    .user-row {
+      background: var(--surface-2); border: 1px solid var(--border); border-radius: 14px;
+      padding: 13px 14px; margin-bottom: 10px; display: flex; align-items: center;
+      justify-content: space-between; gap: 12px; flex-wrap: wrap;
     }
-    .vahda-card:hover { border-color: var(--accent); transform: translateY(-1px); }
-    .vahda-preview {
-      width: 118px; min-width: 118px; border-radius: 12px; background: var(--surface-2);
-      border: 1px solid var(--border); padding: 8px; display: flex; flex-direction: column; gap: 6px;
-    }
-    .preview-top { display: flex; justify-content: space-between; align-items: center; font-size: 10px; font-weight: 800; color: var(--muted); }
-    .preview-ar { font-size: 17px; font-weight: 700; color: var(--accent); direction: rtl; text-align: center; white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
-    .preview-bar { height: 5px; border-radius: 999px; background: var(--border); overflow: hidden; }
-    .preview-bar > span { display: block; height: 100%; background: var(--accent); }
-    .preview-cta { background: var(--accent); color: #fff; text-align: center; font-size: 10.5px; font-weight: 800; padding: 3.5px 6px; border-radius: 6px; }
-    .vahda-info { flex: 1; min-width: 0; }
-    .vahda-title { font-size: 15px; font-weight: 800; margin-bottom: 2px; }
-    .vahda-sub { font-size: 13.5px; color: var(--muted); margin-bottom: 5px; }
-    .vahda-meta { font-size: 11.5px; font-weight: 700; color: var(--gold); }
-
-    .card { background: var(--surface); border: 1px solid var(--border); border-radius: 16px; padding: 16px; margin-bottom: 12px; box-shadow: var(--shadow); }
-    .pill { display: inline-block; font-size: 11px; font-weight: 800; padding: 3px 10px; border-radius: 999px; background: var(--accent-soft); color: var(--accent); margin-bottom: 8px; }
-    .q-header { display: flex; justify-content: space-between; align-items: center; font-size: 12px; color: var(--muted); font-weight: 700; margin-bottom: 10px; gap: 8px; flex-wrap: wrap; }
-    .q-text { font-size: 18px; font-weight: 700; margin-bottom: 14px; line-height: 1.65; }
-    .ar-big { font-size: 24px; direction: rtl; text-align: right; font-weight: 700; margin-top: 6px; line-height: 1.85; }
-
-    .help-btn-group { display: flex; gap: 6px; flex-wrap: wrap; }
-    .help-btn {
-      background: var(--surface-2); border: 1px solid var(--border); color: var(--text);
-      border-radius: 9px; padding: 6px 11px; font-size: 12px; font-weight: 700; cursor: pointer;
-    }
-    .help-btn.active { background: var(--gold-soft); border-color: var(--gold); color: var(--gold); }
-
-    .test-toolbar {
-      display: flex; flex-wrap: wrap; gap: 7px; margin-bottom: 12px; padding-bottom: 10px;
-      border-bottom: 1px solid var(--border);
-    }
-    .test-stats-strip {
-      display: flex; flex-wrap: wrap; gap: 8px; margin-bottom: 12px; font-size: 12px; font-weight: 700;
-    }
-    .stat-chip {
-      background: var(--surface-2); border: 1px solid var(--border); border-radius: 8px; padding: 4px 10px;
-    }
-    .stat-chip.ok { background: var(--ok-bg); color: var(--ok-text); border-color: transparent; }
-    .stat-chip.err { background: var(--err-bg); color: var(--err-text); border-color: transparent; }
-
-    .vocab-panel {
-      background: var(--surface-2); border: 1px solid var(--border); border-radius: 12px;
-      padding: 11px 12px; margin-bottom: 10px; display: none;
-    }
-    .vocab-panel.rule-box { background: var(--gold-soft); border-color: var(--gold); }
-    .vocab-title { font-size: 11px; font-weight: 800; color: var(--muted); margin-bottom: 6px; text-transform: uppercase; }
-    .vocab-chip { display: inline-block; background: var(--surface); border: 1px solid var(--border); border-radius: 8px; padding: 5px 10px; margin: 3px; font-size: 14px; }
-
-    .wb-bank { display: flex; flex-wrap: wrap; gap: 7px; direction: rtl; margin-bottom: 10px; padding: 10px; background: var(--surface-2); border-radius: 12px; border: 1px dashed var(--border); }
-    .wb-chip { background: var(--surface); border: 1.5px solid var(--border); color: var(--text); border-radius: 10px; padding: 6px 13px; font-size: 18px; font-weight: 700; cursor: pointer; }
-    .wb-chip:hover { border-color: var(--accent); }
-
-    .opt-btn {
-      width: 100%; text-align: left; background: var(--surface-2); border: 1.5px solid var(--border);
-      border-radius: 12px; padding: 12px 14px; font-size: 15px; font-weight: 600; color: var(--text);
-      margin-bottom: 9px; cursor: pointer; line-height: 1.6;
-    }
-    .opt-btn.correct { background: var(--ok-bg); border-color: var(--ok-text); color: var(--ok-text); font-weight: 700; }
-    .opt-btn.wrong { background: var(--err-bg); border-color: var(--err-text); color: var(--err-text); }
-
-    .box-note { background: var(--surface-2); border-left: 3.5px solid var(--accent); padding: 12px 14px; border-radius: 10px; font-size: 13.5px; margin-top: 12px; display: none; }
-    .box-note.ok { background: var(--ok-bg); border-left-color: var(--ok-text); color: var(--ok-text); }
-    .box-note.warn { background: var(--gold-soft); border-left-color: var(--gold); }
-
-    textarea.ar-input {
-      width: 100%; min-height: 92px; border-radius: 12px; border: 1.5px solid var(--border);
-      background: var(--surface-2); color: var(--text); padding: 12px 14px;
-      font-size: 22px; line-height: 1.75; direction: rtl; margin-bottom: 10px; resize: vertical;
-    }
-    .btn-row { display: flex; gap: 8px; flex-wrap: wrap; }
-    .btn { background: var(--accent); color: #fff; border: none; border-radius: 11px; padding: 10px 15px; font-size: 13px; font-weight: 800; cursor: pointer; }
+    .btn { background: var(--accent); color: #fff; border: none; border-radius: 10px; padding: 9px 14px; font-size: 12.5px; font-weight: 800; cursor: pointer; }
     .btn.secondary { background: var(--surface-2); color: var(--text); border: 1px solid var(--border); }
     .btn.danger { background: var(--err-bg); color: var(--err-text); border: 1px solid var(--err-text); }
-    .btn:disabled { opacity: 0.45; cursor: not-allowed; }
+    .btn-row { display: flex; gap: 8px; flex-wrap: wrap; }
 
-    .jump-bar { display: flex; align-items: center; gap: 6px; margin-bottom: 12px; font-size: 12px; color: var(--muted); flex-wrap: wrap; }
-    .jump-input { width: 68px; padding: 6px 8px; border-radius: 8px; border: 1px solid var(--border); background: var(--surface-2); color: var(--text); font-weight: 700; }
-
-    .sprint-timer { font-size: 13px; font-weight: 800; color: var(--gold); background: var(--gold-soft); padding: 4px 10px; border-radius: 8px; }
-    .mistake-item { background: var(--surface-2); border: 1px solid var(--border); border-radius: 12px; padding: 12px; margin-bottom: 9px; }
-    .mistake-head { display: flex; justify-content: space-between; align-items: center; gap: 8px; margin-bottom: 6px; }
-
-    .settings-grid { display: grid; grid-template-columns: 1fr; gap: 10px; margin-top: 8px; }
-    .theme-option-card { background: var(--surface-2); border: 2px solid var(--border); border-radius: 14px; padding: 13px 14px; display: flex; align-items: center; justify-content: space-between; gap: 12px; cursor: pointer; }
-    .theme-option-card.active { border-color: var(--accent); background: var(--surface); }
-    .theme-left { display: flex; align-items: center; gap: 12px; }
-    .mini-book-preview { width: 96px; min-width: 96px; border-radius: 10px; padding: 7px 8px; border: 1px solid rgba(0,0,0,0.14); }
-    .mini-book-badge { font-size: 9px; font-weight: 800; }
-    .mini-book-ar { font-family: var(--ar-font), serif; font-size: 16px; font-weight: 700; direction: rtl; text-align: center; }
-    .mini-book-line { height: 4px; border-radius: 999px; margin-top: 4px; }
-    .font-choice-row { display: grid; grid-template-columns: repeat(2, 1fr); gap: 10px; margin-top: 8px; }
-    .font-choice-btn { background: var(--surface-2); border: 2px solid var(--border); border-radius: 12px; padding: 12px; color: var(--text); cursor: pointer; text-align: left; }
-    .font-choice-btn.active { border-color: var(--accent); background: var(--surface); }
-    .font-sample-ar { display: block; font-size: 20px; margin-top: 4px; direction: rtl; color: var(--accent); }
-    @media (max-width: 520px) {
-      .vahda-preview { width: 98px; min-width: 98px; }
-      .levels-grid { grid-template-columns: repeat(2, 1fr); gap: 10px; }
-      .brand-sub { display: none; }
-      .font-choice-row { grid-template-columns: 1fr; }
+    .theme-grid { display: grid; grid-template-columns: 1fr; gap: 10px; margin-top: 8px; }
+    .theme-card {
+      background: var(--surface-2); border: 2px solid var(--border); border-radius: 14px;
+      padding: 12px 14px; display: flex; justify-content: space-between; align-items: center; cursor: pointer;
     }
+    .theme-card.active { border-color: var(--accent); background: var(--surface); }
+    .font-row { display: grid; grid-template-columns: repeat(2, 1fr); gap: 10px; margin-top: 8px; }
+    .font-btn {
+      background: var(--surface-2); border: 2px solid var(--border); border-radius: 12px;
+      padding: 12px; color: var(--text); cursor: pointer; text-align: left;
+    }
+    .font-btn.active { border-color: var(--accent); background: var(--surface); }
   </style>
 </head>
 <body>
 
+  <!-- YUQORI PANEL -->
   <div class="topbar">
     <div class="topbar-left">
-      <button class="back-btn" id="backBtn" onclick="goBack()">← Orqaga</button>
-      <div class="brand-wrap">
-        <div class="brand-icon">ع</div>
-        <div>
-          <div class="brand-title" id="topTitle">Al-Manhaj al-Alamiy</div>
-          <div class="brand-sub" id="topSub">Arab tili imtihon va mashq platformasi</div>
-        </div>
+      <div class="brand-icon">ع</div>
+      <div>
+        <div class="brand-title">Al-Manhaj al-Alamiy</div>
+        <div class="brand-sub" id="topSubText">Ro‘yxatdan o‘tish va Kirish</div>
       </div>
     </div>
     <div class="topbar-actions">
-      <button class="top-action-btn" onclick="openSettings()">⚙️ Sozlamalar</button>
+      <!-- Kirishdan oldin -->
+      <button class="nav-btn" id="btnTopLogin" onclick="showAuthScreen('login')">Kirish</button>
+      <button class="nav-btn light" id="btnTopReg" onclick="showAuthScreen('register')">Ro‘yxatdan o‘tish</button>
+
+      <!-- Kirgandan keyin o'zgaradigan qism -->
+      <button class="nav-btn light" id="btnTopCourses" style="display:none;" onclick="openInnerPage('home')">Mening kurslarim</button>
+      <button class="nav-btn gold" id="btnTopAdmin" style="display:none;" onclick="openInnerPage('admin')">Admin panel (<span id="pendingCount">0</span>)</button>
+      <span class="user-badge" id="btnTopUser" style="display:none;">👤 <span id="topUserLabel"></span></span>
+      <button class="nav-btn" id="btnTopLogout" style="display:none;" onclick="logoutAll()">Chiqish</button>
+
+      <button class="nav-btn" onclick="openInnerPage('settings')">⚙️ Sozlamalar</button>
     </div>
   </div>
 
-  <div class="container">
-    <!-- 1-EKRAN: DARAJALAR -->
-    <div class="screen active" id="screenBooks">
-      <div class="section-head">
-        <div>
-          <h2 class="section-title">DARAJALAR</h2>
-          <p class="section-sub">Bosqich va kitobni tanlang — har bir vahdada 16 ta mustaqil bo‘lim va 100 tadan mashq mavjud.</p>
+  <!-- 1) BIRINCHI CHIQADIGAN KATTA RO'YXATDAN O'TISH / KIRISH EKRANI -->
+  <div class="auth-hero-wrap" id="authHeroSection">
+    <div class="auth-big-card">
+      <div class="auth-card-head">
+        <div class="auth-card-brand">
+          <div class="auth-moon">ع</div>
+          <div class="auth-card-title" id="authCardTitle">Ro‘yxatdan o‘tish</div>
         </div>
+        <span class="dev-pill" id="deviceIdBadge">DEV-...</span>
       </div>
-      <div class="levels-grid" id="booksGrid"></div>
-    </div>
 
-    <!-- 2-EKRAN: VAHDA RO'YXATI -->
-    <div class="screen" id="screenVahdas">
-      <div class="section-head">
-        <div>
-          <h2 class="section-title" id="vahdasHeader">A1 DARAJASI</h2>
-          <p class="section-sub">Vahdani tanlang (1–12)</p>
-        </div>
+      <div class="seg-bar">
+        <button class="seg-tab active" id="tabRegBtn" onclick="switchAuthMode('register')">Ro‘yxatdan o‘tish</button>
+        <button class="seg-tab" id="tabLoginBtn" onclick="switchAuthMode('login')">Kirish</button>
       </div>
-      <div id="vahdasList"></div>
-    </div>
 
-    <!-- 3-EKRAN: VAHDA BO'LIMLARI (BARCHA 16 TA BO'LIM TASHQARIDA ALOHIDA) -->
-    <div class="screen" id="screenModes">
-      <div class="card">
-        <span class="pill" id="modeBadge">A1 • 1-Vahda</span>
-        <h2 class="section-title" id="modeTitle">Salomlashish va tanishish</h2>
-        <p class="section-sub ar-text" id="modeArTitle" style="font-size:19px;font-weight:700;color:var(--accent);direction:rtl;text-align:right;margin-top:6px;"></p>
-      </div>
-      <div id="sectionsListWrap"></div>
-    </div>
+      <!-- RO'YXATDAN O'TISH -->
+      <div id="boxRegister">
+        <div class="f-group">
+          <label class="f-label">Ismingiz</label>
+          <input type="text" id="regNameInput" class="f-input-plain" placeholder="Masalan: Abdulloh" />
+        </div>
+        <div class="f-group">
+          <label class="f-label">Email manzilingiz</label>
+          <input type="email" id="regEmailInput" class="f-input-yellow" placeholder="name@gmail.com" />
+        </div>
+        <button class="submit-green" onclick="submitEmailRequest()">Ro‘yxatdan o‘tish (Admin’ga yuborish)</button>
 
-    <!-- 4-EKRAN: TEST ISHLASH (YANGILANGAN) -->
-    <div class="screen" id="screenTestRun">
-      <div class="card">
-        <div class="test-toolbar">
-          <button class="help-btn" id="tMistakesOnlyBtn" onclick="toggleTestMistakesOnly()">❌ Xatolarim (0)</button>
-          <button class="help-btn" id="tHideTashkilBtn" onclick="toggleTestTashkil()">🔡 Tashkilni yashirish</button>
-          <button class="help-btn" onclick="shuffleTestQuestions()">🔀 Aralashtirish</button>
-          <button class="help-btn" onclick="resetTestSession()">↺ Qayta boshlash</button>
-        </div>
-        <div class="jump-bar">
-          <span>Savolga o‘tish:</span>
-          <input type="number" id="testJumpInput" class="jump-input" min="1" placeholder="№" />
-          <button class="btn secondary" style="padding:5px 10px;font-size:12px;" onclick="jumpTest()">O‘tish</button>
-        </div>
-        <div class="test-stats-strip">
-          <span class="stat-chip ok" id="tScore">To‘g‘ri: 0</span>
-          <span class="stat-chip err" id="tWrongCount">Xato: 0</span>
-          <span class="stat-chip" id="tPercent">Natija: 0%</span>
-        </div>
-        <div class="q-header">
-          <span id="tProgress">Savol 1 / 100</span>
-          <span id="tModeBadge">Rejim: Barcha testlar</span>
-        </div>
-        <div class="q-text" id="tQuestion"></div>
-        <div id="tOptions"></div>
-        <div class="box-note" id="tExplain"></div>
-        <div class="btn-row" style="margin-top:14px;">
-          <button class="btn secondary" id="tPrevBtn" onclick="prevTest()">← Oldingi</button>
-          <button class="btn" id="tNextBtn" onclick="nextTest()" disabled>Keyingi savol →</button>
-        </div>
-      </div>
-    </div>
-
-    <!-- 5-EKRAN: TARJIMA MASHQI (2 TA ALOHIDA YORDAM TUGMASI BILAN) -->
-    <div class="screen" id="screenTransRun">
-      <div class="card">
-        <div class="jump-bar">
-          <span>Gapga o‘tish:</span>
-          <input type="number" id="transJumpInput" class="jump-input" min="1" placeholder="№" />
-          <button class="btn secondary" style="padding:5px 10px;font-size:12px;" onclick="jumpTrans()">O‘tish</button>
-        </div>
-        <div class="q-header">
-          <span id="trProgress">Gap 1 / 125</span>
-          <div class="help-btn-group">
-            <button class="help-btn" id="trHelp1Btn" onclick="toggleTransHelp(1)">💡 1-Yordam (Lug‘at)</button>
-            <button class="help-btn" id="trHelp2Btn" onclick="toggleTransHelp(2)">📘 2-Yordam (Qoida)</button>
+        <!-- Admin ruxsat bergandan keyin ochiladigan Telefon + Parol qismi -->
+        <div id="phonePassSetupArea" style="display:none; margin-top:16px; padding-top:14px; border-top:1px dashed #D1D5DB;">
+          <div style="font-size:13px; font-weight:800; color:#1B6B44; margin-bottom:10px;">
+            ✅ Admin ruxsat berdi! Telefon raqami va parol kiriting:
           </div>
-        </div>
-        <div class="vocab-panel" id="trVocabPanel"></div>
-        <div class="vocab-panel rule-box" id="trRulePanel"></div>
-        <div class="q-text" id="trUzbek"></div>
-        <textarea class="ar-input" id="trInput" placeholder="Arabcha tarjimasini yozing..."></textarea>
-        <div class="btn-row">
-          <button class="btn" onclick="checkTranslation()">Tekshirish</button>
-          <button class="btn secondary" id="trPrevBtn" onclick="prevTranslation()">← Oldingi</button>
-          <button class="btn secondary" id="trNextBtn" onclick="nextTranslation()">Keyingi gap →</button>
-        </div>
-        <div class="box-note" id="trAnswerBox"></div>
-      </div>
-    </div>
-
-    <!-- 6-EKRAN: MUSTAQIL MASHQ BO'LIMLARI (3–15 BO'LIMLAR) -->
-    <div class="screen" id="screenDrillRun">
-      <div class="card">
-        <div class="jump-bar">
-          <span>Mashqqa o‘tish:</span>
-          <input type="number" id="drillJumpInput" class="jump-input" min="1" placeholder="№" />
-          <button class="btn secondary" style="padding:5px 10px;font-size:12px;" onclick="jumpDrill()">O‘tish</button>
-          <span class="sprint-timer" id="sprintTimerBadge" style="display:none;">⏱ 15 s</span>
-        </div>
-        <div class="q-header">
-          <span id="drProgress">Mashq 1 / 100</span>
-          <div class="help-btn-group">
-            <button class="help-btn" id="drHelp1Btn" onclick="toggleDrillHelp(1)">💡 1-Yordam (Lug‘at)</button>
-            <button class="help-btn" id="drHelp2Btn" onclick="toggleDrillHelp(2)">📘 2-Yordam (Qoida)</button>
+          <div class="f-group">
+            <label class="f-label">Telefon raqam</label>
+            <input type="tel" id="setupPhoneInput" class="f-input-yellow" placeholder="970335525" />
           </div>
-        </div>
-        <span class="pill" id="drCatBadge">Bo‘lim</span>
-        <div class="vocab-panel" id="drVocabPanel"></div>
-        <div class="vocab-panel rule-box" id="drRulePanel"></div>
-        <div class="q-text" id="drPrompt"></div>
-
-        <!-- Audio tugmasi (13-bo'lim Eshitib tushunish uchun) -->
-        <div id="audioControls" style="display:none;margin-bottom:10px;">
-          <button class="btn secondary" onclick="speakCurrentDrill(1.0)">🔊 Ovozli eshitish (Me’yoriy)</button>
-          <button class="btn secondary" onclick="speakCurrentDrill(0.7)">🐢 Sekin eshitish</button>
-        </div>
-
-        <!-- Word Bank tugmalari (10-bo'lim uchun) -->
-        <div class="wb-bank" id="wordBankWrap" style="display:none;"></div>
-
-        <textarea class="ar-input" id="drInput" placeholder="Arabcha javobni yozing..."></textarea>
-        <div class="btn-row">
-          <button class="btn" onclick="checkDrill()">Tekshirish</button>
-          <button class="btn secondary" id="drClearBtn" style="display:none;" onclick="clearDrillInput()">Tozalash</button>
-          <button class="btn secondary" id="drPrevBtn" onclick="prevDrill()">← Oldingi</button>
-          <button class="btn secondary" id="drNextBtn" onclick="nextDrill()">Keyingi mashq →</button>
-        </div>
-        <div class="box-note" id="drAnswerBox"></div>
-      </div>
-    </div>
-
-    <!-- 7-EKRAN: XATOLARNI QAYTA ISHLASH (16-BO'LIM) -->
-    <div class="screen" id="screenMistakes">
-      <div class="card">
-        <div class="section-head" style="margin-bottom:8px;">
-          <div>
-            <span class="pill">16-bo‘lim • المُراجَعَةُ</span>
-            <h2 class="section-title">Xatolarni Qayta Ishlash</h2>
-            <p class="section-sub">Barcha bo‘limlarda yo‘l qo‘yilgan xatolar shu yerda saqlanadi. To‘g‘ri topsangiz avtomatik o‘chadi.</p>
+          <div class="f-group">
+            <label class="f-label">Parol (kamida 6 belgi)</label>
+            <input type="password" id="setupPassInput" class="f-input-yellow" placeholder="••••••••" />
           </div>
-          <button class="btn danger" id="clearMistakesBtn" style="padding:7px 12px;font-size:12px;" onclick="clearAllMistakes()">Barchasini tozalash</button>
+          <button class="submit-green" onclick="savePhoneAndEnter()">Telefon va parolni saqlab kirish</button>
         </div>
-        <div id="mistakesListWrap"></div>
+
+        <div class="helper-foot">
+          Avval email yuboring → Admin ruxsat bergach shu yerda telefon raqam va parol kiriting.<br>
+          <a onclick="switchAuthMode('admin')">Admin sifatida kirish</a>
+        </div>
+        <div class="msg-box" id="regMessage"></div>
+      </div>
+
+      <!-- KIRISH (TEL / EMAIL + PAROL — BITTA QURILMA) -->
+      <div id="boxLogin" style="display:none;">
+        <div class="f-group">
+          <label class="f-label">Telefon raqam yoki email</label>
+          <input type="text" id="loginIdInput" class="f-input-yellow" placeholder="970335525 yoki name@gmail.com" />
+        </div>
+        <div class="f-group">
+          <label class="f-label">Parol</label>
+          <input type="password" id="loginPassInput" class="f-input-yellow" placeholder="••••••••" />
+        </div>
+        <button class="submit-green" onclick="loginUserAccount()">Kirish</button>
+        <div class="helper-foot">
+          Akkaunt faqat bitta qurilmaga bog‘lanadi.<br>
+          <a onclick="switchAuthMode('admin')">Admin sifatida kirish</a>
+        </div>
+        <div class="msg-box" id="loginMessage"></div>
+      </div>
+
+      <!-- ADMIN KIRISH -->
+      <div id="boxAdminLogin" style="display:none;">
+        <div class="f-group">
+          <label class="f-label">Admin email</label>
+          <input type="text" id="adminEmailInput" class="f-input-yellow" value="admin@manhaj.uz" />
+        </div>
+        <div class="f-group">
+          <label class="f-label">Admin parol</label>
+          <input type="password" id="adminPassInput" class="f-input-yellow" value="admin123" />
+        </div>
+        <button class="submit-green" onclick="loginAdminAccount()">Admin panelga kirish</button>
+        <div class="helper-foot">
+          <a onclick="switchAuthMode('register')">← Ro‘yxatdan o‘tishga qaytish</a>
+        </div>
+        <div class="msg-box" id="adminMessage"></div>
+      </div>
+    </div>
+  </div>
+
+  <!-- 2) ICHIGA KIRGANDAN KEYINGI ASOSIY QISM -->
+  <div class="inner-container" id="innerAppSection">
+    <!-- MENING KURSLARIM / ASOSIY SAHIFA -->
+    <div class="page-view active" id="viewHome">
+      <div class="card">
+        <span class="pill ok" id="homeRolePill">Faol hisob</span>
+        <h2 style="margin:0 0 6px; font-size:20px;">Xush kelibsiz, <span id="homeWelcomeName">Foydalanuvchi</span>!</h2>
+        <p style="margin:0; font-size:13px; color:var(--muted);">
+          Sizning qurilmangiz biriktirilgan ID: <span class="dev-pill" id="homeDeviceBadge">DEV-...</span>
+        </p>
+      </div>
+      <div class="card">
+        <h3 style="margin:0 0 8px; font-size:16px;">Mening kurslarim</h3>
+        <p style="margin:0; font-size:13.5px; color:var(--muted);">
+          Dizayn va kirish-ruxsat-qurilma oqimi tayyor. Keyingi bosqichda 1-bo‘lim va qolgan bo‘limlar ustida ishlaymiz.
+        </p>
       </div>
     </div>
 
-    <!-- 8-EKRAN: SOZLAMALAR -->
-    <div class="screen" id="screenSettings">
+    <!-- ADMIN PANEL -->
+    <div class="page-view" id="viewAdmin">
       <div class="card">
-        <span class="pill">Mutolaa va ko‘rinish</span>
-        <h2 class="section-title">Fon rangini tanlang</h2>
-        <div class="settings-grid" id="themeOptionsList"></div>
+        <span class="pill warn">Admin Boshqaruvi</span>
+        <h2 style="margin:0 0 4px; font-size:19px;">Email so‘rovlari va Qurilma nazorati</h2>
+        <p style="margin:0 0 14px; font-size:12.5px; color:var(--muted);">
+          Email yuborgan foydalanuvchiga ruxsat bering; u telefon va parol kiritgach qurilmaga bog‘lanadi.
+        </p>
+        <div id="adminRequestsList"></div>
+      </div>
+    </div>
+
+    <!-- SOZLAMALAR -->
+    <div class="page-view" id="viewSettings">
+      <div class="card">
+        <span class="pill">Ko‘rinish</span>
+        <h2 style="margin:0 0 8px; font-size:18px;">Fon rangini tanlang</h2>
+        <div class="theme-grid" id="themeCardsWrap"></div>
       </div>
       <div class="card">
-        <h2 class="section-title">Arabcha shrift uslubi</h2>
-        <div class="font-choice-row">
-          <button class="font-choice-btn" id="fontBtnAmiri" data-f="amiri" onclick="applyFont('amiri', true)">
-            <div style="font-size:13px;font-weight:800;">Amiri (Kitobiy nasx)</div>
-            <span class="font-sample-ar">السَّلَامُ عَلَيْكُمْ وَرَحْمَةُ اللَّهِ</span>
+        <h2 style="margin:0 0 8px; font-size:18px;">Arabcha shrift</h2>
+        <div class="font-row">
+          <button class="font-btn" id="fBtnAmiri" onclick="setFontChoice('amiri')">
+            <div style="font-size:13px; font-weight:800;">Amiri</div>
+            <div style="font-family:'Amiri',serif; font-size:20px; margin-top:4px; direction:rtl;">السَّلَامُ عَلَيْكُمْ</div>
           </button>
-          <button class="font-choice-btn" id="fontBtnNaskh" data-f="naskh" onclick="applyFont('naskh', true)">
-            <div style="font-size:13px;font-weight:800;">Noto Naskh Arabic (Ravon)</div>
-            <span class="font-sample-ar">السَّلَامُ عَلَيْكُمْ وَرَحْمَةُ اللَّهِ</span>
+          <button class="font-btn" id="fBtnNaskh" onclick="setFontChoice('naskh')">
+            <div style="font-size:13px; font-weight:800;">Noto Naskh Arabic</div>
+            <div style="font-family:'Noto Naskh Arabic',serif; font-size:20px; margin-top:4px; direction:rtl;">السَّلَامُ عَلَيْكُمْ</div>
           </button>
         </div>
       </div>
     </div>
   </div>
 
-  <script src="data.js"></script>
   <script>
-    const tg = window.Telegram && window.Telegram.WebApp;
-    if (tg) { tg.ready(); tg.expand(); }
+    const ADMIN_CREDS = { email: "admin@manhaj.uz", pass: "admin123" };
+    const USERS_STORE = "manhaj_auth_users_v3";
+    const SESS_STORE = "manhaj_auth_session_v3";
+    const DEV_STORE = "manhaj_auth_device_v3";
 
-    const SECTION_DEFS = [
-      { id: "tests", num: 1, ar: "اخْتِبَارٌ", title: "1-bo‘lim: Testlar bo‘limi", desc: "Lug‘at, matn, grammatika va imlo bo‘yicha variantli testlar (Xatolar + Tashkil rejimi)", cta: "Boshlash" },
-      { id: "translations", num: 2, ar: "تَرْجَمَةٌ", title: "2-bo‘lim: Tarjima mashqlari (O‘zbekcha → Arabcha)", desc: "2 ta alohida Yordam tugmasi (Lug‘at va Qoida) va tekshirish", cta: "Mashq" },
-      { id: "tashkil", num: 3, ar: "تَشْكِيلٌ", title: "3-bo‘lim: Tashkil va Imlo Diktanti", desc: "Harakatsiz berilgan so‘z va jumlalarga to‘liq harakat (fatha, kasra, damma, shadda, tanvin) qo‘yish", cta: "100 ta mashq" },
-      { id: "order", num: 4, ar: "تَرْتِيبٌ", title: "4-bo‘lim: Gap Tartiblash va Bo‘sh Joy", desc: "Aralash so‘zlardan to‘g‘ri arabcha gap tuzish va tushirib qoldirilgan bo‘lakni to‘ldirish", cta: "100 ta mashq" },
-      { id: "gender", num: 5, ar: "تَحْوِيلٌ", title: "5-bo‘lim: Jins va Olmosh Almashtirish", desc: "Muzakkardan muannasga va muannasdan muzakkarga grammatik moslashtirish", cta: "100 ta mashq" },
-      { id: "cards", num: 6, ar: "بِطَاقَاتٌ", title: "6-bo‘lim: Kartochka va Savol–Javob", desc: "Shaxsiy ma’lumot kartochkalari (ism, yosh, kasb, davlat) asosida javob yozish", cta: "100 ta mashq" },
-      { id: "erob", num: 7, ar: "إِعْرَابٌ", title: "7-bo‘lim: E’rob va Grammatik Tahlil", desc: "Gap bo‘laklarining e’rob holatini (مَرْفُوعٌ، مَنْصُوبٌ، مَجْرُورٌ) aniqlash", cta: "100 ta mashq" },
-      { id: "correction", num: 8, ar: "تَصْحِيحٌ", title: "8-bo‘lim: Xatoni Topish va To‘g‘irlash", desc: "Jins, e’rob, predlog yoki imlo xatosi bor gapni to‘g‘ri shaklga keltirish", cta: "100 ta mashq" },
-      { id: "dialog", num: 9, ar: "حِوَارٌ", title: "9-bo‘lim: Mikro-Dialog Konstruktori", desc: "Jonli muloqot savoliga mantiqiy va grammatik to‘g‘ri javob yozish", cta: "100 ta mashq" },
-      { id: "wordbank", num: 10, ar: "تَرْكِيبٌ", title: "10-bo‘lim: Kontekstual So‘z Bloklari («Word Bank»)", desc: "Tayyor so‘z bloklarini bosish orqali tezkor va xatosiz gap yig‘ish", cta: "100 ta mashq" },
-      { id: "sprint", num: 11, ar: "سُرْعَةٌ", title: "11-bo‘lim: Tezkor Refleks / Vaqtga Qarshi Sprint", desc: "15 soniyalik taymer ostida qisqa iboralarni tezkor tarjima qilish", cta: "100 ta mashq" },
-      { id: "match", num: 12, ar: "مُطَابَقَةٌ", title: "12-bo‘lim: Mantiqiy Juftlashtirish", desc: "Savol va javob, davlat va poytaxt hamda antonim juftliklarni bog‘lash", cta: "100 ta mashq" },
-      { id: "listening", num: 13, ar: "اسْتِمَاعٌ", title: "13-bo‘lim: Eshitib Tushunish va Audio Diktant", desc: "Arabcha jumlani ovozli tinglab, eshitilgan matnni yozish", cta: "100 ta mashq" },
-      { id: "speaking", num: 14, ar: "نُطْقٌ", title: "14-bo‘lim: Gapirish va Talaffuz Mashqi", desc: "Berilgan vaziyat va savolga og‘zaki va yozma ravon javob berish", cta: "100 ta mashq" },
-      { id: "visual", num: 15, ar: "صُوَرٌ", title: "15-bo‘lim: Rasmli Imtihon va Vizual Vaziyatlar", desc: "Vaziyat tavsifi va belgi-ishoralar asosida mos arabcha iborani yozish", cta: "100 ta mashq" },
-      { id: "mistakes", num: 16, ar: "المُراجَعَةُ", title: "16-bo‘lim: Xatolarni Qayta Ishlash (المُراجَعَةُ)", desc: "Barcha bo‘limlarda yo‘l qo‘yilgan xatolarni alohida ro‘yxatda qayta yechish", cta: "Qayta ishlash" }
-    ];
-
-    const THEME_OPTIONS = [
-      { id: "paper", name: "Mutolaa (Yumshoq qog‘oz)", desc: "Ko‘zni og‘ritmaydigan iliq qog‘oz rangi.", miniBg: "#F6EFE0", miniText: "#271E14", miniAccent: "#1E6B3A" },
-      { id: "white", name: "Oq", desc: "Standart oq varaq, yashil urg‘u.", miniBg: "#FFFFFF", miniText: "#161F2C", miniAccent: "#1E6B3A" },
-      { id: "night", name: "Tungi", desc: "To‘q yashil fon, kechqurun mutolaa uchun.", miniBg: "#12241D", miniText: "#EBF5EF", miniAccent: "#34B368" },
-      { id: "graphite", name: "Grafit", desc: "To‘q kulrang fon, sokin mutolaa.", miniBg: "#202328", miniText: "#F1F3F5", miniAccent: "#60A5FA" },
-      { id: "contrast", name: "Yuqori kontrast", desc: "Oq fon, qora matn, aniq chegaralar.", miniBg: "#FFFFFF", miniText: "#000000", miniAccent: "#065F46" }
-    ];
-
-    const LEVEL_META = {
-      A1: { badge: "Boshlang‘ich", color: "#15803D", words: "1-kitob", desc: "Boshlang‘ich muloqot, kundalik lug‘at va asosiy grammatika." },
-      A2: { badge: "Asosiy", color: "#1D4ED8", words: "2-kitob", desc: "Kundalik mavzular, qisqa matnlar va gap tuzish mashqlari." },
-      B1: { badge: "O‘rta", color: "#B45309", words: "3-kitob", desc: "Erkin fikr bildirish, matn tahlili va mustahkamlash." },
-      B2: { badge: "O‘rta-yuqori", color: "#0F766E", words: "4-kitob", desc: "Murakkabroq mavzular, izchil nutq va tarjima amaliyoti." },
-      C1: { badge: "Yuqori", color: "#BE123C", words: "5-kitob", desc: "Yuqori darajadagi lug‘at, matn va uslubiy mashqlar." },
-      C2: { badge: "Mukammal", color: "#4338CA", words: "6-kitob", desc: "Mumtoz va zamonaviy matnlar bilan chuqur ishlash." }
-    };
-
-    let historyStack = ["screenBooks"];
-    let currentBook = null, currentVahda = null;
-
-    // 1-bo'lim (Testlar) holati
-    let tSessionList = [];
-    let tIndex = 0, tScore = 0, tWrong = 0, tAnswered = false;
-    let tOnlyMistakes = false, tHideTashkil = false;
-    let tAnsweredMap = {}; // { [origIndex]: { chosen, isCorrect } }
-
-    let trIndex = 0;
-    let drCat = "", drList = [], drIndex = 0, sprintInterval = null, sprintSec = 15;
-
-    const MISTAKES_KEY = "manhaj_mistakes_v2";
-    function getMistakes() { try { return JSON.parse(localStorage.getItem(MISTAKES_KEY) || "[]"); } catch (e) { return []; } }
-    function saveMistakes(list) { localStorage.setItem(MISTAKES_KEY, JSON.stringify(list)); if (currentVahda) renderSectionsList(); }
-    function addMistake(entry) {
-      const list = getMistakes();
-      const idx = list.findIndex(m => m.uid === entry.uid);
-      if (idx >= 0) list[idx] = entry; else list.unshift(entry);
-      saveMistakes(list);
-    }
-    function removeMistake(uid) { saveMistakes(getMistakes().filter(m => m.uid !== uid)); }
-    function getVahdaMistakes() {
-      if (!currentBook || !currentVahda) return [];
-      const prefix = `${currentBook.level}_V${currentVahda.id}_`;
-      return getMistakes().filter(m => m.uid.startsWith(prefix));
-    }
-
-    function stripTashkil(str) {
-      return (str || "").replace(/[\u064B-\u065F\u0670]/g, "");
-    }
-    function formatTestText(str) {
-      return tHideTashkil ? stripTashkil(str) : str;
-    }
-
-    function applyTheme(themeId, save = true) {
-      const valid = THEME_OPTIONS.some(t => t.id === themeId) ? themeId : "paper";
-      document.documentElement.setAttribute("data-theme", valid);
-      if (save) localStorage.setItem("manhaj_theme", valid);
-      renderThemeOptions();
-    }
-    function applyFont(fontId, save = true) {
-      const valid = (fontId === "naskh" || fontId === "amiri") ? fontId : "amiri";
-      document.documentElement.setAttribute("data-font", valid);
-      if (save) localStorage.setItem("manhaj_font", valid);
-      document.getElementById("fontBtnAmiri").classList.toggle("active", valid === "amiri");
-      document.getElementById("fontBtnNaskh").classList.toggle("active", valid === "naskh");
-    }
-    function renderThemeOptions() {
-      const current = document.documentElement.getAttribute("data-theme");
-      const wrap = document.getElementById("themeOptionsList");
-      if (!wrap) return;
-      wrap.innerHTML = "";
-      THEME_OPTIONS.forEach(opt => {
-        const isActive = opt.id === current;
-        const card = document.createElement("div");
-        card.className = "theme-option-card" + (isActive ? " active" : "");
-        card.innerHTML = `
-          <div class="theme-left">
-            <div class="mini-book-preview" style="background:${opt.miniBg};color:${opt.miniText};">
-              <div class="mini-book-badge">MUTOLAA</div>
-              <div class="mini-book-ar">كِتَابٌ</div>
-              <div class="mini-book-line" style="background:${opt.miniAccent};width:75%;"></div>
-            </div>
-            <div><div style="font-size:15px;font-weight:800;">${opt.name}</div><div style="font-size:12px;color:var(--muted);">${opt.desc}</div></div>
-          </div>
-          <div style="font-size:12px;font-weight:800;color:var(--accent);">${isActive ? "✓ Hozirgi" : "Tanlash"}</div>
-        `;
-        card.onclick = () => applyTheme(opt.id, true);
-        wrap.appendChild(card);
-      });
-    }
-    function openSettings() {
-      if (historyStack[historyStack.length - 1] === "screenSettings") return;
-      renderThemeOptions();
-      navigate("screenSettings", "Sozlamalar", "Ranglar va arabcha shrift");
-    }
-
-    function stopSprintTimer() {
-      if (sprintInterval) { clearInterval(sprintInterval); sprintInterval = null; }
-      document.getElementById("sprintTimerBadge").style.display = "none";
-    }
-
-    function showScreen(id, titleText, subText) {
-      stopSprintTimer();
-      document.querySelectorAll(".screen").forEach(s => s.classList.remove("active"));
-      document.getElementById(id).classList.add("active");
-      if (titleText) document.getElementById("topTitle").textContent = titleText;
-      if (subText) document.getElementById("topSub").textContent = subText;
-      document.getElementById("backBtn").style.display = historyStack.length > 1 ? "inline-block" : "none";
-    }
-    function navigate(id, titleText, subText) { historyStack.push(id); showScreen(id, titleText, subText); }
-    function goBack() {
-      if (historyStack.length <= 1) return;
-      historyStack.pop();
-      const prev = historyStack[historyStack.length - 1];
-      if (prev === "screenBooks") showScreen(prev, "Al-Manhaj al-Alamiy", "Arab tili imtihon va mashq platformasi");
-      else if (prev === "screenVahdas") { renderVahdas(); showScreen(prev, `${currentBook.level} — Vahdalar`, currentBook.title); }
-      else if (prev === "screenModes") { renderSectionsList(); showScreen(prev, `${currentVahda.id}-Vahda`, currentVahda.uzTitle); }
-      else if (prev === "screenMistakes") { renderMistakesList(); showScreen(prev, `${currentVahda.id}-Vahda: المُراجَعَةُ`, "Xatolarni qayta ishlash"); }
-    }
-
-    function getCategoryItems(vahda, catId) {
-      if (catId === "tests") return vahda.tests || [];
-      if (catId === "translations") return vahda.translations || [];
-      if (vahda.drillsByCat && Array.isArray(vahda.drillsByCat[catId])) return vahda.drillsByCat[catId];
-      if (Array.isArray(vahda.extraDrills)) return vahda.extraDrills.filter(x => x.cat === catId);
-      return [];
-    }
-
-    function renderBooks() {
-      const grid = document.getElementById("booksGrid");
-      grid.innerHTML = "";
-      PLATFORM_DATA.books.forEach(book => {
-        const meta = LEVEL_META[book.level] || { badge: "Daraja", color: "#15803D", words: "Kitob", desc: "" };
-        const allItems = (book.vahdas || []).reduce((acc, v) => {
-          let sum = (v.tests ? v.tests.length : 0) + (v.translations ? v.translations.length : 0);
-          if (v.drillsByCat) Object.values(v.drillsByCat).forEach(arr => sum += arr.length);
-          return acc + sum;
-        }, 0);
-        const pct = book.active ? Math.min(100, Math.round((allItems / 1550) * 100)) : 0;
-        const card = document.createElement("div");
-        card.className = "level-card" + (book.active ? "" : " locked");
-        card.innerHTML = `
-          <div>
-            <div class="level-banner" style="background:${meta.color};"><span class="level-tag">${meta.badge}</span><div class="level-code">${book.level}</div></div>
-            <div class="level-body">
-              <div><div class="meta-pills"><span class="m-pill">${meta.words}</span><span class="m-pill ${book.active ? "open" : ""}">${book.active ? "Sizga ochiq" : "Tez kunda"}</span></div><p class="level-desc">${meta.desc}</p></div>
-              <div><div style="display:flex;justify-content:space-between;font-size:11px;color:var(--muted);margin-bottom:4px;"><span>Mashqlar: ${allItems}</span><span>${pct}%</span></div><div class="progress-track"><div class="progress-fill" style="width:${pct}%;"></div></div><button class="level-btn" style="margin-top:10px;">${book.active ? "Mashqlarni ochish" : "Tez kunda"}</button></div>
-            </div>
-          </div>
-        `;
-        if (book.active) card.onclick = () => { currentBook = book; renderVahdas(); navigate("screenVahdas", `${book.level} — Vahdalar`, book.title); };
-        grid.appendChild(card);
-      });
-    }
-
-    function renderVahdas() {
-      document.getElementById("vahdasHeader").textContent = `${currentBook.level} DARAJASI`;
-      const list = document.getElementById("vahdasList");
-      list.innerHTML = "";
-      currentBook.vahdas.forEach(v => {
-        let total = (v.tests ? v.tests.length : 0) + (v.translations ? v.translations.length : 0);
-        if (v.drillsByCat) Object.values(v.drillsByCat).forEach(arr => total += arr.length);
-        const pct = Math.min(100, Math.round((total / 1550) * 100));
-        const item = document.createElement("div");
-        item.className = "vahda-card";
-        item.innerHTML = `
-          <div class="vahda-preview"><div class="preview-top"><span>VAHDA ${v.id}</span><span>${pct}%</span></div><div class="preview-ar">${v.arTitle}</div><div class="preview-bar"><span style="width:${pct}%;"></span></div><div class="preview-cta">${total > 0 ? "16 bo‘limni ochish" : "Ko‘rish"}</div></div>
-          <div class="vahda-info"><div class="vahda-title">${v.id}-Vahda: ${v.uzTitle}</div><div class="vahda-sub ar-text">${v.arTitle}</div><div class="vahda-meta">Jami mashqlar: ${total} ta • 16 ta mustaqil bo‘lim</div></div>
-        `;
-        item.onclick = () => {
-          currentVahda = v;
-          document.getElementById("modeBadge").textContent = `${currentBook.level} • ${v.id}-Vahda`;
-          document.getElementById("modeTitle").textContent = `${v.id}-Vahda: ${v.uzTitle}`;
-          document.getElementById("modeArTitle").textContent = v.arTitle;
-          renderSectionsList();
-          navigate("screenModes", `${v.id}-Vahda`, v.uzTitle);
-        };
-        list.appendChild(item);
-      });
-    }
-
-    function renderSectionsList() {
-      const wrap = document.getElementById("sectionsListWrap");
-      wrap.innerHTML = "";
-      SECTION_DEFS.forEach(sec => {
-        const count = sec.id === "mistakes" ? getVahdaMistakes().length : getCategoryItems(currentVahda, sec.id).length;
-        const card = document.createElement("div");
-        card.className = "vahda-card";
-        card.innerHTML = `
-          <div class="vahda-preview">
-            <div class="preview-top"><span>${sec.num}-BO‘LIM</span><span>${count}</span></div>
-            <div class="preview-ar">${sec.ar}</div>
-            <div class="preview-cta">${sec.cta}</div>
-          </div>
-          <div class="vahda-info">
-            <div class="vahda-title">${sec.title}</div>
-            <div class="vahda-sub">${sec.desc}</div>
-            <div class="vahda-meta">${sec.id === "mistakes" ? `${count} ta xato yig‘ilgan` : `${count} ta mashq tayyor`}</div>
-          </div>
-        `;
-        card.onclick = () => {
-          if (sec.id === "tests") startTests();
-          else if (sec.id === "translations") startTranslations();
-          else if (sec.id === "mistakes") openMistakesScreen();
-          else startCategoryDrills(sec.id, sec.title);
-        };
-        wrap.appendChild(card);
-      });
-    }
-
-    function normalizeArabic(str) {
-      return (str || "").replace(/[ً-ٰٟ]/g, "").replace(/[أإآ]/g, "ا").replace(/ة/g, "ه").replace(/ى/g, "ي").replace(/[؟?!.,،؛:"'()\-]/g, "").replace(/\s+/g, " ").trim();
-    }
-
-    /* 1-BO'LIM: TESTLAR (TAKOMILLASHGAN: XATOLAR + TASHKIL + SHUFFLE) */
-    function getTestMistakeCount() {
-      return getVahdaMistakes().filter(m => m.type === "test").length;
-    }
-    function buildTestSessionList() {
-      const all = (currentVahda.tests || []).map((item, origIdx) => ({ item, origIdx }));
-      if (!tOnlyMistakes) return all;
-      const mistakeIndices = new Set(
-        getVahdaMistakes().filter(m => m.type === "test").map(m => m.index)
-      );
-      return all.filter(entry => mistakeIndices.has(entry.origIdx));
-    }
-    function updateTestToolbarButtons() {
-      const mBtn = document.getElementById("tMistakesOnlyBtn");
-      const tashkilBtn = document.getElementById("tHideTashkilBtn");
-      const mCount = getTestMistakeCount();
-      mBtn.textContent = tOnlyMistakes ? "📚 Barcha testlar" : `❌ Xatolarim (${mCount})`;
-      mBtn.classList.toggle("active", tOnlyMistakes);
-      tashkilBtn.textContent = tHideTashkil ? "🔤 Tashkilni ko‘rsatish" : "🔡 Tashkilni yashirish";
-      tashkilBtn.classList.toggle("active", tHideTashkil);
-      document.getElementById("tModeBadge").textContent = tOnlyMistakes ? "Rejim: Xato testlar" : "Rejim: Barcha testlar";
-    }
-    function updateTestStats() {
-      const total = currentVahda.tests.length;
-      const pct = total > 0 ? Math.round((tScore / total) * 100) : 0;
-      document.getElementById("tScore").textContent = `To‘g‘ri: ${tScore}`;
-      document.getElementById("tWrongCount").textContent = `Xato: ${tWrong}`;
-      document.getElementById("tPercent").textContent = `Natija: ${pct}%`;
-    }
-    function startTests(startAtOrigIdx = null) {
-      if (!currentVahda.tests || !currentVahda.tests.length) return alert("Bu vahdaga hali test qo‘shilmagan.");
-      tOnlyMistakes = false;
-      tIndex = 0; tScore = 0; tWrong = 0;
-      tAnsweredMap = {};
-      tSessionList = buildTestSessionList();
-      if (startAtOrigIdx !== null) {
-        const found = tSessionList.findIndex(x => x.origIdx === startAtOrigIdx);
-        if (found >= 0) tIndex = found;
+    function getDeviceId() {
+      let id = localStorage.getItem(DEV_STORE);
+      if (!id) {
+        id = "DEV-" + Math.random().toString(36).substring(2, 8).toUpperCase();
+        localStorage.setItem(DEV_STORE, id);
       }
-      navigate("screenTestRun", `${currentVahda.id}-Vahda: Testlar`, currentVahda.uzTitle);
-      renderTestQuestion();
+      return id;
     }
-    function toggleTestMistakesOnly() {
-      if (!tOnlyMistakes && getTestMistakeCount() === 0) {
-        return alert("Bu vahdada hozircha xato testlar yo‘q!");
-      }
-      tOnlyMistakes = !tOnlyMistakes;
-      tSessionList = buildTestSessionList();
-      tIndex = 0;
-      renderTestQuestion();
-    }
-    function toggleTestTashkil() {
-      tHideTashkil = !tHideTashkil;
-      renderTestQuestion();
-    }
-    function shuffleTestQuestions() {
-      for (let i = tSessionList.length - 1; i > 0; i--) {
-        const j = Math.floor(Math.random() * (i + 1));
-        [tSessionList[i], tSessionList[j]] = [tSessionList[j], tSessionList[i]];
-      }
-      tIndex = 0;
-      renderTestQuestion();
-    }
-    function resetTestSession() {
-      tIndex = 0; tScore = 0; tWrong = 0;
-      tAnsweredMap = {};
-      tSessionList = buildTestSessionList();
-      renderTestQuestion();
-    }
-    function jumpTest() {
-      const val = parseInt(document.getElementById("testJumpInput").value, 10);
-      if (val >= 1 && val <= tSessionList.length) { tIndex = val - 1; renderTestQuestion(); }
-    }
-    function renderTestQuestion() {
-      updateTestToolbarButtons();
-      updateTestStats();
+    const MY_DEVICE = getDeviceId();
 
-      if (!tSessionList.length) {
-        document.getElementById("tProgress").textContent = "Savol 0 / 0";
-        document.getElementById("tQuestion").textContent = "Xato testlar qolmadi! Ajoyib natija.";
-        document.getElementById("tOptions").innerHTML = `<button class="btn" onclick="toggleTestMistakesOnly()">Barcha testlarga qaytish</button>`;
-        document.getElementById("tExplain").style.display = "none";
-        document.getElementById("tPrevBtn").disabled = true;
-        document.getElementById("tNextBtn").disabled = true;
+    function readUsers() {
+      try { return JSON.parse(localStorage.getItem(USERS_STORE) || "[]"); } catch (e) { return []; }
+    }
+    function writeUsers(list) {
+      localStorage.setItem(USERS_STORE, JSON.stringify(list));
+      refreshHeader();
+    }
+    function readSession() {
+      try { return JSON.parse(localStorage.getItem(SESS_STORE) || "null"); } catch (e) { return null; }
+    }
+    function writeSession(s) {
+      if (s) localStorage.setItem(SESS_STORE, JSON.stringify(s));
+      else localStorage.removeItem(SESS_STORE);
+      refreshHeader();
+    }
+    function hashText(str) {
+      let h = 2166136261;
+      for (let i = 0; i < str.length; i++) {
+        h ^= str.charCodeAt(i);
+        h = Math.imul(h, 16777619);
+      }
+      return "H_" + (h >>> 0).toString(16);
+    }
+    function cleanDigits(p) { return (p || "").replace(/[^\d]/g, ""); }
+
+    function switchAuthMode(mode) {
+      const isReg = mode === "register";
+      const isLogin = mode === "login";
+      const isAdmin = mode === "admin";
+
+      document.getElementById("authCardTitle").textContent =
+        isAdmin ? "Admin kirish" : (isLogin ? "Kirish" : "Ro‘yxatdan o‘tish");
+
+      document.getElementById("tabRegBtn").classList.toggle("active", isReg);
+      document.getElementById("tabLoginBtn").classList.toggle("active", isLogin);
+
+      document.getElementById("boxRegister").style.display = isReg ? "block" : "none";
+      document.getElementById("boxLogin").style.display = isLogin ? "block" : "none";
+      document.getElementById("boxAdminLogin").style.display = isAdmin ? "block" : "none";
+
+      ["regMessage", "loginMessage", "adminMessage"].forEach(id => {
+        const el = document.getElementById(id);
+        el.className = "msg-box";
+        el.textContent = "";
+      });
+    }
+
+    function showAuthScreen(mode = "register") {
+      document.getElementById("authHeroSection").style.display = "flex";
+      document.getElementById("innerAppSection").classList.remove("active");
+      switchAuthMode(mode);
+    }
+
+    function enterApp(page = "home") {
+      document.getElementById("authHeroSection").style.display = "none";
+      document.getElementById("innerAppSection").classList.add("active");
+      openInnerPage(page);
+    }
+
+    function openInnerPage(page) {
+      const sess = readSession();
+      if (!sess) { showAuthScreen("register"); return; }
+      if (page === "admin" && sess.role !== "admin") { showAuthScreen("admin"); return; }
+
+      document.getElementById("authHeroSection").style.display = "none";
+      document.getElementById("innerAppSection").classList.add("active");
+      document.querySelectorAll(".page-view").forEach(v => v.classList.remove("active"));
+
+      if (page === "admin") {
+        document.getElementById("viewAdmin").classList.add("active");
+        renderAdminRequests();
+      } else if (page === "settings") {
+        document.getElementById("viewSettings").classList.add("active");
+        renderThemeCards();
+      } else {
+        document.getElementById("viewHome").classList.add("active");
+        document.getElementById("homeWelcomeName").textContent = sess.name;
+        document.getElementById("homeRolePill").textContent = sess.role === "admin" ? "Admin hisobi" : "Faol foydalanuvchi";
+        document.getElementById("homeDeviceBadge").textContent = MY_DEVICE;
+      }
+    }
+
+    // 1. Ism + Email yuborish
+    function submitEmailRequest() {
+      const name = document.getElementById("regNameInput").value.trim();
+      const email = document.getElementById("regEmailInput").value.trim().toLowerCase();
+      const msg = document.getElementById("regMessage");
+
+      if (!name || !email || !email.includes("@")) {
+        msg.className = "msg-box err";
+        msg.textContent = "Iltimos, ismingizni va to‘g‘ri email manzilni kiriting.";
         return;
       }
 
-      if (tIndex >= tSessionList.length) tIndex = tSessionList.length - 1;
-      const entry = tSessionList[tIndex];
-      const item = entry.item;
-      const prevAns = tAnsweredMap[entry.origIdx];
-      tAnswered = Boolean(prevAns);
+      const users = readUsers();
+      const found = users.find(u => u.email === email);
 
-      document.getElementById("tProgress").textContent = `Savol ${tIndex + 1} / ${tSessionList.length}`;
-      document.getElementById("tQuestion").textContent = `${tIndex + 1}. ${formatTestText(item.q)}`;
-      const exp = document.getElementById("tExplain");
-      exp.style.display = tAnswered ? "block" : "none";
-      if (tAnswered) {
-        exp.className = prevAns.isCorrect ? "box-note ok" : "box-note warn";
-        exp.textContent = `${prevAns.isCorrect ? "✅ To‘g‘ri! " : "❌ Noto‘g‘ri! "}Izoh: ${formatTestText(item.exp)}`;
+      if (found) {
+        if (found.status === "approved") {
+          document.getElementById("phonePassSetupArea").style.display = "block";
+          msg.className = "msg-box ok";
+          msg.textContent = "✅ Admin ruxsat bergan! Endi telefon raqami va parol kiriting.";
+          return;
+        }
+        if (found.status === "active") {
+          msg.className = "msg-box ok";
+          msg.textContent = "Bu email faollashtirilgan. «Kirish» tabidan telefon raqam va parol bilan kiring.";
+          return;
+        }
+        msg.className = "msg-box warn";
+        msg.textContent = "⏳ Arizangiz adminga yuborilgan, ruxsat kutilmoqda.";
+        return;
       }
 
-      document.getElementById("tPrevBtn").disabled = tIndex === 0;
-      const nextBtn = document.getElementById("tNextBtn");
-      nextBtn.disabled = !tAnswered && tIndex < tSessionList.length - 1 ? true : !tAnswered;
-      nextBtn.textContent = tIndex === tSessionList.length - 1 ? "Yakunlash" : "Keyingi savol →";
-
-      const box = document.getElementById("tOptions");
-      box.innerHTML = "";
-      item.options.forEach((opt, i) => {
-        const b = document.createElement("button");
-        b.className = "opt-btn";
-        b.textContent = formatTestText(opt);
-        if (tAnswered) {
-          b.disabled = true;
-          if (i === item.ans) b.classList.add("correct");
-          else if (i === prevAns.chosen) b.classList.add("wrong");
-        }
-        b.onclick = () => {
-          if (tAnswered) return;
-          tAnswered = true;
-          const isCorrect = i === item.ans;
-          tAnsweredMap[entry.origIdx] = { chosen: i, isCorrect };
-          document.querySelectorAll(".opt-btn").forEach((btn, idx) => {
-            btn.disabled = true;
-            if (idx === item.ans) btn.classList.add("correct");
-          });
-          const uid = `${currentBook.level}_V${currentVahda.id}_TEST_${entry.origIdx}`;
-          if (isCorrect) {
-            tScore++;
-            removeMistake(uid);
-          } else {
-            tWrong++;
-            b.classList.add("wrong");
-            addMistake({ uid, type: "test", typeLabel: "1-bo‘lim: Test", index: entry.origIdx, question: item.q, userAns: opt, correctAns: item.options[item.ans] });
-          }
-          updateTestStats();
-          updateTestToolbarButtons();
-          exp.style.display = "block";
-          exp.className = isCorrect ? "box-note ok" : "box-note warn";
-          exp.textContent = `${isCorrect ? "✅ To‘g‘ri! " : "❌ Noto‘g‘ri! "}Izoh: ${formatTestText(item.exp)}`;
-          nextBtn.disabled = false;
-        };
-        box.appendChild(b);
+      users.unshift({
+        id: "USR-" + Date.now().toString(36).toUpperCase(),
+        name,
+        email,
+        status: "pending_admin",
+        phone: "",
+        passHash: "",
+        boundDeviceId: "",
+        time: new Date().toLocaleString("uz-UZ")
       });
-    }
-    function prevTest() { if (tIndex > 0) { tIndex--; renderTestQuestion(); } }
-    function nextTest() {
-      if (tIndex + 1 < tSessionList.length) { tIndex++; renderTestQuestion(); }
-      else {
-        const pct = currentVahda.tests.length ? Math.round((tScore / currentVahda.tests.length) * 100) : 0;
-        alert(`Test yakunlandi! To‘g‘ri: ${tScore}, Xato: ${tWrong} (${pct}%)`);
-        goBack();
-      }
+      writeUsers(users);
+
+      msg.className = "msg-box ok";
+      msg.innerHTML = `<b>✅ So‘rov adminga yuborildi!</b> Email: <b>${email}</b>. Admin ruxsat bergach telefon raqami va parol kiritasiz.`;
     }
 
-    /* 2-BO'LIM: TARJIMA + 2 TA ALOHIDA YORDAM TUGMASI */
-    function buildGrammarPatternHint(arText) {
-      const words = (arText || "").trim().split(/\s+/).filter(Boolean);
-      const skeleton = words.map(w => {
-        const clean = w.replace(/[؟?!.,،؛:"'()\-]/g, "");
-        return clean ? clean[0] + "•••" : w;
-      }).join(" ");
-      return `Gap qolipi (${words.length} ta so‘z): ${skeleton} — Oxirgi harakat, e’rob va ta marbutaga e’tibor bering.`;
-    }
-    function startTranslations() {
-      if (!currentVahda.translations || !currentVahda.translations.length) return alert("Bu vahdaga hali tarjima gaplari qo‘shilmagan.");
-      trIndex = 0;
-      navigate("screenTransRun", `${currentVahda.id}-Vahda: Tarjima`, currentVahda.uzTitle);
-      renderTranslation();
-    }
-    function jumpTrans() {
-      const val = parseInt(document.getElementById("transJumpInput").value, 10);
-      if (val >= 1 && val <= currentVahda.translations.length) { trIndex = val - 1; renderTranslation(); }
-    }
-    function renderTranslation() {
-      const item = currentVahda.translations[trIndex];
-      document.getElementById("trProgress").textContent = `Gap ${trIndex + 1} / ${currentVahda.translations.length}`;
-      document.getElementById("trUzbek").textContent = `${trIndex + 1}. ${item.uz}`;
-      document.getElementById("trInput").value = "";
-      document.getElementById("trPrevBtn").disabled = trIndex === 0;
-      document.getElementById("trAnswerBox").style.display = "none";
-      document.getElementById("trVocabPanel").style.display = "none";
-      document.getElementById("trRulePanel").style.display = "none";
-      document.getElementById("trHelp1Btn").classList.remove("active");
-      document.getElementById("trHelp2Btn").classList.remove("active");
-    }
-    function toggleTransHelp(stage) {
-      const item = currentVahda.translations[trIndex];
-      const p1 = document.getElementById("trVocabPanel");
-      const p2 = document.getElementById("trRulePanel");
-      const b1 = document.getElementById("trHelp1Btn");
-      const b2 = document.getElementById("trHelp2Btn");
-      if (stage === 1) {
-        const show = p1.style.display !== "block";
-        p1.style.display = show ? "block" : "none";
-        b1.classList.toggle("active", show);
-        if (show) {
-          const hints = Array.isArray(item.hint) ? item.hint : (item.ar || "").split(/\s+/);
-          p1.innerHTML = `<div class="vocab-title">💡 1-Yordam • Tayanch lug‘atlar:</div>` + hints.map(h => `<span class="vocab-chip">${h}</span>`).join("");
-        }
-      } else {
-        const show = p2.style.display !== "block";
-        p2.style.display = show ? "block" : "none";
-        b2.classList.toggle("active", show);
-        if (show) {
-          p2.innerHTML = `<div class="vocab-title">📘 2-Yordam • Gap qolipi va grammatik qoida:</div><div>${item.pattern || buildGrammarPatternHint(item.ar)}</div>`;
-        }
-      }
-    }
-    function checkTranslation() {
-      const item = currentVahda.translations[trIndex];
-      const userRaw = document.getElementById("trInput").value.trim();
-      const ansBox = document.getElementById("trAnswerBox");
-      ansBox.style.display = "block";
-      if (!userRaw) {
-        ansBox.className = "box-note warn";
-        ansBox.innerHTML = `<div><b>Avval tarjimani yozib ko‘ring</b> yoki namunani ko‘ring:</div><div class="ar-big">${item.ar}</div>`;
+    // 2. Admin ruxsat bergach Telefon + Parol o'rnatish va Bitta qurilmaga bog'lash
+    function savePhoneAndEnter() {
+      const email = document.getElementById("regEmailInput").value.trim().toLowerCase();
+      const phone = cleanDigits(document.getElementById("setupPhoneInput").value);
+      const pass = document.getElementById("setupPassInput").value;
+      const msg = document.getElementById("regMessage");
+
+      const users = readUsers();
+      const idx = users.findIndex(u => u.email === email);
+
+      if (idx === -1 || users[idx].status !== "approved") {
+        msg.className = "msg-box err";
+        msg.textContent = "Avval ushbu emailga admin ruxsati berilgan bo‘lishi kerak.";
         return;
       }
-      const uid = `${currentBook.level}_V${currentVahda.id}_TRANS_${trIndex}`;
-      if (normalizeArabic(userRaw) === normalizeArabic(item.ar)) {
-        removeMistake(uid);
-        ansBox.className = "box-note ok";
-        ansBox.innerHTML = `<div><b>✅ Barakalla! Tarjimangiz to‘g‘ri!</b></div><div class="ar-big">${item.ar}</div>`;
-      } else {
-        addMistake({ uid, type: "trans", typeLabel: "2-bo‘lim: Tarjima", index: trIndex, question: item.uz, userAns: userRaw, correctAns: item.ar });
-        ansBox.className = "box-note warn";
-        ansBox.innerHTML = `<div><b>🔍 Solishtiring (Xatolar ro‘yxatiga qo‘shildi):</b></div><div class="ar-big" style="font-size:20px;">${userRaw}</div><div style="font-size:12px;margin-top:6px;">To‘g‘ri tarjima:</div><div class="ar-big">${item.ar}</div>`;
-      }
-    }
-    function prevTranslation() { if (trIndex > 0) { trIndex--; renderTranslation(); } }
-    function nextTranslation() { if (trIndex + 1 < currentVahda.translations.length) { trIndex++; renderTranslation(); } else { alert("Tarjima mashqlari yakunlandi!"); goBack(); } }
-
-    /* 3–15 BO'LIMLAR: MUSTAQIL MASHQLAR + 2 TA ALOHIDA YORDAM TUGMASI */
-    function startCategoryDrills(catId, catTitle) {
-      const items = getCategoryItems(currentVahda, catId);
-      if (!items.length) return alert("Ushbu bo‘limga hali mashqlar kiritilmagan.");
-      drCat = catId;
-      drList = items;
-      drIndex = 0;
-      navigate("screenDrillRun", `${currentVahda.id}-Vahda: ${catTitle}`, currentVahda.uzTitle);
-      renderDrill();
-    }
-    function jumpDrill() {
-      const val = parseInt(document.getElementById("drillJumpInput").value, 10);
-      if (val >= 1 && val <= drList.length) { drIndex = val - 1; renderDrill(); }
-    }
-    function renderDrill() {
-      stopSprintTimer();
-      const item = drList[drIndex];
-      document.getElementById("drProgress").textContent = `Mashq ${drIndex + 1} / ${drList.length}`;
-      document.getElementById("drCatBadge").textContent = `${item.catName} • №${item.id}`;
-      document.getElementById("drPrompt").textContent = `${drIndex + 1}. ${item.prompt}`;
-      document.getElementById("drInput").value = "";
-      document.getElementById("drPrevBtn").disabled = drIndex === 0;
-      document.getElementById("drAnswerBox").style.display = "none";
-      document.getElementById("drVocabPanel").style.display = "none";
-      document.getElementById("drRulePanel").style.display = "none";
-      document.getElementById("drHelp1Btn").classList.remove("active");
-      document.getElementById("drHelp2Btn").classList.remove("active");
-
-      // Audio controls for 13-bo'lim
-      document.getElementById("audioControls").style.display = drCat === "listening" ? "block" : "none";
-      if (drCat === "listening") setTimeout(() => speakCurrentDrill(1.0), 200);
-
-      // Word Bank chips for 10-bo'lim
-      const wbWrap = document.getElementById("wordBankWrap");
-      const clearBtn = document.getElementById("drClearBtn");
-      if (drCat === "wordbank" && Array.isArray(item.words)) {
-        wbWrap.style.display = "flex";
-        clearBtn.style.display = "inline-block";
-        wbWrap.innerHTML = "";
-        item.words.forEach(w => {
-          const btn = document.createElement("button");
-          btn.className = "wb-chip";
-          btn.textContent = w;
-          btn.onclick = () => {
-            const inp = document.getElementById("drInput");
-            inp.value = (inp.value.trim() ? inp.value.trim() + " " : "") + w;
-          };
-          wbWrap.appendChild(btn);
-        });
-      } else {
-        wbWrap.style.display = "none";
-        clearBtn.style.display = "none";
-      }
-
-      // Sprint timer for 11-bo'lim
-      if (drCat === "sprint") {
-        sprintSec = 15;
-        const badge = document.getElementById("sprintTimerBadge");
-        badge.style.display = "inline-block";
-        badge.textContent = `⏱ ${sprintSec} s`;
-        sprintInterval = setInterval(() => {
-          sprintSec--;
-          badge.textContent = `⏱ ${sprintSec} s`;
-          if (sprintSec <= 0) { clearInterval(sprintInterval); badge.textContent = "⏱ Vaqt tugadi!"; }
-        }, 1000);
-      }
-    }
-    function clearDrillInput() { document.getElementById("drInput").value = ""; }
-    function speakCurrentDrill(rate) {
-      const item = drList[drIndex];
-      if (!("speechSynthesis" in window)) return alert("Brauzeringizda ovozli o‘qish qo‘llab-quvvatlanmaydi.");
-      window.speechSynthesis.cancel();
-      const u = new SpeechSynthesisUtterance(item.target);
-      u.lang = "ar-SA";
-      u.rate = rate;
-      window.speechSynthesis.speak(u);
-    }
-    function toggleDrillHelp(stage) {
-      const item = drList[drIndex];
-      const p1 = document.getElementById("drVocabPanel");
-      const p2 = document.getElementById("drRulePanel");
-      const b1 = document.getElementById("drHelp1Btn");
-      const b2 = document.getElementById("drHelp2Btn");
-      if (stage === 1) {
-        const show = p1.style.display !== "block";
-        p1.style.display = show ? "block" : "none";
-        b1.classList.toggle("active", show);
-        if (show) {
-          const hints = item.vocabHint || [];
-          p1.innerHTML = `<div class="vocab-title">💡 1-Yordam • Tayanch lug‘atlar:</div>` + hints.map(h => `<span class="vocab-chip">${h}</span>`).join("");
-        }
-      } else {
-        const show = p2.style.display !== "block";
-        p2.style.display = show ? "block" : "none";
-        b2.classList.toggle("active", show);
-        if (show) {
-          p2.innerHTML = `<div class="vocab-title">📘 2-Yordam • Grammatik qoida va qolip:</div><div>${item.grammarHint || buildGrammarPatternHint(item.target)}</div>`;
-        }
-      }
-    }
-    function checkDrill() {
-      stopSprintTimer();
-      const item = drList[drIndex];
-      const userRaw = document.getElementById("drInput").value.trim();
-      const ansBox = document.getElementById("drAnswerBox");
-      ansBox.style.display = "block";
-      if (!userRaw) {
-        ansBox.className = "box-note warn";
-        ansBox.innerHTML = `<div><b>Avval javobni yozing</b> yoki namunani ko‘ring:</div><div class="ar-big">${item.target}</div>`;
+      if (phone.length < 7 || pass.length < 6) {
+        msg.className = "msg-box err";
+        msg.textContent = "Telefon raqam kamida 7 raqam va parol kamida 6 belgidan iborat bo‘lsin.";
         return;
       }
-      const uid = `${currentBook.level}_V${currentVahda.id}_DR_${drCat}_${item.id}`;
-      const userHasTashkil = /[ً-ٰٟ]/.test(userRaw);
-      const isExact = (drCat === "tashkil" && userHasTashkil)
-        ? userRaw.replace(/[؟?!.,،؛:"'()\-]/g, "").trim() === item.target.replace(/[؟?!.,،؛:"'()\-]/g, "").trim()
-        : normalizeArabic(userRaw) === normalizeArabic(item.target);
 
-      if (isExact) {
-        removeMistake(uid);
-        ansBox.className = "box-note ok";
-        ansBox.innerHTML = `<div><b>✅ Barakalla! Javobingiz to‘g‘ri!</b></div><div class="ar-big">${item.target}</div>`;
+      users[idx].phone = phone;
+      users[idx].passHash = hashText(pass);
+      users[idx].status = "active";
+      users[idx].boundDeviceId = MY_DEVICE;
+      writeUsers(users);
+
+      writeSession({ role: "user", userId: users[idx].id, name: users[idx].name, email: users[idx].email });
+      enterApp("home");
+    }
+
+    // 3. Telefon yoki Email + Parol bilan kirish (faqat bitta qurilmadan)
+    function loginUserAccount() {
+      const idVal = document.getElementById("loginIdInput").value.trim();
+      const pass = document.getElementById("loginPassInput").value;
+      const msg = document.getElementById("loginMessage");
+
+      const digits = cleanDigits(idVal);
+      const lowEmail = idVal.toLowerCase();
+      const user = readUsers().find(u => (digits.length >= 7 && u.phone === digits) || (u.email === lowEmail));
+
+      if (!user) {
+        msg.className = "msg-box err";
+        msg.textContent = "Akkaunt topilmadi. Avval ro‘yxatdan o‘ting va admin ruxsatini kuting.";
+        return;
+      }
+      if (user.status === "pending_admin") {
+        msg.className = "msg-box warn";
+        msg.textContent = "⏳ Admin hali ruxsat bermagan.";
+        return;
+      }
+      if (user.status === "approved" && !user.passHash) {
+        switchAuthMode("register");
+        document.getElementById("regEmailInput").value = user.email;
+        document.getElementById("phonePassSetupArea").style.display = "block";
+        document.getElementById("regMessage").className = "msg-box ok";
+        document.getElementById("regMessage").textContent = "✅ Ruxsat berilgan! Telefon raqami va parol kiriting.";
+        return;
+      }
+      if (user.passHash !== hashText(pass)) {
+        msg.className = "msg-box err";
+        msg.textContent = "Parol noto‘g‘ri.";
+        return;
+      }
+      if (user.boundDeviceId && user.boundDeviceId !== MY_DEVICE) {
+        msg.className = "msg-box err";
+        msg.innerHTML = `<b>⛔ Kirish bloklandi!</b> Bu akkaunt faqat <b>${user.boundDeviceId}</b> qurilmasiga bog‘langan. Joriy qurilma: <b>${MY_DEVICE}</b>.`;
+        return;
+      }
+
+      writeSession({ role: "user", userId: user.id, name: user.name, email: user.email });
+      enterApp("home");
+    }
+
+    function loginAdminAccount() {
+      const em = document.getElementById("adminEmailInput").value.trim().toLowerCase();
+      const pw = document.getElementById("adminPassInput").value;
+      const msg = document.getElementById("adminMessage");
+
+      if (em === ADMIN_CREDS.email && pw === ADMIN_CREDS.pass) {
+        writeSession({ role: "admin", name: "Admin", email: ADMIN_CREDS.email });
+        enterApp("admin");
       } else {
-        addMistake({ uid, type: "drill", catId: drCat, typeLabel: item.catName, itemId: item.id, question: item.prompt, userAns: userRaw, correctAns: item.target });
-        ansBox.className = "box-note warn";
-        ansBox.innerHTML = `<div><b>🔍 Tekshiring (Xatolar ro‘yxatiga qo‘shildi):</b></div><div class="ar-big" style="font-size:20px;">${userRaw}</div><div style="font-size:12px;margin-top:6px;">To‘g‘ri javob:</div><div class="ar-big">${item.target}</div><div style="font-size:12px;margin-top:6px;"><b>Izoh:</b> ${item.grammarHint}</div>`;
+        msg.className = "msg-box err";
+        msg.textContent = "Admin email yoki parol noto‘g‘ri.";
       }
     }
-    function prevDrill() { if (drIndex > 0) { drIndex--; renderDrill(); } }
-    function nextDrill() { if (drIndex + 1 < drList.length) { drIndex++; renderDrill(); } else { alert("Bo‘limdagi barcha 100 ta mashq yakunlandi!"); goBack(); } }
 
-    /* 16-BO'LIM: XATOLARNI QAYTA ISHLASH */
-    function openMistakesScreen() { navigate("screenMistakes", `${currentVahda.id}-Vahda: المُراجَعَةُ`, "Xatolarni qayta ishlash"); renderMistakesList(); }
-    function renderMistakesList() {
-      const list = getVahdaMistakes();
-      const wrap = document.getElementById("mistakesListWrap");
-      document.getElementById("clearMistakesBtn").style.display = list.length ? "inline-block" : "none";
-      if (!list.length) {
-        wrap.innerHTML = `<div class="box-note ok" style="display:block;"><b>Hozircha bu vahdada xatolar yo‘q!</b><br>Barcha 15 ta mashq bo‘limidagi xatolar avtomatik shu yerga yig‘iladi.</div>`;
+    function logoutAll() {
+      writeSession(null);
+      showAuthScreen("register");
+    }
+
+    function approveRequest(uid) {
+      writeUsers(readUsers().map(u => u.id === uid ? { ...u, status: "approved" } : u));
+      renderAdminRequests();
+    }
+    function freeDevice(uid) {
+      writeUsers(readUsers().map(u => u.id === uid ? { ...u, boundDeviceId: "" } : u));
+      renderAdminRequests();
+    }
+    function removeRequest(uid) {
+      writeUsers(readUsers().filter(u => u.id !== uid));
+      renderAdminRequests();
+    }
+
+    function renderAdminRequests() {
+      const wrap = document.getElementById("adminRequestsList");
+      const users = readUsers();
+      if (!users.length) {
+        wrap.innerHTML = `<div class="msg-box warn" style="display:block;">Hozircha kelgan so‘rovlar yo‘q.</div>`;
         return;
       }
       wrap.innerHTML = "";
-      list.forEach((m, idx) => {
+      users.forEach(u => {
+        const badge =
+          u.status === "pending_admin" ? `<span class="pill warn">⏳ Ruxsat kutilmoqda</span>` :
+          u.status === "approved" ? `<span class="pill ok">✅ Ruxsat berildi (Tel/Parol kutilmoqda)</span>` :
+          `<span class="pill ok">🔒 Faol • Bitta qurilmaga bog‘langan</span>`;
+
         const div = document.createElement("div");
-        div.className = "mistake-item";
+        div.className = "user-row";
         div.innerHTML = `
-          <div class="mistake-head"><span class="pill" style="margin:0;">${idx + 1}. ${m.typeLabel}</span><div class="btn-row"><button class="btn" style="padding:6px 11px;font-size:12px;" onclick="retryMistake('${m.uid}')">Qayta yechish →</button><button class="btn secondary" style="padding:6px 10px;font-size:12px;" onclick="removeMistake('${m.uid}');renderMistakesList();">✕</button></div></div>
-          <div style="font-size:14px;font-weight:700;margin-bottom:6px;">${m.question}</div>
-          <div style="font-size:12px;color:var(--err-text);">Sizning javobingiz: <span class="ar-text" style="font-size:16px;">${m.userAns}</span></div>
-          <div style="font-size:12px;color:var(--ok-text);margin-top:3px;">To‘g‘ri javob: <span class="ar-text" style="font-size:17px;font-weight:700;">${m.correctAns}</span></div>
+          <div>
+            <div style="font-size:15px;font-weight:800;">${u.name} <span style="font-size:12px;color:var(--muted);">(${u.email})</span></div>
+            <div style="margin-top:4px;">${badge}</div>
+            <div style="font-size:12px;color:var(--muted);margin-top:4px;">
+              Tel: <b>${u.phone || "—"}</b> • Qurilma: <span class="dev-pill">${u.boundDeviceId || "Bog‘lanmagan"}</span> • ${u.time}
+            </div>
+          </div>
+          <div class="btn-row">
+            ${u.status === "pending_admin" ? `<button class="btn" onclick="approveRequest('${u.id}')">✓ Ruxsat berish</button>` : ""}
+            ${u.boundDeviceId ? `<button class="btn secondary" onclick="freeDevice('${u.id}')">📱 Qurilmani bo‘shatish</button>` : ""}
+            <button class="btn danger" onclick="removeRequest('${u.id}')">O‘chirish</button>
+          </div>
         `;
         wrap.appendChild(div);
       });
     }
-    function clearAllMistakes() {
-      if (!confirm("Ushbu vahdadagi barcha saqlangan xatolarni o‘chirmoqchimisiz?")) return;
-      const prefix = `${currentBook.level}_V${currentVahda.id}_`;
-      saveMistakes(getMistakes().filter(m => !m.uid.startsWith(prefix)));
-      renderMistakesList();
-    }
-    function retryMistake(uid) {
-      const m = getMistakes().find(x => x.uid === uid);
-      if (!m) return;
-      if (m.type === "test") {
-        tOnlyMistakes = false;
-        tSessionList = buildTestSessionList();
-        const found = tSessionList.findIndex(x => x.origIdx === m.index);
-        tIndex = found >= 0 ? found : 0;
-        navigate("screenTestRun", `${currentVahda.id}-Vahda: Test (Xato)`, currentVahda.uzTitle);
-        renderTestQuestion();
-      }
-      else if (m.type === "trans") { trIndex = m.index; navigate("screenTransRun", `${currentVahda.id}-Vahda: Tarjima (Xato)`, currentVahda.uzTitle); renderTranslation(); }
-      else if (m.type === "drill") {
-        const items = getCategoryItems(currentVahda, m.catId);
-        drCat = m.catId; drList = items;
-        const foundIdx = items.findIndex(d => d.id === m.itemId);
-        drIndex = foundIdx >= 0 ? foundIdx : 0;
-        navigate("screenDrillRun", `${currentVahda.id}-Vahda: ${m.typeLabel} (Xato)`, currentVahda.uzTitle);
-        renderDrill();
+
+    function refreshHeader() {
+      document.getElementById("deviceIdBadge").textContent = MY_DEVICE;
+      const pending = readUsers().filter(u => u.status === "pending_admin").length;
+      document.getElementById("pendingCount").textContent = pending;
+
+      const sess = readSession();
+      const logged = Boolean(sess);
+
+      document.getElementById("btnTopLogin").style.display = logged ? "none" : "inline-block";
+      document.getElementById("btnTopReg").style.display = logged ? "none" : "inline-block";
+
+      document.getElementById("btnTopCourses").style.display = logged ? "inline-block" : "none";
+      document.getElementById("btnTopUser").style.display = logged ? "inline-block" : "none";
+      document.getElementById("btnTopLogout").style.display = logged ? "inline-block" : "none";
+      document.getElementById("btnTopAdmin").style.display = (sess && sess.role === "admin") ? "inline-block" : "none";
+
+      if (sess) {
+        document.getElementById("topUserLabel").textContent = sess.role === "admin" ? `Admin (${pending})` : sess.name;
+        document.getElementById("topSubText").textContent = sess.role === "admin" ? "Admin boshqaruv rejimi" : `Kirgan: ${sess.name}`;
+      } else {
+        document.getElementById("topSubText").textContent = "Ro‘yxatdan o‘tish va Kirish";
       }
     }
 
-    applyTheme(localStorage.getItem("manhaj_theme") || "paper", false);
-    applyFont(localStorage.getItem("manhaj_font") || "amiri", false);
-    renderBooks();
+    const THEMES = [
+      { id: "paper", name: "Mutolaa (Yumshoq qog‘oz)" },
+      { id: "white", name: "Oq" },
+      { id: "night", name: "Tungi" },
+      { id: "graphite", name: "Grafit" },
+      { id: "contrast", name: "Yuqori kontrast" }
+    ];
+    function setThemeChoice(id) {
+      document.documentElement.setAttribute("data-theme", id);
+      localStorage.setItem("manhaj_t_v3", id);
+      renderThemeCards();
+    }
+    function setFontChoice(f) {
+      document.documentElement.setAttribute("data-font", f);
+      localStorage.setItem("manhaj_f_v3", f);
+      document.getElementById("fBtnAmiri").classList.toggle("active", f === "amiri");
+      document.getElementById("fBtnNaskh").classList.toggle("active", f === "naskh");
+    }
+    function renderThemeCards() {
+      const cur = document.documentElement.getAttribute("data-theme");
+      const wrap = document.getElementById("themeCardsWrap");
+      wrap.innerHTML = "";
+      THEMES.forEach(t => {
+        const d = document.createElement("div");
+        d.className = "theme-card" + (t.id === cur ? " active" : "");
+        d.innerHTML = `<span style="font-weight:800;font-size:14px;">${t.name}</span><span style="font-weight:800;font-size:12px;color:var(--accent);">${t.id === cur ? "✓ Tanlangan" : "Tanlash"}</span>`;
+        d.onclick = () => setThemeChoice(t.id);
+        wrap.appendChild(d);
+      });
+    }
+
+    setThemeChoice(localStorage.getItem("manhaj_t_v3") || "paper");
+    setFontChoice(localStorage.getItem("manhaj_f_v3") || "amiri");
+    refreshHeader();
+
+    const activeSess = readSession();
+    if (activeSess) enterApp(activeSess.role === "admin" ? "admin" : "home");
+    else showAuthScreen("register");
   </script>
 </body>
 </html>
