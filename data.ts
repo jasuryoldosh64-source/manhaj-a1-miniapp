@@ -1112,4 +1112,4 @@ const PLATFORM_DATA = {
       ]
     }
   ]
-}
+};
