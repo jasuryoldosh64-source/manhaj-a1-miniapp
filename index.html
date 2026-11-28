@@ -74,7 +74,7 @@
       padding: 7px 12px; font-size: 12.5px; font-weight: 800;
     }
 
-    /* KATTA ASOSIY RO'YXATDAN O'TISH / KIRISH EKRANI */
+    /* KATTA RO'YXATDAN O'TISH / KIRISH EKRANI */
     .auth-hero-wrap {
       min-height: calc(100vh - 60px); display: flex; align-items: center;
       justify-content: center; padding: 20px 14px;
@@ -133,7 +133,6 @@
     .helper-foot {
       text-align: center; font-size: 12.5px; color: #6B7280; margin-top: 13px; line-height: 1.55;
     }
-    .helper-foot a { color: #1B6B44; font-weight: 800; text-decoration: underline; cursor: pointer; }
 
     .msg-box {
       display: none; margin-top: 12px; padding: 11px 13px; border-radius: 10px;
@@ -200,8 +199,9 @@
       <button class="nav-btn" id="btnTopLogin" onclick="showAuthScreen('login')">Kirish</button>
       <button class="nav-btn light" id="btnTopReg" onclick="showAuthScreen('register')">Ro‘yxatdan o‘tish</button>
 
-      <!-- Kirgandan keyin o'zgaradigan qism -->
+      <!-- Kirgandan keyin -->
       <button class="nav-btn light" id="btnTopCourses" style="display:none;" onclick="openInnerPage('home')">Mening kurslarim</button>
+      <!-- Faqat jasuryusuf@gmail.com admin kirganda ko'rinadi -->
       <button class="nav-btn gold" id="btnTopAdmin" style="display:none;" onclick="openInnerPage('admin')">Admin panel (<span id="pendingCount">0</span>)</button>
       <span class="user-badge" id="btnTopUser" style="display:none;">👤 <span id="topUserLabel"></span></span>
       <button class="nav-btn" id="btnTopLogout" style="display:none;" onclick="logoutAll()">Chiqish</button>
@@ -226,7 +226,7 @@
         <button class="seg-tab" id="tabLoginBtn" onclick="switchAuthMode('login')">Kirish</button>
       </div>
 
-      <!-- RO'YXATDAN O'TISH -->
+      <!-- RO'YXATDAN O'TISH (BOSHQA FOYDALANUVCHILAR UCHUN) -->
       <div id="boxRegister">
         <div class="f-group">
           <label class="f-label">Ismingiz</label>
@@ -255,75 +255,55 @@
         </div>
 
         <div class="helper-foot">
-          Avval email yuboring → Admin ruxsat bergach shu yerda telefon raqam va parol kiriting.<br>
-          <a onclick="switchAuthMode('admin')">Admin sifatida kirish</a>
+          Avval ro‘yxatdan o‘tib so‘rov yuboring. Admin ruxsat bergach telefon raqam va parol o‘rnatib, bitta qurilmadan kirasiz.
         </div>
         <div class="msg-box" id="regMessage"></div>
       </div>
 
-      <!-- KIRISH (TEL / EMAIL + PAROL — BITTA QURILMA) -->
+      <!-- KIRISH (ADMIN YOKI RUXSAT BERILGAN FOYDALANUVCHI) -->
       <div id="boxLogin" style="display:none;">
         <div class="f-group">
-          <label class="f-label">Telefon raqam yoki email</label>
-          <input type="text" id="loginIdInput" class="f-input-yellow" placeholder="970335525 yoki name@gmail.com" />
+          <label class="f-label">Email yoki telefon raqam</label>
+          <input type="text" id="loginIdInput" class="f-input-yellow" placeholder="Email yoki telefon raqam" />
         </div>
         <div class="f-group">
           <label class="f-label">Parol</label>
           <input type="password" id="loginPassInput" class="f-input-yellow" placeholder="••••••••" />
         </div>
-        <button class="submit-green" onclick="loginUserAccount()">Kirish</button>
+        <button class="submit-green" onclick="loginAccount()">Kirish</button>
         <div class="helper-foot">
-          Akkaunt faqat bitta qurilmaga bog‘lanadi.<br>
-          <a onclick="switchAuthMode('admin')">Admin sifatida kirish</a>
+          Foydalanuvchi akkaunti faqat admin ruxsatidan keyin faollashadi va bitta qurilmaga bog‘lanadi.
         </div>
         <div class="msg-box" id="loginMessage"></div>
-      </div>
-
-      <!-- ADMIN KIRISH -->
-      <div id="boxAdminLogin" style="display:none;">
-        <div class="f-group">
-          <label class="f-label">Admin email</label>
-          <input type="text" id="adminEmailInput" class="f-input-yellow" value="admin@manhaj.uz" />
-        </div>
-        <div class="f-group">
-          <label class="f-label">Admin parol</label>
-          <input type="password" id="adminPassInput" class="f-input-yellow" value="admin123" />
-        </div>
-        <button class="submit-green" onclick="loginAdminAccount()">Admin panelga kirish</button>
-        <div class="helper-foot">
-          <a onclick="switchAuthMode('register')">← Ro‘yxatdan o‘tishga qaytish</a>
-        </div>
-        <div class="msg-box" id="adminMessage"></div>
       </div>
     </div>
   </div>
 
   <!-- 2) ICHIGA KIRGANDAN KEYINGI ASOSIY QISM -->
   <div class="inner-container" id="innerAppSection">
-    <!-- MENING KURSLARIM / ASOSIY SAHIFA -->
     <div class="page-view active" id="viewHome">
       <div class="card">
         <span class="pill ok" id="homeRolePill">Faol hisob</span>
         <h2 style="margin:0 0 6px; font-size:20px;">Xush kelibsiz, <span id="homeWelcomeName">Foydalanuvchi</span>!</h2>
         <p style="margin:0; font-size:13px; color:var(--muted);">
-          Sizning qurilmangiz biriktirilgan ID: <span class="dev-pill" id="homeDeviceBadge">DEV-...</span>
+          Qurilma ID: <span class="dev-pill" id="homeDeviceBadge">DEV-...</span>
         </p>
       </div>
       <div class="card">
         <h3 style="margin:0 0 8px; font-size:16px;">Mening kurslarim</h3>
         <p style="margin:0; font-size:13.5px; color:var(--muted);">
-          Dizayn va kirish-ruxsat-qurilma oqimi tayyor. Keyingi bosqichda 1-bo‘lim va qolgan bo‘limlar ustida ishlaymiz.
+          Kirish va admin nazorati tayyor. Keyingi bosqichda 1-bo‘lim va boshqa bo‘limlarni ulaymiz.
         </p>
       </div>
     </div>
 
-    <!-- ADMIN PANEL -->
+    <!-- FAQAT ADMIN (jasuryusuf@gmail.com) UCHUN KO'RINADIGAN PANEL -->
     <div class="page-view" id="viewAdmin">
       <div class="card">
         <span class="pill warn">Admin Boshqaruvi</span>
-        <h2 style="margin:0 0 4px; font-size:19px;">Email so‘rovlari va Qurilma nazorati</h2>
+        <h2 style="margin:0 0 4px; font-size:19px;">Ro‘yxatdan o‘tganlar va Ruxsatlar</h2>
         <p style="margin:0 0 14px; font-size:12.5px; color:var(--muted);">
-          Email yuborgan foydalanuvchiga ruxsat bering; u telefon va parol kiritgach qurilmaga bog‘lanadi.
+          So‘rov yuborganlarga ruxsat bering; ruxsat berganingizdan keyin ular telefon va parol kiritib bitta qurilmaga bog‘lanadi.
         </p>
         <div id="adminRequestsList"></div>
       </div>
@@ -353,10 +333,14 @@
   </div>
 
   <script>
-    const ADMIN_CREDS = { email: "admin@manhaj.uz", pass: "admin123" };
-    const USERS_STORE = "manhaj_auth_users_v3";
-    const SESS_STORE = "manhaj_auth_session_v3";
-    const DEV_STORE = "manhaj_auth_device_v3";
+    const ADMIN_ACCOUNT = {
+      email: "jasuryusuf@gmail.com",
+      pass: "yusuf0505",
+      name: "Jasur Yusuf (Admin)"
+    };
+    const USERS_STORE = "manhaj_auth_users_v4";
+    const SESS_STORE = "manhaj_auth_session_v4";
+    const DEV_STORE = "manhaj_auth_device_v4";
 
     function getDeviceId() {
       let id = localStorage.getItem(DEV_STORE);
@@ -395,20 +379,13 @@
 
     function switchAuthMode(mode) {
       const isReg = mode === "register";
-      const isLogin = mode === "login";
-      const isAdmin = mode === "admin";
-
-      document.getElementById("authCardTitle").textContent =
-        isAdmin ? "Admin kirish" : (isLogin ? "Kirish" : "Ro‘yxatdan o‘tish");
-
+      document.getElementById("authCardTitle").textContent = isReg ? "Ro‘yxatdan o‘tish" : "Kirish";
       document.getElementById("tabRegBtn").classList.toggle("active", isReg);
-      document.getElementById("tabLoginBtn").classList.toggle("active", isLogin);
-
+      document.getElementById("tabLoginBtn").classList.toggle("active", !isReg);
       document.getElementById("boxRegister").style.display = isReg ? "block" : "none";
-      document.getElementById("boxLogin").style.display = isLogin ? "block" : "none";
-      document.getElementById("boxAdminLogin").style.display = isAdmin ? "block" : "none";
+      document.getElementById("boxLogin").style.display = isReg ? "none" : "block";
 
-      ["regMessage", "loginMessage", "adminMessage"].forEach(id => {
+      ["regMessage", "loginMessage"].forEach(id => {
         const el = document.getElementById(id);
         el.className = "msg-box";
         el.textContent = "";
@@ -430,7 +407,10 @@
     function openInnerPage(page) {
       const sess = readSession();
       if (!sess) { showAuthScreen("register"); return; }
-      if (page === "admin" && sess.role !== "admin") { showAuthScreen("admin"); return; }
+      // Admin sahifasiga faqat jasuryusuf@gmail.com kira oladi
+      if (page === "admin" && (sess.role !== "admin" || sess.email !== ADMIN_ACCOUNT.email)) {
+        page = "home";
+      }
 
       document.getElementById("authHeroSection").style.display = "none";
       document.getElementById("innerAppSection").classList.add("active");
@@ -445,12 +425,12 @@
       } else {
         document.getElementById("viewHome").classList.add("active");
         document.getElementById("homeWelcomeName").textContent = sess.name;
-        document.getElementById("homeRolePill").textContent = sess.role === "admin" ? "Admin hisobi" : "Faol foydalanuvchi";
+        document.getElementById("homeRolePill").textContent = sess.role === "admin" ? "Admin" : "Faol foydalanuvchi";
         document.getElementById("homeDeviceBadge").textContent = MY_DEVICE;
       }
     }
 
-    // 1. Ism + Email yuborish
+    // Boshqa foydalanuvchilar faqat ro'yxatdan o'tish orqali so'rov yuboradi
     function submitEmailRequest() {
       const name = document.getElementById("regNameInput").value.trim();
       const email = document.getElementById("regEmailInput").value.trim().toLowerCase();
@@ -462,6 +442,12 @@
         return;
       }
 
+      if (email === ADMIN_ACCOUNT.email) {
+        msg.className = "msg-box warn";
+        msg.textContent = "Bu email admin hisobiga tegishli. «Kirish» bo‘limidan kiring.";
+        return;
+      }
+
       const users = readUsers();
       const found = users.find(u => u.email === email);
 
@@ -469,16 +455,16 @@
         if (found.status === "approved") {
           document.getElementById("phonePassSetupArea").style.display = "block";
           msg.className = "msg-box ok";
-          msg.textContent = "✅ Admin ruxsat bergan! Endi telefon raqami va parol kiriting.";
+          msg.textContent = "✅ Admin ruxsat bergan! Telefon raqami va parol kiriting.";
           return;
         }
         if (found.status === "active") {
           msg.className = "msg-box ok";
-          msg.textContent = "Bu email faollashtirilgan. «Kirish» tabidan telefon raqam va parol bilan kiring.";
+          msg.textContent = "Hisobingiz faollashtirilgan. «Kirish» tabidan telefon va parol bilan kiring.";
           return;
         }
         msg.className = "msg-box warn";
-        msg.textContent = "⏳ Arizangiz adminga yuborilgan, ruxsat kutilmoqda.";
+        msg.textContent = "⏳ So‘rovingiz yuborilgan. Admin ruxsat berishini kuting.";
         return;
       }
 
@@ -495,10 +481,10 @@
       writeUsers(users);
 
       msg.className = "msg-box ok";
-      msg.innerHTML = `<b>✅ So‘rov adminga yuborildi!</b> Email: <b>${email}</b>. Admin ruxsat bergach telefon raqami va parol kiritasiz.`;
+      msg.innerHTML = `<b>✅ Ro‘yxatdan o‘tish so‘rovi yuborildi!</b><br>Email: <b>${email}</b>. Admin ruxsat bergach shu yerda telefon raqam va parol o‘rnatasiz.`;
     }
 
-    // 2. Admin ruxsat bergach Telefon + Parol o'rnatish va Bitta qurilmaga bog'lash
+    // Admin ruxsat bergach foydalanuvchi telefon + parol o'rnatadi va bitta qurilmaga bog'lanadi
     function savePhoneAndEnter() {
       const email = document.getElementById("regEmailInput").value.trim().toLowerCase();
       const phone = cleanDigits(document.getElementById("setupPhoneInput").value);
@@ -510,7 +496,7 @@
 
       if (idx === -1 || users[idx].status !== "approved") {
         msg.className = "msg-box err";
-        msg.textContent = "Avval ushbu emailga admin ruxsati berilgan bo‘lishi kerak.";
+        msg.textContent = "Avval ushbu emailga admin ruxsat berilgan bo‘lishi kerak.";
         return;
       }
       if (phone.length < 7 || pass.length < 6) {
@@ -529,24 +515,36 @@
       enterApp("home");
     }
 
-    // 3. Telefon yoki Email + Parol bilan kirish (faqat bitta qurilmadan)
-    function loginUserAccount() {
+    // Kirish: faqat jasuryusuf@gmail.com (yusuf0505) admin sifatida, boshqalar esa admin ruxsatidan keyin
+    function loginAccount() {
       const idVal = document.getElementById("loginIdInput").value.trim();
       const pass = document.getElementById("loginPassInput").value;
       const msg = document.getElementById("loginMessage");
+      const lowId = idVal.toLowerCase();
 
+      // 1. Faqat sizning admin login/parolingiz
+      if (lowId === ADMIN_ACCOUNT.email && pass === ADMIN_ACCOUNT.pass) {
+        writeSession({
+          role: "admin",
+          name: ADMIN_ACCOUNT.name,
+          email: ADMIN_ACCOUNT.email
+        });
+        enterApp("admin");
+        return;
+      }
+
+      // 2. Boshqa foydalanuvchilar (faqat admin ruxsat bergan va faollashtirilgan bo'lsa)
       const digits = cleanDigits(idVal);
-      const lowEmail = idVal.toLowerCase();
-      const user = readUsers().find(u => (digits.length >= 7 && u.phone === digits) || (u.email === lowEmail));
+      const user = readUsers().find(u => (digits.length >= 7 && u.phone === digits) || (u.email === lowId));
 
       if (!user) {
         msg.className = "msg-box err";
-        msg.textContent = "Akkaunt topilmadi. Avval ro‘yxatdan o‘ting va admin ruxsatini kuting.";
+        msg.textContent = "Akkaunt topilmadi yoki login/parol noto‘g‘ri.";
         return;
       }
       if (user.status === "pending_admin") {
         msg.className = "msg-box warn";
-        msg.textContent = "⏳ Admin hali ruxsat bermagan.";
+        msg.textContent = "⏳ Sizga hali admin ruxsat bermagan.";
         return;
       }
       if (user.status === "approved" && !user.passHash) {
@@ -554,7 +552,7 @@
         document.getElementById("regEmailInput").value = user.email;
         document.getElementById("phonePassSetupArea").style.display = "block";
         document.getElementById("regMessage").className = "msg-box ok";
-        document.getElementById("regMessage").textContent = "✅ Ruxsat berilgan! Telefon raqami va parol kiriting.";
+        document.getElementById("regMessage").textContent = "✅ Admin ruxsat bergan! Telefon raqami va parol kiriting.";
         return;
       }
       if (user.passHash !== hashText(pass)) {
@@ -564,26 +562,12 @@
       }
       if (user.boundDeviceId && user.boundDeviceId !== MY_DEVICE) {
         msg.className = "msg-box err";
-        msg.innerHTML = `<b>⛔ Kirish bloklandi!</b> Bu akkaunt faqat <b>${user.boundDeviceId}</b> qurilmasiga bog‘langan. Joriy qurilma: <b>${MY_DEVICE}</b>.`;
+        msg.innerHTML = `<b>⛔ Kirish mumkin emas!</b> Bu akkaunt faqat <b>${user.boundDeviceId}</b> qurilmasiga bog‘langan. Joriy qurilma: <b>${MY_DEVICE}</b>.`;
         return;
       }
 
       writeSession({ role: "user", userId: user.id, name: user.name, email: user.email });
       enterApp("home");
-    }
-
-    function loginAdminAccount() {
-      const em = document.getElementById("adminEmailInput").value.trim().toLowerCase();
-      const pw = document.getElementById("adminPassInput").value;
-      const msg = document.getElementById("adminMessage");
-
-      if (em === ADMIN_CREDS.email && pw === ADMIN_CREDS.pass) {
-        writeSession({ role: "admin", name: "Admin", email: ADMIN_CREDS.email });
-        enterApp("admin");
-      } else {
-        msg.className = "msg-box err";
-        msg.textContent = "Admin email yoki parol noto‘g‘ri.";
-      }
     }
 
     function logoutAll() {
@@ -605,10 +589,13 @@
     }
 
     function renderAdminRequests() {
+      const sess = readSession();
+      if (!sess || sess.role !== "admin" || sess.email !== ADMIN_ACCOUNT.email) return;
+
       const wrap = document.getElementById("adminRequestsList");
       const users = readUsers();
       if (!users.length) {
-        wrap.innerHTML = `<div class="msg-box warn" style="display:block;">Hozircha kelgan so‘rovlar yo‘q.</div>`;
+        wrap.innerHTML = `<div class="msg-box warn" style="display:block;">Hozircha ro‘yxatdan o‘tganlar yo‘q.</div>`;
         return;
       }
       wrap.innerHTML = "";
@@ -644,6 +631,7 @@
       document.getElementById("pendingCount").textContent = pending;
 
       const sess = readSession();
+      const isAdmin = Boolean(sess && sess.role === "admin" && sess.email === ADMIN_ACCOUNT.email);
       const logged = Boolean(sess);
 
       document.getElementById("btnTopLogin").style.display = logged ? "none" : "inline-block";
@@ -652,11 +640,14 @@
       document.getElementById("btnTopCourses").style.display = logged ? "inline-block" : "none";
       document.getElementById("btnTopUser").style.display = logged ? "inline-block" : "none";
       document.getElementById("btnTopLogout").style.display = logged ? "inline-block" : "none";
-      document.getElementById("btnTopAdmin").style.display = (sess && sess.role === "admin") ? "inline-block" : "none";
+      document.getElementById("btnTopAdmin").style.display = isAdmin ? "inline-block" : "none";
 
-      if (sess) {
-        document.getElementById("topUserLabel").textContent = sess.role === "admin" ? `Admin (${pending})` : sess.name;
-        document.getElementById("topSubText").textContent = sess.role === "admin" ? "Admin boshqaruv rejimi" : `Kirgan: ${sess.name}`;
+      if (isAdmin) {
+        document.getElementById("topUserLabel").textContent = `Admin (${pending})`;
+        document.getElementById("topSubText").textContent = "Admin panel — ruxsatlar nazorati";
+      } else if (logged) {
+        document.getElementById("topUserLabel").textContent = sess.name;
+        document.getElementById("topSubText").textContent = `Kirgan: ${sess.name}`;
       } else {
         document.getElementById("topSubText").textContent = "Ro‘yxatdan o‘tish va Kirish";
       }
@@ -671,12 +662,12 @@
     ];
     function setThemeChoice(id) {
       document.documentElement.setAttribute("data-theme", id);
-      localStorage.setItem("manhaj_t_v3", id);
+      localStorage.setItem("manhaj_t_v4", id);
       renderThemeCards();
     }
     function setFontChoice(f) {
       document.documentElement.setAttribute("data-font", f);
-      localStorage.setItem("manhaj_f_v3", f);
+      localStorage.setItem("manhaj_f_v4", f);
       document.getElementById("fBtnAmiri").classList.toggle("active", f === "amiri");
       document.getElementById("fBtnNaskh").classList.toggle("active", f === "naskh");
     }
@@ -693,13 +684,17 @@
       });
     }
 
-    setThemeChoice(localStorage.getItem("manhaj_t_v3") || "paper");
-    setFontChoice(localStorage.getItem("manhaj_f_v3") || "amiri");
+    setThemeChoice(localStorage.getItem("manhaj_t_v4") || "paper");
+    setFontChoice(localStorage.getItem("manhaj_f_v4") || "amiri");
     refreshHeader();
 
     const activeSess = readSession();
-    if (activeSess) enterApp(activeSess.role === "admin" ? "admin" : "home");
-    else showAuthScreen("register");
+    if (activeSess) {
+      const isAdm = activeSess.role === "admin" && activeSess.email === ADMIN_ACCOUNT.email;
+      enterApp(isAdm ? "admin" : "home");
+    } else {
+      showAuthScreen("register");
+    }
   </script>
 </body>
 </html>
