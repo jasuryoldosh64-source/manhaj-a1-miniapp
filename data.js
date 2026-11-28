@@ -20485,3 +20485,26 @@ const MANHAJ_A1_DB = {
     ]
   }
 };
+// Index.html bilan to'liq moslashuvchi massiv (VAHDALAR / DATA / APP_DATA)
+const VAHDALAR = Object.keys(MANHAJ_A1_DB)
+  .sort((a, b) => Number(a.replace("vahda_", "")) - Number(b.replace("vahda_", "")))
+  .map((key, index) => {
+    const item = MANHAJ_A1_DB[key];
+    const num = Number(key.replace("vahda_", "")) || (index + 1);
+    const fullTitle = item.title || "";
+    const match = fullTitle.match(/^\d+-vahda:\s*(.+?)\s*\((.+)\)\s*$/);
+    const arTitle = match ? match[1].trim() : "";
+    const uzTitle = match ? match[2].trim() : fullTitle;
+
+    return {
+      id: num,
+      ar: arTitle,
+      uz: uzTitle,
+      title: fullTitle,
+      tests: Array.isArray(item.tests) ? item.tests : [],
+      translations: Array.isArray(item.translations) ? item.translations : []
+    };
+  });
+
+const DATA = VAHDALAR;
+window.APP_DATA = VAHDALAR;
