@@ -7,33 +7,37 @@
   <script src="https://telegram.org/js/telegram-web-app.js"></script>
   <style>
     :root[data-theme="yellow"] {
-      --bg: #FAF6EB;
+      --bg: #FAF5E8;
       --surface: #FFFDF7;
-      --surface-2: #F3ECDA;
-      --border: #E5D9BC;
-      --text: #2A2118;
-      --muted: #6E5F4F;
-      --accent: #A15C07;
-      --accent-bg: #FDE68A;
+      --surface-2: #F2E9D2;
+      --border: #DFCFA8;
+      --text: #221B14;
+      --muted: #665746;
+      --accent: #1E6B3A;
+      --accent-soft: #DCFCE7;
+      --gold: #A15C07;
+      --gold-soft: #FEF3C7;
       --ok-bg: #DCFCE7;
-      --ok-text: #166534;
+      --ok-text: #14532D;
       --err-bg: #FEE2E2;
-      --err-text: #991B1B;
+      --err-text: #7F1D1D;
     }
 
     :root[data-theme="white"] {
-      --bg: #F5F7FA;
+      --bg: #F4F6F9;
       --surface: #FFFFFF;
       --surface-2: #EEF2F6;
-      --border: #DCE3EC;
-      --text: #18202C;
-      --muted: #5A6778;
-      --accent: #1D4ED8;
-      --accent-bg: #DBEAFE;
+      --border: #D8E0E8;
+      --text: #161E29;
+      --muted: #586677;
+      --accent: #1E6B3A;
+      --accent-soft: #DCFCE7;
+      --gold: #1D4ED8;
+      --gold-soft: #DBEAFE;
       --ok-bg: #DCFCE7;
-      --ok-text: #166534;
+      --ok-text: #14532D;
       --err-bg: #FEE2E2;
-      --err-text: #991B1B;
+      --err-text: #7F1D1D;
     }
 
     * { box-sizing: border-box; -webkit-tap-highlight-color: transparent; }
@@ -44,16 +48,18 @@
       font-family: system-ui, -apple-system, sans-serif;
       background: var(--bg);
       color: var(--text);
-      line-height: 1.5;
+      line-height: 1.45;
+      padding-bottom: 24px;
     }
 
+    /* Yuqori sarlavha paneli */
     .topbar {
       position: sticky;
       top: 0;
-      z-index: 20;
+      z-index: 25;
       background: var(--surface);
       border-bottom: 1px solid var(--border);
-      padding: 12px 16px;
+      padding: 11px 16px;
       display: flex;
       align-items: center;
       justify-content: space-between;
@@ -64,6 +70,7 @@
       display: flex;
       align-items: center;
       gap: 10px;
+      min-width: 0;
     }
 
     .back-btn {
@@ -71,16 +78,45 @@
       border: 1px solid var(--border);
       color: var(--text);
       border-radius: 10px;
-      padding: 6px 12px;
-      font-size: 14px;
-      font-weight: 600;
+      padding: 6px 11px;
+      font-size: 13px;
+      font-weight: 700;
       cursor: pointer;
       display: none;
     }
 
-    .brand-title {
+    .brand-wrap {
+      display: flex;
+      align-items: center;
+      gap: 9px;
+      min-width: 0;
+    }
+
+    .brand-icon {
+      width: 34px;
+      height: 34px;
+      border-radius: 10px;
+      background: var(--accent);
+      color: #fff;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      font-weight: 900;
       font-size: 16px;
+      flex-shrink: 0;
+    }
+
+    .brand-title {
+      font-size: 15px;
       font-weight: 800;
+      white-space: nowrap;
+      overflow: hidden;
+      text-overflow: ellipsis;
+    }
+
+    .brand-sub {
+      font-size: 11px;
+      color: var(--muted);
     }
 
     .theme-btn {
@@ -88,14 +124,15 @@
       border: 1px solid var(--border);
       color: var(--text);
       border-radius: 10px;
-      padding: 6px 11px;
-      font-size: 13px;
-      font-weight: 600;
+      padding: 7px 11px;
+      font-size: 12px;
+      font-weight: 700;
       cursor: pointer;
+      flex-shrink: 0;
     }
 
     .container {
-      max-width: 680px;
+      max-width: 920px;
       margin: 0 auto;
       padding: 16px;
     }
@@ -103,117 +140,277 @@
     .screen { display: none; }
     .screen.active { display: block; }
 
+    .section-head {
+      display: flex;
+      align-items: baseline;
+      justify-content: space-between;
+      gap: 10px;
+      margin-bottom: 12px;
+    }
+
     .section-title {
-      font-size: 18px;
-      font-weight: 800;
-      margin: 0 0 4px;
+      font-size: 17px;
+      font-weight: 900;
+      margin: 0;
+      letter-spacing: 0.3px;
     }
 
     .section-sub {
-      font-size: 13px;
+      font-size: 12px;
       color: var(--muted);
-      margin: 0 0 14px;
+      margin: 2px 0 0;
     }
 
-    .grid-2 {
+    /* Rasm 2 uslubidagi daraja kartochkalari (A1 - C2) */
+    .levels-grid {
       display: grid;
-      grid-template-columns: repeat(2, 1fr);
+      grid-template-columns: repeat(auto-fill, minmax(185px, 1fr));
       gap: 12px;
     }
 
+    .level-card {
+      background: var(--surface);
+      border: 1px solid var(--border);
+      border-radius: 18px;
+      overflow: hidden;
+      display: flex;
+      flex-direction: column;
+      justify-content: space-between;
+      transition: transform 0.14s ease, box-shadow 0.14s ease;
+    }
+
+    .level-card:hover {
+      transform: translateY(-2px);
+      box-shadow: 0 6px 18px rgba(0, 0, 0, 0.06);
+    }
+
+    .level-card.locked {
+      opacity: 0.72;
+    }
+
+    .level-banner {
+      padding: 14px 14px 12px;
+      color: #fff;
+      position: relative;
+    }
+
+    .level-tag {
+      display: inline-block;
+      font-size: 11px;
+      font-weight: 700;
+      padding: 2px 8px;
+      border-radius: 999px;
+      background: rgba(255, 255, 255, 0.22);
+      margin-bottom: 6px;
+    }
+
+    .level-code {
+      font-size: 30px;
+      font-weight: 900;
+      line-height: 1.05;
+    }
+
+    .level-body {
+      padding: 12px 14px 14px;
+      display: flex;
+      flex-direction: column;
+      flex: 1;
+      justify-content: space-between;
+      gap: 10px;
+    }
+
+    .meta-pills {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 5px;
+    }
+
+    .m-pill {
+      font-size: 11px;
+      font-weight: 700;
+      padding: 3px 7px;
+      border-radius: 7px;
+      background: var(--surface-2);
+      color: var(--text);
+      border: 1px solid var(--border);
+    }
+
+    .m-pill.open {
+      background: var(--accent-soft);
+      color: var(--accent);
+      border-color: transparent;
+    }
+
+    .level-desc {
+      font-size: 12px;
+      color: var(--muted);
+      margin: 0;
+    }
+
+    .progress-track {
+      height: 6px;
+      background: var(--surface-2);
+      border-radius: 999px;
+      overflow: hidden;
+    }
+
+    .progress-fill {
+      height: 100%;
+      background: var(--accent);
+      width: 0%;
+    }
+
+    .level-btn {
+      width: 100%;
+      border: none;
+      border-radius: 11px;
+      padding: 10px 12px;
+      font-size: 13px;
+      font-weight: 800;
+      cursor: pointer;
+      background: var(--accent);
+      color: #fff;
+    }
+
+    .level-card.locked .level-btn {
+      background: var(--surface-2);
+      color: var(--muted);
+      border: 1px solid var(--border);
+    }
+
+    /* Rasm 1 uslubidagi vahda kartochkalari (preview box + o'ng tafsilot) */
+    .vahda-card {
+      background: var(--surface);
+      border: 1px solid var(--border);
+      border-radius: 16px;
+      padding: 12px;
+      margin-bottom: 11px;
+      display: flex;
+      align-items: center;
+      gap: 14px;
+      cursor: pointer;
+      transition: border-color 0.14s ease, transform 0.12s ease;
+    }
+
+    .vahda-card:hover {
+      border-color: var(--accent);
+    }
+
+    .vahda-card:active {
+      transform: scale(0.99);
+    }
+
+    .vahda-preview {
+      width: 112px;
+      min-width: 112px;
+      border-radius: 12px;
+      background: var(--surface-2);
+      border: 1px solid var(--border);
+      padding: 8px;
+      display: flex;
+      flex-direction: column;
+      justify-content: space-between;
+      gap: 6px;
+    }
+
+    .preview-top {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      font-size: 10px;
+      font-weight: 800;
+      color: var(--muted);
+    }
+
+    .preview-ar {
+      font-size: 15px;
+      font-weight: 800;
+      color: var(--accent);
+      direction: rtl;
+      text-align: center;
+      white-space: nowrap;
+      overflow: hidden;
+      text-overflow: ellipsis;
+    }
+
+    .preview-bar {
+      height: 5px;
+      border-radius: 999px;
+      background: var(--border);
+      overflow: hidden;
+    }
+
+    .preview-bar > span {
+      display: block;
+      height: 100%;
+      background: var(--accent);
+    }
+
+    .preview-cta {
+      background: var(--accent);
+      color: #fff;
+      text-align: center;
+      font-size: 10px;
+      font-weight: 800;
+      padding: 3px 6px;
+      border-radius: 6px;
+    }
+
+    .vahda-info {
+      flex: 1;
+      min-width: 0;
+    }
+
+    .vahda-title {
+      font-size: 15px;
+      font-weight: 800;
+      margin-bottom: 2px;
+    }
+
+    .vahda-sub {
+      font-size: 12px;
+      color: var(--muted);
+      margin-bottom: 6px;
+    }
+
+    .vahda-meta {
+      font-size: 11px;
+      font-weight: 700;
+      color: var(--gold);
+    }
+
+    /* Umumiy kartochka va tugmalar */
     .card {
       background: var(--surface);
       border: 1px solid var(--border);
       border-radius: 16px;
-      padding: 15px;
+      padding: 16px;
       margin-bottom: 12px;
-    }
-
-    .book-card {
-      cursor: pointer;
-      transition: transform 0.12s ease;
-      margin-bottom: 0;
-    }
-
-    .book-card:active { transform: scale(0.98); }
-
-    .book-card.locked {
-      opacity: 0.55;
-      cursor: not-allowed;
     }
 
     .pill {
       display: inline-block;
       font-size: 11px;
-      font-weight: 700;
+      font-weight: 800;
       padding: 3px 9px;
       border-radius: 999px;
-      background: var(--accent-bg);
+      background: var(--accent-soft);
       color: var(--accent);
       margin-bottom: 8px;
-    }
-
-    .book-level {
-      font-size: 22px;
-      font-weight: 900;
-      margin-bottom: 2px;
-    }
-
-    .book-name {
-      font-size: 13px;
-      color: var(--muted);
-    }
-
-    .vahda-item {
-      background: var(--surface);
-      border: 1px solid var(--border);
-      border-radius: 14px;
-      padding: 14px;
-      margin-bottom: 10px;
-      display: flex;
-      justify-content: space-between;
-      align-items: center;
-      cursor: pointer;
-    }
-
-    .vahda-item.empty { opacity: 0.6; }
-
-    .vahda-title {
-      font-weight: 700;
-      font-size: 15px;
-    }
-
-    .vahda-ar {
-      font-size: 14px;
-      color: var(--accent);
-      font-weight: 600;
-    }
-
-    .vahda-stats {
-      font-size: 12px;
-      color: var(--muted);
-      margin-top: 3px;
-    }
-
-    .mode-card {
-      cursor: pointer;
-      display: flex;
-      justify-content: space-between;
-      align-items: center;
     }
 
     .q-header {
       display: flex;
       justify-content: space-between;
-      font-size: 13px;
+      font-size: 12px;
       color: var(--muted);
-      font-weight: 600;
+      font-weight: 700;
       margin-bottom: 8px;
     }
 
     .q-text {
       font-size: 17px;
-      font-weight: 700;
+      font-weight: 800;
       margin-bottom: 14px;
     }
 
@@ -221,7 +418,7 @@
       font-size: 22px;
       direction: rtl;
       text-align: right;
-      font-weight: 700;
+      font-weight: 800;
     }
 
     .opt-btn {
@@ -231,7 +428,8 @@
       border: 1.5px solid var(--border);
       border-radius: 12px;
       padding: 12px 14px;
-      font-size: 15px;
+      font-size: 14px;
+      font-weight: 600;
       color: var(--text);
       margin-bottom: 9px;
       cursor: pointer;
@@ -241,7 +439,7 @@
       background: var(--ok-bg);
       border-color: var(--ok-text);
       color: var(--ok-text);
-      font-weight: 700;
+      font-weight: 800;
     }
 
     .opt-btn.wrong {
@@ -255,7 +453,7 @@
       border-left: 3px solid var(--accent);
       padding: 11px 13px;
       border-radius: 10px;
-      font-size: 14px;
+      font-size: 13px;
       margin-top: 10px;
       display: none;
     }
@@ -264,7 +462,7 @@
       background: var(--surface-2);
       border: 1px solid var(--border);
       border-radius: 12px;
-      padding: 12px;
+      padding: 11px;
       margin-bottom: 12px;
       display: none;
     }
@@ -274,14 +472,14 @@
       background: var(--surface);
       border: 1px solid var(--border);
       border-radius: 8px;
-      padding: 4px 9px;
+      padding: 4px 8px;
       margin: 3px;
-      font-size: 13px;
+      font-size: 12px;
     }
 
     textarea.ar-input {
       width: 100%;
-      min-height: 84px;
+      min-height: 82px;
       border-radius: 12px;
       border: 1.5px solid var(--border);
       background: var(--surface-2);
@@ -305,8 +503,8 @@
       border: none;
       border-radius: 11px;
       padding: 10px 15px;
-      font-size: 14px;
-      font-weight: 700;
+      font-size: 13px;
+      font-weight: 800;
       cursor: pointer;
     }
 
@@ -317,6 +515,17 @@
     }
 
     .btn:disabled { opacity: 0.45; cursor: not-allowed; }
+
+    @media (max-width: 480px) {
+      .vahda-preview {
+        width: 96px;
+        min-width: 96px;
+      }
+      .levels-grid {
+        grid-template-columns: repeat(2, 1fr);
+        gap: 10px;
+      }
+    }
   </style>
 </head>
 <body>
@@ -324,52 +533,80 @@
   <div class="topbar">
     <div class="topbar-left">
       <button class="back-btn" id="backBtn" onclick="goBack()">← Orqaga</button>
-      <div class="brand-title" id="topTitle">Al-Manhaj al-Alamiy</div>
+      <div class="brand-wrap">
+        <div class="brand-icon">ع</div>
+        <div>
+          <div class="brand-title" id="topTitle">Al-Manhaj al-Alamiy</div>
+          <div class="brand-sub" id="topSub">Arab tili imtihon va mashq platformasi</div>
+        </div>
+      </div>
     </div>
     <button class="theme-btn" id="themeBtn" onclick="toggleTheme()">☀️ Oq rejim</button>
   </div>
 
   <div class="container">
+    <!-- 1-EKRAN: DARAJALAR (A1 - C2) -->
     <div class="screen active" id="screenBooks">
-      <h2 class="section-title">Kitobni tanlang</h2>
-      <p class="section-sub">Har bir daraja 12 ta vahda, testlar va tarjima mashqlaridan iborat.</p>
-      <div class="grid-2" id="booksGrid"></div>
+      <div class="section-head">
+        <div>
+          <h2 class="section-title">DARAJALAR</h2>
+          <p class="section-sub">Bosqich va kitobni tanlang — har bir daraja 12 vahda, testlar va tarjimalarni o‘z ichiga oladi.</p>
+        </div>
+      </div>
+      <div class="levels-grid" id="booksGrid"></div>
     </div>
 
+    <!-- 2-EKRAN: VAHDA RO'YXATI -->
     <div class="screen" id="screenVahdas">
-      <h2 class="section-title" id="vahdasHeader">A1 Darajasi</h2>
-      <p class="section-sub">Vahdani tanlang (1–12)</p>
+      <div class="section-head">
+        <div>
+          <h2 class="section-title" id="vahdasHeader">A1 DARAJASI</h2>
+          <p class="section-sub">Vahdani tanlang (1–12)</p>
+        </div>
+      </div>
       <div id="vahdasList"></div>
     </div>
 
+    <!-- 3-EKRAN: VAHDA BO'LIMLARI -->
     <div class="screen" id="screenModes">
       <div class="card">
-        <span class="pill" id="modeBadge">1-Vahda</span>
-        <h2 class="section-title" id="modeTitle">التَّحِيَّةُ وَالتَّعَارُفُ</h2>
-        <p class="section-sub" id="modeSub">Mashq turini tanlang</p>
+        <span class="pill" id="modeBadge">A1 • 1-Vahda</span>
+        <h2 class="section-title" id="modeTitle">Salomlashish va tanishish</h2>
+        <p class="section-sub" id="modeArTitle" style="font-size:16px;font-weight:700;color:var(--accent);direction:rtl;text-align:right;"></p>
       </div>
 
-      <div class="card mode-card" onclick="startTests()">
-        <div>
-          <div class="vahda-title">📝 Testlar bo‘limi</div>
-          <div class="vahda-stats" id="testCountInfo">0 ta savol mavjud</div>
+      <div class="vahda-card" onclick="startTests()">
+        <div class="vahda-preview">
+          <div class="preview-top"><span>TEST</span><span id="prevTestCount">0</span></div>
+          <div class="preview-ar">اختبار</div>
+          <div class="preview-cta">Boshlash</div>
         </div>
-        <span class="pill">Boshlash →</span>
+        <div class="vahda-info">
+          <div class="vahda-title">Testlar bo‘limi</div>
+          <div class="vahda-sub">Lug‘at, matn, grammatika va imlo bo‘yicha variantli testlar</div>
+          <div class="vahda-meta" id="testCountInfo">0 ta savol tayyor</div>
+        </div>
       </div>
 
-      <div class="card mode-card" onclick="startTranslations()">
-        <div>
-          <div class="vahda-title">✍️ Tarjima mashqlari (O‘zbekcha → Arabcha)</div>
-          <div class="vahda-stats" id="transCountInfo">0 ta gap mavjud</div>
+      <div class="vahda-card" onclick="startTranslations()">
+        <div class="vahda-preview">
+          <div class="preview-top"><span>TARJIMA</span><span id="prevTransCount">0</span></div>
+          <div class="preview-ar">ترجمة</div>
+          <div class="preview-cta">Mashq</div>
         </div>
-        <span class="pill">Boshlash →</span>
+        <div class="vahda-info">
+          <div class="vahda-title">Tarjima mashqlari (O‘zbekcha → Arabcha)</div>
+          <div class="vahda-sub">Lug‘at yordami tugmasi va to‘g‘ri tashkil bilan tekshirish</div>
+          <div class="vahda-meta" id="transCountInfo">0 ta gap tayyor</div>
+        </div>
       </div>
     </div>
 
+    <!-- 4-EKRAN: TEST ISHLASH -->
     <div class="screen" id="screenTestRun">
       <div class="card">
         <div class="q-header">
-          <span id="tProgress">Savol 1 / 20</span>
+          <span id="tProgress">Savol 1 / 1</span>
           <span id="tScore">To‘g‘ri: 0</span>
         </div>
         <div class="q-text" id="tQuestion"></div>
@@ -381,11 +618,12 @@
       </div>
     </div>
 
+    <!-- 5-EKRAN: TARJIMA MASHQI -->
     <div class="screen" id="screenTransRun">
       <div class="card">
         <div class="q-header">
-          <span id="trProgress">Gap 1 / 10</span>
-          <button class="btn secondary" style="padding:4px 10px; font-size:12px;" onclick="toggleVocab()">📖 Lug‘at yordami</button>
+          <span id="trProgress">Gap 1 / 1</span>
+          <button class="btn secondary" style="padding:5px 10px;font-size:12px;" onclick="toggleVocab()">📖 Lug‘at yordami</button>
         </div>
         <div class="vocab-panel" id="vocabPanel"></div>
         <div class="q-text" id="trUzbek"></div>
@@ -404,10 +642,18 @@
     const tg = window.Telegram && window.Telegram.WebApp;
     if (tg) { tg.ready(); tg.expand(); }
 
+    const LEVEL_META = {
+      A1: { badge: "Boshlang‘ich", color: "#15803D", words: "1-kitob", desc: "Boshlang‘ich muloqot, kundalik lug‘at va asosiy grammatika." },
+      A2: { badge: "Asosiy", color: "#1D4ED8", words: "2-kitob", desc: "Kundalik mavzular, qisqa matnlar va gap tuzish mashqlari." },
+      B1: { badge: "O‘rta", color: "#B45309", words: "3-kitob", desc: "Erkin fikr bildirish, matn tahlili va mustahkamlash." },
+      B2: { badge: "O‘rta-yuqori", color: "#0F766E", words: "4-kitob", desc: "Murakkabroq mavzular, izchil nutq va tarjima amaliyoti." },
+      C1: { badge: "Yuqori", color: "#BE123C", words: "5-kitob", desc: "Yuqori darajadagi lug‘at, matn va uslubiy mashqlar." },
+      C2: { badge: "Mukammal", color: "#4338CA", words: "6-kitob", desc: "Mumtoz va zamonaviy matnlar bilan chuqur ishlash." }
+    };
+
     let historyStack = ["screenBooks"];
     let currentBook = null;
     let currentVahda = null;
-
     let tIndex = 0, tScore = 0, tAnswered = false;
     let trIndex = 0;
 
@@ -423,84 +669,123 @@
       }
     }
 
-    function showScreen(id, titleText) {
+    function showScreen(id, titleText, subText) {
       document.querySelectorAll(".screen").forEach(s => s.classList.remove("active"));
       document.getElementById(id).classList.add("active");
       if (titleText) document.getElementById("topTitle").textContent = titleText;
+      if (subText) document.getElementById("topSub").textContent = subText;
       document.getElementById("backBtn").style.display = historyStack.length > 1 ? "inline-block" : "none";
     }
 
-    function navigate(id, titleText) {
+    function navigate(id, titleText, subText) {
       historyStack.push(id);
-      showScreen(id, titleText);
+      showScreen(id, titleText, subText);
     }
 
     function goBack() {
       if (historyStack.length <= 1) return;
       historyStack.pop();
       const prev = historyStack[historyStack.length - 1];
-      const titles = {
-        screenBooks: "Al-Manhaj al-Alamiy",
-        screenVahdas: currentBook ? `${currentBook.level} — Vahdalar` : "Vahdalar",
-        screenModes: currentVahda ? `${currentVahda.id}-Vahda` : "Bo‘limlar"
-      };
-      showScreen(prev, titles[prev] || "Al-Manhaj al-Alamiy");
+      if (prev === "screenBooks") {
+        showScreen(prev, "Al-Manhaj al-Alamiy", "Arab tili imtihon va mashq platformasi");
+      } else if (prev === "screenVahdas") {
+        showScreen(prev, `${currentBook.level} — Vahdalar`, currentBook.title);
+      } else if (prev === "screenModes") {
+        showScreen(prev, `${currentVahda.id}-Vahda`, currentVahda.uzTitle);
+      }
     }
 
     function renderBooks() {
       const grid = document.getElementById("booksGrid");
       grid.innerHTML = "";
       PLATFORM_DATA.books.forEach(book => {
-        const div = document.createElement("div");
-        div.className = "card book-card" + (book.active ? "" : " locked");
-        div.innerHTML = `
-          <span class="pill">${book.active ? "Ochiq" : "Tez kunda"}</span>
-          <div class="book-level">${book.level}</div>
-          <div class="book-name">${book.title}</div>
+        const meta = LEVEL_META[book.level] || { badge: "Daraja", color: "#15803D", words: "Kitob", desc: "" };
+        const totalTests = (book.vahdas || []).reduce((acc, v) => acc + (v.tests ? v.tests.length : 0), 0);
+        const totalTrans = (book.vahdas || []).reduce((acc, v) => acc + (v.translations ? v.translations.length : 0), 0);
+        const pct = book.active ? Math.min(100, Math.round(((totalTests + totalTrans) / 40) * 100)) : 0;
+
+        const card = document.createElement("div");
+        card.className = "level-card" + (book.active ? "" : " locked");
+        card.innerHTML = `
+          <div>
+            <div class="level-banner" style="background:${meta.color};">
+              <span class="level-tag">${meta.badge}</span>
+              <div class="level-code">${book.level}</div>
+            </div>
+            <div class="level-body">
+              <div>
+                <div class="meta-pills">
+                  <span class="m-pill">${meta.words}</span>
+                  <span class="m-pill ${book.active ? "open" : ""}">${book.active ? "Sizga ochiq" : "Tez kunda"}</span>
+                </div>
+                <p class="level-desc" style="margin-top:8px;">${meta.desc}</p>
+              </div>
+              <div>
+                <div style="display:flex;justify-content:space-between;font-size:11px;color:var(--muted);margin-bottom:4px;">
+                  <span>Mashqlar: ${totalTests + totalTrans}</span>
+                  <span>${pct}%</span>
+                </div>
+                <div class="progress-track"><div class="progress-fill" style="width:${pct}%;"></div></div>
+                <button class="level-btn" style="margin-top:10px;">${book.active ? "Mashqlarni ochish" : "Tez kunda"}</button>
+              </div>
+            </div>
+          </div>
         `;
         if (book.active) {
-          div.onclick = () => {
+          card.onclick = () => {
             currentBook = book;
             renderVahdas();
-            navigate("screenVahdas", `${book.level} — Vahdalar`);
+            navigate("screenVahdas", `${book.level} — Vahdalar`, book.title);
           };
         }
-        grid.appendChild(div);
+        grid.appendChild(card);
       });
     }
 
     function renderVahdas() {
-      document.getElementById("vahdasHeader").textContent = `${currentBook.level} — ${currentBook.title}`;
+      document.getElementById("vahdasHeader").textContent = `${currentBook.level} DARAJASI`;
       const list = document.getElementById("vahdasList");
       list.innerHTML = "";
       currentBook.vahdas.forEach(v => {
-        const hasContent = (v.tests && v.tests.length > 0) || (v.translations && v.translations.length > 0);
-        const div = document.createElement("div");
-        div.className = "vahda-item" + (hasContent ? "" : " empty");
-        div.innerHTML = `
-          <div>
-            <div class="vahda-title">${v.id}-Vahda: ${v.uzTitle}</div>
-            <div class="vahda-ar">${v.arTitle}</div>
-            <div class="vahda-stats">Test: ${v.tests.length} ta • Tarjima: ${v.translations.length} ta</div>
+        const tLen = v.tests ? v.tests.length : 0;
+        const trLen = v.translations ? v.translations.length : 0;
+        const total = tLen + trLen;
+        const pct = Math.min(100, Math.round((total / 20) * 100));
+
+        const item = document.createElement("div");
+        item.className = "vahda-card";
+        item.innerHTML = `
+          <div class="vahda-preview">
+            <div class="preview-top"><span>VAHDA ${v.id}</span><span>${pct}%</span></div>
+            <div class="preview-ar">${v.arTitle}</div>
+            <div class="preview-bar"><span style="width:${pct}%;"></span></div>
+            <div class="preview-cta">${total > 0 ? "Davom etish" : "Ko‘rish"}</div>
           </div>
-          <span class="pill">${hasContent ? "Kirish" : "Bo‘sh"}</span>
+          <div class="vahda-info">
+            <div class="vahda-title">${v.id}-Vahda: ${v.uzTitle}</div>
+            <div class="vahda-sub">${v.arTitle}</div>
+            <div class="vahda-meta">Test: ${tLen} ta • Tarjima: ${trLen} ta</div>
+          </div>
         `;
-        div.onclick = () => {
+        item.onclick = () => {
           currentVahda = v;
           document.getElementById("modeBadge").textContent = `${currentBook.level} • ${v.id}-Vahda`;
-          document.getElementById("modeTitle").textContent = `${v.uzTitle} (${v.arTitle})`;
-          document.getElementById("testCountInfo").textContent = `${v.tests.length} ta savol tayyor`;
-          document.getElementById("transCountInfo").textContent = `${v.translations.length} ta gap tayyor`;
-          navigate("screenModes", `${v.id}-Vahda`);
+          document.getElementById("modeTitle").textContent = `${v.id}-Vahda: ${v.uzTitle}`;
+          document.getElementById("modeArTitle").textContent = v.arTitle;
+          document.getElementById("testCountInfo").textContent = `${tLen} ta savol tayyor`;
+          document.getElementById("transCountInfo").textContent = `${trLen} ta gap tayyor`;
+          document.getElementById("prevTestCount").textContent = tLen;
+          document.getElementById("prevTransCount").textContent = trLen;
+          navigate("screenModes", `${v.id}-Vahda`, v.uzTitle);
         };
-        list.appendChild(div);
+        list.appendChild(item);
       });
     }
 
     function startTests() {
-      if (!currentVahda.tests.length) return alert("Bu vahdaga hali test qo‘shilmagan.");
+      if (!currentVahda.tests || !currentVahda.tests.length) return alert("Bu vahdaga hali test qo‘shilmagan.");
       tIndex = 0; tScore = 0;
-      navigate("screenTestRun", `${currentVahda.id}-Vahda: Testlar`);
+      navigate("screenTestRun", `${currentVahda.id}-Vahda: Testlar`, currentVahda.uzTitle);
       renderTestQuestion();
     }
 
@@ -551,9 +836,9 @@
     }
 
     function startTranslations() {
-      if (!currentVahda.translations.length) return alert("Bu vahdaga hali tarjima gaplari qo‘shilmagan.");
+      if (!currentVahda.translations || !currentVahda.translations.length) return alert("Bu vahdaga hali tarjima gaplari qo‘shilmagan.");
       trIndex = 0;
-      navigate("screenTransRun", `${currentVahda.id}-Vahda: Tarjima`);
+      navigate("screenTransRun", `${currentVahda.id}-Vahda: Tarjima`, currentVahda.uzTitle);
       renderTranslation();
     }
 
