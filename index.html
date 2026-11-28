@@ -217,7 +217,7 @@
       border: 1px solid var(--border);
       color: var(--text);
       border-radius: 10px;
-      padding: 7px 11px;
+      padding: 7px 12px;
       font-size: 12px;
       font-weight: 700;
       cursor: pointer;
@@ -814,7 +814,6 @@
       </div>
     </div>
     <div class="topbar-actions">
-      <button class="top-action-btn" id="quickPaperBtn" onclick="quickCycleComfortTheme()" title="Ko'zni og'ritmaydigan mutolaa rejimi">📜 Mutolaa</button>
       <button class="top-action-btn" id="openSettingsBtn" onclick="openSettings()">⚙️ Sozlamalar</button>
     </div>
   </div>
@@ -1027,28 +1026,7 @@
       const valid = THEME_OPTIONS.some(t => t.id === themeId) ? themeId : "paper";
       document.documentElement.setAttribute("data-theme", valid);
       if (save) localStorage.setItem("manhaj_theme", valid);
-
-      const quickBtn = document.getElementById("quickPaperBtn");
-      if (valid === "paper") {
-        quickBtn.textContent = "🌙 Tungi";
-        quickBtn.title = "Tungi rejimga o'tish";
-      } else if (valid === "night") {
-        quickBtn.textContent = "📜 Mutolaa";
-        quickBtn.title = "Ko'zni og'ritmaydigan mutolaa rejimiga qaytish";
-      } else {
-        quickBtn.textContent = "📜 Mutolaa";
-        quickBtn.title = "Yumshoq mutolaa rejimiga o'tish";
-      }
       renderThemeOptions();
-    }
-
-    function quickCycleComfortTheme() {
-      const current = document.documentElement.getAttribute("data-theme");
-      if (current === "paper") {
-        applyTheme("night");
-      } else {
-        applyTheme("paper");
-      }
     }
 
     function applyFont(fontId, save = true) {
@@ -1284,7 +1262,7 @@
       }
     }
 
-    /* TARJIMA LOGIKASI + HARAKATSIZ SOLISHTIRISH + LUG'AT YORDAMI */
+    /* TARJIMA LOGIKASI + HARAKATSIZ SOLISHTIRISH + FAQAT SHU GAPGA MOS LUG'AT YORDAMI */
     function normalizeArabic(str) {
       return (str || "")
         .replace(/[ً-ٰٟ]/g, "")
@@ -1294,6 +1272,33 @@
         .replace(/[؟?!.,،؛:"'()\-]/g, "")
         .replace(/\s+/g, " ")
         .trim();
+    }
+
+    function buildSentenceHints(item) {
+      if (item.hint && Array.isArray(item.hint) && item.hint.length) {
+        return item.hint;
+      }
+      if (typeof item.hint === "string" && item.hint.trim()) {
+        return item.hint.split(/[|،,]/).map(s => s.trim()).filter(Boolean);
+      }
+
+      // Agar item.hint bo'sh bo'lsa, faqat shu gapning arabcha javobidagi so'zlarni lug'atdan moslab oladi
+      const normSentence = normalizeArabic(item.ar || "");
+      const vocabMap = new Map();
+      if (currentVahda && Array.isArray(currentVahda.vocab)) {
+        currentVahda.vocab.forEach(w => {
+          const k = normalizeArabic(w.ar);
+          if (k && normSentence.includes(k)) {
+            vocabMap.set(k, `${w.ar} — ${w.uz}`);
+          }
+        });
+      }
+      if (vocabMap.size) {
+        return Array.from(vocabMap.values());
+      }
+
+      const words = (item.ar || "").split(/\s+/).map(s => s.trim()).filter(Boolean);
+      return words.length ? words : ["Bu gap uchun alohida yordamchi so‘z kiritilmagan"];
     }
 
     function startTranslations() {
@@ -1325,17 +1330,10 @@
       const vp = document.getElementById("vocabPanel");
       vp.style.display = "none";
 
-      const hintsHtml = (item.hint && item.hint.length)
-        ? `<div class="vocab-title">Shu gap uchun yordamchi so‘zlar:</div>` +
-          item.hint.map(h => `<span class="vocab-chip">${h}</span>`).join("")
-        : "";
-
-      const generalHtml = (currentVahda.vocab && currentVahda.vocab.length)
-        ? `<div class="vocab-title" style="margin-top:8px;">1-Vahda asosiy lug‘ati:</div>` +
-          currentVahda.vocab.map(w => `<span class="vocab-chip"><b>${w.ar}</b> — ${w.uz}</span>`).join("")
-        : "";
-
-      vp.innerHTML = hintsHtml + generalHtml;
+      const sentenceHints = buildSentenceHints(item);
+      vp.innerHTML =
+        `<div class="vocab-title">Shu gap uchun yordamchi so‘zlar (${trIndex + 1}-gap):</div>` +
+        sentenceHints.map(h => `<span class="vocab-chip">${h}</span>`).join("");
     }
 
     function toggleVocab() {
