@@ -1,0 +1,619 @@
+<!DOCTYPE html>
+<html lang="uz">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no" />
+  <title>Al-Manhaj A1 — 4 Bosqichli Imtihon</title>
+  <!-- Telegram Web App SDK -->
+  <script src="https://telegram.org/js/telegram-web-app.js"></script>
+  <!-- Arabcha shrift (Amiri va Noto Sans Arabic) -->
+  <link href="https://fonts.googleapis.com/css2?family=Amiri:wght@400;700&family=Inter:wght@400;600;700&display=swap" rel="stylesheet">
+  <style>
+    :root {
+      --bg-color: var(--tg-theme-bg-color, #f4f6f9);
+      --text-color: var(--tg-theme-text-color, #1a1d20);
+      --hint-color: var(--tg-theme-hint-color, #6c757d);
+      --btn-color: var(--tg-theme-button-color, #0d9488);
+      --btn-text: var(--tg-theme-button-text-color, #ffffff);
+      --card-bg: var(--tg-theme-secondary-bg-color, #ffffff);
+      --success: #10b981;
+      --danger: #ef4444;
+      --border: rgba(0, 0, 0, 0.08);
+    }
+
+    * {
+      box-sizing: border-box;
+      margin: 0;
+      padding: 0;
+      font-family: 'Inter', sans-serif;
+      -webkit-tap-highlight-color: transparent;
+    }
+
+    body {
+      background-color: var(--bg-color);
+      color: var(--text-color);
+      padding: 16px;
+      min-height: 100vh;
+      display: flex;
+      flex-direction: column;
+    }
+
+    .arabic {
+      font-family: 'Amiri', serif;
+      direction: rtl;
+      font-size: 1.55rem;
+      line-height: 2.2rem;
+    }
+
+    .header {
+      text-align: center;
+      margin-bottom: 20px;
+    }
+
+    .header h1 {
+      font-size: 1.25rem;
+      font-weight: 700;
+      margin-bottom: 4px;
+    }
+
+    .header p {
+      font-size: 0.85rem;
+      color: var(--hint-color);
+    }
+
+    /* Bosqichlar kartochkalari */
+    .stage-grid {
+      display: flex;
+      flex-direction: column;
+      gap: 12px;
+    }
+
+    .stage-card {
+      background: var(--card-bg);
+      border: 1px solid var(--border);
+      border-radius: 14px;
+      padding: 16px;
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      cursor: pointer;
+      transition: transform 0.15s ease, box-shadow 0.15s ease;
+      box-shadow: 0 2px 8px rgba(0,0,0,0.04);
+    }
+
+    .stage-card:active {
+      transform: scale(0.98);
+    }
+
+    .stage-card.locked {
+      opacity: 0.55;
+      pointer-events: none;
+    }
+
+    .stage-info h3 {
+      font-size: 1rem;
+      margin-bottom: 4px;
+    }
+
+    .stage-info span {
+      font-size: 0.8rem;
+      color: var(--hint-color);
+    }
+
+    .stage-badge {
+      padding: 6px 12px;
+      border-radius: 20px;
+      font-size: 0.78rem;
+      font-weight: 600;
+      background: rgba(13, 148, 136, 0.12);
+      color: var(--btn-color);
+    }
+
+    .stage-badge.done {
+      background: rgba(16, 185, 129, 0.15);
+      color: var(--success);
+    }
+
+    /* Test oynasi */
+    .quiz-box {
+      display: none;
+      flex-direction: column;
+      gap: 16px;
+    }
+
+    .progress-bar {
+      width: 100%;
+      height: 6px;
+      background: var(--border);
+      border-radius: 6px;
+      overflow: hidden;
+    }
+
+    .progress-fill {
+      height: 100%;
+      background: var(--btn-color);
+      width: 0%;
+      transition: width 0.3s ease;
+    }
+
+    .question-card {
+      background: var(--card-bg);
+      padding: 20px;
+      border-radius: 16px;
+      border: 1px solid var(--border);
+      box-shadow: 0 4px 12px rgba(0,0,0,0.04);
+    }
+
+    .passage-box {
+      background: rgba(13, 148, 136, 0.06);
+      padding: 12px;
+      border-radius: 10px;
+      margin-bottom: 14px;
+      border-right: 4px solid var(--btn-color);
+    }
+
+    .options-list {
+      display: flex;
+      flex-direction: column;
+      gap: 10px;
+      margin-top: 16px;
+    }
+
+    .option-btn {
+      background: var(--bg-color);
+      color: var(--text-color);
+      border: 1px solid var(--border);
+      padding: 14px 16px;
+      border-radius: 12px;
+      text-align: left;
+      font-size: 0.95rem;
+      cursor: pointer;
+      transition: all 0.2s;
+    }
+
+    .option-btn.arabic-opt {
+      text-align: right;
+      font-family: 'Amiri', serif;
+      font-size: 1.35rem;
+    }
+
+    .option-btn.correct {
+      background: var(--success) !important;
+      color: #fff !important;
+      border-color: var(--success);
+    }
+
+    .option-btn.wrong {
+      background: var(--danger) !important;
+      color: #fff !important;
+      border-color: var(--danger);
+    }
+
+    /* Gap tuzish (3-bosqich) */
+    .sentence-area {
+      min-height: 54px;
+      border: 2px dashed var(--border);
+      border-radius: 12px;
+      padding: 10px;
+      display: flex;
+      flex-wrap: wrap;
+      gap: 8px;
+      direction: rtl;
+      margin: 12px 0;
+      background: var(--bg-color);
+    }
+
+    .word-bank {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 8px;
+      direction: rtl;
+      justify-content: center;
+      margin-top: 10px;
+    }
+
+    .word-chip {
+      background: var(--card-bg);
+      border: 1px solid var(--btn-color);
+      color: var(--text-color);
+      padding: 6px 14px;
+      border-radius: 10px;
+      font-family: 'Amiri', serif;
+      font-size: 1.35rem;
+      cursor: pointer;
+    }
+
+    .feedback-box {
+      padding: 12px;
+      border-radius: 10px;
+      font-size: 0.88rem;
+      display: none;
+      line-height: 1.4;
+    }
+
+    .primary-btn {
+      background: var(--btn-color);
+      color: var(--btn-text);
+      border: none;
+      padding: 14px;
+      border-radius: 12px;
+      font-size: 1rem;
+      font-weight: 600;
+      cursor: pointer;
+      width: 100%;
+      margin-top: 8px;
+    }
+
+    .secondary-btn {
+      background: transparent;
+      color: var(--hint-color);
+      border: 1px solid var(--border);
+      padding: 10px;
+      border-radius: 12px;
+      font-size: 0.9rem;
+      cursor: pointer;
+      width: 100%;
+    }
+  </style>
+</head>
+<body>
+
+  <!-- BOSH SAHIFA -->
+  <div id="home-screen">
+    <div class="header">
+      <h1>المنهج العالمي — A1 Imtihon</h1>
+      <p id="user-greeting">Xush kelibsiz! Barcha 4 bosqichni yakunlang</p>
+    </div>
+
+    <div class="stage-grid" id="stages-container"></div>
+  </div>
+
+  <!-- IMTIHON OYNASI -->
+  <div id="quiz-screen" class="quiz-box">
+    <div style="display:flex; justify-content:space-between; align-items:center;">
+      <span id="stage-title" style="font-weight:700; font-size:0.95rem;"></span>
+      <span id="q-counter" style="font-size:0.85rem; color:var(--hint-color);">1/3</span>
+    </div>
+    <div class="progress-bar"><div class="progress-fill" id="progress-fill"></div></div>
+
+    <div class="question-card" id="question-container"></div>
+
+    <div class="feedback-box" id="feedback-box"></div>
+    <button class="primary-btn" id="next-btn" style="display:none;" onclick="nextQuestion()">Keyingi savol</button>
+    <button class="secondary-btn" onclick="goHome()">← Bosqichlarga qaytish</button>
+  </div>
+
+  <script>
+    // Telegram WebApp sozlamalari
+    const tg = window.Telegram?.WebApp;
+    if (tg) {
+      tg.ready();
+      tg.expand();
+      const user = tg.initDataUnsafe?.user;
+      if (user?.first_name) {
+        document.getElementById('user-greeting').innerText = `Assalomu alaykum, ${user.first_name}! 4 bosqichli sinov`;
+      }
+    }
+
+    // Al-Manhaj al-Alamiy A1 imtihon ma'lumotlar bazasi
+    const examData = [
+      {
+        id: 1,
+        title: "1-bosqich: Lug‘at (المفردات)",
+        desc: "A1 darsligidagi asosiy so‘zlar tarjimasi",
+        questions: [
+          {
+            type: "mcq",
+            prompt: "Ushbu so‘zning o‘zbekcha ma’nosini toping:",
+            arabic: "مُهَنْدِسٌ",
+            options: ["Shifokor", "Muhandis", "O‘qituvchi", "Talaba"],
+            correct: 1,
+            explanation: "مُهَنْدِسٌ (muhandisun) — muhandis. Shifokor — طَبِيبٌ, talaba — طَالِبٌ."
+          },
+          {
+            type: "mcq",
+            prompt: "«Kutubxona» so‘zining arabcha tarjimasi qaysi?",
+            arabic: "",
+            arabicOptions: true,
+            options: ["مَدْرَسَةٌ", "مَكْتَبَةٌ", "مُسْتَشْفَى", "جَامِعَةٌ"],
+            correct: 1,
+            explanation: "مَكْتَبَةٌ (maktabatun) — kutubxona. جَامِعَةٌ esa universitet degani."
+          },
+          {
+            type: "mcq",
+            prompt: "«قَرِيبٌ» so‘zining ziddi (antonimi) qaysi?",
+            arabic: "قَرِيبٌ ≠ ...",
+            arabicOptions: true,
+            options: ["كَبِيرٌ", "جَدِيدٌ", "بَعِيدٌ", "جَمِيلٌ"],
+            correct: 2,
+            explanation: "قَرِيبٌ (yaqin) so‘zining ziddi بَعِيدٌ (uzoq)."
+          }
+        ]
+      },
+      {
+        id: 2,
+        title: "2-bosqich: Grammatika (القواعد)",
+        desc: "Jins, ko‘rsatish olmoshlari va e’rob asoslari",
+        questions: [
+          {
+            type: "mcq",
+            prompt: "Nuqtalar o‘rniga mos ko‘rsatish olmoshini qo‘ying:",
+            arabic: "... طَالِبَةٌ مُجْتَهِدَةٌ",
+            arabicOptions: true,
+            options: ["هٰذَا", "هٰذِهِ", "ذٰلِكَ", "هُوَ"],
+            correct: 1,
+            explanation: "«طَالِبَةٌ» muannas (ayol) jinsida bo‘lgani uchun «هٰذِهِ» ishlatiladi."
+          },
+          {
+            type: "mcq",
+            prompt: "Qaysi birikma grammatik jihatdan to‘g‘ri tuzilgan (moslashgan)?",
+            arabic: "",
+            arabicOptions: true,
+            options: ["بَيْتٌ جَدِيدَةٌ", "غُرْفَةٌ وَاسِعٌ", "كِتَابٌ جَدِيدٌ", "سَيَّارَةٌ كَبِيرٌ"],
+            correct: 2,
+            explanation: "Sifat va sifatlanmish jinsda moslashishi shart: كِتَابٌ (muzakkar) + جَدِيدٌ (muzakkar)."
+          },
+          {
+            type: "mcq",
+            prompt: "«أَنَا أَسْكُنُ ... مَدِينَةِ طَشْقَنْدَ» — bo‘sh joyga qaysi harfi jarr mos keladi?",
+            arabic: "",
+            arabicOptions: true,
+            options: ["إِلَى", "فِي", "مِنْ", "عَلَى"],
+            correct: 1,
+            explanation: "«سَكَنَ فِي» (biror joyda yashamoq) fe’li فِي ko‘makchisi bilan keladi."
+          }
+        ]
+      },
+      {
+        id: 3,
+        title: "3-bosqich: Gap tuzish (تركيب الجمل)",
+        desc: "So‘zlarni to‘g‘ri tartibda joylashtiring",
+        questions: [
+          {
+            type: "order",
+            prompt: "Tarjimasi: «Men universitetda arab tilini o‘rganaman»",
+            words: ["اللُّغَةَ", "أَدْرُسُ", "الْجَامِعَةِ", "الْعَرَبِيَّةَ", "فِي"],
+            correctSentence: "أَدْرُسُ اللُّغَةَ الْعَرَبِيَّةَ فِي الْجَامِعَةِ",
+            explanation: "Fe’l + to‘ldiruvchi + sifat + o‘rin holi: أَدْرُسُ اللُّغَةَ الْعَرَبِيَّةَ فِي الْجَامِعَةِ."
+          },
+          {
+            type: "order",
+            prompt: "Tarjimasi: «Mening otam katta shifoxonada ishlaydi»",
+            words: ["فِي", "يَعْمَلُ", "كَبِيرٍ", "أَبِي", "مُسْتَشْفَى"],
+            correctSentence: "أَبِي يَعْمَلُ فِي مُسْتَشْفَى كَبِيرٍ",
+            explanation: "Ega (أَبِي) + kesim (يَعْمَلُ) + فِي مُسْتَشْفَى كَبِيرٍ."
+          }
+        ]
+      },
+      {
+        id: 4,
+        title: "4-bosqich: O‘qib tushunish (القراءة)",
+        desc: "Matn asosida savollarga javob bering",
+        questions: [
+          {
+            type: "mcq",
+            passage: "اِسْمِي خَالِدٌ. أَنَا مِنْ تُرْكِيَا، وَأَسْكُنُ الْآنَ فِي مَدِينَةِ الْقَاهِرَةِ. أَنَا طَالِبٌ فِي كُلِّيَّةِ اللُّغَاتِ. أَذْهَبُ إِلَى الْجَامِعَةِ فِي السَّاعَةِ الثَّامِنَةِ صَبَاحًا.",
+            prompt: "Xolid universitetga soat nechada boradi?",
+            options: ["Soat 7:00 da", "Soat 8:00 da", "Soat 9:00 da", "Kechqurun"],
+            correct: 1,
+            explanation: "Matnda: «فِي السَّاعَةِ الثَّامِنَةِ صَبَاحًا» (ertalab soat sakkizda) deyilgan."
+          },
+          {
+            type: "mcq",
+            passage: "اِسْمِي خَالِدٌ. أَنَا مِنْ تُرْكِيَا، وَأَسْكُنُ الْآنَ فِي مَدِينَةِ الْقَاهِرَةِ. أَنَا طَالِبٌ فِي كُلِّيَّةِ اللُّغَاتِ.",
+            prompt: "Xolid hozir qayerda yashaydi?",
+            options: ["Turkiyada", "Toshkentda", "Qohirada", "Makka shahrida"],
+            correct: 2,
+            explanation: "«أَسْكُنُ الْآنَ فِي مَدِينَةِ الْقَاهِرَةِ» — Hozir Qohira shahrida yashayman."
+          }
+        ]
+      }
+    ];
+
+    // Holat (State)
+    let completedStages = JSON.parse(localStorage.getItem('manhaj_a1_progress') || '[]');
+    let currentStage = null;
+    let qIndex = 0;
+    let score = 0;
+    let selectedWords = [];
+
+    function renderHome() {
+      const container = document.getElementById('stages-container');
+      container.innerHTML = '';
+
+      examData.forEach((stage, idx) => {
+        const isDone = completedStages.includes(stage.id);
+        const isUnlocked = idx === 0 || completedStages.includes(examData[idx - 1].id);
+
+        const card = document.createElement('div');
+        card.className = `stage-card ${!isUnlocked ? 'locked' : ''}`;
+        card.onclick = () => startStage(stage);
+
+        card.innerHTML = `
+          <div class="stage-info">
+            <h3>${stage.title}</h3>
+            <span>${stage.desc}</span>
+          </div>
+          <div class="stage-badge ${isDone ? 'done' : ''}">
+            ${isDone ? '✓ O‘tildi' : (isUnlocked ? 'Boshlash' : '🔒 Qulf')}
+          </div>
+        `;
+        container.appendChild(card);
+      });
+    }
+
+    function startStage(stage) {
+      currentStage = stage;
+      qIndex = 0;
+      score = 0;
+      document.getElementById('home-screen').style.display = 'none';
+      document.getElementById('quiz-screen').style.display = 'flex';
+      document.getElementById('stage-title').innerText = stage.title;
+      renderQuestion();
+    }
+
+    function renderQuestion() {
+      const q = currentStage.questions[qIndex];
+      const total = currentStage.questions.length;
+      document.getElementById('q-counter').innerText = `${qIndex + 1}/${total}`;
+      document.getElementById('progress-fill').style.width = `${((qIndex) / total) * 100}%`;
+      document.getElementById('feedback-box').style.display = 'none';
+      document.getElementById('next-btn').style.display = 'none';
+
+      const container = document.getElementById('question-container');
+      container.innerHTML = '';
+
+      if (q.passage) {
+        container.innerHTML += `<div class="passage-box arabic">${q.passage}</div>`;
+      }
+
+      container.innerHTML += `<p style="font-weight:600; margin-bottom:8px;">${q.prompt}</p>`;
+
+      if (q.arabic) {
+        container.innerHTML += `<div class="arabic" style="text-align:center; margin:12px 0; font-weight:700;">${q.arabic}</div>`;
+      }
+
+      if (q.type === 'mcq') {
+        const optList = document.createElement('div');
+        optList.className = 'options-list';
+        q.options.forEach((opt, i) => {
+          const btn = document.createElement('button');
+          btn.className = `option-btn ${q.arabicOptions ? 'arabic-opt' : ''}`;
+          btn.innerText = opt;
+          btn.onclick = () => checkMcq(i, btn, optList);
+          optList.appendChild(btn);
+        });
+        container.appendChild(optList);
+      } else if (q.type === 'order') {
+        selectedWords = [];
+        const sentenceArea = document.createElement('div');
+        sentenceArea.className = 'sentence-area';
+        sentenceArea.id = 'sentence-area';
+
+        const wordBank = document.createElement('div');
+        wordBank.className = 'word-bank';
+        wordBank.id = 'word-bank';
+
+        q.words.forEach((w, idx) => {
+          const chip = document.createElement('button');
+          chip.className = 'word-chip';
+          chip.innerText = w;
+          chip.onclick = () => toggleWord(w, chip, sentenceArea);
+          wordBank.appendChild(chip);
+        });
+
+        const checkBtn = document.createElement('button');
+        checkBtn.className = 'primary-btn';
+        checkBtn.id = 'check-order-btn';
+        checkBtn.innerText = 'Tekshirish';
+        checkBtn.onclick = () => checkOrder(q, checkBtn);
+
+        container.appendChild(sentenceArea);
+        container.appendChild(wordBank);
+        container.appendChild(checkBtn);
+      }
+    }
+
+    function checkMcq(selectedIdx, btn, optList) {
+      const q = currentStage.questions[qIndex];
+      const buttons = optList.querySelectorAll('.option-btn');
+      buttons.forEach(b => b.disabled = true);
+
+      const isCorrect = selectedIdx === q.correct;
+      if (isCorrect) {
+        btn.classList.add('correct');
+        score++;
+        tg?.HapticFeedback?.notificationOccurred('success');
+      } else {
+        btn.classList.add('wrong');
+        buttons[q.correct].classList.add('correct');
+        tg?.HapticFeedback?.notificationOccurred('error');
+      }
+
+      showFeedback(isCorrect, q.explanation);
+    }
+
+    function toggleWord(word, chip, sentenceArea) {
+      if (chip.style.visibility === 'hidden') return;
+      chip.style.visibility = 'hidden';
+      selectedWords.push({ word, chip });
+
+      const activeChip = document.createElement('button');
+      activeChip.className = 'word-chip';
+      activeChip.innerText = word;
+      activeChip.onclick = () => {
+        activeChip.remove();
+        chip.style.visibility = 'visible';
+        selectedWords = selectedWords.filter(item => item.chip !== chip);
+      };
+      sentenceArea.appendChild(activeChip);
+    }
+
+    function checkOrder(q, checkBtn) {
+      const userSentence = selectedWords.map(item => item.word).join(' ');
+      if (!userSentence) return;
+      checkBtn.disabled = true;
+
+      const isCorrect = userSentence === q.correctSentence;
+      if (isCorrect) {
+        score++;
+        tg?.HapticFeedback?.notificationOccurred('success');
+      } else {
+        tg?.HapticFeedback?.notificationOccurred('error');
+      }
+
+      showFeedback(isCorrect, `To‘g‘ri gap: <span class="arabic" style="font-size:1.2rem;">${q.correctSentence}</span><br>${q.explanation}`);
+    }
+
+    function showFeedback(isCorrect, text) {
+      const fb = document.getElementById('feedback-box');
+      fb.style.display = 'block';
+      fb.style.background = isCorrect ? 'rgba(16, 185, 129, 0.12)' : 'rgba(239, 68, 68, 0.12)';
+      fb.style.color = isCorrect ? '#065f46' : '#991b1b';
+      fb.innerHTML = `<strong>${isCorrect ? 'To‘g‘ri!' : 'Xato!'}</strong> ${text}`;
+      document.getElementById('next-btn').style.display = 'block';
+    }
+
+    function nextQuestion() {
+      qIndex++;
+      if (qIndex < currentStage.questions.length) {
+        renderQuestion();
+      } else {
+        finishStage();
+      }
+    }
+
+    function finishStage() {
+      document.getElementById('progress-fill').style.width = '100%';
+      const total = currentStage.questions.length;
+      const passed = score >= Math.ceil(total * 0.6);
+
+      if (passed && !completedStages.includes(currentStage.id)) {
+        completedStages.push(currentStage.id);
+        localStorage.setItem('manhaj_a1_progress', JSON.stringify(completedStages));
+      }
+
+      const container = document.getElementById('question-container');
+      container.innerHTML = `
+        <div style="text-align:center; padding: 10px 0;">
+          <h2 style="margin-bottom:8px;">${passed ? '🎉 Bosqich yakunlandi!' : '🔄 Qayta urinib ko‘ring'}</h2>
+          <p style="font-size:1.1rem; margin-bottom:12px;">Natija: <strong>${score} / ${total}</strong></p>
+          <p style="font-size:0.88rem; color:var(--hint-color);">
+            ${passed ? 'Keyingi bosqich ochildi!' : 'Keyingi bosqichga o‘tish uchun kamida 60% ball to‘plang.'}
+          </p>
+        </div>
+      `;
+      document.getElementById('feedback-box').style.display = 'none';
+      document.getElementById('next-btn').style.display = 'none';
+    }
+
+    function goHome() {
+      document.getElementById('quiz-screen').style.display = 'none';
+      document.getElementById('home-screen').style.display = 'block';
+      renderHome();
+    }
+
+    renderHome();
+  </script>
+</body>
+</html>
