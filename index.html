@@ -935,141 +935,3808 @@ body.ar-ui { font-family: var(--ar-font), var(--ui-font); }
       return Boolean(UNIT_ACCESS_CONFIG[id]?.unlocked);
     }
 
-    const BASE_MCQ = [
+    const MASHQ_1_100 = [
       {
+        id: 1,
         q: "«السَّلَامُ عَلَيْكُمْ» iborasining to‘g‘ri javobi qaysi?",
-        options: ["وَعَلَيْكُمُ السَّلَامُ", "مَعَ السَّلَامَةِ", "صَبَاحُ النُّورِ", "إِلَى اللِّقَاءِ"],
+        options: ["وَعَلَيْكُمُ السَّلَامُ", "صَبَاحُ النُّورِ", "مَسَاءُ الْخَيْرِ", "إِلَى اللِّقَاءِ"],
         ans: 0,
         exp: "«السَّلَامُ عَلَيْكُمْ» salomiga «وَعَلَيْكُمُ السَّلَامُ» javob beriladi.",
-        vocab: [
-          { ar: "السَّلَامُ عَلَيْكُمْ", uz: "Assalomu alaykum" },
-          { ar: "وَعَلَيْكُمُ السَّلَامُ", uz: "Va alaykum assalom" },
-          { ar: "مَعَ السَّلَامَةِ", uz: "Xayr, omon bo‘ling" },
-          { ar: "إِلَى اللِّقَاءِ", uz: "Uchrashguncha" }
-        ]
+        vocab: [{ ar: "السَّلَامُ عَلَيْكُمْ", uz: "Assalomu alaykum" }, { ar: "وَعَلَيْكُمُ السَّلَامُ", uz: "Va alaykum assalom" }]
       },
       {
-        q: "Ertalabki «صَبَاحُ الْخَيْرِ» salomiga mos javob qaysi?",
-        options: ["مَسَاءُ النُّورِ", "صَبَاحُ النُّورِ", "أَهْلًا بِكَ", "بِخَيْرٍ"],
+        id: 2,
+        q: "Zayd ertalab Mahmudga «صَبَاحُ الْخَيْرِ» desa, Mahmud qanday javob beradi?",
+        options: ["مَسَاءُ النُّورِ", "صَبَاحُ النُّورِ", "مَعَ السَّلَامَةِ", "بِخَيْرٍ"],
         ans: 1,
-        exp: "«صَبَاحُ الْخَيْرِ» ga «صَبَاحُ النُّورِ» javob qaytariladi.",
-        vocab: [
-          { ar: "صَبَاحُ الْخَيْرِ", uz: "Xayrli tong" },
-          { ar: "صَبَاحُ النُّورِ", uz: "Nurli tong bo‘lsin" },
-          { ar: "مَسَاءُ الْخَيْرِ", uz: "Xayrli kech" },
-          { ar: "مَسَاءُ النُّورِ", uz: "Nurli kech bo‘lsin" }
-        ]
+        exp: "Ertalabki «صَبَاحُ الْخَيْرِ» salomiga «صَبَاحُ النُّورِ» javob qaytariladi.",
+        vocab: [{ ar: "صَبَاحُ الْخَيْرِ", uz: "Xayrli tong" }, { ar: "صَبَاحُ النُّورِ", uz: "Nurli tong bo‘lsin" }]
       },
       {
-        q: "Kechki «مَسَاءُ الْخَيْرِ» salomiga javob qaysi?",
-        options: ["مَسَاءُ النُّورِ", "صَبَاحُ النُّورِ", "أَهْلًا بِكَ", "مَعَ السَّلَامَةِ"],
-        ans: 0,
+        id: 3,
+        q: "Kechki salomlashish «مَسَاءُ الْخَيْرِ» ga mos javob qaysi?",
+        options: ["صَبَاحُ الْخَيْرِ", "مَسَاءُ النُّورِ", "تَشَرَّفْتُ بِكَ", "مَنْ هَذَا؟"],
+        ans: 1,
         exp: "«مَسَاءُ الْخَيْرِ» ga «مَسَاءُ النُّورِ» javob beriladi.",
-        vocab: [
-          { ar: "مَسَاءُ الْخَيْرِ", uz: "Xayrli kech" },
-          { ar: "مَسَاءُ النُّورِ", uz: "Nurli kech bo‘lsin" },
-          { ar: "الْخَيْرُ", uz: "Yaxshilik / xayr" },
-          { ar: "النُّورُ", uz: "Nur / yog‘du" }
-        ]
+        vocab: [{ ar: "مَسَاءُ الْخَيْرِ", uz: "Xayrli kech" }, { ar: "مَسَاءُ النُّورِ", uz: "Nurli kech bo‘lsin" }]
       },
       {
-        q: "Ayol kishidan hol-ahvol so‘rash shakli qaysi?",
+        id: 4,
+        q: "«مَعَ السَّلَامَةِ» iborasining o‘zbekcha ma’nosi nima?",
+        options: ["Xush kelibsiz", "Salomat bo‘ling / Xayr", "Qayerdansiz?", "Ismim Mahmud"],
+        ans: 1,
+        exp: "«مَعَ السَّلَامَةِ» xayrlashuvda «Salomat bo‘ling / Xayr» ma’nosida ishlatiladi.",
+        vocab: [{ ar: "مَعَ السَّلَامَةِ", uz: "Salomat bo‘ling / Xayr" }, { ar: "إِلَى اللِّقَاءِ", uz: "Uchrashguncha" }]
+      },
+      {
+        id: 5,
+        q: "«إِلَى اللِّقَاءِ» nimani anglatadi?",
+        options: ["Uchrashguncha / Ko‘rishguncha", "Yaxshi, Allohga shukr", "Men shifokorman", "Bu mening do‘stim"],
+        ans: 0,
+        exp: "«إِلَى اللِّقَاءِ» — Uchrashguncha / Ko‘rishguncha.",
+        vocab: [{ ar: "إِلَى اللِّقَاءِ", uz: "Uchrashguncha" }, { ar: "اللِّقَاءُ", uz: "Uchrashuv" }]
+      },
+      {
+        id: 6,
+        q: "«سَعِيدٌ بِلِقَائِكَ» iborasi qanday tarjima qilinadi?",
+        options: ["Siz bilan uchrashganimdan xursandman", "Qayerda ishlaysiz?", "Bugun havo yaxshi", "Men talabaman"],
+        ans: 0,
+        exp: "«سَعِيدٌ بِلِقَائِكَ» — Siz bilan uchrashganimdan xursandman.",
+        vocab: [{ ar: "سَعِيدٌ", uz: "Xursand / baxtiyor" }, { ar: "بِلِقَائِكَ", uz: "Siz bilan uchrashganimdan" }]
+      },
+      {
+        id: 7,
+        q: "«أَهْلًا وَسَهْلًا» iborasining ma’nosi qaysi?",
+        options: ["Xush kelibsiz", "Uchrashguncha", "Ahvolingiz qanday?", "Men misrlikman"],
+        ans: 0,
+        exp: "«أَهْلًا وَسَهْلًا» — Xush kelibsiz.",
+        vocab: [{ ar: "أَهْلًا وَسَهْلًا", uz: "Xush kelibsiz" }, { ar: "أَهْلًا بِكَ", uz: "Xush ko‘rdik" }]
+      },
+      {
+        id: 8,
+        q: "«كَيْفَ حَالُكَ؟» savoli kimga qaratilgan?",
+        options: ["Erkak kishiga (muzakkar)", "Ayol kishiga (muannas)", "Ko‘plikdagi guruhga", "Faqat o‘qituvchiga"],
+        ans: 0,
+        exp: "Oxirida fatha bilan «ـكَ» bo‘lgani uchun erkak kishiga qaratilgan.",
+        vocab: [{ ar: "كَيْفَ حَالُكَ؟", uz: "Ahvolingiz qanday? (erkakka)" }, { ar: "كَيْفَ", uz: "Qanday" }]
+      },
+      {
+        id: 9,
+        q: "Ayol kishidan «Ahvolingiz qanday?» deb so‘rashning to‘g‘ri shakli qaysi?",
         options: ["كَيْفَ حَالُكَ؟", "كَيْفَ حَالُكِ؟", "كَيْفَ حَالُهُ؟", "كَيْفَ حَالُهَا؟"],
         ans: 1,
-        exp: "Ayol kishiga murojaatda oxirida ـكِ bo‘ladi.",
-        vocab: [
-          { ar: "كَيْفَ", uz: "Qanday" },
-          { ar: "حَالٌ", uz: "Ahvol / holat" },
-          { ar: "ـكَ", uz: "Sening (erkakka)" },
-          { ar: "ـكِ", uz: "Sening (ayolga)" }
-        ]
+        exp: "Ayol kishiga murojaatda oxirida kasra bilan «ـكِ» keladi.",
+        vocab: [{ ar: "كَيْفَ حَالُكِ؟", uz: "Ahvolingiz qanday? (ayolga)" }, { ar: "حَالٌ", uz: "Ahvol" }]
       },
       {
-        q: "Erkak kishidan hol-ahvol so‘rash shakli qaysi?",
-        options: ["كَيْفَ حَالُكِ؟", "كَيْفَ حَالُكَ؟", "كَيْفَ حَالُهَا؟", "كَيْفَ حَالُهُمْ؟"],
+        id: 10,
+        q: "«بِخَيْرٍ، وَالْحَمْدُ لِلَّهِ» iborasining ma’nosi nima?",
+        options: ["Yaxshi, Allohga shukr", "Xayrli kech", "Qayerdan keldingiz?", "Men maktabda ishlayman"],
+        ans: 0,
+        exp: "Hol-ahvol so‘ralganda «Yaxshi, Allohga shukr» deb javob beriladi.",
+        vocab: [{ ar: "بِخَيْرٍ", uz: "Yaxshi" }, { ar: "الْحَمْدُ لِلَّهِ", uz: "Allohga shukr" }]
+      },
+      {
+        id: 11,
+        q: "«وَأَنَا أَيْضًا» iborasi nimani bildiradi?",
+        options: ["Va men ham", "Hech qisi yo‘q", "Ertalab", "Shahar"],
+        ans: 0,
+        exp: "«وَأَنَا أَيْضًا» — Va men ham.",
+        vocab: [{ ar: "وَأَنَا", uz: "Va men" }, { ar: "أَيْضًا", uz: "Ham / shuningdek" }]
+      },
+      {
+        id: 12,
+        q: "«تَشَرَّفْتُ بِكَ» iborasining ma’nosi qaysi?",
+        options: ["Siz bilan tanishganimdan sharafmandman", "Xayrli tong", "Qayerda o‘qiysiz?", "Men o‘ttiz yoshdaman"],
+        ans: 0,
+        exp: "Tanishuv chog‘ida «Siz bilan tanishganimdan xursandman / sharafmandman» ma’nosida aytiladi.",
+        vocab: [{ ar: "تَشَرَّفْتُ بِكَ", uz: "Tanishganimdan xursandman" }]
+      },
+      {
+        id: 13,
+        q: "«مَا اسْمُكَ؟» savoliga mos javob qaysi?",
+        options: ["أَنَا مِنَ الْأُرْدُنِّ", "اسْمِي زَايِدٌ", "بِخَيْرٍ، وَالْحَمْدُ لِلَّهِ", "إِلَى اللِّقَاءِ"],
         ans: 1,
-        exp: "Erkak kishiga murojaatda oxirida ـكَ bo‘ladi.",
-        vocab: [
-          { ar: "كَيْفَ حَالُكَ؟", uz: "Ahvolingiz qanday? (erkakka)" },
-          { ar: "كَيْفَ حَالُكِ؟", uz: "Ahvolingiz qanday? (ayolga)" },
-          { ar: "حَالُهُ", uz: "Uning ahvoli (erkak)" },
-          { ar: "حَالُهَا", uz: "Uning ahvoli (ayol)" }
-        ]
+        exp: "Ism so‘ralganda «اسْمِي ...» (Mening ismim...) deb javob beriladi.",
+        vocab: [{ ar: "مَا اسْمُكَ؟", uz: "Ismingiz nima?" }, { ar: "اسْمِي", uz: "Mening ismim" }]
       },
       {
-        q: "«بِخَيْرٍ، وَالْحَمْدُ لِلَّهِ» ma’nosi nima?",
-        options: ["Xayr, uchrashguncha", "Yaxshi, Allohga shukr", "Xush kelibsiz", "Tanishganimdan xursandman"],
+        id: 14,
+        q: "Ayol kishidan ism so‘rash shakli qaysi?",
+        options: ["مَا اسْمُكَ؟", "مَا اسْمُكِ؟", "مَا عَمَلُكَ؟", "مِنْ أَيْنَ أَنْتَ؟"],
         ans: 1,
-        exp: "Yaxshi, Allohga hamd/shukr.",
-        vocab: [
-          { ar: "بِخَيْرٍ", uz: "Yaxshi / sog‘-salomat" },
-          { ar: "الْحَمْدُ لِلَّهِ", uz: "Allohga shukr" },
-          { ar: "أَهْلًا بِكَ", uz: "Xush kelibsiz" },
-          { ar: "تَشَرَّفْتُ", uz: "Tanishganimdan xursandman" }
-        ]
+        exp: "Ayol kishiga «مَا اسْمُكِ؟» tarzida murojaat qilinadi.",
+        vocab: [{ ar: "مَا اسْمُكِ؟", uz: "Ismingiz nima? (ayolga)" }]
       },
       {
-        q: "«مِنْ أَيْنَ أَنْتَ؟» nimani anglatadi?",
-        options: ["Ismingiz nima?", "Qayerdansiz?", "Nima ish qilasiz?", "Yoshingiz nechada?"],
+        id: 15,
+        q: "«مَرْحَبًا» so‘zining ma’nosi nima?",
+        options: ["Salom", "Xayr", "Kasb", "Davlat"],
+        ans: 0,
+        exp: "«مَرْحَبًا» — Salom / Xush kelibsiz.",
+        vocab: [{ ar: "مَرْحَبًا", uz: "Salom" }]
+      },
+      {
+        id: 16,
+        q: "«مِنْ أَيْنَ أَنْتَ؟» savoli nimani anglatadi?",
+        options: ["Siz qayerdansiz? (erkakka)", "Ismingiz nima?", "Nima ish qilasiz?", "Necha yoshdasiz?"],
+        ans: 0,
+        exp: "«مِنْ أَيْنَ أَنْتَ؟» — Siz qayerdansiz?",
+        vocab: [{ ar: "مِنْ أَيْنَ", uz: "Qayerdan" }, { ar: "أَنْتَ", uz: "Sen / Siz (erkak)" }]
+      },
+      {
+        id: 17,
+        q: "«مِنْ أَيْنَ أَنْتِ؟» savoli kimga qaratilgan?",
+        options: ["Ayol kishiga", "Erkak kishiga", "Ko‘plikka", "Faqat shifokorga"],
+        ans: 0,
+        exp: "«أَنْتِ» olmoshi ayol kishiga nisbatan ishlatiladi.",
+        vocab: [{ ar: "أَنْتِ", uz: "Sen / Siz (ayol)" }]
+      },
+      {
+        id: 18,
+        q: "«مَا عَمَلُكِ؟» savolining ma’nosi nima?",
+        options: ["Kasbingiz / ishingiz nima? (ayolga)", "Qayerdansiz? (ayolga)", "Ahvolingiz qanday? (ayolga)", "Qaysi shahardansiz?"],
+        ans: 0,
+        exp: "«عَمَلٌ» — ish / kasb; «مَا عَمَلُكِ؟» — Ishingiz / kasbingiz nima?",
+        vocab: [{ ar: "مَا عَمَلُكِ؟", uz: "Ishingiz nima? (ayolga)" }, { ar: "عَمَلٌ", uz: "Ish / kasb" }]
+      },
+      {
+        id: 19,
+        q: "«فِي أَمَانِ اللَّهِ» iborasi qanday holatda ishlatiladi?",
+        options: ["Xayrlashuvda", "Tanishuv boshida", "Kasb so‘rashda", "Shahar nomini aytishda"],
+        ans: 0,
+        exp: "«فِي أَمَانِ اللَّهِ» — Allohning omonligida bo‘ling (xayrlashuvda).",
+        vocab: [{ ar: "فِي أَمَانِ اللَّهِ", uz: "Allohning panohida bo‘ling" }]
+      },
+      {
+        id: 20,
+        q: "«أَهْلًا بِكَ» iborasi kimga aytiladi?",
+        options: ["Erkak kishiga («Xush kelibsiz»)", "Faqat shaharga", "Faqat maktabga", "Faqat raqamlarga"],
+        ans: 0,
+        exp: "«أَهْلًا وَسَهْلًا» ga erkak kishiga javoban «أَهْلًا بِكَ» deyiladi.",
+        vocab: [{ ar: "أَهْلًا بِكَ", uz: "Xush ko‘rdik (erkakka)" }]
+      },
+      {
+        id: 21,
+        q: "«وَعَلَيْكُمُ السَّلَامُ» so‘zidagi «وَعَلَيْكُمْ» nimani bildiradi?",
+        options: ["Va sizlarga", "Qayerda", "Qachon", "Nima uchun"],
+        ans: 0,
+        exp: "«وَعَلَيْكُمْ» — Va sizlarga (ham).",
+        vocab: [{ ar: "عَلَيْكُمْ", uz: "Sizlarga" }]
+      },
+      {
+        id: 22,
+        q: "«اسْمِي عَائِشَةُ» gapining ma’nosi nima?",
+        options: ["Mening ismim Oysha", "Mening ismim Nur", "Men suriyalikman", "Men talabaman"],
+        ans: 0,
+        exp: "«اسْمِي عَائِشَةُ» — Mening ismim Oysha.",
+        vocab: [{ ar: "عَائِشَةُ", uz: "Oysha" }]
+      },
+      {
+        id: 23,
+        q: "«أَنَا سَعِيدَةٌ بِلِقَائِكِ» gapini kim aytadi?",
+        options: ["Ayol kishi (muannas)", "Erkak kishi (muzakkar)", "Faqat bolalar", "Faqat mehmonlar"],
+        ans: 0,
+        exp: "«سَعِيدَةٌ» so‘zidagi ة (to marbuta) ayol kishi gapirayotganini bildiradi.",
+        vocab: [{ ar: "سَعِيدَةٌ", uz: "Xursand (ayol)" }]
+      },
+      {
+        id: 24,
+        q: "«أَنَا سَعِيدٌ بِلِقَائِكَ» gapini kim aytadi?",
+        options: ["Erkak kishi (muzakkar)", "Ayol kishi (muannas)", "Faqat o‘qituvchi ayol", "Faqat hamshira"],
+        ans: 0,
+        exp: "«سَعِيدٌ» muzakkar shakli bo‘lib, erkak kishi tomonidan aytiladi.",
+        vocab: [{ ar: "سَعِيدٌ", uz: "Xursand (erkak)" }]
+      },
+      {
+        id: 25,
+        q: "Salomlashish va tanishish mavzusining arabcha nomi qaysi?",
+        options: ["التَّحِيَّةُ وَالتَّعَارُفُ", "الْأُسْرَةُ وَالْبَيْتُ", "الطَّعَامُ وَالشَّرَابُ", "السَّفَرُ وَالْمُوَاصَلَاتُ"],
+        ans: 0,
+        exp: "1-vahda nomi: «التَّحِيَّةُ وَالتَّعَارُفُ» (Salomlashish va tanishish).",
+        vocab: [{ ar: "التَّحِيَّةُ", uz: "Salomlashish" }, { ar: "التَّعَارُفُ", uz: "Tanishish" }]
+      },
+      {
+        id: 26,
+        q: "Birinchi matnda Zayd kim bilan gaplashadi?",
+        options: ["Mahmud bilan", "Ahmad bilan", "Qosim bilan", "Oysha bilan"],
+        ans: 0,
+        exp: "Matn boshida Zayd va Mahmud suhbatlashadi.",
+        vocab: [{ ar: "زَايِدٌ", uz: "Zayd" }, { ar: "مَحْمُودٌ", uz: "Mahmud" }]
+      },
+      {
+        id: 27,
+        q: "Birinchi matnda Zayd qaysi davlatdan?",
+        options: ["الْإِمَارَاتِ (Birlashgan Arab Amirliklari)", "الْأُرْدُنِّ (Iordaniya)", "مِصْرَ (Misr)", "سُورِيَا (Suriya)"],
+        ans: 0,
+        exp: "Zayd: «وَأَنَا مِنَ الْإِمَارَاتِ» deydi.",
+        vocab: [{ ar: "الْإِمَارَاتُ", uz: "Birlashgan Arab Amirliklari" }]
+      },
+      {
+        id: 28,
+        q: "Zayd qaysi shaharda yashaydi (`يَسْكُنُ`)?",
+        options: ["عَمَّانَ", "دُبَيَّ", "الْقَاهِرَةِ", "دِمَشْقَ"],
         ans: 1,
-        exp: "«مِنْ أَيْنَ أَنْتَ؟» — Qayerdansiz?",
-        vocab: [
-          { ar: "مِنْ", uz: "-dan" },
-          { ar: "أَيْنَ", uz: "Qayer" },
-          { ar: "أَنْتَ", uz: "Sen (erkak)" },
-          { ar: "أَنْتِ", uz: "Sen (ayol)" }
-        ]
+        exp: "Zayd Dubay shahridan (`مِنْ مَدِينَةِ دُبَيَّ`).",
+        vocab: [{ ar: "دُبَيّ", uz: "Dubay" }, { ar: "يَسْكُنُ", uz: "Yashaydi" }]
       },
       {
-        q: "Muannas birlik uchun qaysi ko‘rsatish olmoshi ishlatiladi?",
-        options: ["هَذَا", "هَذِهِ", "أَنَا", "هُوَ"],
+        id: 29,
+        q: "Mahmud qaysi davlatdan?",
+        options: ["الْأُرْدُنِّ", "الْإِمَارَاتِ", "السُّودَانِ", "مِصْرَ"],
+        ans: 0,
+        exp: "Mahmud: «أَنَا مِنَ الْأُرْدُنِّ» deydi.",
+        vocab: [{ ar: "الْأُرْدُنُّ", uz: "Iordaniya" }]
+      },
+      {
+        id: 30,
+        q: "Mahmud qaysi shahardan?",
+        options: ["عَمَّانَ", "دُبَيَّ", "الرِّيَاضِ", "حَلَبٍ"],
+        ans: 0,
+        exp: "Mahmud Iordaniyaning Amman shahridan (`مِنْ مَدِينَةِ عَمَّانَ`).",
+        vocab: [{ ar: "عَمَّانُ", uz: "Amman" }]
+      },
+      {
+        id: 31,
+        q: "Zaydning do‘sti (`صَدِيقِي`) kim va qayerdan?",
+        options: ["يَاسِرٌ — Misrdan (`مِنْ مِصْرَ`)", "أَحْمَدُ — Iordaniyadan", "كَمَالٌ — Suriyadan", "نُورُ — Qohiradan"],
+        ans: 0,
+        exp: "Zayd: «هَذَا صَدِيقِي يَاسِرٌ، هُوَ مِنْ مِصْرَ» deb tanishtiradi.",
+        vocab: [{ ar: "يَاسِرٌ", uz: "Yosir" }, { ar: "مِصْرُ", uz: "Misr" }]
+      },
+      {
+        id: 32,
+        q: "Ikkinchi matnda («صَبَاحُ الْخَيْرِ») qaysi ikki qahramon suhbatlashadi?",
+        options: ["عَائِشَةُ va نُورُ", "زَايِدٌ va مَحْمُودٌ", "أَحْمَدُ va قَاسِمٌ", "فَاطِمَةُ va رَاوِيَةُ"],
+        ans: 0,
+        exp: "Ikkinchi o‘qish matni Oysha va Nur o‘rtasidagi suhbatdir.",
+        vocab: [{ ar: "نُورُ", uz: "Nur" }]
+      },
+      {
+        id: 33,
+        q: "Oysha qaysi davlat va shahardan?",
+        options: ["مِصْرَ — الْقَاهِرَةِ", "سُورِيَا — دِمَشْقَ", "الْأُرْدُنِّ — عَمَّانَ", "الْإِمَارَاتِ — دُبَيَّ"],
+        ans: 0,
+        exp: "Oysha Misrning Qohira shahridan (`أَنَا مِنْ مِصْرَ، مِنَ الْقَاهِرَةِ`).",
+        vocab: [{ ar: "الْقَاهِرَةُ", uz: "Qohira" }]
+      },
+      {
+        id: 34,
+        q: "Nur qaysi davlat va shahardan?",
+        options: ["سُورِيَا — دِمَشْقَ", "مِصْرَ — الْقَاهِرَةِ", "السُّعُودِيَّةِ — الرِّيَاضِ", "السُّودَانِ"],
+        ans: 0,
+        exp: "Nur Suriyaning Damashq shahridan (`أَنَا مِنْ سُورِيَا، مِنْ دِمَشْقَ`).",
+        vocab: [{ ar: "سُورِيَا", uz: "Suriya" }, { ar: "دِمَشْقُ", uz: "Damashq" }]
+      },
+      {
+        id: 35,
+        q: "Oysha qayerda va kim bo‘lib ishlaydi?",
+        options: ["مُعَلِّمَةً فِي الْمَدْرَسَةِ (maktabda o‘qituvchi)", "طَبِيبَةً فِي الْمُسْتَشْفَى (kasalxonada shifokor)", "طَالِبَةً فِي الْجَامِعَةِ (universitet talabasi)", "رَبَّةَ بَيْتٍ (uy bekasi)"],
+        ans: 0,
+        exp: "Oysha: «أَعْمَلُ مُعَلِّمَةً فِي الْمَدْرَسَةِ» deydi.",
+        vocab: [{ ar: "فِي الْمَدْرَسَةِ", uz: "Maktabda" }]
+      },
+      {
+        id: 36,
+        q: "Nur qayerda o‘qiydi (`طَالِبَةٌ`)?",
+        options: ["فِي الْمَدْرَسَةِ", "فِي الْجَامِعَةِ", "فِي الْمُسْتَشْفَى", "فِي الْفُنْدُقِ"],
         ans: 1,
-        exp: "Muannas birlik otlar oldidan «هَذِهِ» keladi.",
-        vocab: [
-          { ar: "هَذَا", uz: "Bu (muzakkar birlik)" },
-          { ar: "هَذِهِ", uz: "Bu (muannas birlik)" },
-          { ar: "أَنَا", uz: "Men" },
-          { ar: "هُوَ", uz: "U (erkak)" }
-        ]
+        exp: "Nur: «أَنَا طَالِبَةٌ فِي الْجَامِعَةِ» deydi.",
+        vocab: [{ ar: "فِي الْجَامِعَةِ", uz: "Universitetda" }]
       },
       {
-        q: "Muzakkar birlik uchun qaysi ko‘rsatish olmoshi ishlatiladi?",
+        id: 37,
+        q: "Nur universitetda nechanchi yilda (`فِي السَّنَةِ الثَّالِثَةِ`) o‘qiydi?",
+        options: ["Birinchi yilda", "Ikkinchi yilda", "Uchinchi yilda", "To‘rtinchi yilda"],
+        ans: 2,
+        exp: "«فِي السَّنَةِ الثَّالِثَةِ» — uchinchi kurs / uchinchi yil.",
+        vocab: [{ ar: "السَّنَةُ الثَّالِثَةُ", uz: "Uchinchi yil / 3-kurs" }]
+      },
+      {
+        id: 38,
+        q: "Tinglash matnida Zaynab qaysi davlat va shahardan?",
+        options: ["السُّعُودِيَّةِ — الرِّيَاضِ", "مِصْرَ — الْقَاهِرَةِ", "سُورِيَا — دِمَشْقَ", "الْأُرْدُنِّ — عَمَّانَ"],
+        ans: 0,
+        exp: "Zaynab: «أَنَا سُعُودِيَّةٌ، أَنَا مِنْ مَدِينَةِ الرِّيَاضِ» deydi.",
+        vocab: [{ ar: "السُّعُودِيَّةُ", uz: "Saudiya Arabistoni" }, { ar: "الرِّيَاضُ", uz: "Ar-Riyod" }]
+      },
+      {
+        id: 39,
+        q: "Zaynabning yoshi (`عُمْرِي`) nechada?",
+        options: ["عِشْرُونَ عَامًا (20)", "ثَلَاثُونَ عَامًا (30)", "أَرْبَعُونَ عَامًا (40)", "خَمْسَةٌ وَثَلَاثُونَ عَامًا (35)"],
+        ans: 1,
+        exp: "Zaynab: «عُمْرِي ثَلَاثُونَ عَامًا» (Yoshim 30 da) deydi.",
+        vocab: [{ ar: "عُمْرِي", uz: "Mening yoshim" }, { ar: "ثَلَاثُونَ عَامًا", uz: "30 yosh" }]
+      },
+      {
+        id: 40,
+        q: "Zaynab qayerda va qanday ishlaydi?",
+        options: ["طَبِيبَةً فِي الْمُسْتَشْفَى", "مُعَلِّمَةً فِي الْمَدْرَسَةِ", "طَالِبَةً فِي الْجَامِعَةِ", "مُدِيرَةَ مَدْرَسَةٍ"],
+        ans: 0,
+        exp: "Zaynab kasalxonada shifokor bo‘lib ishlaydi (`أَعْمَلُ طَبِيبَةً فِي الْمُسْتَشْفَى`).",
+        vocab: [{ ar: "طَبِيبَةٌ", uz: "Shifokor (ayol)" }, { ar: "الْمُسْتَشْفَى", uz: "Kasalxona" }]
+      },
+      {
+        id: 41,
+        q: "Zaynab har kuni (`كُلَّ يَوْمٍ`) necha soat ishlaydi?",
+        options: ["خَمْسَ سَاعَاتٍ (5 soat)", "سَبْعَ سَاعَاتٍ (7 soat)", "ثَمَانِيَ سَاعَاتٍ (8 soat)", "عَشْرَ سَاعَاتٍ (10 soat)"],
+        ans: 0,
+        exp: "Matnda: «أَعْمَلُ خَمْسَ سَاعَاتٍ كُلَّ يَوْمٍ» deyilgan.",
+        vocab: [{ ar: "خَمْسَ سَاعَاتٍ", uz: "5 soat" }, { ar: "كُلَّ يَوْمٍ", uz: "Har kuni" }]
+      },
+      {
+        id: 42,
+        q: "Kartochkadagi كَمَالُ عَبْدُ اللَّهِ qaysi davlatdan va kasbi nima?",
+        options: ["سُورِيَا — مُعَلِّمٌ", "الْأُرْدُنِّ — طَبِيبٌ", "مِصْرَ — رَبَّةُ بَيْتٍ", "السُّودَانِ — مُدِيرَةُ مَدْرَسَةٍ"],
+        ans: 0,
+        exp: "Kamol Abdulloh Suriyadan, kasbi o‘qituvchi (`مُعَلِّمٌ`).",
+        vocab: [{ ar: "مُعَلِّمٌ", uz: "O‘qituvchi (erkak)" }]
+      },
+      {
+        id: 43,
+        q: "Kartochkadagi أَحْمَدُ صَابِر nechada va kasbi nima?",
+        options: ["أَرْبَعُونَ عَامًا — طَبِيبٌ", "ثَلَاثُونَ عَامًا — مُعَلِّمٌ", "خَمْسَةٌ وَثَلَاثُونَ عَامًا — رَبَّةُ بَيْتٍ", "ثَمَانِيَةٌ وَثَلَاثُونَ عَامًا — مُدِيرَةُ مَدْرَسَةٍ"],
+        ans: 0,
+        exp: "Ahmad Sobir 40 yoshda va shifokor (`طَبِيبٌ`).",
+        vocab: [{ ar: "أَرْبَعُونَ عَامًا", uz: "40 yosh" }]
+      },
+      {
+        id: 44,
+        q: "Kartochkadagi فَاطِمَةُ مُحَمَّدُ الْبَكْرِي qaysi davlatdan?",
+        options: ["مِصْرَ", "السُّودَانِ", "سُورِيَا", "الْأُرْدُنِّ"],
+        ans: 0,
+        exp: "Fotima Muhammad al-Bakriy Misrdan (`مِصْرَ`).",
+        vocab: [{ ar: "فَاطِمَةُ", uz: "Fotima" }]
+      },
+      {
+        id: 45,
+        q: "Kartochkadagi رَاوِيَةُ حَمَّاد qaysi davlatdan va kasbi nima?",
+        options: ["السُّودَانِ — مُدِيرَةُ مَدْرَسَةٍ", "مِصْرَ — رَبَّةُ بَيْتٍ", "الْأُرْدُنِّ — طَبِيبٌ", "سُورِيَا — مُعَلِّمٌ"],
+        ans: 0,
+        exp: "Roviya Hammod Sudandan, maktab direktori (`مُدِيرَةُ مَدْرَسَةٍ`).",
+        vocab: [{ ar: "السُّودَانُ", uz: "Sudan" }, { ar: "مُدِيرَةُ مَدْرَسَةٍ", uz: "Maktab direktori (ayol)" }]
+      },
+      {
+        id: 46,
+        q: "Rasm mashqida (`خَامِسًا`) piramidalar qaysi davlatga tegishli?",
+        options: ["مِصْرَ", "مَكَّةَ", "دُبَيَّ", "الْقُدْسِ"],
+        ans: 0,
+        exp: "Ehromlar (piramidalar) Misrda joylashgan.",
+        vocab: [{ ar: "مِصْرُ", uz: "Misr" }]
+      },
+      {
+        id: 47,
+        q: "Rasm mashqida Ka’ba qayerda joylashgan?",
+        options: ["مَكَّةَ", "دُبَيَّ", "الْقُدْسِ", "مِصْرَ"],
+        ans: 0,
+        exp: "Ka’ba Makka shahrida (`مَكَّةَ`).",
+        vocab: [{ ar: "مَكَّةُ", uz: "Makka" }]
+      },
+      {
+        id: 48,
+        q: "Rasm mashqida baland osmono‘par bino qaysi shaharda?",
+        options: ["دُبَيَّ", "مَكَّةَ", "مِصْرَ", "عَمَّانَ"],
+        ans: 0,
+        exp: "Rasmdagi Burj Xalifa Dubay shahrida (`دُبَيَّ`).",
+        vocab: [{ ar: "دُبَيّ", uz: "Dubay" }]
+      },
+      {
+        id: 49,
+        q: "Rasm mashqida Qubbat as-Saxra qaysi shaharda?",
+        options: ["الْقُدْسِ", "دُبَيَّ", "مَكَّةَ", "مِصْرَ"],
+        ans: 0,
+        exp: "Qubbat as-Saxra Quddus shahrida (`الْقُدْسِ`).",
+        vocab: [{ ar: "الْقُدْسُ", uz: "Quddus" }]
+      },
+      {
+        id: 50,
+        q: "«أَنَا مِنْ أُوزْبَكِسْتَانَ» gapining ma’nosi nima?",
+        options: ["Men O‘zbekistondanman", "Men Misrdanman", "Men Makkadanman", "Men Sudandanman"],
+        ans: 0,
+        exp: "«أَنَا مِنْ أُوزْبَكِسْتَانَ» — Men O‘zbekistondanman.",
+        vocab: [{ ar: "أُوزْبَكِسْتَانُ", uz: "O‘zbekiston" }]
+      },
+      {
+        id: 51,
+        q: "«جَامِعَةٌ» so‘zining ma’nosi nima?",
+        options: ["Universitet", "Shahar", "Do‘st", "Shifokor"],
+        ans: 0,
+        exp: "«جَامِعَةٌ» — universitet.",
+        vocab: [{ ar: "جَامِعَةٌ", uz: "Universitet" }]
+      },
+      {
+        id: 52,
+        q: "«مَدِينَةٌ» so‘zining ma’nosi qaysi?",
+        options: ["Shahar", "Maktab", "Talaba qiz", "Ishlayman"],
+        ans: 0,
+        exp: "«مَدِينَةٌ» — shahar.",
+        vocab: [{ ar: "مَدِينَةٌ", uz: "Shahar" }]
+      },
+      {
+        id: 53,
+        q: "«طَالِبَةٌ» so‘zi nimani anglatadi?",
+        options: ["Talaba qiz", "O‘qituvchi ayol", "Direktor", "Do‘st"],
+        ans: 0,
+        exp: "«طَالِبَةٌ» — talaba qiz / o‘quvchi qiz.",
+        vocab: [{ ar: "طَالِبَةٌ", uz: "Talaba qiz" }]
+      },
+      {
+        id: 54,
+        q: "«مُعَلِّمَةٌ» so‘zining ma’nosi nima?",
+        options: ["O‘qituvchi ayol", "Talaba yigit", "Shifokor", "Shahar"],
+        ans: 0,
+        exp: "«مُعَلِّمَةٌ» — o‘qituvchi ayol / muallima.",
+        vocab: [{ ar: "مُعَلِّمَةٌ", uz: "O‘qituvchi ayol" }]
+      },
+      {
+        id: 55,
+        q: "«طَبِيبٌ» so‘zi nimani bildiradi?",
+        options: ["Shifokor", "Maktab", "Universitet", "Xush kelibsiz"],
+        ans: 0,
+        exp: "«طَبِيبٌ» — shifokor (erkak).",
+        vocab: [{ ar: "طَبِيبٌ", uz: "Shifokor" }]
+      },
+      {
+        id: 56,
+        q: "«مُدِيرٌ» so‘zining tarjimasi qaysi?",
+        options: ["Direktor / mudir", "Do‘st", "Shahar", "Yaxshi"],
+        ans: 0,
+        exp: "«مُدِيرٌ» — direktor, mudir.",
+        vocab: [{ ar: "مُدِيرٌ", uz: "Direktor / mudir" }]
+      },
+      {
+        id: 57,
+        q: "«صَدِيقٌ» so‘zining ma’nosi nima?",
+        options: ["Do‘st", "Shifokor", "Maktab", "Shahar"],
+        ans: 0,
+        exp: "«صَدِيقٌ» — do‘st.",
+        vocab: [{ ar: "صَدِيقٌ", uz: "Do‘st" }]
+      },
+      {
+        id: 58,
+        q: "«مَدْرَسَةٌ» so‘zining ma’nosi qaysi?",
+        options: ["Maktab", "Universitet", "Kasalxona", "Mehmonxona"],
+        ans: 0,
+        exp: "«مَدْرَسَةٌ» — maktab.",
+        vocab: [{ ar: "مَدْرَسَةٌ", uz: "Maktab" }]
+      },
+      {
+        id: 59,
+        q: "«أَعْمَلُ» fe’lining ma’nosi nima?",
+        options: ["Ishlayman", "O‘qiyman", "Yozaman", "Kelaman"],
+        ans: 0,
+        exp: "«أَعْمَلُ» — ishlayman.",
+        vocab: [{ ar: "أَعْمَلُ", uz: "Ishlayman" }]
+      },
+      {
+        id: 60,
+        q: "«مَطْعَمٌ» so‘zining ma’nosi nima?",
+        options: ["Restoran / ovqatlanish joyi", "Maktab", "Universitet", "Institut / markaz"],
+        ans: 0,
+        exp: "«مَطْعَمٌ» — restoran / oshxona.",
+        vocab: [{ ar: "مَطْعَمٌ", uz: "Restoran" }]
+      },
+      {
+        id: 61,
+        q: "«مَعْهَدٌ» so‘zi nimani anglatadi?",
+        options: ["Institut / o‘quv markazi", "Kasalxona", "Uy", "Daftar"],
+        ans: 0,
+        exp: "«مَعْهَدٌ» — institut / bilim yurti.",
+        vocab: [{ ar: "مَعْهَدٌ", uz: "Institut" }]
+      },
+      {
+        id: 62,
+        q: "«رَبَّةُ بَيْتٍ» iborasining ma’nosi qaysi?",
+        options: ["Uy bekasi", "Muhandis ayol", "Shifokor ayol", "Talaba qiz"],
+        ans: 0,
+        exp: "«رَبَّةُ بَيْتٍ» — uy bekasi.",
+        vocab: [{ ar: "رَبَّةُ بَيْتٍ", uz: "Uy bekasi" }]
+      },
+      {
+        id: 63,
+        q: "«مُهَنْدِسَةٌ» so‘zi qanday tarjima qilinadi?",
+        options: ["Muhandis (ayol)", "O‘qituvchi (erkak)", "Direktor (ayol)", "Do‘st (erkak)"],
+        ans: 0,
+        exp: "«مُهَنْدِسَةٌ» — muhandis ayol.",
+        vocab: [{ ar: "مُهَنْدِسَةٌ", uz: "Muhandis (ayol)" }]
+      },
+      {
+        id: 64,
+        q: "«الْفُنْدُقُ» so‘zining ma’nosi nima?",
+        options: ["Mehmonxona", "Shahar", "Davlat", "Maktab"],
+        ans: 0,
+        exp: "«الْفُنْدُقُ» — mehmonxona.",
+        vocab: [{ ar: "الْفُنْدُقُ", uz: "Mehmonxona" }]
+      },
+      {
+        id: 65,
+        q: "1-guruhdagi ortiqcha (`الْغَرِيبَةُ`) so‘zni toping: جَامِعَةٌ، مَدْرَسَةٌ، مَطْعَمٌ، مَعْهَدٌ",
+        options: ["جَامِعَةٌ", "مَدْرَسَةٌ", "مَطْعَمٌ", "مَعْهَدٌ"],
+        ans: 2,
+        exp: "«مَطْعَمٌ» (restoran) ovqatlanish joyi, qolgan uchtasi o‘quv maskani.",
+        vocab: [{ ar: "الْكَلِمَةُ الْغَرِيبَةُ", uz: "Ortiqcha / begona so‘z" }]
+      },
+      {
+        id: 66,
+        q: "2-guruhdagi ortiqcha (`الْغَرِيبَةُ`) so‘zni toping: مُعَلِّمَةٌ، رَبَّةُ بَيْتٍ، طَبِيبَةٌ، مُهَنْدِسَةٌ",
+        options: ["مُعَلِّمَةٌ", "رَبَّةُ بَيْتٍ", "طَبِيبَةٌ", "مُهَنْدِسَةٌ"],
+        ans: 1,
+        exp: "«رَبَّةُ بَيْتٍ» (uy bekasi), qolganlari tashqarida ishlanadigan kasblar.",
+        vocab: [{ ar: "رَبَّةُ بَيْتٍ", uz: "Uy bekasi" }]
+      },
+      {
+        id: 67,
+        q: "3-guruhdagi ortiqcha (`الْغَرِيبَةُ`) so‘zni toping: الْفُنْدُقُ، الْقَاهِرَةُ، دِمَشْقُ، الْقُدْسُ",
+        options: ["الْفُنْدُقُ", "الْقَاهِرَةُ", "دِمَشْقُ", "الْقُدْسُ"],
+        ans: 0,
+        exp: "«الْفُنْدُقُ» (mehmonxona), qolgan uchtasi shahar nomlari.",
+        vocab: [{ ar: "الْفُنْدُقُ", uz: "Mehmonxona" }]
+      },
+      {
+        id: 68,
+        q: "4-guruhdagi ortiqcha (`الْغَرِيبَةُ`) so‘zni toping: أَنَا، أَنْتَ، هُوَ، هَذَا",
+        options: ["أَنَا", "أَنْتَ", "هُوَ", "هَذَا"],
+        ans: 3,
+        exp: "«هَذَا» ishoriy olmosh, qolganlari kishilik olmoshlari.",
+        vocab: [{ ar: "هَذَا", uz: "Bu (ishoriy olmosh)" }]
+      },
+      {
+        id: 69,
+        q: "«مَرْحَبًا» so‘zining to‘g‘ri imlo shakli qaysi?",
+        options: ["مَرْحَبًا", "مرحبن", "مَرحَبَنَّ", "مرحباا"],
+        ans: 0,
+        exp: "Tanvin fatha alif ustida «مَرْحَبًا» shaklida yoziladi.",
+        vocab: [{ ar: "مَرْحَبًا", uz: "Salom" }]
+      },
+      {
+        id: 70,
+        q: "«أَهْلًا وَسَهْلًا» iborasining to‘g‘ri yozilishi qaysi?",
+        options: ["أَهْلًا وَسَهْلًا", "أَهْلَن وَسَهْلَن", "أَهْلَان وَسَهْلَان", "أهل وسهل"],
+        ans: 0,
+        exp: "Tanvin fatha bilan «أَهْلًا وَسَهْلًا» yoziladi.",
+        vocab: [{ ar: "أَهْلًا وَسَهْلًا", uz: "Xush kelibsiz" }]
+      },
+      {
+        id: 71,
+        q: "«حَالُكَ» so‘zining to‘g‘ri yozilishi qaysi?",
+        options: ["حَالُكَ", "هَالُكَ", "حَلكَ", "خَالُكَ"],
+        ans: 0,
+        exp: "Cho‘ziq alif va ح harfi bilan «حَالُكَ» yoziladi.",
+        vocab: [{ ar: "حَالُكَ", uz: "Sening ahvoling" }]
+      },
+      {
+        id: 72,
+        q: "«السَّلَامُ عَلَيْكُمْ» iborasining to‘g‘ri shakli qaysi?",
+        options: ["السَّلَامُ عَلَيْكُمْ", "اسلامُ أَلَيكُم", "السلام عليكمم", "السلم عليكم"],
+        ans: 0,
+        exp: "Aniq artikl «ال» va «عَلَيْكُمْ» bilan to‘g‘ri yoziladi.",
+        vocab: [{ ar: "السَّلَامُ عَلَيْكُمْ", uz: "Assalomu alaykum" }]
+      },
+      {
+        id: 73,
+        q: "«ثَلَاثُونَ عَامًا» soni nechaga teng?",
+        options: ["30", "20", "40", "35"],
+        ans: 0,
+        exp: "«ثَلَاثُونَ» — 30.",
+        vocab: [{ ar: "ثَلَاثُونَ", uz: "O‘ttiz (30)" }]
+      },
+      {
+        id: 74,
+        q: "«أَرْبَعُونَ عَامًا» soni nechaga teng?",
+        options: ["40", "30", "35", "38"],
+        ans: 0,
+        exp: "«أَرْبَعُونَ» — 40.",
+        vocab: [{ ar: "أَرْبَعُونَ", uz: "Qirq (40)" }]
+      },
+      {
+        id: 75,
+        q: "«عُمْرِي عِشْرُونَ عَامًا» gapining ma’nosi nima?",
+        options: ["Mening yoshim yigirmada (20)", "Mening yoshim o‘ttizda (30)", "Mening yoshim qirqda (40)", "Mening yoshim o‘ttiz beshda (35)"],
+        ans: 0,
+        exp: "«عِشْرُونَ عَامًا» — 20 yosh.",
+        vocab: [{ ar: "عِشْرُونَ عَامًا", uz: "20 yosh" }]
+      },
+      {
+        id: 76,
+        q: "Muzakkar birlik uchun ishlatiladigan ishoriy olmosh qaysi?",
         options: ["هَذَا", "هَذِهِ", "هِيَ", "أَنْتِ"],
         ans: 0,
-        exp: "Muzakkar birlik otlar oldidan «هَذَا» keladi.",
-        vocab: [
-          { ar: "هَذَا", uz: "Bu (erkak jins)" },
-          { ar: "هَذِهِ", uz: "Bu (ayol jins)" },
-          { ar: "هِيَ", uz: "U (ayol)" },
-          { ar: "أَنْتِ", uz: "Sen (ayol)" }
-        ]
+        exp: "Muzakkar birlik uchun «هَذَا» ishlatiladi.",
+        vocab: [{ ar: "هَذَا", uz: "Bu (erkak jins)" }]
       },
       {
-        q: "«أَعْمَلُ مُعَلِّمًا فِي الْمَدْرَسَةِ» ma’nosi qaysi?",
-        options: ["Universitetda o‘qiyman", "Maktabda o‘qituvchi bo‘lib ishlayman", "Kasalxonada shifokorman", "Uyda dam olaman"],
+        id: 77,
+        q: "Muannas birlik uchun ishlatiladigan ishoriy olmosh qaysi?",
+        options: ["هَذَا", "هَذِهِ", "هُوَ", "أَنْتَ"],
         ans: 1,
-        exp: "Maktabda o‘qituvchi bo‘lib ishlayman.",
-        vocab: [
-          { ar: "أَعْمَلُ", uz: "Ishlayman" },
-          { ar: "مُعَلِّمٌ", uz: "O‘qituvchi" },
-          { ar: "فِي", uz: "-da / ichida" },
-          { ar: "الْمَدْرَسَةُ", uz: "Maktab" }
-        ]
+        exp: "Muannas birlik uchun «هَذِهِ» ishlatiladi.",
+        vocab: [{ ar: "هَذِهِ", uz: "Bu (ayol jins)" }]
+      },
+      {
+        id: 78,
+        q: "«___ رَجُلٌ» gapiga qaysi ishoriy olmosh mos keladi?",
+        options: ["هَذَا", "هَذِهِ", "أَنَا", "هِيَ"],
+        ans: 0,
+        exp: "«رَجُلٌ» (erkak kishi) muzakkar bo‘lgani uchun «هَذَا» keladi.",
+        vocab: [{ ar: "رَجُلٌ", uz: "Erkak kishi" }]
+      },
+      {
+        id: 79,
+        q: "«___ امْرَأَةٌ» gapiga qaysi ishoriy olmosh mos keladi?",
+        options: ["هَذَا", "هَذِهِ", "هُوَ", "أَنْتَ"],
+        ans: 1,
+        exp: "«امْرَأَةٌ» (ayol kishi) muannas bo‘lgani uchun «هَذِهِ» keladi.",
+        vocab: [{ ar: "امْرَأَةٌ", uz: "Ayol kishi" }]
+      },
+      {
+        id: 80,
+        q: "«___ طَالِبٌ» va «___ طَالِبَةٌ» ketma-ketligi qanday to‘ldiriladi?",
+        options: ["هَذَا / هَذِهِ", "هَذِهِ / هَذَا", "هَذَا / هَذَا", "هَذِهِ / هَذِهِ"],
+        ans: 0,
+        exp: "«طَالِبٌ» muzakkar (`هَذَا`), «طَالِبَةٌ» muannas (`هَذِهِ`).",
+        vocab: [{ ar: "طَالِبٌ", uz: "Talaba (yigit)" }, { ar: "طَالِبَةٌ", uz: "Talaba (qiz)" }]
+      },
+      {
+        id: 81,
+        q: "«___ قَلَمٌ» va «___ حَقِيبَةٌ» ketma-ketligi qanday to‘ldiriladi?",
+        options: ["هَذَا / هَذِهِ", "هَذِهِ / هَذَا", "هَذِهِ / هَذِهِ", "هَذَا / هَذَا"],
+        ans: 0,
+        exp: "«قَلَمٌ» (ruchka/qalam) muzakkar, «حَقِيبَةٌ» (sumka) muannas.",
+        vocab: [{ ar: "قَلَمٌ", uz: "Qalam / ruchka" }, { ar: "حَقِيبَةٌ", uz: "Sumka" }]
+      },
+      {
+        id: 82,
+        q: "«___ بَيْتٌ» va «___ سَبُّورَةٌ» ketma-ketligi qanday to‘ldiriladi?",
+        options: ["هَذَا / هَذِهِ", "هَذِهِ / هَذَا", "هَذَا / هَذَا", "هَذِهِ / هَذِهِ"],
+        ans: 0,
+        exp: "«بَيْتٌ» (uy) muzakkar, «سَبُّورَةٌ» (doska) muannas.",
+        vocab: [{ ar: "بَيْتٌ", uz: "Uy" }, { ar: "سَبُّورَةٌ", uz: "Doska" }]
+      },
+      {
+        id: 83,
+        q: "«___ كِتَابٌ» va «___ مَدْرَسَةٌ» ketma-ketligi qanday to‘ldiriladi?",
+        options: ["هَذَا / هَذِهِ", "هَذِهِ / هَذَا", "هَذَا / هَذَا", "هَذِهِ / هَذِهِ"],
+        ans: 0,
+        exp: "«كِتَابٌ» (kitob) muzakkar, «مَدْرَسَةٌ» (maktab) muannas.",
+        vocab: [{ ar: "كِتَابٌ", uz: "Kitob" }]
+      },
+      {
+        id: 84,
+        q: "«___ طَالِبٌ» (murojaat/xabarda) qaysi olmosh mos keladi?",
+        options: ["أَنْتَ", "أَنْتِ", "هِيَ", "هَذِهِ"],
+        ans: 0,
+        exp: "Muzakkar muxotab uchun «أَنْتَ» keladi.",
+        vocab: [{ ar: "أَنْتَ طَالِبٌ", uz: "Sen talabasan (yigitga)" }]
+      },
+      {
+        id: 85,
+        q: "«___ طَالِبَةٌ» (murojaatda) qaysi olmosh mos keladi?",
+        options: ["أَنْتِ", "أَنْتَ", "هُوَ", "هَذَا"],
+        ans: 0,
+        exp: "Muannas muxotab uchun «أَنْتِ» keladi.",
+        vocab: [{ ar: "أَنْتِ طَالِبَةٌ", uz: "Sen talabasan (qizga)" }]
+      },
+      {
+        id: 86,
+        q: "«___ طَبِيبَةٌ مُجْتَهِدَةٌ» gapiga qaysi olmosh mos keladi?",
+        options: ["هِيَ", "هُوَ", "أَنْتَ", "هَذَا"],
+        ans: 0,
+        exp: "Muannas g‘oib uchun «هِيَ» ishlatiladi.",
+        vocab: [{ ar: "هِيَ", uz: "U (ayol)" }, { ar: "مُجْتَهِدَةٌ", uz: "Tirishqoq (ayol)" }]
+      },
+      {
+        id: 87,
+        q: "«___ رَجُلٌ قَوِيٌّ» gapiga qaysi olmosh mos keladi?",
+        options: ["هُوَ", "هِيَ", "أَنْتِ", "هَذِهِ"],
+        ans: 0,
+        exp: "Muzakkar g‘oib uchun «هُوَ» ishlatiladi.",
+        vocab: [{ ar: "هُوَ", uz: "U (erkak)" }, { ar: "قَوِيٌّ", uz: "Kuchli" }]
+      },
+      {
+        id: 88,
+        q: "«___ مُهَنْدِسَةٌ نَشِيطَةٌ» gapiga qaysi olmosh mos keladi?",
+        options: ["هِيَ", "هُوَ", "أَنْتَ", "هَذَا"],
+        ans: 0,
+        exp: "«مُهَنْدِسَةٌ نَشِيطَةٌ» muannas bo‘lgani uchun «هِيَ» mos keladi.",
+        vocab: [{ ar: "نَشِيطَةٌ", uz: "Faol / g‘ayratli (ayol)" }]
+      },
+      {
+        id: 89,
+        q: "«___ اسْمُكَ عَامِرٌ» gapida qaysi olmosh keladi?",
+        options: ["أَنْتَ", "هِيَ", "أَنَا", "هَذِهِ"],
+        ans: 0,
+        exp: "«اسْمُكَ» (sening isming) bo‘lgani uchun «أَنْتَ» mos keladi.",
+        vocab: [{ ar: "عَامِرٌ", uz: "Omir" }]
+      },
+      {
+        id: 90,
+        q: "«___ اسْمِي مُحَمَّدٌ» gapida qaysi olmosh keladi?",
+        options: ["أَنَا", "أَنْتِ", "هُوَ", "هِيَ"],
+        ans: 0,
+        exp: "«اسْمِي» (mening ismim) bo‘lgani uchun «أَنَا» mos keladi.",
+        vocab: [{ ar: "أَنَا", uz: "Men" }, { ar: "مُحَمَّدٌ", uz: "Muhammad" }]
+      },
+      {
+        id: 91,
+        q: "«___ صَدِيقِي» gapiga mos olmosh qaysi?",
+        options: ["هُوَ", "هِيَ", "أَنْتِ", "هَذِهِ"],
+        ans: 0,
+        exp: "«صَدِيقِي» (mening do‘stim — muzakkar) uchun «هُوَ» keladi.",
+        vocab: [{ ar: "صَدِيقِي", uz: "Mening do‘stim" }]
+      },
+      {
+        id: 92,
+        q: "«___ مُدِيرَةٌ» gapiga mos olmosh qaysi?",
+        options: ["هِيَ", "هُوَ", "أَنْتَ", "هَذَا"],
+        ans: 0,
+        exp: "«مُدِيرَةٌ» (direktor ayol) uchun «هِيَ» keladi.",
+        vocab: [{ ar: "مُدِيرَةٌ", uz: "Direktor (ayol)" }]
+      },
+      {
+        id: 93,
+        q: "«___ هَذَا؟ هَذَا صَدِيقِي يَاسِرٌ.» bo‘sh o‘ringa qaysi so‘roq so‘zi tushadi?",
+        options: ["مَنْ", "أَيْنَ", "كَيْفَ", "مَاذَا"],
+        ans: 0,
+        exp: "Inson haqida so‘ralganda «مَنْ» (Kim?) ishlatiladi.",
+        vocab: [{ ar: "مَنْ", uz: "Kim" }]
+      },
+      {
+        id: 94,
+        q: "«___ هَذَا؟ هَذَا كِتَابٌ.» bo‘sh o‘ringa qaysi so‘roq so‘zi mos keladi?",
+        options: ["مَا", "مَنْ", "أَيْنَ", "كَيْفَ"],
+        ans: 0,
+        exp: "Narsa-predmet haqida so‘ralganda «مَا» (Nima?) ishlatiladi.",
+        vocab: [{ ar: "مَا", uz: "Nima" }]
+      },
+      {
+        id: 95,
+        q: "«___ تَعْمَلُ؟ أَعْمَلُ فِي الْجَامِعَةِ.» gapida qaysi so‘roq so‘zi keladi?",
+        options: ["أَيْنَ", "مَنْ", "مَا", "كَيْفَ"],
+        ans: 0,
+        exp: "Joy haqida so‘ralganda «أَيْنَ» (Qayerda?) keladi.",
+        vocab: [{ ar: "أَيْنَ", uz: "Qayerda" }]
+      },
+      {
+        id: 96,
+        q: "«___ حَالُكَ؟ بِخَيْرٍ، وَالْحَمْدُ لِلَّهِ.» gapida qaysi so‘roq so‘zi ishlatiladi?",
+        options: ["كَيْفَ", "مَنْ", "أَيْنَ", "مَاذَا"],
+        ans: 0,
+        exp: "Holat so‘ralganda «كَيْفَ» (Qanday?) keladi.",
+        vocab: [{ ar: "كَيْفَ", uz: "Qanday" }]
+      },
+      {
+        id: 97,
+        q: "«___ تَعْمَلُ؟ أَعْمَلُ مُعَلِّمًا.» gapida qaysi so‘roq so‘zi mos keladi?",
+        options: ["مَاذَا", "أَيْنَ", "مَنْ", "كَيْفَ"],
+        ans: 0,
+        exp: "Faoliyat / nima ish qilishini so‘rashda «مَاذَا» ishlatiladi.",
+        vocab: [{ ar: "مَاذَا", uz: "Nima (fe’l oldidan)" }]
+      },
+      {
+        id: 98,
+        q: "«أَعْمَلُ — فِي — مُعَلِّمًا — الْجَامِعَةِ» so‘zlaridan to‘g‘ri gap qaysi?",
+        options: ["أَعْمَلُ مُعَلِّمًا فِي الْجَامِعَةِ", "فِي الْجَامِعَةِ أَعْمَلُ مُعَلِّمًا", "مُعَلِّمًا أَعْمَلُ فِي الْجَامِعَةِ", "الْجَامِعَةِ فِي أَعْمَلُ مُعَلِّمًا"],
+        ans: 0,
+        exp: "Darslikdagi tartib: «أَعْمَلُ مُعَلِّمًا فِي الْجَامِعَةِ» (Universitetda o‘qituvchi bo‘lib ishlayman).",
+        vocab: [{ ar: "أَعْمَلُ مُعَلِّمًا فِي الْجَامِعَةِ", uz: "Universitetda o‘qituvchi bo‘lib ishlayman" }]
+      },
+      {
+        id: 99,
+        q: "«مَرْحَبًا — عَادِلٌ — اسْمِي — بِكُمْ» so‘zlaridan tabiiy tanishuv iborasi qaysi?",
+        options: ["مَرْحَبًا بِكُمْ، اسْمِي عَادِلٌ", "اسْمِي بِكُمْ مَرْحَبًا عَادِلٌ", "عَادِلٌ مَرْحَبًا اسْمِي بِكُمْ", "بِكُمْ اسْمِي عَادِلٌ مَرْحَبًا"],
+        ans: 0,
+        exp: "To‘g‘ri tartib: «مَرْحَبًا بِكُمْ، اسْمِي عَادِلٌ» (Salom sizlarga, ismim Odil).",
+        vocab: [{ ar: "عَادِلٌ", uz: "Odil" }]
+      },
+      {
+        id: 100,
+        q: "«أَنَا — مِنْ — مِصْرِيٌّ — مَدِينَةِ — الْقَاهِرَةِ» so‘zlaridan to‘g‘ri gap qaysi?",
+        options: ["أَنَا مِصْرِيٌّ مِنْ مَدِينَةِ الْقَاهِرَةِ", "مَدِينَةِ أَنَا مِنْ مِصْرِيٌّ الْقَاهِرَةِ", "الْقَاهِرَةِ مِصْرِيٌّ مِنْ أَنَا مَدِينَةِ", "مِنْ الْقَاهِرَةِ أَنَا مَدِينَةِ مِصْرِيٌّ"],
+        ans: 0,
+        exp: "To‘g‘ri tartib: «أَنَا مِصْرِيٌّ مِنْ مَدِينَةِ الْقَاهِرَةِ» (Men misrlikman, Qohira shahridanman).",
+        vocab: [{ ar: "مِصْرِيٌّ", uz: "Misrlik" }, { ar: "مِنْ مَدِينَةِ الْقَاهِرَةِ", uz: "Qohira shahridan" }]
       }
     ];
 
-    const MASHQ_1_100 = Array.from({ length: 100 }, (_, i) => {
-      const base = BASE_MCQ[i % BASE_MCQ.length];
-      const round = Math.floor(i / BASE_MCQ.length) + 1;
+    const BASE_TRANSLATE = [
+      {
+        uz: "Assalomu alaykum.", ar: "السَّلَامُ عَلَيْكُمْ", note: "Standart arabcha salomlashish.",
+        vocab: [{ ar: "السَّلَامُ", uz: "Salom / tinchlik" }, { ar: "عَلَيْكُمْ", uz: "Sizlarga" }, { ar: "وَعَلَيْكُمُ السَّلَامُ", uz: "Va alaykum assalom" }]
+      },
+      {
+        uz: "Va alaykum assalom.", ar: "وَعَلَيْكُمُ السَّلَامُ", note: "Salomga javob iborasi.",
+        vocab: [{ ar: "وَعَلَيْكُمُ", uz: "Va sizlarga" }, { ar: "السَّلَامُ", uz: "Salom" }, { ar: "السَّلَامُ عَلَيْكُمْ", uz: "Assalomu alaykum" }]
+      },
+      {
+        uz: "Xayrli tong.", ar: "صَبَاحُ الْخَيْرِ", note: "Ertalabki salomlashish.",
+        vocab: [{ ar: "صَبَاحٌ", uz: "Tong / ertalab" }, { ar: "الْخَيْرُ", uz: "Xayr / yaxshilik" }, { ar: "صَبَاحُ النُّورِ", uz: "Nurli tong bo‘lsin" }]
+      },
+      {
+        uz: "Nurli tong bo‘lsin.", ar: "صَبَاحُ النُّورِ", note: "«صَبَاحُ الْخَيْرِ» ga javob.",
+        vocab: [{ ar: "صَبَاحٌ", uz: "Tong" }, { ar: "النُّورُ", uz: "Nur" }, { ar: "صَبَاحُ الْخَيْرِ", uz: "Xayrli tong" }]
+      },
+      {
+        uz: "Xayrli kech.", ar: "مَسَاءُ الْخَيْرِ", note: "Kechki salomlashish.",
+        vocab: [{ ar: "مَسَاءٌ", uz: "Kech / oqshom" }, { ar: "الْخَيْرُ", uz: "Xayr" }, { ar: "مَسَاءُ النُّورِ", uz: "Nurli kech bo‘lsin" }]
+      },
+      {
+        uz: "Ahvolingiz qanday? (erkakka)", ar: "كَيْفَ حَالُكَ؟", note: "Muzakkar murojaat: ـكَ.",
+        vocab: [{ ar: "كَيْفَ", uz: "Qanday" }, { ar: "حَالٌ", uz: "Ahvol" }, { ar: "ـكَ", uz: "Sening (erkakka)" }]
+      },
+      {
+        uz: "Ahvolingiz qanday? (ayolga)", ar: "كَيْفَ حَالُكِ؟", note: "Muannas murojaat: ـكِ.",
+        vocab: [{ ar: "كَيْفَ", uz: "Qanday" }, { ar: "حَالٌ", uz: "Ahvol" }, { ar: "ـكِ", uz: "Sening (ayolga)" }]
+      },
+      {
+        uz: "Yaxshi, Allohga shukr.", ar: "بِخَيْرٍ، وَالْحَمْدُ لِلَّهِ", note: "Hol-ahvolga ijobiy javob.",
+        vocab: [{ ar: "بِخَيْرٍ", uz: "Yaxshi" }, { ar: "وَالْحَمْدُ", uz: "Va hamd/shukr" }, { ar: "لِلَّهِ", uz: "Allohga" }]
+      },
+      {
+        uz: "Siz qayerdansiz? (erkakka)", ar: "مِنْ أَيْنَ أَنْتَ؟", note: "«مِنْ أَيْنَ» — qayerdan.",
+        vocab: [{ ar: "مِنْ", uz: "-dan" }, { ar: "أَيْنَ", uz: "Qayer" }, { ar: "أَنْتَ", uz: "Sen (erkak)" }]
+      },
+      {
+        uz: "Men O‘zbekistondanman.", ar: "أَنَا مِنْ أُوزْبَكِسْتَانَ", note: "Davlat nomi bilan javob.",
+        vocab: [{ ar: "أَنَا", uz: "Men" }, { ar: "مِنْ", uz: "-dan" }, { ar: "أُوزْبَكِسْتَانَ", uz: "O‘zbekiston" }]
+      },
+      {
+        uz: "Nima ish qilasiz? (erkakka)", ar: "مَاذَا تَعْمَلُ؟", note: "Kasb/faoliyat haqida savol.",
+        vocab: [{ ar: "مَاذَا", uz: "Nima" }, { ar: "تَعْمَلُ", uz: "Ishlaysan / qilasan" }, { ar: "أَعْمَلُ", uz: "Ishlayman" }]
+      },
+      {
+        uz: "Men maktabda o‘qituvchi bo‘lib ishlayman.", ar: "أَعْمَلُ مُعَلِّمًا فِي الْمَدْرَسَةِ", note: "«مُعَلِّمًا» — mansub holat.",
+        vocab: [{ ar: "أَعْمَلُ", uz: "Ishlayman" }, { ar: "مُعَلِّمًا", uz: "O‘qituvchi bo‘lib" }, { ar: "فِي الْمَدْرَسَةِ", uz: "Maktabda" }]
+      },
+      {
+        uz: "Men arab tilini o‘qiyman.", ar: "أَدْرُسُ اللُّغَةَ الْعَرَبِيَّةَ", note: "«أَدْرُسُ» — o‘qiyman / o‘rganaman.",
+        vocab: [{ ar: "أَدْرُسُ", uz: "O‘qiyman / o‘rganaman" }, { ar: "اللُّغَةَ", uz: "Tilni" }, { ar: "الْعَرَبِيَّةَ", uz: "Arabcha" }]
+      },
+      {
+        uz: "U (ayol) shifokor.", ar: "هِيَ طَبِيبَةٌ", note: "Muannas shakl: طَبِيبَةٌ.",
+        vocab: [{ ar: "هِيَ", uz: "U (ayol)" }, { ar: "طَبِيبَةٌ", uz: "Shifokor (ayol)" }, { ar: "طَبِيبٌ", uz: "Shifokor (erkak)" }]
+      },
+      {
+        uz: "Mening yoshim o‘ttizda.", ar: "عُمْرِي ثَلَاثُونَ عَامًا", note: "«ثَلَاثُونَ عَامًا» — 30 yosh.",
+        vocab: [{ ar: "عُمْرِي", uz: "Mening yoshim" }, { ar: "ثَلَاثُونَ", uz: "O‘ttiz (30)" }, { ar: "عَامًا", uz: "Yil / yosh" }]
+      }
+    ];
+
+    const MASHQ_2_100 = Array.from({ length: 100 }, (_, i) => {
+      const base = BASE_TRANSLATE[i % BASE_TRANSLATE.length];
+      const round = Math.floor(i / BASE_TRANSLATE.length) + 1;
       return {
         id: i + 1,
-        q: round === 1 ? base.q : `[${round}-variant] ${base.q}`,
-        options: [...base.options],
-        ans: base.ans,
-        exp: base.exp,
+        uz: round === 1 ? base.uz : `${base.uz} (${round}-mashq)`,
+        ar: base.ar,
+        note: base.note,
         vocab: [...base.vocab]
       };
     });
+
+    function stripTashkil(str) {
+      return (str || "").replace(/[\u064B-\u065F\u0670]/g, "");
+    }
+    function normalizeArabic(str) {
+      return stripTashkil(str || "")
+        .replace(/[إأآا]/g, "ا")
+        .replace(/ى/g, "ي")
+        .replace(/ة/g, "ه")
+        .replace(/[؟،؛.]/g, "")
+        .replace(/\s+/g, " ")
+        .trim();
+    }
+
+    const PLATFORM_DATA = {
+      books: [
+        {
+          id: "al-manhaj-al-alamiy",
+          title: "Al-Manhaj al-Alamiy",
+          arTitle: "الْمَنْهَجُ الْعَالَمِيُّ",
+          badge: "Asosiy kitob",
+          tags: ["A1–C2 darajalar", "1-Vahda ochiq • Yangi vahdalar qulf", "Lug‘at yordamchi"],
+          desc: "Darajani tanlang (A1–C2) — 1-Vahda kirgan foydalanuvchiga ochiq, keyingi yangi vahdalar ruxsat berguncha qulf holatda turadi.",
+          levels: [
+            {
+              level: "A1", stage: "Boshlang‘ich", bookNo: "1-kitob", statusText: "Ochiq • 1-Vahda",
+              desc: "Boshlang‘ich muloqot, lug‘at va 1-Vahda mashqlari.",
+              active: true,
+              vahdas: [
+                {
+                  id: 1,
+                  accessKey: "vahda-1",
+                  code: "VAHDA 1",
+                  uzTitle: "1-Vahda: Salomlashish va tanishish",
+                  arTitle: "التَّحِيَّةُ وَالتَّعَارُفُ",
+                  sub: "1-Mashq (100 mashq) • 2-Mashq (100 ta o‘zbekcha gapni arabchaga yozish)",
+                  mashqlar: [
+                    {
+                      id: "m1", kind: "mcq", badge: "1-MASHQ", count: "100", arWord: "اِخْتِبَارٌ", btnText: "Boshlash",
+                      modeLabel: "Rejim: 1-Mashq (100 mashq)",
+                      title: "1-Mashq (100 mashq)",
+                      sub: "Salomlashish, tanishish va asosiy iboralar • 100 ta test mashqi + lug‘at yordam",
+                      items: MASHQ_1_100
+                    },
+                    {
+                      id: "m2", kind: "translate", badge: "2-MASHQ", count: "100", arWord: "تَرْجَمَةٌ", btnText: "Yozish",
+                      modeLabel: "Rejim: 2-Mashq (O‘zbekcha → Arabcha yozish)",
+                      title: "2-Mashq (100 ta o‘zbekcha gapni arabchaga o‘girib yozish)",
+                      sub: "O‘zbekcha gapni o‘qing va arabchaga o‘girib yozing • Lug‘at yordamchi mavjud",
+                      items: MASHQ_2_100
+                    }
+                  ]
+                },
+                {
+                  id: 2,
+                  accessKey: "vahda-2",
+                  code: "VAHDA 2",
+                  uzTitle: "2-Vahda: Oila va kundalik hayot (Yangi vahda)",
+                  arTitle: "الْأُسْرَةُ وَالْحَيَاةُ الْيَوْمِيَّةُ",
+                  sub: "Yangi vahda — ruxsat berilguncha qulf holatda turadi.",
+                  mashqlar: [
+                    {
+                      id: "m1", kind: "mcq", badge: "1-MASHQ", count: "100", arWord: "اِخْتِبَارٌ", btnText: "Boshlash",
+                      modeLabel: "Rejim: 1-Mashq (100 mashq)",
+                      title: "1-Mashq (100 mashq)",
+                      sub: "2-Vahda test mashqlari",
+                      items: MASHQ_1_100
+                    }
+                  ]
+                }
+              ]
+            },
+            { level: "A2", stage: "Asosiy", bookNo: "2-kitob", statusText: "Tez kunda", desc: "Kundalik mavzular, qisqa matnlar va gap tuzish mashqlari.", active: false, vahdas: [] },
+            { level: "B1", stage: "O‘rta", bookNo: "3-kitob", statusText: "Tez kunda", desc: "Erkin fikr bildirish, matn tahlili va mustahkamlash.", active: false, vahdas: [] },
+            { level: "B2", stage: "O‘rta-yuqori", bookNo: "4-kitob", statusText: "Tez kunda", desc: "Murakkabroq mavzular, izchil nutq va tarjima amaliyoti.", active: false, vahdas: [] },
+            { level: "C1", stage: "Yuqori", bookNo: "5-kitob", statusText: "Tez kunda", desc: "Akademik va uslubiy matnlar, chuqur tahlil mashqlari.", active: false, vahdas: [] },
+            { level: "C2", stage: "Mukammal", bookNo: "6-kitob", statusText: "Tez kunda", desc: "Oliy darajadagi nutq, tarjima va adabiy ifoda mashqlari.", active: false, vahdas: [] }
+          ]
+        }
+      ],
+      videos: [
+        {
+          id: "vid-1",
+          title: "1-Video vazifa (Joy tayyor)",
+          arTitle: "الْوَاجِبُ الْفِيدْيُوِيُّ ١",
+          desc: "Video link yoki rasm vazifasi tashlasangiz shu yerga qo‘shiladi.",
+          url: "",
+          image: ""
+        }
+      ]
+    };
+
+    const THEME_OPTIONS = [
+      { id: "sepia", name: "Sariq mutola", nameAr: "الْقِرَاءَةُ الصَّفْرَاءُ", desc: "Issiq sariq mutolaa foni", descAr: "خَلْفِيَّةٌ صَفْرَاءُ دَافِئَةٌ" },
+      { id: "paper", name: "Mutolaa (Feruza)", nameAr: "فَيْرُوزِيٌّ هَادِئٌ", desc: "Yengil feruza fon", descAr: "خَلْفِيَّةٌ فَيْرُوزِيَّةٌ خَفِيفَةٌ" },
+      { id: "white", name: "Oq", nameAr: "أَبْيَضُ", desc: "Toza oq fon", descAr: "وَرَقَةٌ بَيْضَاءُ نَقِيَّةٌ" },
+      { id: "night", name: "Tungi", nameAr: "لَيْلِيٌّ", desc: "To‘q tungi fon", descAr: "وَضْعٌ لَيْلِيٌّ" },
+      { id: "graphite", name: "Grafit", nameAr: "رَمَادِيٌّ دَاكِنٌ", desc: "Kulrang sokin fon", descAr: "خَلْفِيَّةٌ رَمَادِيَّةٌ" },
+      { id: "contrast", name: "Yuqori kontrast", nameAr: "تَبَايُنٌ عَالٍ", desc: "Oq fon va qora matn", descAr: "تَبَايُنٌ وَاضِحٌ" }
+    ];
+
+    const UI_TEXT = {
+      booksPill: "Bosh bo‘lim • الْكُتُبُ",
+      booksTitle: "KITOBLAR",
+      booksSub: "Kitobni tanlang — uning ichida darajalar (A1–C2), vahdalar va mashqlar mavjud.",
+      errPill: "Xatolar tahlili",
+      errTitle: "XATOLARIM",
+      errSub: "Qaysi bo‘lim (Kitob • Daraja • Vahda) va qaysi mashqda xato qilganingiz shu yerda ko‘rinadi.",
+      vidPill: "Videolar",
+      vidTitle: "Video vazifalar",
+      vidSub: "Video link yoki rasm vazifasi tashlasangiz shu yerda chiqadi.",
+      setPill: "Sozlamalar",
+      setTitle: "Alifbo, 2 ta shrift, rang va fon",
+      scriptLbl: "Alifbo turi:",
+      fontLbl: "2 ta arabcha shrift (lotin/kirillda Plus Jakarta Sans):",
+      colorTitle: "🎨 Rang funksiyasi",
+      colorSub: "Urg‘u rangini tanlang",
+      themeLbl: "Fon va Sariq mutola:",
+      navBooks: "Kitoblar",
+      navErrors: "Xatolarim",
+      navVideos: "Videolar",
+      navSettings: "Sozlamalar",
+      navAuth: "Kirish"
+    };
+
+    const AR_TEXT = {
+      booksPill: "الْقِسْمُ الرَّئِيسِيُّ • الْكُتُبُ",
+      booksTitle: "الْكُتُبُ",
+      booksSub: "اخْتَرِ الْكِتَابَ — وَحَلَّ التَّمَارِينَ دَاخِلَ الْوَحْدَةِ.",
+      errPill: "تَحْلِيلُ الْأَخْطَاءِ",
+      errTitle: "أَخْطَائِي",
+      errSub: "يَظْهَرُ هُنَا فِي أَيِّ قِسْمٍ وَأَيِّ تَمْرِينٍ أَخْطَأْتَ.",
+      vidPill: "الْفِيدْيُو",
+      vidTitle: "الْوَاجِبَاتُ الْفِيدْيُوِيَّةُ",
+      vidSub: "عِنْدَ إِرْسَالِ فِيدْيُو أَوْ صُورَةٍ سَتَظْهَرُ هُنَا.",
+      setPill: "الْإِعْدَادَاتُ",
+      setTitle: "الْأَبْجَدِيَّةُ وَخَطَّانِ وَاللَّوْنُ وَالْخَلْفِيَّةُ",
+      scriptLbl: "نَوْعُ الْأَبْجَدِيَّةِ:",
+      fontLbl: "خَطَّانِ عَرَبِيَّانِ (Plus Jakarta Sans لِلَّاتِينِيَّةِ وَالْكِيرِيلِيَّةِ):",
+      colorTitle: "🎨 وَظِيفَةُ الْأَلْوَانِ",
+      colorSub: "اخْتَرْ لَوْنَ التَّمَيُّزِ",
+      themeLbl: "الْخَلْفِيَّاتُ وَالْقِرَاءَةُ الصَّفْرَاءُ:",
+      navBooks: "الْكُتُبُ",
+      navErrors: "أَخْطَائِي",
+      navVideos: "الْفِيدْيُو",
+      navSettings: "الْإِعْدَادَاتُ",
+      navAuth: "الدُّخُولُ"
+    };
+
+    function toNewAlphabet(s) {
+      return (s || "")
+        .replace(/O‘/g, "Ö").replace(/o‘/g, "ö")
+        .replace(/O'/g, "Ö").replace(/o'/g, "ö")
+        .replace(/G‘/g, "Ğ").replace(/g‘/g, "ğ")
+        .replace(/G'/g, "Ğ").replace(/g'/g, "ğ")
+        .replace(/Sh/g, "Ş").replace(/sh/g, "ş")
+        .replace(/Ch/g, "Ç").replace(/ch/g, "ç")
+        .replace(/I/g, "İ").replace(/ı/g, "i");
+    }
+    function turkishToUzLatin(s) {
+      const yangi = toNewAlphabet(s || "");
+      return yangi
+        .replace(/Ğ/g, "G‘").replace(/ğ/g, "g‘")
+        .replace(/Ş/g, "Sh").replace(/ş/g, "sh")
+        .replace(/Ç/g, "Ch").replace(/ç/g, "ch")
+        .replace(/Ö/g, "O‘").replace(/ö/g, "o‘")
+        .replace(/İ/g, "I").replace(/i/g, "i");
+    }
+    function uzLatinToCyrillic(input) {
+      const lat = turkishToUzLatin(input || "");
+      return lat.replace(/[A-Za-z‘’ʻʼ]+/g, w => {
+        let x = w.replace(/O‘/g,"Ў").replace(/o‘/g,"ў").replace(/G‘/g,"Ғ").replace(/g‘/g,"ғ").replace(/Sh/g,"Ш").replace(/sh/g,"ш").replace(/Ch/g,"Ч").replace(/ch/g,"ч").replace(/Yo/g,"Ё").replace(/yo/g,"ё").replace(/Yu/g,"Ю").replace(/yu/g,"ю").replace(/Ya/g,"Я").replace(/ya/g,"я").replace(/Ye/g,"Е").replace(/ye/g,"е");
+        const m = { A:"А",a:"а",B:"Б",b:"б",D:"Д",d:"д",E:"Э",e:"е",F:"Ф",f:"ф",G:"Г",g:"г",H:"Ҳ",h:"ҳ",I:"И",i:"и",J:"Ж",j:"ж",K:"К",k:"к",L:"Л",l:"л",M:"М",m:"м",N:"Н",n:"н",O:"О",o:"о",P:"П",p:"п",Q:"Қ",q:"қ",R:"Р",r:"р",S:"С",s:"с",T:"Т",t:"т",U:"У",u:"у",V:"В",v:"в",X:"Х",x:"х",Y:"Й",y:"й",Z:"З",z:"з","‘":"ъ","’":"ъ" };
+        return [...x].map(c => m[c] || c).join("");
+      });
+    }
+    function tStr(uz, ar = "") {
+      const mode = document.documentElement.getAttribute("data-script") || "turkish";
+      if (mode === "arabic") return ar || uz;
+      if (mode === "cyrillic") return uzLatinToCyrillic(uz);
+      if (mode === "latin") return turkishToUzLatin(uz);
+      return toNewAlphabet(uz);
+    }
+    function applyScriptToDOM() {
+      const mode = document.documentElement.getAttribute("data-script") || "turkish";
+      document.body.classList.toggle("ar-ui", mode === "arabic");
+      document.querySelectorAll("[data-t]").forEach(el => {
+        const k = el.getAttribute("data-t");
+        if (UI_TEXT[k]) el.textContent = mode === "arabic" ? (AR_TEXT[k] || UI_TEXT[k]) : tStr(UI_TEXT[k]);
+      });
+      ["turkish","latin","cyrillic","arabic"].forEach(k => document.getElementById("sc-" + k)?.classList.toggle("active", k === mode));
+      renderThemeOptions();
+      if (document.getElementById("screenBooks")?.classList.contains("active")) {
+        renderContinueBanner();
+      }
+      if (document.getElementById("screenMashqRun")?.classList.contains("active")) {
+        renderMashqItem();
+      }
+      if (document.getElementById("screenErrors")?.classList.contains("active")) {
+        renderErrorsPage();
+      }
+    }
+    function setScript(mode) {
+      document.documentElement.setAttribute("data-script", mode);
+      localStorage.setItem("manhaj_script", mode);
+      applyScriptToDOM();
+    }
+    function setAccentColor(hex) {
+      document.documentElement.style.setProperty("--accent", hex);
+      document.documentElement.style.setProperty("--accent-hover", hex);
+      document.documentElement.style.setProperty("--geo-bg", hex);
+      document.documentElement.style.setProperty("--book-grad", `linear-gradient(135deg, ${hex} 0%, ${hex}CC 100%)`);
+      localStorage.setItem("manhaj_custom_accent", hex);
+      const p = document.getElementById("customColorPicker");
+      if (p) p.value = hex;
+    }
+    function applyTheme(id, save = true) {
+      const valid = THEME_OPTIONS.some(t => t.id === id) ? id : "sepia";
+      document.documentElement.setAttribute("data-theme", valid);
+      localStorage.removeItem("manhaj_custom_accent");
+      document.documentElement.style.removeProperty("--accent");
+      document.documentElement.style.removeProperty("--accent-hover");
+      document.documentElement.style.removeProperty("--geo-bg");
+      document.documentElement.style.removeProperty("--book-grad");
+      if (save) localStorage.setItem("manhaj_theme", valid);
+      renderThemeOptions();
+    }
+    function applyFont(fontId, save = true) {
+      const valid = fontId === "naskh" ? "naskh" : "amiri";
+      document.documentElement.setAttribute("data-font", valid);
+      if (save) localStorage.setItem("manhaj_font", valid);
+      ["amiri","naskh"].forEach(f => document.getElementById("fn-" + f)?.classList.toggle("active", f === valid));
+    }
+    function renderThemeOptions() {
+      const cur = document.documentElement.getAttribute("data-theme");
+      const wrap = document.getElementById("themeOptionsList");
+      if (!wrap) return;
+      wrap.innerHTML = "";
+      THEME_OPTIONS.forEach(opt => {
+        const d = document.createElement("div");
+        d.className = "theme-card" + (opt.id === cur ? " active" : "");
+        d.innerHTML = `<div><b>${tStr(opt.name, opt.nameAr)}</b><div style="font-size:12px;color:var(--muted);">${tStr(opt.desc, opt.descAr)}</div></div><span>${opt.id === cur ? "✓" : ""}</span>`;
+        d.onclick = () => applyTheme(opt.id, true);
+        wrap.appendChild(d);
+      });
+    }
+
+    let confettiRafId = null;
+    let confettiParticles = [];
+    let confettiTimers = [];
+
+    function ensureConfettiCanvas() {
+      let c = document.getElementById("celebrationCanvas");
+      if (!c) {
+        c = document.createElement("canvas");
+        c.id = "celebrationCanvas";
+        document.body.appendChild(c);
+      }
+      c.width = window.innerWidth;
+      c.height = window.innerHeight;
+      return c;
+    }
+
+    function spawnBurstWave(canvas, waveIndex) {
+      const colors = ["#FF2E55", "#FFB800", "#00D084", "#2979FF", "#C04CFF", "#FF6D00", "#00E5FF", "#FF4081"];
+      const positions = [
+        [
+          { x: canvas.width * 0.22, y: canvas.height * 0.36 },
+          { x: canvas.width * 0.50, y: canvas.height * 0.24 },
+          { x: canvas.width * 0.78, y: canvas.height * 0.36 }
+        ],
+        [
+          { x: canvas.width * 0.35, y: canvas.height * 0.28 },
+          { x: canvas.width * 0.65, y: canvas.height * 0.28 }
+        ],
+        [
+          { x: canvas.width * 0.20, y: canvas.height * 0.42 },
+          { x: canvas.width * 0.50, y: canvas.height * 0.22 },
+          { x: canvas.width * 0.80, y: canvas.height * 0.42 }
+        ]
+      ];
+      const bursts = positions[waveIndex % positions.length];
+
+      bursts.forEach(b => {
+        for (let i = 0; i < 48; i++) {
+          const angle = Math.random() * Math.PI * 2;
+          const speed = 2.8 + Math.random() * 9.2;
+          const isCircle = Math.random() > 0.42;
+          confettiParticles.push({
+            x: b.x,
+            y: b.y,
+            vx: Math.cos(angle) * speed,
+            vy: Math.sin(angle) * speed - 2.8,
+            size: 5.5 + Math.random() * 6.5,
+            color: colors[Math.floor(Math.random() * colors.length)],
+            rot: Math.random() * Math.PI * 2,
+            vRot: (Math.random() - 0.5) * 0.3,
+            gravity: 0.14 + Math.random() * 0.06,
+            drag: 0.988,
+            alpha: 1,
+            decay: 0.0068 + Math.random() * 0.0042,
+            isCircle
+          });
+        }
+      });
+    }
+
+    function launchConfettiBurst() {
+      const canvas = ensureConfettiCanvas();
+      const ctx = canvas.getContext("2d");
+
+      confettiTimers.forEach(t => clearTimeout(t));
+      confettiTimers = [];
+
+      spawnBurstWave(canvas, 0);
+      confettiTimers.push(setTimeout(() => spawnBurstWave(ensureConfettiCanvas(), 1), 650));
+      confettiTimers.push(setTimeout(() => spawnBurstWave(ensureConfettiCanvas(), 2), 1350));
+      confettiTimers.push(setTimeout(() => spawnBurstWave(ensureConfettiCanvas(), 0), 2050));
+
+      if (!confettiRafId) {
+        const tick = () => {
+          ctx.clearRect(0, 0, canvas.width, canvas.height);
+          confettiParticles = confettiParticles.filter(p => p.alpha > 0.02);
+          confettiParticles.forEach(p => {
+            p.vx *= p.drag;
+            p.vy = p.vy * p.drag + p.gravity;
+            p.x += p.vx;
+            p.y += p.vy;
+            p.rot += p.vRot;
+            p.alpha -= p.decay;
+
+            ctx.save();
+            ctx.globalAlpha = Math.max(0, p.alpha);
+            ctx.translate(p.x, p.y);
+            ctx.rotate(p.rot);
+            ctx.fillStyle = p.color;
+            if (p.isCircle) {
+              ctx.beginPath();
+              ctx.arc(0, 0, p.size * 0.55, 0, Math.PI * 2);
+              ctx.fill();
+            } else {
+              ctx.fillRect(-p.size * 0.65, -p.size * 0.35, p.size * 1.3, p.size * 0.7);
+            }
+            ctx.restore();
+          });
+
+          if (confettiParticles.length > 0 || confettiTimers.length > 0) {
+            confettiRafId = requestAnimationFrame(tick);
+          } else {
+            ctx.clearRect(0, 0, canvas.width, canvas.height);
+            confettiRafId = null;
+          }
+        };
+        confettiRafId = requestAnimationFrame(tick);
+      }
+
+      confettiTimers.push(setTimeout(() => {
+        confettiTimers = [];
+      }, 2150));
+    }
+
+    function showSadEmoji() {
+      document.querySelectorAll(".sad-gif-toast").forEach(el => el.remove());
+      const box = document.createElement("div");
+      box.className = "sad-gif-toast";
+      box.innerHTML = `
+        <svg class="sad-gif-face" viewBox="0 0 72 72" fill="none" xmlns="http://www.w3.org/2000/svg">
+          <circle cx="36" cy="36" r="31" fill="#FFE082" stroke="#D97706" stroke-width="2.5"/>
+          <path class="sad-brow-left" d="M18 25L28 22" stroke="#5C3A16" stroke-width="3" stroke-linecap="round"/>
+          <path class="sad-brow-right" d="M54 25L44 22" stroke="#5C3A16" stroke-width="3" stroke-linecap="round"/>
+          <circle cx="24" cy="32" r="4" fill="#3E2723"/>
+          <circle cx="48" cy="32" r="4" fill="#3E2723"/>
+          <path class="sad-tear-drop" d="M48 38C48 38 52 43 52 46C52 48.2 50.2 50 48 50C45.8 50 44 48.2 44 46C44 43 48 38 48 38Z" fill="#38BDF8"/>
+          <path d="M24 51C27.5 45.5 44.5 45.5 48 51" stroke="#7F1D1D" stroke-width="3.2" stroke-linecap="round"/>
+        </svg>
+        <span class="sad-gif-label">${tStr("Xato!")}</span>
+      `;
+      document.body.appendChild(box);
+      setTimeout(() => box.remove(), 1800);
+    }
+
+    function triggerAnswerFeedback(isCorrect) {
+      if (isCorrect) launchConfettiBurst();
+      else showSadEmoji();
+    }
+
+    const LAST_POS_STORE = "manhaj_last_progress_v1";
+
+    function saveLastProgress(extra = {}) {
+      if (!currentBook || !currentLevel || !currentVahda || !activeMashq) return;
+      const curItem = viewList[mPos] || workingList[mPos] || null;
+      const doneCount = Object.keys(resultsMap || {}).length;
+      const payload = {
+        bookId: currentBook.id,
+        bookTitle: currentBook.title,
+        level: currentLevel.level,
+        vahdaId: currentVahda.id,
+        vahdaCode: currentVahda.code,
+        vahdaTitle: currentVahda.uzTitle,
+        mashqId: activeMashq.id,
+        mashqTitle: activeMashq.title,
+        questionIndex: mPos,
+        questionNumber: curItem ? curItem.id : (mPos + 1),
+        totalCount: workingList.length || (activeMashq.items ? activeMashq.items.length : 100),
+        doneCount,
+        updatedAtMs: Date.now(),
+        ...extra
+      };
+      localStorage.setItem(LAST_POS_STORE, JSON.stringify(payload));
+      renderContinueBanner();
+    }
+
+    function readLastProgress() {
+      try {
+        const raw = localStorage.getItem(LAST_POS_STORE);
+        return raw ? JSON.parse(raw) : null;
+      } catch (e) {
+        return null;
+      }
+    }
+
+    function renderContinueBanner() {
+      const wrap = document.getElementById("continueBannerWrap");
+      if (!wrap) return;
+      const last = readLastProgress();
+      if (!last || !last.mashqId) {
+        wrap.innerHTML = "";
+        return;
+      }
+      wrap.innerHTML = `
+        <div class="continue-card">
+          <div style="min-width:0;flex:1;">
+            <div class="continue-meta">▶ ${tStr("Davom ettirish")} • ${last.bookTitle} • ${last.level} • ${tStr(last.vahdaCode)}</div>
+            <div class="continue-title">${tStr(last.mashqTitle)}</div>
+            <div class="continue-sub">${tStr("Töxtagan joy")}: <b>${last.questionNumber}-savol / ${last.totalCount}</b> • ${tStr("Bajarilgan")}: <b>${last.doneCount}</b></div>
+          </div>
+          <button class="btn" onclick="resumeLastProgress()">${tStr("Davom ettirish →")}</button>
+        </div>
+      `;
+    }
+
+    function resumeLastProgress() {
+      const last = readLastProgress();
+      if (!last) return;
+      const book = PLATFORM_DATA.books.find(b => b.id === last.bookId) || PLATFORM_DATA.books[0];
+      const level = book.levels.find(l => l.level === last.level && l.active) || book.levels.find(l => l.active) || book.levels[0];
+      const vahda = (level.vahdas || []).find(v => v.id === last.vahdaId || v.code === last.vahdaCode) || (level.vahdas || [])[0];
+      if (!vahda || !canAccessVahda(vahda)) return;
+      const mashq = (vahda.mashqlar || []).find(m => m.id === last.mashqId) || (vahda.mashqlar || [])[0];
+      if (!mashq) return;
+
+      currentBook = book;
+      currentLevel = level;
+      currentVahda = vahda;
+      startMashq(mashq);
+
+      const targetIdx = Math.min(Math.max(0, Number(last.questionIndex) || 0), Math.max(0, viewList.length - 1));
+      mPos = targetIdx;
+      renderMashqItem();
+      saveLastProgress();
+    }
+
+    const ERR_STORE = "manhaj_user_errors_v1";
+    function readSavedErrors() {
+      try {
+        const arr = JSON.parse(localStorage.getItem(ERR_STORE) || "[]");
+        return Array.isArray(arr) ? arr : [];
+      } catch (e) { return []; }
+    }
+    function writeSavedErrors(arr) {
+      localStorage.setItem(ERR_STORE, JSON.stringify(arr));
+      updateErrorNavBadge();
+    }
+    function updateErrorNavBadge() {
+      const cnt = readSavedErrors().length;
+      const badge = document.getElementById("errNavBadge");
+      if (!badge) return;
+      badge.textContent = cnt;
+      badge.classList.toggle("show", cnt > 0);
+    }
+    function recordUserError(entry) {
+      const list = readSavedErrors();
+      const key = `${entry.bookId}|${entry.level}|${entry.vahdaCode}|${entry.mashqId}|${entry.itemId}`;
+      const idx = list.findIndex(x => x.key === key);
+      const itemObj = { ...entry, key, timeMs: Date.now() };
+      if (idx >= 0) list[idx] = itemObj;
+      else list.unshift(itemObj);
+      writeSavedErrors(list);
+    }
+    function clearSavedErrors() {
+      if (!readSavedErrors().length) return;
+      writeSavedErrors([]);
+      renderErrorsPage();
+    }
+    function renderErrorsPage() {
+      const wrap = document.getElementById("errorsListWrap");
+      if (!wrap) return;
+      const list = readSavedErrors();
+      if (!list.length) {
+        wrap.innerHTML = `<div class="card"><div class="vahda-title">${tStr("Hozirça xato qayd etilmagan")}</div><div class="vahda-sub">${tStr("Mashq i̇şlayotganingizda xato javob bersangiz, qaysi bölim va maşqda xato qilganingiz şu yerda çiqadi.")}</div></div>`;
+        return;
+      }
+      wrap.innerHTML = "";
+      list.forEach((er, idx) => {
+        const card = document.createElement("div");
+        card.className = "err-item-card";
+        card.innerHTML = `
+          <div class="err-loc-line">📍 ${tStr(er.bookTitle)} • ${er.level} • ${tStr(er.vahdaTitle)} • <b>${tStr(er.mashqTitle)}</b> (#${er.itemId})</div>
+          <div class="err-q-line">${tStr(er.question)}</div>
+          <div class="err-ans-box">
+            <div><b>${tStr("Sizning javobingiz")}:</b> <span class="ar-text">${er.userAnswer || "—"}</span></div>
+            <div style="margin-top:4px;"><b>${tStr("Töğri javob")}:</b> <span class="ar-text" style="color:var(--ok-text);font-weight:700;">${er.correctAnswer}</span></div>
+            ${er.note ? `<div style="margin-top:4px;color:var(--muted);">${tStr(er.note)}</div>` : ""}
+          </div>
+          <div class="btn-row">
+            <button class="btn" style="padding:6px 11px;font-size:12px;" onclick="openErrorInMashq(${idx})">${tStr("Maşqqa ötish →")}</button>
+          </div>
+        `;
+        wrap.appendChild(card);
+      });
+    }
+    function openErrorInMashq(idx) {
+      const list = readSavedErrors();
+      const er = list[idx];
+      if (!er) return;
+      const book = PLATFORM_DATA.books.find(b => b.id === er.bookId) || PLATFORM_DATA.books[0];
+      const level = book.levels.find(l => l.level === er.level && l.active) || book.levels[0];
+      const vahda = level.vahdas.find(v => v.code === er.vahdaCode) || level.vahdas[0];
+      const mashq = (vahda.mashqlar || []).find(m => m.id === er.mashqId) || vahda.mashqlar[0];
+      currentBook = book;
+      currentLevel = level;
+      currentVahda = vahda;
+      startMashq(mashq);
+      const targetPos = viewList.findIndex(it => it.id === er.itemId);
+      if (targetPos >= 0) {
+        mPos = targetPos;
+        renderMashqItem();
+      }
+    }
+
+    const FIREBASE_DB_URL = "https://arab-tili-palatform-default-rtdb.europe-west1.firebasedatabase.app";
+    const ADMIN_ACCOUNT = { email: "jasuryusuf@gmail.com", pass: "yusuf0505", name: "Jasur Yusuf (Admin)" };
+    const USERS_STORE = "manhaj_auth_users_v15";
+    const SESS_STORE = "manhaj_auth_session_v15";
+    const DEV_STORE = "manhaj_auth_device_v15";
+
+    function getDeviceId() {
+      let id = localStorage.getItem(DEV_STORE);
+      if (!id) { id = "DEV-" + Math.random().toString(36).substring(2, 8).toUpperCase(); localStorage.setItem(DEV_STORE, id); }
+      return id;
+    }
+    const MY_DEVICE = getDeviceId();
+    function isValidUser(u) { return Boolean(u && typeof u.name === "string" && u.name.trim() && typeof u.email === "string" && u.email.includes("@")); }
+    function readLocalUsers() { try { const a = JSON.parse(localStorage.getItem(USERS_STORE) || "[]"); return Array.isArray(a) ? a.filter(isValidUser) : []; } catch (e) { return []; } }
+    function writeLocalUsers(list) { localStorage.setItem(USERS_STORE, JSON.stringify(list.filter(isValidUser))); }
+    function readSession() { try { return JSON.parse(localStorage.getItem(SESS_STORE) || "null"); } catch (e) { return null; } }
+    function writeSession(s) { if (s) localStorage.setItem(SESS_STORE, JSON.stringify(s)); else localStorage.removeItem(SESS_STORE); refreshAuthUI(); }
+    function hashText(str) { let h = 2166136261; for (let i = 0; i < str.length; i++) { h ^= str.charCodeAt(i); h = Math.imul(h, 16777619); } return "H_" + (h >>> 0).toString(16); }
+    function cleanDigits(p) { return (p || "").replace(/[^\d]/g, ""); }
+    function emailKey(e) { return e.toLowerCase().replace(/[^a-z0-9]/g, "_"); }
+
+    async function fetchAllUsers() {
+      const pill = document.getElementById("cloudStatusPill");
+      try {
+        const res = await fetch(`${FIREBASE_DB_URL}/users.json`);
+        if (!res.ok) return readLocalUsers();
+        const data = await res.json();
+        if (pill) { pill.textContent = "Firebase ulandi ✓"; pill.className = "pill ok"; }
+        if (!data) { writeLocalUsers([]); return []; }
+        const list = Object.values(data).filter(isValidUser).sort((a, b) => (b.createdAtMs || 0) - (a.createdAtMs || 0));
+        writeLocalUsers(list);
+        return list;
+      } catch (e) { return readLocalUsers(); }
+    }
+    async function saveUserRecord(u) {
+      const normalized = {
+        ...u,
+        unlockedUnits: Array.isArray(u.unlockedUnits) && u.unlockedUnits.length ? u.unlockedUnits : ["vahda-1"]
+      };
+      const list = readLocalUsers();
+      const idx = list.findIndex(x => x.email === normalized.email);
+      if (idx >= 0) list[idx] = normalized; else list.unshift(normalized);
+      writeLocalUsers(list); refreshAuthUI();
+      try { await fetch(`${FIREBASE_DB_URL}/users/${emailKey(normalized.email)}.json`, { method: "PUT", headers: { "Content-Type": "application/json" }, body: JSON.stringify(normalized) }); } catch (e) {}
+    }
+    async function deleteUserRecord(email) {
+      writeLocalUsers(readLocalUsers().filter(x => x.email !== email)); refreshAuthUI();
+      try { await fetch(`${FIREBASE_DB_URL}/users/${emailKey(email)}.json`, { method: "DELETE" }); } catch (e) {}
+    }
+    async function syncAllSources(reRender = false) { await fetchAllUsers(); refreshAuthUI(); if (reRender) renderAdminRequests(); }
+
+    function switchAuthMode(mode) {
+      const reg = mode === "register";
+      document.getElementById("authCardTitle").textContent = tStr(reg ? "Röyxatdan ötish" : "Kiriş");
+      document.getElementById("tabRegBtn").classList.toggle("active", reg);
+      document.getElementById("tabLoginBtn").classList.toggle("active", !reg);
+      document.getElementById("boxRegister").style.display = reg ? "block" : "none";
+      document.getElementById("boxLogin").style.display = reg ? "none" : "block";
+    }
+    async function submitEmailRequest() {
+      const name = document.getElementById("regNameInput").value.trim();
+      const email = document.getElementById("regEmailInput").value.trim().toLowerCase();
+      const msg = document.getElementById("regMessage");
+      if (!name || !email.includes("@")) { msg.className = "msg-box err"; msg.textContent = tStr("İsm va töğri email kiriting."); return; }
+      const users = await fetchAllUsers();
+      const found = users.find(u => u.email === email);
+      if (found) {
+        if (found.status === "approved") { document.getElementById("phonePassSetupArea").style.display = "block"; msg.className = "msg-box ok"; msg.textContent = tStr("Ruxsat berilgan! Telefon va parol kiriting (1-vahda ochiq böladi)."); return; }
+        msg.className = "msg-box warn"; msg.textContent = tStr("Söröv yuborilgan, admin ruxsatini kuting."); return;
+      }
+      await saveUserRecord({
+        id: "USR-" + Date.now().toString(36).toUpperCase(),
+        name,
+        email,
+        status: "pending_admin",
+        phone: "",
+        passHash: "",
+        boundDeviceId: "",
+        reqDeviceId: MY_DEVICE,
+        unlockedUnits: ["vahda-1"],
+        createdAtMs: Date.now()
+      });
+      msg.className = "msg-box ok"; msg.textContent = tStr("Söröv yuborildi. Ruxsat bergach 1-vahda ochiladi, yangi vahdalar qulf turadi.");
+    }
+    async function savePhoneAndEnter() {
+      const email = document.getElementById("regEmailInput").value.trim().toLowerCase();
+      const phone = cleanDigits(document.getElementById("setupPhoneInput").value);
+      const pass = document.getElementById("setupPassInput").value;
+      const msg = document.getElementById("regMessage");
+      const users = await fetchAllUsers();
+      const u = users.find(x => x.email === email);
+      if (!u || u.status !== "approved" || phone.length < 7 || pass.length < 6) { msg.className = "msg-box err"; msg.textContent = tStr("Malumotlarni tekshiring (parol ≥ 6)."); return; }
+      u.phone = phone;
+      u.passHash = hashText(pass);
+      u.status = "active";
+      u.boundDeviceId = MY_DEVICE;
+      u.unlockedUnits = Array.isArray(u.unlockedUnits) && u.unlockedUnits.length ? u.unlockedUnits : ["vahda-1"];
+      await saveUserRecord(u);
+      writeSession({ role: "user", userId: u.id, name: u.name, email: u.email, unlockedUnits: u.unlockedUnits });
+      openMainTab("screenBooks");
+    }
+    async function loginAccount() {
+      const idVal = document.getElementById("loginIdInput").value.trim();
+      const pass = document.getElementById("loginPassInput").value;
+      const msg = document.getElementById("loginMessage");
+      if (idVal.toLowerCase() === ADMIN_ACCOUNT.email && pass === ADMIN_ACCOUNT.pass) {
+        writeSession({ role: "admin", name: ADMIN_ACCOUNT.name, email: ADMIN_ACCOUNT.email });
+        renderAdminRequests(); return;
+      }
+      const users = await fetchAllUsers();
+      const digits = cleanDigits(idVal);
+      const u = users.find(x => (digits.length >= 7 && x.phone === digits) || x.email === idVal.toLowerCase());
+      if (!u || u.passHash !== hashText(pass)) { msg.className = "msg-box err"; msg.textContent = tStr("Login yoki parol xato."); return; }
+      if (u.boundDeviceId && u.boundDeviceId !== MY_DEVICE) { msg.className = "msg-box err"; msg.textContent = tStr("Faqat bitta qurilmadan kiriş mumkin."); return; }
+      const unlockedUnits = Array.isArray(u.unlockedUnits) && u.unlockedUnits.length ? u.unlockedUnits : ["vahda-1"];
+      writeSession({ role: "user", userId: u.id, name: u.name, email: u.email, unlockedUnits });
+      openMainTab("screenBooks");
+    }
+    function logoutAll() { writeSession(null); }
+    async function approveRequest(email) {
+      const users = await fetchAllUsers();
+      const u = users.find(x => x.email === email);
+      if (!u) return;
+      u.status = "approved";
+      u.unlockedUnits = Array.isArray(u.unlockedUnits) && u.unlockedUnits.length ? u.unlockedUnits : ["vahda-1"];
+      await saveUserRecord(u);
+      renderAdminRequests();
+    }
+    async function grantNextUnit(email, unitKey = "vahda-2") {
+      const users = await fetchAllUsers();
+      const u = users.find(x => x.email === email);
+      if (!u) return;
+      const cur = new Set(Array.isArray(u.unlockedUnits) ? u.unlockedUnits : ["vahda-1"]);
+      if (cur.has(unitKey)) cur.delete(unitKey);
+      else cur.add(unitKey);
+      u.unlockedUnits = Array.from(cur);
+      await saveUserRecord(u);
+      renderAdminRequests();
+    }
+    async function removeRequest(email) { await deleteUserRecord(email); renderAdminRequests(); }
+    function renderAdminRequests() {
+      const wrap = document.getElementById("adminRequestsList");
+      const users = readLocalUsers();
+      wrap.innerHTML = users.length ? "" : `<div class="msg-box warn" style="display:block;">${tStr("Hozirça sörövlar yöq.")}</div>`;
+      users.forEach(u => {
+        const units = Array.isArray(u.unlockedUnits) ? u.unlockedUnits : ["vahda-1"];
+        const hasV2 = units.includes("vahda-2");
+        const d = document.createElement("div");
+        d.className = "user-row";
+        d.innerHTML = `
+          <div>
+            <b>${u.name}</b> (${u.email}) — <span>${u.status}</span>
+            <div style="font-size:11.5px;color:var(--muted);margin-top:2px;">Ochiq vahdalar: ${units.join(", ")}</div>
+          </div>
+          <div class="btn-row">
+            ${u.status === "pending_admin" ? `<button class="btn" onclick="approveRequest('${u.email}')">✓ ${tStr("Ruxsat")}</button>` : ""}
+            <button class="btn secondary" onclick="grantNextUnit('${u.email}', 'vahda-2')">${hasV2 ? "🔒 2-Vahdani yopiş" : "🔓 2-Vahdani oçiş"}</button>
+            <button class="btn danger" onclick="removeRequest('${u.email}')">${tStr("Öçiriş")}</button>
+          </div>
+        `;
+        wrap.appendChild(d);
+      });
+    }
+    function refreshAuthUI() {
+      const pending = readLocalUsers().filter(u => u.status === "pending_admin").length;
+      document.getElementById("pendingCount").textContent = pending;
+      const sess = readSession();
+      const isAdmin = Boolean(sess && sess.role === "admin");
+      document.getElementById("adminPanelInline").style.display = isAdmin ? "block" : "none";
+      const info = document.getElementById("sessionInfoBox");
+      if (sess) {
+        info.style.display = "block";
+        info.innerHTML = `${tStr("Kirilgan hisob")}: <b>${sess.name}</b> (${sess.email}) • <b>1-Vahda oçiq</b> <button class="btn secondary" style="margin-left:8px;padding:4px 9px;" onclick="logoutAll()">${tStr("Çiqiş")}</button>`;
+      } else {
+        info.style.display = "none";
+      }
+      if (isAdmin) renderAdminRequests();
+    }
+
+    let stack = ["screenBooks"];
+    let currentBook = null, currentLevel = null, currentVahda = null;
+
+    function setNavActive(navId) {
+      ["navBooks", "navErrors", "navVideos", "navSettings", "navAuth"].forEach(id => {
+        document.getElementById(id)?.classList.toggle("active", id === navId);
+      });
+    }
+    function showScreen(id, title, sub, navId = null) {
+      document.querySelectorAll(".screen").forEach(s => s.classList.remove("active"));
+      document.getElementById(id).classList.add("active");
+      if (title) document.getElementById("topTitle").textContent = tStr(title);
+      if (sub) document.getElementById("topSub").textContent = tStr(sub);
+      document.getElementById("backBtn").style.display = stack.length > 1 ? "inline-block" : "none";
+      if (navId) setNavActive(navId);
+    }
+    function navigate(id, title, sub, navId = null) {
+      stack.push(id);
+      showScreen(id, title, sub, navId);
+    }
+    function goBack() {
+      if (stack.length <= 1) return;
+      stack.pop();
+      const prev = stack[stack.length - 1];
+      if (prev === "screenBooks") { renderBooks(); showScreen(prev, "Kitoblar", "Al-Manhaj al-Alamiy", "navBooks"); }
+      else if (prev === "screenLevels") { renderLevels(); showScreen(prev, `${currentBook.title} — Darajalar`, "A1–C2 darajalar", "navBooks"); }
+      else if (prev === "screenVahdas") { renderVahdas(); showScreen(prev, `${currentLevel.level} Darajasi`, "Vahda va mashqlar", "navBooks"); }
+      else if (prev === "screenVahdaDetail") { renderVahdaDetail(); showScreen(prev, currentVahda.uzTitle, "1-Mashq va 2-Mashq", "navBooks"); }
+      else if (prev === "screenErrors") { renderErrorsPage(); showScreen(prev, "Xatolarim", "Xato qilingan savol va maşqlar", "navErrors"); }
+      else if (prev === "screenVideos") { renderVideos(); showScreen(prev, "Video vazifalar", "Videolar", "navVideos"); }
+      else if (prev === "screenSettings") { showScreen(prev, "Sozlamalar", "Alifbo, shrift, rang va fon", "navSettings"); }
+      else if (prev === "screenAuth") { refreshAuthUI(); showScreen(prev, "Kirish", "Hisob va ruxsatlar", "navAuth"); }
+    }
+
+    function openMainTab(tabId) {
+      stack = [tabId];
+      if (tabId === "screenBooks") { renderBooks(); showScreen(tabId, "Kitoblar", "Al-Manhaj al-Alamiy", "navBooks"); }
+      else if (tabId === "screenErrors") { renderErrorsPage(); showScreen(tabId, "Xatolarim", "Xato qilingan savol va maşqlar", "navErrors"); }
+      else if (tabId === "screenVideos") { renderVideos(); showScreen(tabId, "Video vazifalar", "Videolar", "navVideos"); }
+      else if (tabId === "screenSettings") { applyScriptToDOM(); showScreen(tabId, "Sozlamalar", "Alifbo, shrift, rang va fon", "navSettings"); }
+      else if (tabId === "screenAuth") { refreshAuthUI(); syncAllSources(true); showScreen(tabId, "Kirish", "Hisob va ruxsatlar", "navAuth"); }
+    }
+
+    function renderBooks() {
+      const wrap = document.getElementById("booksList");
+      wrap.innerHTML = "";
+      PLATFORM_DATA.books.forEach(b => {
+        const d = document.createElement("div");
+        d.className = "book-showcase-card";
+        d.innerHTML = `
+          <div class="book-banner geo-pattern">
+            <span class="book-badge-tag">${tStr(b.badge)}</span>
+            <h3 class="book-banner-title">${b.title}</h3>
+            <div class="book-banner-ar">${b.arTitle}</div>
+          </div>
+          <div class="book-body">
+            <div class="book-tags">${b.tags.map(t => `<span class="mini-tag">${tStr(t)}</span>`).join("")}</div>
+            <div class="vahda-sub">${tStr(b.desc)}</div>
+            <button class="book-open-btn">${tStr("Darajalarni öçiş →")}</button>
+          </div>
+        `;
+        d.onclick = () => {
+          currentBook = b;
+          renderLevels();
+          navigate("screenLevels", `${b.title} — Darajalar`, "A1–C2 darajalar", "navBooks");
+        };
+        wrap.appendChild(d);
+      });
+      renderContinueBanner();
+    }
+
+    function renderLevels() {
+      document.getElementById("levelsHeader").textContent = tStr(`${currentBook.title} — DARAJALAR (A1–C2)`);
+      const wrap = document.getElementById("levelsList");
+      wrap.innerHTML = "";
+      currentBook.levels.forEach(l => {
+        const d = document.createElement("div");
+        d.className = `level-tile ${l.active ? "active-lvl" : "locked-lvl"}`;
+        d.innerHTML = `
+          <div>
+            <div class="level-top-art geo-pattern">
+              <span class="level-mini-pill">${tStr(l.stage)}</span>
+              <div class="level-code">${l.level}</div>
+            </div>
+            <div class="level-mid">
+              <div class="level-chips">
+                <span class="level-chip">${tStr(l.bookNo)}</span>
+                <span class="level-chip ${l.active ? "" : "muted-chip"}">${tStr(l.statusText)}</span>
+              </div>
+              <div class="level-desc">${tStr(l.desc)}</div>
+            </div>
+          </div>
+          <div class="level-foot">
+            <button class="level-btn ${l.active ? "primary" : "soon"}">${tStr(l.active ? "Vahda va Maşqlar →" : "Tez kunda")}</button>
+          </div>
+        `;
+        if (l.active) {
+          d.onclick = () => {
+            currentLevel = l;
+            renderVahdas();
+            navigate("screenVahdas", `${l.level} Darajasi`, "Vahda va mashqlar", "navBooks");
+          };
+        }
+        wrap.appendChild(d);
+      });
+    }
+
+    function renderVahdas() {
+      document.getElementById("vahdasBadge").textContent = tStr(`${currentLevel.level} DARAJASI`);
+      document.getElementById("vahdasHeader").textContent = tStr("VAHDA VA MAŞQLAR");
+      const wrap = document.getElementById("vahdasList");
+      wrap.innerHTML = "";
+      currentLevel.vahdas.forEach(v => {
+        const unlocked = canAccessVahda(v);
+        const d = document.createElement("div");
+        d.className = `vahda-row-card ${unlocked ? "" : "locked-vahda"}`;
+        d.innerHTML = `
+          <div class="mashq-left-badge">
+            <div class="mashq-tag-top">${v.code}</div>
+            <div class="mashq-ar-icon">${v.arTitle}</div>
+            <div class="mashq-btn-pill">${tStr(unlocked ? "Oçiq" : "🔒 Qulf")}</div>
+          </div>
+          <div style="flex:1;min-width:0;">
+            <div class="vahda-title">${tStr(v.uzTitle)}</div>
+            <div class="vahda-ar" style="text-align:left;font-size:18px;margin-top:2px;">${v.arTitle}</div>
+            <div class="vahda-sub">${tStr(unlocked ? v.sub : "Yangi vahda — ruxsat berilguncha qulf holatda turadi.")}</div>
+          </div>
+          <b>${unlocked ? "→" : "🔒"}</b>
+        `;
+        d.onclick = () => {
+          if (!unlocked) {
+            alert(tStr("Bu yangi vahda hali qulf. Ruxsat berilgach oçiladi."));
+            return;
+          }
+          currentVahda = v;
+          renderVahdaDetail();
+          navigate("screenVahdaDetail", v.uzTitle, "1-Mashq va 2-Mashq", "navBooks");
+        };
+        wrap.appendChild(d);
+      });
+    }
+
+    function renderVahdaDetail() {
+      document.getElementById("vahdaDetailBadge").textContent = `${currentBook.title} • ${currentLevel.level} • ${currentVahda.code}`;
+      document.getElementById("vahdaDetailTitle").textContent = tStr(currentVahda.uzTitle);
+      document.getElementById("vahdaDetailAr").textContent = currentVahda.arTitle;
+      const wrap = document.getElementById("vahdasListDetailWrap");
+      wrap.innerHTML = "";
+      (currentVahda.mashqlar || []).forEach((m, idx) => {
+        const d = document.createElement("div");
+        d.className = `mashq-card ${idx === 0 ? "featured" : ""}`;
+        d.innerHTML = `
+          <div class="mashq-left-badge">
+            <div class="mashq-tag-top">${m.badge}</div>
+            <div class="mashq-count-top">${m.count}</div>
+            <div class="mashq-ar-icon">${m.arWord}</div>
+            <div class="mashq-btn-pill ${idx === 0 ? "" : "soft"}">${tStr(m.btnText)}</div>
+          </div>
+          <div style="flex:1;min-width:0;">
+            <div class="vahda-title">${tStr(m.title)}</div>
+            <div class="vahda-sub">${tStr(m.sub)}</div>
+          </div>
+        `;
+        d.onclick = () => startMashq(m);
+        wrap.appendChild(d);
+      });
+    }
+
+    let activeMashq = null;
+    let workingList = [];
+    let viewList = [];
+    let mPos = 0;
+    let hideTashkil = false;
+    let wrongOnly = false;
+    let vocabOpen = false;
+    let resultsMap = {};
+
+    function fmtAr(text) {
+      return hideTashkil ? stripTashkil(text) : text;
+    }
+
+    function startMashq(m) {
+      activeMashq = m;
+      workingList = m.items.map(it => ({ ...it, options: it.options ? [...it.options] : undefined, vocab: it.vocab ? [...it.vocab] : [] }));
+      hideTashkil = false;
+      wrongOnly = false;
+      vocabOpen = false;
+      resultsMap = {};
+      mPos = 0;
+      document.getElementById("btnHideTashkil").classList.remove("active");
+      document.getElementById("btnWrongFilter").classList.remove("active");
+      document.getElementById("btnVocabHelp").classList.remove("active");
+      document.getElementById("vocabHelperBox").style.display = "none";
+      rebuildViewList(0);
+      navigate("screenMashqRun", m.title, currentVahda.uzTitle, "navBooks");
+      renderMashqItem();
+      saveLastProgress();
+    }
+
+    function toggleVocabHelp() {
+      vocabOpen = !vocabOpen;
+      document.getElementById("btnVocabHelp").classList.toggle("active", vocabOpen);
+      document.getElementById("vocabHelperBox").style.display = vocabOpen ? "block" : "none";
+      if (vocabOpen) renderVocabForCurrentItem();
+    }
+
+    function renderVocabForCurrentItem() {
+      const item = viewList[mPos];
+      const wrap = document.getElementById("vocabChipsList");
+      if (!item || !wrap) return;
+      const list = item.vocab && item.vocab.length ? item.vocab : [
+        { ar: "السَّلَامُ عَلَيْكُمْ", uz: "Assalomu alaykum" },
+        { ar: "كَيْفَ حَالُكَ؟", uz: "Ahvolingiz qanday?" },
+        { ar: "أَنَا مِنْ أُوزْبَكِسْتَانَ", uz: "Men Özbegistondanman" },
+        { ar: "أَدْرُسُ اللُّغَةَ الْعَرَبِيَّةَ", uz: "Arab tilini öqiyman" }
+      ];
+      wrap.innerHTML = "";
+      list.forEach(w => {
+        const card = document.createElement("div");
+        card.className = "vocab-word-card";
+        card.innerHTML = `
+          <span class="vocab-uz">${tStr(w.uz)}</span>
+          <span class="vocab-ar">${fmtAr(w.ar)}</span>
+        `;
+        card.onclick = () => {
+          if (activeMashq?.kind === "translate") {
+            const inp = document.getElementById("mqArInput");
+            if (inp) {
+              const cur = inp.value.trim();
+              inp.value = cur ? `${cur} ${fmtAr(w.ar)}` : fmtAr(w.ar);
+              inp.focus();
+            }
+          }
+        };
+        wrap.appendChild(card);
+      });
+    }
+
+    function rebuildViewList(keepItemId = null) {
+      viewList = wrongOnly ? workingList.filter(it => resultsMap[it.id] === "err") : [...workingList];
+      if (!viewList.length && wrongOnly) {
+        wrongOnly = false;
+        document.getElementById("btnWrongFilter").classList.remove("active");
+        viewList = [...workingList];
+      }
+      const foundIdx = keepItemId ? viewList.findIndex(it => it.id === keepItemId) : -1;
+      mPos = foundIdx >= 0 ? foundIdx : Math.min(mPos, Math.max(0, viewList.length - 1));
+    }
+
+    function updateStatsBar() {
+      const total = workingList.length;
+      const okCount = Object.values(resultsMap).filter(v => v === "ok").length;
+      const errCount = Object.values(resultsMap).filter(v => v === "err").length;
+      const pct = total ? Math.round((okCount / total) * 100) : 0;
+      document.getElementById("wrongFilterCount").textContent = errCount;
+      document.getElementById("stCorrect").textContent = `${tStr("Töğri")}: ${okCount}`;
+      document.getElementById("stWrong").textContent = `${tStr("Xato")}: ${errCount}`;
+      document.getElementById("stPct").textContent = `${tStr("Natija")}: ${pct}%`;
+    }
+
+    function renderMashqItem() {
+      saveLastProgress();
+      updateStatsBar();
+      const item = viewList[mPos];
+      if (!item) return;
+
+      document.getElementById("mqProgress").textContent = `${tStr("Savol")} ${mPos + 1} / ${viewList.length}`;
+      document.getElementById("mqModeLabel").textContent = tStr(wrongOnly ? "Rejim: Faqat xatolarim" : activeMashq.modeLabel);
+      document.getElementById("mqPrevBtn").disabled = mPos === 0;
+      document.getElementById("mqNextBtn").disabled = mPos + 1 >= viewList.length;
+
+      if (vocabOpen) renderVocabForCurrentItem();
+
+      const exp = document.getElementById("mqExplain");
+      exp.style.display = "none";
+      exp.className = "box-note";
+
+      if (activeMashq.kind === "mcq") {
+        document.getElementById("mqMcqArea").style.display = "block";
+        document.getElementById("mqTranslateArea").style.display = "none";
+        document.getElementById("mqQuestion").textContent = `${item.id}. ${tStr(fmtAr(item.q))}`;
+
+        const optsWrap = document.getElementById("mqMcqArea");
+        optsWrap.innerHTML = "";
+        const doneState = resultsMap[item.id];
+
+        item.options.forEach((op, idx) => {
+          const b = document.createElement("button");
+          b.className = "opt-btn";
+          b.textContent = fmtAr(op);
+          if (doneState) {
+            b.disabled = true;
+            if (idx === item.ans) b.classList.add("correct");
+          }
+          b.onclick = () => {
+            if (resultsMap[item.id]) return;
+            const ok = idx === item.ans;
+            resultsMap[item.id] = ok ? "ok" : "err";
+            if (!ok) {
+              recordUserError({
+                bookId: currentBook.id,
+                bookTitle: currentBook.title,
+                level: currentLevel.level,
+                vahdaCode: currentVahda.code,
+                vahdaTitle: currentVahda.uzTitle,
+                mashqId: activeMashq.id,
+                mashqTitle: activeMashq.title,
+                itemId: item.id,
+                question: item.q,
+                userAnswer: op,
+                correctAnswer: item.options[item.ans],
+                note: item.exp
+              });
+            }
+            triggerAnswerFeedback(ok);
+            saveLastProgress();
+            optsWrap.querySelectorAll(".opt-btn").forEach((btn, i) => {
+              btn.disabled = true;
+              if (i === item.ans) btn.classList.add("correct");
+              else if (i === idx && !ok) btn.classList.add("wrong");
+            });
+            updateStatsBar();
+            exp.style.display = "block";
+            exp.className = ok ? "box-note ok" : "box-note warn";
+            exp.textContent = `${ok ? "✅ " + tStr("Töğri!") + " " : "❌ " + tStr("Nötöğri!") + " "}${tStr(fmtAr(item.exp))}`;
+          };
+          optsWrap.appendChild(b);
+        });
+
+        if (doneState) {
+          exp.style.display = "block";
+          exp.className = doneState === "ok" ? "box-note ok" : "box-note warn";
+          exp.textContent = `${doneState === "ok" ? "✅ " + tStr("Töğri!") + " " : "❌ " + tStr("Nötöğri!") + " "}${tStr(fmtAr(item.exp))}`;
+        }
+      } else {
+        document.getElementById("mqMcqArea").style.display = "none";
+        document.getElementById("mqTranslateArea").style.display = "block";
+        document.getElementById("mqQuestion").textContent = `${item.id}-${tStr("gap (Özbekça)")}: ${tStr(item.uz)}`;
+        const inp = document.getElementById("mqArInput");
+        inp.value = "";
+        inp.focus();
+
+        if (resultsMap[item.id]) {
+          exp.style.display = "block";
+          exp.className = resultsMap[item.id] === "ok" ? "box-note ok" : "box-note warn";
+          exp.innerHTML = `<b>${tStr("Namuna arabça javob")}:</b> <span class="ar-text" style="font-size:19px;">${fmtAr(item.ar)}</span><br>${tStr(item.note)}`;
+        }
+      }
+    }
+
+    function checkTranslation() {
+      const item = viewList[mPos];
+      if (!item) return;
+      const userVal = document.getElementById("mqArInput").value.trim();
+      const exp = document.getElementById("mqExplain");
+      if (!userVal) {
+        exp.style.display = "block";
+        exp.className = "box-note warn";
+        exp.textContent = tStr("Avval arabça tarjimani yozing.");
+        return;
+      }
+      const ok = normalizeArabic(userVal) === normalizeArabic(item.ar);
+      resultsMap[item.id] = ok ? "ok" : "err";
+      if (!ok) {
+        recordUserError({
+          bookId: currentBook.id,
+          bookTitle: currentBook.title,
+          level: currentLevel.level,
+          vahdaCode: currentVahda.code,
+          vahdaTitle: currentVahda.uzTitle,
+          mashqId: activeMashq.id,
+          mashqTitle: activeMashq.title,
+          itemId: item.id,
+          question: `${item.uz}`,
+          userAnswer: userVal,
+          correctAnswer: item.ar,
+          note: item.note
+        });
+      }
+      triggerAnswerFeedback(ok);
+      saveLastProgress();
+      updateStatsBar();
+      exp.style.display = "block";
+      exp.className = ok ? "box-note ok" : "box-note warn";
+      exp.innerHTML = `${ok ? "✅ " + tStr("Töğri tarjima!") + " " : "❌ " + tStr("Farq bor, namunani tekshiring") + ": "}<b><span class="ar-text" style="font-size:19px;">${fmtAr(item.ar)}</span></b><br>${tStr(item.note)}`;
+    }
+
+    function showModelTranslation() {
+      const item = viewList[mPos];
+      if (!item) return;
+      const exp = document.getElementById("mqExplain");
+      exp.style.display = "block";
+      exp.className = "box-note";
+      exp.innerHTML = `<b>${tStr("Namuna arabça javob")}:</b> <span class="ar-text" style="font-size:19px;">${fmtAr(item.ar)}</span><br>${tStr(item.note)}`;
+    }
+
+    function toggleTashkil() {
+      hideTashkil = !hideTashkil;
+      document.getElementById("btnHideTashkil").classList.toggle("active", hideTashkil);
+      renderMashqItem();
+    }
+    function toggleWrongOnly() {
+      if (!wrongOnly) {
+        const hasErr = workingList.some(it => resultsMap[it.id] === "err");
+        if (!hasErr) {
+          alert(tStr("Hozirça xato savollar yöq."));
+          return;
+        }
+      }
+      const curId = viewList[mPos]?.id;
+      wrongOnly = !wrongOnly;
+      document.getElementById("btnWrongFilter").classList.toggle("active", wrongOnly);
+      rebuildViewList(curId);
+      renderMashqItem();
+    }
+    function shuffleQuestions() {
+      for (let i = workingList.length - 1; i > 0; i--) {
+        const j = Math.floor(Math.random() * (i + 1));
+        [workingList[i], workingList[j]] = [workingList[j], workingList[i]];
+      }
+      mPos = 0;
+      rebuildViewList();
+      renderMashqItem();
+    }
+    function resetMashq() {
+      if (!activeMashq) return;
+      startMashq(activeMashq);
+    }
+    function jumpToQuestion() {
+      const num = parseInt(document.getElementById("jumpNumInput").value, 10);
+      if (!num || num < 1 || num > viewList.length) return;
+      mPos = num - 1;
+      renderMashqItem();
+    }
+    function prevMashq() { if (mPos > 0) { mPos--; renderMashqItem(); saveLastProgress(); } }
+    function nextMashq() { if (mPos + 1 < viewList.length) { mPos++; renderMashqItem(); saveLastProgress(); } }
+
+    function renderVideos() {
+      const wrap = document.getElementById("videosList");
+      wrap.innerHTML = "";
+      PLATFORM_DATA.videos.forEach(v => {
+        const c = document.createElement("div");
+        c.className = "card";
+        c.innerHTML = `
+          <div style="display:flex;justify-content:space-between;align-items:center;">
+            <b>${tStr(v.title)}</b>
+            <span class="ar-text" style="font-size:18px;font-weight:700;color:var(--accent);">${v.arTitle}</span>
+          </div>
+          <p class="section-sub" style="margin-bottom:6px;">${tStr(v.desc)}</p>
+          ${v.image ? `<img class="task-img" src="${v.image}" alt="${v.title}" />` : ""}
+          ${v.url ? `<a class="btn" href="${v.url}" target="_blank" style="display:inline-block;text-decoration:none;">${tStr("Videoni öçiş")}</a>` : `<span class="pill warn">${tStr("Video / rasm taşlasangiz şu yerda çiqadi")}</span>`}
+        `;
+        wrap.appendChild(c);
+      });
+    }
+
+    applyTheme(localStorage.getItem("manhaj_theme") || "sepia", false);
+    const savedAccent = localStorage.getItem("manhaj_custom_accent");
+    if (savedAccent) setAccentColor(savedAccent);
+    applyFont(localStorage.getItem("manhaj_font") || "amiri", false);
+    setScript(localStorage.getItem("manhaj_script") || "turkish");
+    updateErrorNavBadge();
+    renderBooks();
+    refreshAuthUI();
+    syncAllSources(false);
+  </script>
+</body>
+</html><!DOCTYPE html>
+<html lang="uz" data-theme="sepia" data-font="amiri" data-script="turkish">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no" />
+  <title>Al-Manhaj al-Alamiy — Arab tili platformasi</title>
+
+  <meta name="mobile-web-app-capable" content="yes" />
+  <meta name="apple-mobile-web-app-capable" content="yes" />
+  <meta name="apple-mobile-web-app-status-bar-style" content="black-translucent" />
+  <meta name="apple-mobile-web-app-title" content="Arab tili" />
+  <meta name="theme-color" content="#8E4B16" />
+
+  <script>
+    (function createHomeScreenShortcutIcon() {
+      const canvas = document.createElement("canvas");
+      canvas.width = 512;
+      canvas.height = 512;
+      const ctx = canvas.getContext("2d");
+
+      const bgGrad = ctx.createLinearGradient(0, 0, 512, 512);
+      bgGrad.addColorStop(0, "#A45B18");
+      bgGrad.addColorStop(0.55, "#7E410E");
+      bgGrad.addColorStop(1, "#4A2406");
+      ctx.fillStyle = bgGrad;
+      ctx.fillRect(0, 0, 512, 512);
+
+      ctx.save();
+      ctx.strokeStyle = "rgba(255, 240, 196, 0.16)";
+      ctx.lineWidth = 3;
+      const step = 64;
+      for (let i = -512; i < 1024; i += step) {
+        ctx.beginPath();
+        ctx.moveTo(i, 0);
+        ctx.lineTo(i + 512, 512);
+        ctx.stroke();
+
+        ctx.beginPath();
+        ctx.moveTo(i + 512, 0);
+        ctx.lineTo(i, 512);
+        ctx.stroke();
+      }
+      ctx.restore();
+
+      ctx.save();
+      ctx.translate(256, 256);
+      ctx.rotate(Math.PI / 4);
+      ctx.strokeStyle = "rgba(255, 224, 148, 0.45)";
+      ctx.lineWidth = 5;
+      ctx.strokeRect(-122, -122, 244, 244);
+
+      ctx.strokeStyle = "rgba(255, 224, 148, 0.22)";
+      ctx.lineWidth = 2.5;
+      ctx.strokeRect(-142, -142, 284, 284);
+      ctx.restore();
+
+      ctx.strokeStyle = "rgba(255, 232, 175, 0.45)";
+      ctx.lineWidth = 6;
+      ctx.strokeRect(20, 20, 472, 472);
+
+      ctx.fillStyle = "#FFF9E6";
+      ctx.shadowColor = "rgba(0, 0, 0, 0.45)";
+      ctx.shadowBlur = 18;
+      ctx.shadowOffsetY = 6;
+      ctx.font = "700 230px 'Amiri', 'Noto Naskh Arabic', serif";
+      ctx.textAlign = "center";
+      ctx.textBaseline = "middle";
+      ctx.fillText("ع", 256, 268);
+
+      ctx.shadowColor = "transparent";
+      ctx.strokeStyle = "#F5CB6C";
+      ctx.lineWidth = 4;
+      ctx.beginPath();
+      ctx.moveTo(186, 405);
+      ctx.lineTo(326, 405);
+      ctx.stroke();
+
+      const pngDataUrl = canvas.toDataURL("image/png");
+
+      function upsertLink(rel, sizes) {
+        let el = document.querySelector(`link[rel="${rel}"]${sizes ? `[sizes="${sizes}"]` : ""}`);
+        if (!el) {
+          el = document.createElement("link");
+          el.rel = rel;
+          if (sizes) el.sizes = sizes;
+          document.head.appendChild(el);
+        }
+        el.href = pngDataUrl;
+      }
+
+      upsertLink("icon");
+      upsertLink("apple-touch-icon", "192x192");
+      upsertLink("apple-touch-icon", "512x512");
+
+      const manifestData = {
+        name: "Al-Manhaj al-Alamiy",
+        short_name: "Arab tili",
+        start_url: window.location.href,
+        display: "standalone",
+        background_color: "#F6EED8",
+        theme_color: "#8E4B16",
+        icons: [
+          { src: pngDataUrl, sizes: "192x192", type: "image/png" },
+          { src: pngDataUrl, sizes: "512x512", type: "image/png" }
+        ]
+      };
+
+      const blob = new Blob([JSON.stringify(manifestData)], { type: "application/json" });
+      const manifestUrl = URL.createObjectURL(blob);
+      let manifestLink = document.querySelector('link[rel="manifest"]');
+      if (!manifestLink) {
+        manifestLink = document.createElement("link");
+        manifestLink.rel = "manifest";
+        document.head.appendChild(manifestLink);
+      }
+      manifestLink.href = manifestUrl;
+    })();
+  </script>
+
+  <script src="https://telegram.org/js/telegram-web-app.js"></script>
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Amiri:ital,wght@0,400;0,700;1,400&family=Noto+Naskh+Arabic:wght@400;600;700&family=Plus+Jakarta+Sans:wght@400;500;600;700;800&family=Bricolage+Grotesque:opsz,wght@12..96,700;12..96,800&family=Onest:wght@400;500;600;700&display=swap" rel="stylesheet" />
+  <style>
+:root[data-theme="sepia"] {
+  --bg: #F6EED8; --surface: #FFFBF0; --surface-2: #EDE1C2; --border: #D7C59A;
+  --text: #2A1E0E; --muted: #6E5837; --accent: #9A5B13; --accent-hover: #7B460B;
+  --accent-soft: #F7E3BE; --gold: #8A4B08; --gold-soft: #FDE7B8;
+  --ok-bg: #DDF4E4; --ok-text: #14532D; --err-bg: #FDE4E2; --err-text: #8A1C1C;
+  --geo-bg: #8E4B16; --geo-line: rgba(255, 246, 219, 0.26);
+  --book-grad: linear-gradient(135deg, #8E4B16 0%, #B4651E 55%, #7C3D12 100%);
+  --shadow: 0 2px 6px rgba(42, 30, 14, .08), 0 12px 26px -14px rgba(142, 75, 22, .38);
+}
+:root[data-theme="paper"] {
+  --bg: #EDF3F2; --surface: #FFFFFF; --surface-2: #E3EDEC; --border: #C9DAD8;
+  --text: #0F232B; --muted: #566E76; --accent: #0D6E7D; --accent-hover: #0A5864;
+  --accent-soft: #D3ECEE; --gold: #A8620A; --gold-soft: #FAEDCF;
+  --ok-bg: #DDF4E4; --ok-text: #14532D; --err-bg: #FDE4E2; --err-text: #8A1C1C;
+  --geo-bg: #0D6E7D; --geo-line: rgba(255, 255, 255, 0.24);
+  --book-grad: linear-gradient(135deg, #0A5864 0%, #127E8E 55%, #07444E 100%);
+  --shadow: 0 2px 6px rgba(15, 35, 43, .08), 0 12px 26px -14px rgba(13, 110, 125, .35);
+}
+:root[data-theme="white"] {
+  --bg: #F6F7FB; --surface: #FFFFFF; --surface-2: #ECEEF6; --border: #D6DAEA;
+  --text: #141A33; --muted: #5E6586; --accent: #2A45A8; --accent-hover: #1F3586;
+  --accent-soft: #DEE4F8; --gold: #A8620A; --gold-soft: #FAEDCF;
+  --ok-bg: #DDF4E4; --ok-text: #14532D; --err-bg: #FDE4E2; --err-text: #8A1C1C;
+  --geo-bg: #2A45A8; --geo-line: rgba(255, 255, 255, 0.24);
+  --book-grad: linear-gradient(135deg, #1E358A 0%, #3454C8 55%, #172768 100%);
+  --shadow: 0 2px 6px rgba(20, 26, 51, .08), 0 12px 26px -14px rgba(42, 69, 168, .35);
+}
+:root[data-theme="night"] {
+  --bg: #0A1A1F; --surface: #112830; --surface-2: #173640; --border: #26505C;
+  --text: #E7F4F3; --muted: #8DB0B5; --accent: #3FC3CF; --accent-hover: #2BA8B4;
+  --accent-soft: rgba(63, 195, 207, .15); --gold: #EDB44C; --gold-soft: rgba(237, 180, 76, .15);
+  --ok-bg: rgba(52, 199, 110, .16); --ok-text: #8FEAB0; --err-bg: rgba(240, 90, 90, .16); --err-text: #FFB0B0;
+  --geo-bg: #144958; --geo-line: rgba(231, 244, 243, 0.2);
+  --book-grad: linear-gradient(135deg, #113C49 0%, #1D6477 55%, #0B2831 100%);
+  --shadow: 0 10px 28px -14px rgba(0, 0, 0, .65);
+}
+:root[data-theme="graphite"] {
+  --bg: #15171C; --surface: #1E2128; --surface-2: #272B34; --border: #393E4A;
+  --text: #F0F2F6; --muted: #A2A9B8; --accent: #8DA6FF; --accent-hover: #6F8CF5;
+  --accent-soft: rgba(141, 166, 255, .15); --gold: #F2C265; --gold-soft: rgba(242, 194, 101, .15);
+  --ok-bg: rgba(52, 199, 110, .16); --ok-text: #8FEAB0; --err-bg: rgba(240, 90, 90, .16); --err-text: #FFB0B0;
+  --geo-bg: #2C364E; --geo-line: rgba(240, 242, 246, 0.18);
+  --book-grad: linear-gradient(135deg, #242C40 0%, #384666 55%, #191E2D 100%);
+  --shadow: 0 10px 28px -14px rgba(0, 0, 0, .7);
+}
+:root[data-theme="contrast"] {
+  --bg: #FFFFFF; --surface: #FFFFFF; --surface-2: #F1F2F4; --border: #111827;
+  --text: #000000; --muted: #1F2937; --accent: #005A66; --accent-hover: #00444D;
+  --accent-soft: #CDEFF3; --gold: #7A3F00; --gold-soft: #FFEFC9;
+  --ok-bg: #D1FAE5; --ok-text: #064E3B; --err-bg: #FEE2E2; --err-text: #7F1D1D;
+  --geo-bg: #005A66; --geo-line: rgba(255, 255, 255, 0.25);
+  --book-grad: linear-gradient(135deg, #004A54 0%, #006D7C 100%);
+  --shadow: none;
+}
+:root[data-font="amiri"] { --ar-font: "Amiri", "Noto Naskh Arabic", serif; }
+:root[data-font="naskh"] { --ar-font: "Noto Naskh Arabic", "Amiri", serif; }
+:root {
+  --ui-font: "Plus Jakarta Sans", "Onest", system-ui, -apple-system, "Segoe UI", sans-serif;
+  --head-font: "Bricolage Grotesque", "Plus Jakarta Sans", "Onest", system-ui, sans-serif;
+}
+
+* { box-sizing: border-box; -webkit-tap-highlight-color: transparent; }
+body {
+  margin: 0; padding: 0 0 84px; font-family: var(--ui-font); font-size: 15px;
+  background: var(--bg); color: var(--text); line-height: 1.55;
+}
+body.ar-ui { font-family: var(--ar-font), var(--ui-font); }
+.ar-text, .ar-big, .q-text, .opt-btn, .ar-input { font-family: var(--ar-font), var(--ui-font); }
+
+.topbar {
+  position: sticky; top: 0; z-index: 25; background: var(--surface);
+  border-bottom: 1.5px solid var(--border); padding: 10px 14px;
+  display: flex; align-items: center; justify-content: space-between; gap: 8px;
+}
+.topbar-left { display: flex; align-items: center; gap: 10px; min-width: 0; }
+.back-btn {
+  display: none; background: var(--surface-2); border: 1px solid var(--border);
+  color: var(--text); border-radius: 9px; padding: 6px 11px; font-size: 12.5px;
+  font-weight: 700; cursor: pointer;
+}
+.brand-icon {
+  width: 36px; height: 36px; border-radius: 10px; background: var(--accent); color: #fff;
+  display: flex; align-items: center; justify-content: center;
+  font-family: var(--ar-font), serif; font-weight: 700; font-size: 20px; flex-shrink: 0;
+}
+.brand-title { font-family: var(--head-font); font-size: 15.5px; font-weight: 800; white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
+.brand-sub { font-size: 11.5px; color: var(--muted); white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
+
+.bottom-nav {
+  position: fixed; bottom: 0; left: 0; right: 0; z-index: 30;
+  background: var(--surface); border-top: 1.5px solid var(--border);
+  display: grid; grid-template-columns: repeat(5, 1fr); padding: 6px 4px; gap: 2px;
+  box-shadow: 0 -6px 20px rgba(0, 0, 0, .08);
+}
+.bnav-btn {
+  position: relative; background: transparent; border: none; border-radius: 10px; padding: 6px 2px;
+  color: var(--muted); font-size: 10.5px; font-weight: 700; cursor: pointer;
+  display: flex; flex-direction: column; align-items: center; gap: 2px;
+}
+.bnav-btn.active { background: var(--accent-soft); color: var(--accent); }
+.bnav-ico { font-size: 15px; line-height: 1.1; }
+.bnav-badge {
+  position: absolute; top: 3px; right: 8px;
+  background: var(--err-text); color: #fff; border-radius: 999px;
+  font-size: 9.5px; font-weight: 800; padding: 0 5px; line-height: 14px; display: none;
+}
+.bnav-badge.show { display: inline-block; }
+
+.container { max-width: 900px; margin: 0 auto; padding: 14px; display: block; }
+.screen { display: none; }
+.screen.active { display: block; }
+
+.section-title { font-family: var(--head-font); font-size: 21px; font-weight: 800; margin: 0; }
+.section-sub { font-size: 13px; color: var(--muted); margin: 4px 0 12px; }
+.pill {
+  display: inline-block; font-size: 11.5px; font-weight: 700; padding: 3px 10px;
+  border-radius: 999px; background: var(--accent-soft); color: var(--accent); margin-bottom: 6px;
+}
+.pill.warn { background: var(--gold-soft); color: var(--gold); }
+.pill.ok { background: var(--ok-bg); color: var(--ok-text); }
+.pill.err { background: var(--err-bg); color: var(--err-text); }
+
+.books-zone-header {
+  background: var(--surface);
+  border: 1.5px solid var(--accent);
+  border-left: 5px solid var(--accent);
+  border-radius: 16px;
+  padding: 15px 16px;
+  margin-bottom: 14px;
+  box-shadow: var(--shadow);
+}
+.geo-pattern {
+  background: var(--book-grad);
+  position: relative;
+}
+.geo-pattern::before {
+  content: "";
+  position: absolute;
+  inset: 0;
+  background-image:
+    repeating-linear-gradient(45deg, var(--geo-line) 0, var(--geo-line) 1px, transparent 1px, transparent 20px),
+    repeating-linear-gradient(-45deg, var(--geo-line) 0, var(--geo-line) 1px, transparent 1px, transparent 20px);
+  pointer-events: none;
+}
+.geo-pattern > * { position: relative; z-index: 1; }
+
+.continue-card {
+  background: var(--surface);
+  border: 2px solid var(--accent);
+  border-radius: 16px;
+  padding: 14px 16px;
+  margin-bottom: 14px;
+  box-shadow: var(--shadow);
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 12px;
+  flex-wrap: wrap;
+}
+.continue-meta {
+  font-size: 11.5px;
+  font-weight: 800;
+  color: var(--accent);
+  margin-bottom: 4px;
+}
+.continue-title {
+  font-family: var(--head-font);
+  font-size: 16px;
+  font-weight: 800;
+  color: var(--text);
+}
+.continue-sub {
+  font-size: 12.5px;
+  color: var(--muted);
+  margin-top: 2px;
+}
+
+.book-showcase-card {
+  border: 2px solid var(--accent); border-radius: 18px; overflow: hidden;
+  background: var(--surface); box-shadow: var(--shadow); margin-bottom: 14px;
+}
+.book-banner { padding: 18px 18px 20px; color: #FFFDF7; }
+.book-badge-tag {
+  display: inline-block; background: rgba(255, 255, 255, 0.24); color: #FFFDF7;
+  font-size: 11px; font-weight: 700; padding: 3px 10px; border-radius: 999px; margin-bottom: 10px;
+  border: 1px solid rgba(255, 255, 255, 0.28);
+}
+.book-banner-title { font-family: var(--head-font); font-size: 22px; font-weight: 800; margin: 0; }
+.book-banner-ar { font-size: 26px; font-weight: 700; margin-top: 6px; direction: rtl; text-align: left; }
+.book-body { padding: 14px 16px 16px; }
+.book-tags { display: flex; gap: 8px; flex-wrap: wrap; margin-bottom: 10px; }
+.mini-tag {
+  font-size: 11.5px; font-weight: 700; padding: 3px 9px; border-radius: 8px;
+  background: var(--accent-soft); border: 1px solid var(--border); color: var(--accent);
+}
+.book-open-btn {
+  width: 100%; background: var(--book-grad); color: #fff; border: none;
+  border-radius: 10px; padding: 11px 14px; font-size: 14px; font-weight: 700;
+  cursor: pointer; margin-top: 8px; box-shadow: 0 4px 12px rgba(0, 0, 0, .14);
+}
+.book-open-btn:hover { opacity: 0.95; }
+
+.levels-grid { display: grid; grid-template-columns: repeat(2, 1fr); gap: 12px; }
+.level-tile {
+  background: var(--surface); border: 1.5px solid var(--border); border-radius: 16px;
+  overflow: hidden; box-shadow: var(--shadow); display: flex; flex-direction: column; justify-content: space-between;
+}
+.level-tile.active-lvl { border-color: var(--accent); border-width: 2px; }
+.level-tile.locked-lvl { opacity: 0.92; }
+.level-top-art { padding: 12px 14px 14px; color: #FFFDF7; }
+.level-mini-pill {
+  display: inline-block; font-size: 10.5px; font-weight: 700; padding: 2px 8px;
+  border-radius: 999px; background: rgba(255, 255, 255, 0.24); margin-bottom: 6px;
+}
+.level-code { font-family: var(--head-font); font-size: 28px; font-weight: 800; line-height: 1.1; }
+.level-mid { padding: 10px 12px 12px; flex: 1; }
+.level-chips { display: flex; gap: 6px; flex-wrap: wrap; margin-bottom: 8px; }
+.level-chip {
+  font-size: 10.5px; font-weight: 700; padding: 2px 7px; border-radius: 6px;
+  background: var(--accent-soft); color: var(--accent);
+}
+.level-chip.muted-chip { background: var(--surface-2); color: var(--muted); }
+.level-desc { font-size: 12px; color: var(--muted); line-height: 1.45; }
+.level-foot { padding: 0 12px 12px; }
+.level-btn {
+  width: 100%; padding: 9px 10px; border-radius: 9px; border: 1.5px solid var(--border);
+  font-size: 12.5px; font-weight: 700; cursor: pointer;
+}
+.level-btn.primary { background: var(--book-grad); color: #fff; border-color: var(--accent); }
+.level-btn.soon { background: var(--surface-2); color: var(--muted); cursor: default; }
+
+.vahda-row-card {
+  background: var(--surface); border: 2px solid var(--accent); border-radius: 16px;
+  padding: 14px; display: flex; align-items: center; gap: 12px; cursor: pointer;
+  box-shadow: var(--shadow); margin-bottom: 12px;
+}
+.vahda-row-card.locked-vahda {
+  border-color: var(--border);
+  background: var(--surface-2);
+  opacity: 0.85;
+}
+.mashq-card {
+  background: var(--surface); border: 1.5px solid var(--border); border-radius: 16px;
+  padding: 14px; display: flex; align-items: center; gap: 14px; cursor: pointer;
+  box-shadow: var(--shadow); margin-bottom: 12px; transition: border-color .15s ease, transform .15s ease;
+}
+.mashq-card:hover { border-color: var(--accent); transform: translateY(-1px); }
+.mashq-card.featured { border-color: var(--accent); border-width: 2px; }
+.mashq-left-badge {
+  width: 98px; flex-shrink: 0; border: 1.5px solid var(--accent); border-radius: 12px;
+  padding: 8px 6px; text-align: center; background: var(--accent-soft);
+}
+.mashq-tag-top { font-size: 10px; font-weight: 800; color: var(--accent); letter-spacing: .3px; }
+.mashq-count-top { font-size: 10.5px; font-weight: 700; color: var(--muted); margin-top: 1px; }
+.mashq-ar-icon { font-size: 20px; font-weight: 700; color: var(--accent); margin: 5px 0; direction: rtl; }
+.mashq-btn-pill {
+  background: var(--book-grad); color: #fff; border-radius: 7px; padding: 4px 6px;
+  font-size: 11px; font-weight: 700;
+}
+.mashq-btn-pill.soft {
+  background: var(--surface); color: var(--accent); border: 1.5px solid var(--accent);
+}
+
+.card {
+  background: var(--surface); border: 1.5px solid var(--border); border-radius: 16px;
+  padding: 16px; margin-bottom: 12px; box-shadow: var(--shadow);
+}
+.vahda-title { font-family: var(--head-font); font-size: 16.5px; font-weight: 700; }
+.vahda-sub { font-size: 13px; color: var(--muted); margin-top: 3px; }
+.vahda-ar { font-size: 21px; font-weight: 700; color: var(--accent); direction: rtl; }
+
+.tool-toolbar {
+  display: flex; gap: 7px; flex-wrap: wrap; margin-bottom: 10px;
+}
+.tool-chip {
+  background: var(--surface-2); border: 1.5px solid var(--border); color: var(--text);
+  border-radius: 9px; padding: 6px 11px; font-size: 12px; font-weight: 700; cursor: pointer;
+}
+#btnWrongFilter { background: var(--err-bg); border-color: var(--err-text); color: var(--err-text); }
+#btnHideTashkil { background: var(--gold-soft); border-color: var(--gold); color: var(--gold); }
+#btnShuffleQuestions { background: var(--accent-soft); border-color: var(--accent); color: var(--accent); }
+#btnResetMashq { background: var(--surface-2); border-color: var(--border); color: var(--text); }
+.tool-chip:hover { filter: brightness(0.97); }
+.tool-chip.active { outline: 2px solid var(--accent); outline-offset: -1px; }
+.tool-chip.help-chip { background: var(--gold-soft); border-color: var(--gold); color: var(--gold); }
+
+.jump-row {
+  display: flex; align-items: center; gap: 8px; flex-wrap: wrap; margin-bottom: 10px; font-size: 13px; font-weight: 700;
+}
+.jump-input {
+  width: 66px; padding: 6px 9px; border-radius: 8px; border: 1.5px solid var(--border);
+  background: var(--surface); color: var(--text); font-size: 13px; font-weight: 700;
+}
+.stats-strip {
+  display: flex; gap: 8px; flex-wrap: wrap; margin-bottom: 12px;
+}
+.stat-badge {
+  font-size: 12px; font-weight: 800; padding: 4px 10px; border-radius: 8px;
+}
+.stat-badge.ok { background: var(--ok-bg); color: var(--ok-text); }
+.stat-badge.err { background: var(--err-bg); color: var(--err-text); }
+.stat-badge.pct { background: var(--surface-2); color: var(--text); border: 1px solid var(--border); }
+
+.vocab-helper-box {
+  display: none; background: var(--surface-2); border: 1.5px solid var(--gold);
+  border-radius: 14px; padding: 12px 14px; margin-bottom: 12px; box-shadow: var(--shadow);
+}
+.vocab-helper-title {
+  font-size: 13px; font-weight: 800; color: var(--gold); margin-bottom: 8px;
+  display: flex; justify-content: space-between; align-items: center;
+}
+.vocab-chips { display: grid; grid-template-columns: repeat(2, 1fr); gap: 8px; }
+.vocab-word-card {
+  background: var(--surface); border: 1px solid var(--border); border-radius: 10px;
+  padding: 8px 10px; display: flex; justify-content: space-between; align-items: center; gap: 8px; cursor: pointer;
+}
+.vocab-word-card:hover { border-color: var(--accent); }
+.vocab-ar { font-family: var(--ar-font), serif; font-size: 18px; font-weight: 700; color: var(--accent); direction: rtl; }
+.vocab-uz { font-size: 12.5px; font-weight: 600; color: var(--text); }
+
+.err-item-card {
+  background: var(--surface); border: 1.5px solid var(--border); border-left: 4px solid var(--err-text);
+  border-radius: 14px; padding: 13px 14px; margin-bottom: 10px; box-shadow: var(--shadow);
+}
+.err-loc-line {
+  font-size: 11.5px; font-weight: 800; color: var(--accent); margin-bottom: 6px;
+}
+.err-q-line {
+  font-size: 15px; font-weight: 700; margin-bottom: 8px; line-height: 1.65;
+}
+.err-ans-box {
+  background: var(--surface-2); border-radius: 10px; padding: 9px 11px; font-size: 13px; margin-bottom: 8px;
+}
+
+.q-meta-bar {
+  display: flex; justify-content: space-between; align-items: center; gap: 8px;
+  font-size: 12.5px; font-weight: 700; color: var(--muted); margin-bottom: 10px;
+}
+.q-text { font-size: 18px; font-weight: 700; margin-bottom: 14px; line-height: 1.75; }
+.opt-btn {
+  width: 100%; text-align: start; background: var(--surface); border: 1.5px solid var(--border);
+  border-radius: 12px; padding: 12px 14px; font-size: 18px; font-weight: 600;
+  color: var(--text); margin-bottom: 8px; cursor: pointer; direction: rtl;
+}
+.opt-btn.correct { background: var(--ok-bg); border-color: var(--ok-text); color: var(--ok-text); }
+.opt-btn.wrong { background: var(--err-bg); border-color: var(--err-text); color: var(--err-text); }
+
+.ar-input {
+  width: 100%; min-height: 92px; padding: 12px 14px; border-radius: 12px;
+  border: 1.5px solid var(--border); background: var(--surface-2); color: var(--text);
+  font-size: 21px; line-height: 1.8; direction: rtl; text-align: right; resize: vertical;
+}
+
+.btn-row { display: flex; gap: 8px; flex-wrap: wrap; }
+.btn {
+  background: var(--accent); color: #fff; border: 1.5px solid var(--accent);
+  border-radius: 10px; padding: 9px 14px; font-size: 13px; font-weight: 700; cursor: pointer;
+}
+.btn:disabled { opacity: 0.45; cursor: not-allowed; }
+.btn.secondary { background: transparent; color: var(--text); border-color: var(--border); }
+.btn.danger { background: var(--err-bg); color: var(--err-text); border-color: var(--err-text); }
+
+.box-note {
+  background: var(--surface-2); border-left: 4px solid var(--accent);
+  padding: 12px 14px; border-radius: 8px; margin-top: 12px; display: none; font-size: 13.5px;
+}
+.box-note.ok { background: var(--ok-bg); border-left-color: var(--ok-text); color: var(--ok-text); }
+.box-note.warn { background: var(--gold-soft); border-left-color: var(--gold); }
+
+.seg-bar {
+  display: grid; grid-template-columns: 1fr 1fr; background: var(--surface-2);
+  border-radius: 11px; padding: 4px; gap: 4px; margin-bottom: 16px;
+}
+.seg-tab {
+  border: none; background: transparent; padding: 9px; border-radius: 8px;
+  font-size: 13px; font-weight: 700; color: var(--muted); cursor: pointer;
+}
+.seg-tab.active { background: var(--surface); color: var(--accent); }
+.f-group { margin-bottom: 12px; }
+.f-label { display: block; font-size: 13px; font-weight: 700; margin-bottom: 5px; }
+.f-input {
+  width: 100%; padding: 11px 13px; border-radius: 10px;
+  border: 1.5px solid var(--border); background: var(--surface-2); color: var(--text); font-size: 14.5px;
+}
+.submit-green {
+  width: 100%; padding: 12px 14px; border-radius: 11px; border: none;
+  background: var(--accent); color: #fff; font-size: 14.5px; font-weight: 700; cursor: pointer;
+}
+.msg-box { display: none; margin-top: 10px; padding: 10px 12px; border-radius: 10px; font-size: 13px; }
+.msg-box.ok { display: block; background: var(--ok-bg); color: var(--ok-text); }
+.msg-box.warn { display: block; background: var(--gold-soft); color: var(--gold); }
+.msg-box.err { display: block; background: var(--err-bg); color: var(--err-text); }
+.user-row {
+  background: var(--surface); border: 1px solid var(--border); border-left: 4px solid var(--accent);
+  border-radius: 12px; padding: 12px; margin-bottom: 10px;
+  display: flex; justify-content: space-between; align-items: center; gap: 10px; flex-wrap: wrap;
+}
+
+.settings-lbl { margin-top: 14px; font-size: 13px; font-weight: 800; }
+.script-grid, .font-grid { display: grid; grid-template-columns: repeat(2, 1fr); gap: 8px; margin-top: 8px; }
+.choice-card {
+  background: var(--surface); border: 2px solid var(--border); border-radius: 12px;
+  padding: 10px 12px; color: var(--text); cursor: pointer; text-align: left;
+}
+.choice-card.active { border-color: var(--accent); background: var(--accent-soft); color: var(--accent); }
+.choice-sub { display: block; font-size: 11.5px; color: var(--muted); margin-top: 2px; }
+.choice-ar { display: block; font-size: 18px; font-weight: 700; color: var(--accent); direction: rtl; text-align: right; margin-top: 4px; }
+.color-bar {
+  margin-top: 12px; padding: 12px; border-radius: 12px; background: var(--surface-2);
+  border: 1.5px solid var(--border); display: flex; align-items: center; justify-content: space-between; gap: 10px; flex-wrap: wrap;
+}
+.color-dots { display: flex; align-items: center; gap: 8px; flex-wrap: wrap; }
+.color-dot { width: 26px; height: 26px; border-radius: 50%; border: 2px solid var(--surface); box-shadow: 0 0 0 1.5px var(--border); cursor: pointer; }
+.theme-card {
+  background: var(--surface); border: 2px solid var(--border); border-radius: 13px;
+  padding: 11px 13px; margin-top: 8px; display: flex; align-items: center; justify-content: space-between; cursor: pointer;
+}
+.theme-card.active { border-color: var(--accent); background: var(--accent-soft); }
+
+.task-img {
+  width: 100%; max-height: 280px; object-fit: contain; border-radius: 12px;
+  border: 1px solid var(--border); background: var(--surface-2); margin: 10px 0;
+}
+
+#celebrationCanvas {
+  position: fixed;
+  inset: 0;
+  width: 100vw;
+  height: 100vh;
+  pointer-events: none;
+  z-index: 9999;
+}
+.sad-gif-toast {
+  position: fixed;
+  top: 20%;
+  left: 50%;
+  transform: translate(-50%, 0);
+  background: var(--surface);
+  border: 2px solid var(--err-text);
+  color: var(--err-text);
+  border-radius: 22px;
+  padding: 16px 24px;
+  box-shadow: 0 16px 38px rgba(0, 0, 0, .32);
+  z-index: 9999;
+  pointer-events: none;
+  text-align: center;
+  animation: sadGifBoxAnim 1.75s ease forwards;
+}
+.sad-gif-face {
+  width: 72px;
+  height: 72px;
+  margin: 0 auto 6px;
+  display: block;
+  animation: sadHeadShake 0.65s ease-in-out infinite;
+}
+.sad-tear-drop {
+  animation: tearFallAnim 1.1s ease-in infinite;
+}
+.sad-brow-left {
+  transform-origin: 24px 24px;
+  animation: browWorryLeft 1.2s ease-in-out infinite;
+}
+.sad-brow-right {
+  transform-origin: 48px 24px;
+  animation: browWorryRight 1.2s ease-in-out infinite;
+}
+.sad-gif-label {
+  font-size: 13.5px;
+  font-weight: 800;
+  display: block;
+}
+@keyframes sadGifBoxAnim {
+  0% { opacity: 0; transform: translate(-50%, 14px) scale(0.75); }
+  14% { opacity: 1; transform: translate(-50%, 0) scale(1.04); }
+  80% { opacity: 1; transform: translate(-50%, -2px) scale(1); }
+  100% { opacity: 0; transform: translate(-50%, -14px) scale(0.94); }
+}
+@keyframes sadHeadShake {
+  0%, 100% { transform: rotate(-5deg) translateY(0); }
+  50% { transform: rotate(5deg) translateY(3px); }
+}
+@keyframes tearFallAnim {
+  0% { opacity: 0; transform: translateY(0) scale(0.7); }
+  30% { opacity: 1; transform: translateY(4px) scale(1); }
+  100% { opacity: 0; transform: translateY(15px) scale(0.85); }
+}
+@keyframes browWorryLeft {
+  0%, 100% { transform: rotate(0deg); }
+  50% { transform: rotate(-10deg) translateY(-1px); }
+}
+@keyframes browWorryRight {
+  0%, 100% { transform: rotate(0deg); }
+  50% { transform: rotate(10deg) translateY(-1px); }
+}
+
+@media (max-width: 520px) {
+  .script-grid, .font-grid, .levels-grid, .vocab-chips { grid-template-columns: 1fr; }
+  .bnav-btn { font-size: 9.8px; }
+}
+  </style>
+</head>
+<body>
+
+  <div class="topbar">
+    <div class="topbar-left">
+      <button class="back-btn" id="backBtn" onclick="goBack()">← Orqaga</button>
+      <div class="brand-icon">ع</div>
+      <div style="min-width:0;">
+        <div class="brand-title" id="topTitle" data-t="booksTitle">KITOBLAR</div>
+        <div class="brand-sub" id="topSub">Al-Manhaj al-Alamiy • Arab tili platformasi</div>
+      </div>
+    </div>
+  </div>
+
+  <div class="container" id="mainAppContainer">
+    <div class="screen active" id="screenBooks">
+      <div class="books-zone-header">
+        <span class="pill" data-t="booksPill">Bosh bo‘lim • الْكُتُبُ</span>
+        <h2 class="section-title" data-t="booksTitle">KITOBLAR</h2>
+        <p class="section-sub" style="margin-bottom:0;" data-t="booksSub">Kitobni tanlang — uning ichida darajalar (A1–C2), vahdalar va mashqlar mavjud.</p>
+      </div>
+      <div id="continueBannerWrap"></div>
+      <div id="booksList"></div>
+    </div>
+
+    <div class="screen" id="screenLevels">
+      <div class="books-zone-header">
+        <span class="pill">Al-Manhaj al-Alamiy</span>
+        <h2 class="section-title" id="levelsHeader">DARAJALAR</h2>
+        <p class="section-sub" style="margin-bottom:0;">Darajani tanlang (A1–C2) — hozircha A1 1-Vahda mashqlari tayyor.</p>
+      </div>
+      <div class="levels-grid" id="levelsList"></div>
+    </div>
+
+    <div class="screen" id="screenVahdas">
+      <div class="books-zone-header">
+        <span class="pill" id="vahdasBadge">A1 DARAJASI</span>
+        <h2 class="section-title" id="vahdasHeader">VAHDA VA MASHQLAR</h2>
+        <p class="section-sub" style="margin-bottom:0;">1-Vahda ochiq. Keyingi yangi vahdalar ruxsat berguncha qulf holatda turadi.</p>
+      </div>
+      <div id="vahdasList"></div>
+    </div>
+
+    <div class="screen" id="screenVahdaDetail">
+      <div class="books-zone-header">
+        <span class="pill" id="vahdaDetailBadge">Al-Manhaj al-Alamiy • A1 • 1-Vahda</span>
+        <div style="display:flex;justify-content:space-between;align-items:center;gap:10px;flex-wrap:wrap;">
+          <h2 class="section-title" id="vahdaDetailTitle">1-Vahda: Salomlashish va tanishish</h2>
+          <span class="vahda-ar" id="vahdaDetailAr">التَّحِيَّةُ وَالتَّعَارُفُ</span>
+        </div>
+        <p class="section-sub" style="margin-bottom:0;">1-Mashq (100 mashq) va 2-Mashq (100 ta o‘zbekcha gapni arabchaga o‘girib yozish) tayyor.</p>
+      </div>
+      <div id="vahdasListDetailWrap"></div>
+    </div>
+
+    <div class="screen" id="screenMashqRun">
+      <div class="tool-toolbar">
+        <button class="tool-chip" id="btnWrongFilter" onclick="toggleWrongOnly()">✕ Xatolarim (<span id="wrongFilterCount">0</span>)</button>
+        <button class="tool-chip" id="btnHideTashkil" onclick="toggleTashkil()">Tashkilni yashirish</button>
+        <button class="tool-chip" id="btnShuffleQuestions" onclick="shuffleQuestions()">Aralashtirish</button>
+        <button class="tool-chip" id="btnResetMashq" onclick="resetMashq()">↺ Qayta boshlash</button>
+        <button class="tool-chip help-chip" id="btnVocabHelp" onclick="toggleVocabHelp()">💡 Yordam (Lug‘at)</button>
+      </div>
+
+      <div class="vocab-helper-box" id="vocabHelperBox">
+        <div class="vocab-helper-title">
+          <span>📖 Shu mashq/gapga oid tayanch lug‘at (bosing — yozish maydoniga tushadi)</span>
+          <button class="btn secondary" style="padding:3px 8px;font-size:11.5px;" onclick="toggleVocabHelp()">Yopish</button>
+        </div>
+        <div class="vocab-chips" id="vocabChipsList"></div>
+      </div>
+
+      <div class="jump-row">
+        <span>Savolga o‘tish: №</span>
+        <input type="number" min="1" id="jumpNumInput" class="jump-input" placeholder="№" onkeydown="if(event.key==='Enter') jumpToQuestion()" />
+        <button class="btn secondary" style="padding:6px 11px;font-size:12.5px;" onclick="jumpToQuestion()">O‘tish</button>
+      </div>
+
+      <div class="stats-strip">
+        <span class="stat-badge ok" id="stCorrect">To‘g‘ri: 0</span>
+        <span class="stat-badge err" id="stWrong">Xato: 0</span>
+        <span class="stat-badge pct" id="stPct">Natija: 0%</span>
+      </div>
+
+      <div class="card">
+        <div class="q-meta-bar">
+          <span id="mqProgress">Savol 1 / 100</span>
+          <span id="mqModeLabel">Rejim: 1-Mashq (100 mashq)</span>
+        </div>
+
+        <div class="q-text" id="mqQuestion"></div>
+        <div id="mqMcqArea"></div>
+
+        <div id="mqTranslateArea" style="display:none;">
+          <textarea id="mqArInput" class="ar-input" placeholder="اُكْتُبِ التَّرْجَمَةَ الْعَرَبِيَّةَ هُنَا..."></textarea>
+          <div class="btn-row" style="margin-top:10px;">
+            <button class="btn" onclick="checkTranslation()">Tekshirish</button>
+            <button class="btn secondary" onclick="showModelTranslation()">Javobni ko‘rish</button>
+          </div>
+        </div>
+
+        <div class="box-note" id="mqExplain"></div>
+
+        <div class="btn-row" style="margin-top:14px;">
+          <button class="btn secondary" id="mqPrevBtn" onclick="prevMashq()">← Oldingi</button>
+          <button class="btn" id="mqNextBtn" onclick="nextMashq()">Keyingi savol →</button>
+        </div>
+      </div>
+    </div>
+
+    <div class="screen" id="screenErrors">
+      <div class="books-zone-header">
+        <div style="display:flex;justify-content:space-between;align-items:center;gap:8px;flex-wrap:wrap;">
+          <div>
+            <span class="pill err" data-t="errPill">Xatolar tahlili</span>
+            <h2 class="section-title" data-t="errTitle">XATOLARIM</h2>
+          </div>
+          <button class="btn danger" onclick="clearSavedErrors()">🗑 Xatolarni tozalash</button>
+        </div>
+        <p class="section-sub" style="margin-bottom:0;" data-t="errSub">Qaysi bo‘lim (Kitob • Daraja • Vahda) va qaysi mashqda xato qilganingiz shu yerda ko‘rinadi.</p>
+      </div>
+      <div id="errorsListWrap"></div>
+    </div>
+
+    <div class="screen" id="screenVideos">
+      <span class="pill" data-t="vidPill">Videolar</span>
+      <h2 class="section-title" data-t="vidTitle">Video vazifalar</h2>
+      <p class="section-sub" data-t="vidSub">Video link yoki rasm vazifasi tashlasangiz shu yerda chiqadi.</p>
+      <div id="videosList"></div>
+    </div>
+
+    <div class="screen" id="screenSettings">
+      <div class="card">
+        <span class="pill" data-t="setPill">Sozlamalar</span>
+        <h2 class="section-title" data-t="setTitle">Alifbo, 2 ta shrift, rang va fon</h2>
+
+        <div class="settings-lbl" data-t="scriptLbl">Alifbo turi:</div>
+        <div class="script-grid">
+          <button class="choice-card" id="sc-turkish" onclick="setScript('turkish')">
+            <b>Yangi alifbo</b>
+            <span class="choice-sub">Şahar, çığır, ömür, ğazal</span>
+          </button>
+          <button class="choice-card" id="sc-latin" onclick="setScript('latin')">
+            <b>O‘zbek lotin</b>
+            <span class="choice-sub">Shahar, chig‘ir, umr, g‘azal</span>
+          </button>
+          <button class="choice-card" id="sc-cyrillic" onclick="setScript('cyrillic')">
+            <b>Кирилл алифбоси</b>
+            <span class="choice-sub">Шаҳар, чиғир, умр, ғазал</span>
+          </button>
+          <button class="choice-card" id="sc-arabic" onclick="setScript('arabic')">
+            <b>العربية</b>
+            <span class="choice-sub ar-text">الْكُتُبُ • الِامْتِحَانَاتُ</span>
+          </button>
+        </div>
+
+        <div class="settings-lbl" data-t="fontLbl">2 ta arabcha shrift (lotin/kirillda Plus Jakarta Sans):</div>
+        <div class="font-grid">
+          <button class="choice-card" id="fn-amiri" onclick="applyFont('amiri', true)">
+            <b>1. Amiri</b>
+            <span class="choice-sub">Kitobiy shrift • Plus Jakarta Sans</span>
+            <span class="choice-ar" style="font-family:'Amiri',serif;">السَّلَامُ عَلَيْكُمْ</span>
+          </button>
+          <button class="choice-card" id="fn-naskh" onclick="applyFont('naskh', true)">
+            <b>2. Noto Naskh</b>
+            <span class="choice-sub">Ravon shrift • Plus Jakarta Sans</span>
+            <span class="choice-ar" style="font-family:'Noto Naskh Arabic',serif;">السَّلَامُ عَلَيْكُمْ</span>
+          </button>
+        </div>
+
+        <div class="color-bar">
+          <div>
+            <b style="font-size:13px;" data-t="colorTitle">🎨 Rang funksiyasi</b>
+            <div style="font-size:11.5px;color:var(--muted);" data-t="colorSub">Urg‘u rangini tanlang</div>
+          </div>
+          <div class="color-dots">
+            <button class="color-dot" style="background:#9A5B13;" onclick="setAccentColor('#9A5B13')"></button>
+            <button class="color-dot" style="background:#0D6E7D;" onclick="setAccentColor('#0D6E7D')"></button>
+            <button class="color-dot" style="background:#2A45A8;" onclick="setAccentColor('#2A45A8')"></button>
+            <button class="color-dot" style="background:#1F7A4D;" onclick="setAccentColor('#1F7A4D')"></button>
+            <button class="color-dot" style="background:#9B2C4F;" onclick="setAccentColor('#9B2C4F')"></button>
+            <input type="color" id="customColorPicker" value="#9A5B13" oninput="setAccentColor(this.value)" style="width:36px;height:30px;border:none;background:transparent;cursor:pointer;" />
+          </div>
+        </div>
+
+        <div class="settings-lbl" data-t="themeLbl">Fon va Sariq mutola:</div>
+        <div id="themeOptionsList"></div>
+      </div>
+    </div>
+
+    <div class="screen" id="screenAuth">
+      <div class="card" style="max-width:460px;margin:0 auto;">
+        <div style="display:flex;justify-content:space-between;align-items:center;margin-bottom:12px;">
+          <h2 class="section-title" id="authCardTitle">Ro‘yxatdan o‘tish</h2>
+          <span style="font-size:11px;color:var(--muted);display:none;" id="deviceIdBadge"></span>
+        </div>
+
+        <div id="sessionInfoBox" style="display:none;margin-bottom:12px;" class="msg-box ok"></div>
+
+        <div class="seg-bar">
+          <button class="seg-tab active" id="tabRegBtn" onclick="switchAuthMode('register')">Ro‘yxatdan o‘tish</button>
+          <button class="seg-tab" id="tabLoginBtn" onclick="switchAuthMode('login')">Kirish</button>
+        </div>
+
+        <div id="boxRegister">
+          <div class="f-group">
+            <label class="f-label">Ismingiz</label>
+            <input type="text" id="regNameInput" class="f-input" placeholder="Ismingiz" autocomplete="off" />
+          </div>
+          <div class="f-group">
+            <label class="f-label">Email manzilingiz</label>
+            <input type="email" id="regEmailInput" class="f-input" placeholder="name@gmail.com" autocomplete="off" />
+          </div>
+          <button class="submit-green" id="btnSubmitReq" onclick="submitEmailRequest()">Ro‘yxatdan o‘tish</button>
+
+          <div id="phonePassSetupArea" style="display:none;margin-top:14px;padding-top:12px;border-top:1px dashed var(--border);">
+            <div class="f-group">
+              <label class="f-label">Telefon raqam</label>
+              <input type="tel" id="setupPhoneInput" class="f-input" placeholder="991234567" autocomplete="off" />
+            </div>
+            <div class="f-group">
+              <label class="f-label">Parol (kamida 6 belgi)</label>
+              <input type="password" id="setupPassInput" class="f-input" placeholder="••••••••" autocomplete="new-password" />
+            </div>
+            <button class="submit-green" id="btnSavePhone" onclick="savePhoneAndEnter()">Saqlab kirish</button>
+          </div>
+          <div class="msg-box" id="regMessage"></div>
+        </div>
+
+        <div id="boxLogin" style="display:none;">
+          <div class="f-group">
+            <label class="f-label">Email yoki telefon raqam</label>
+            <input type="text" id="loginIdInput" class="f-input" placeholder="Email yoki 991234567" autocomplete="off" />
+          </div>
+          <div class="f-group">
+            <label class="f-label">Parol</label>
+            <input type="password" id="loginPassInput" class="f-input" placeholder="••••••••" autocomplete="current-password" />
+          </div>
+          <button class="submit-green" id="btnLoginSubmit" onclick="loginAccount()">Kirish</button>
+          <div class="msg-box" id="loginMessage"></div>
+        </div>
+
+        <div id="adminPanelInline" style="display:none;margin-top:16px;padding-top:14px;border-top:1.5px solid var(--border);">
+          <div style="display:flex;justify-content:space-between;align-items:center;gap:8px;flex-wrap:wrap;">
+            <div>
+              <span class="pill warn" id="cloudStatusPill">Firebase tekshirilmoqda...</span>
+              <h3 class="section-title" style="font-size:17px;">Ruxsatlar (<span id="pendingCount">0</span>)</h3>
+            </div>
+            <div class="btn-row">
+              <button class="btn secondary" onclick="syncAllSources(true)">🔄</button>
+              <button class="btn danger" onclick="logoutAll()">Chiqish</button>
+            </div>
+          </div>
+          <div id="adminRequestsList" style="margin-top:10px;"></div>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <nav class="bottom-nav" id="bottomNav">
+    <button class="bnav-btn active" id="navBooks" onclick="openMainTab('screenBooks')">
+      <span class="bnav-ico">📚</span>
+      <span data-t="navBooks">Kitoblar</span>
+    </button>
+    <button class="bnav-btn" id="navErrors" onclick="openMainTab('screenErrors')">
+      <span class="bnav-badge" id="errNavBadge">0</span>
+      <span class="bnav-ico">❌</span>
+      <span data-t="navErrors">Xatolarim</span>
+    </button>
+    <button class="bnav-btn" id="navVideos" onclick="openMainTab('screenVideos')">
+      <span class="bnav-ico">🎬</span>
+      <span data-t="navVideos">Videolar</span>
+    </button>
+    <button class="bnav-btn" id="navSettings" onclick="openMainTab('screenSettings')">
+      <span class="bnav-ico">⚙️</span>
+      <span data-t="navSettings">Sozlamalar</span>
+    </button>
+    <button class="bnav-btn" id="navAuth" onclick="openMainTab('screenAuth')">
+      <span class="bnav-ico">👤</span>
+      <span data-t="navAuth">Kirish</span>
+    </button>
+  </nav>
+
+  <script>
+    const UNIT_ACCESS_CONFIG = {
+      "vahda-1": { unlocked: true, requiresAuth: true },
+      "vahda-2": { unlocked: false, requiresAuth: true },
+      "vahda-3": { unlocked: false, requiresAuth: true },
+      "vahda-4": { unlocked: false, requiresAuth: true }
+    };
+
+    function getCurrentUserRecord() {
+      const sess = readSession();
+      if (!sess) return null;
+      if (sess.role === "admin") {
+        return { ...sess, unlockedUnits: ["vahda-1", "vahda-2", "vahda-3", "vahda-4"] };
+      }
+      const found = readLocalUsers().find(u => u.email === sess.email);
+      return {
+        ...sess,
+        unlockedUnits: Array.isArray(found?.unlockedUnits) ? found.unlockedUnits : ["vahda-1"]
+      };
+    }
+
+    function canAccessVahda(vahdaObj) {
+      const id = vahdaObj?.accessKey || `vahda-${vahdaObj?.id}`;
+      const user = getCurrentUserRecord();
+      if (user?.role === "admin") return true;
+      if (id === "vahda-1" && user) return true;
+      if (Array.isArray(user?.unlockedUnits) && user.unlockedUnits.includes(id)) return true;
+      return Boolean(UNIT_ACCESS_CONFIG[id]?.unlocked);
+    }
+
+    const MASHQ_1_100 = [
+      {
+        id: 1,
+        q: "«السَّلَامُ عَلَيْكُمْ» iborasining to‘g‘ri javobi qaysi?",
+        options: ["وَعَلَيْكُمُ السَّلَامُ", "صَبَاحُ النُّورِ", "مَسَاءُ الْخَيْرِ", "إِلَى اللِّقَاءِ"],
+        ans: 0,
+        exp: "«السَّلَامُ عَلَيْكُمْ» salomiga «وَعَلَيْكُمُ السَّلَامُ» javob beriladi.",
+        vocab: [{ ar: "السَّلَامُ عَلَيْكُمْ", uz: "Assalomu alaykum" }, { ar: "وَعَلَيْكُمُ السَّلَامُ", uz: "Va alaykum assalom" }]
+      },
+      {
+        id: 2,
+        q: "Zayd ertalab Mahmudga «صَبَاحُ الْخَيْرِ» desa, Mahmud qanday javob beradi?",
+        options: ["مَسَاءُ النُّورِ", "صَبَاحُ النُّورِ", "مَعَ السَّلَامَةِ", "بِخَيْرٍ"],
+        ans: 1,
+        exp: "Ertalabki «صَبَاحُ الْخَيْرِ» salomiga «صَبَاحُ النُّورِ» javob qaytariladi.",
+        vocab: [{ ar: "صَبَاحُ الْخَيْرِ", uz: "Xayrli tong" }, { ar: "صَبَاحُ النُّورِ", uz: "Nurli tong bo‘lsin" }]
+      },
+      {
+        id: 3,
+        q: "Kechki salomlashish «مَسَاءُ الْخَيْرِ» ga mos javob qaysi?",
+        options: ["صَبَاحُ الْخَيْرِ", "مَسَاءُ النُّورِ", "تَشَرَّفْتُ بِكَ", "مَنْ هَذَا؟"],
+        ans: 1,
+        exp: "«مَسَاءُ الْخَيْرِ» ga «مَسَاءُ النُّورِ» javob beriladi.",
+        vocab: [{ ar: "مَسَاءُ الْخَيْرِ", uz: "Xayrli kech" }, { ar: "مَسَاءُ النُّورِ", uz: "Nurli kech bo‘lsin" }]
+      },
+      {
+        id: 4,
+        q: "«مَعَ السَّلَامَةِ» iborasining o‘zbekcha ma’nosi nima?",
+        options: ["Xush kelibsiz", "Salomat bo‘ling / Xayr", "Qayerdansiz?", "Ismim Mahmud"],
+        ans: 1,
+        exp: "«مَعَ السَّلَامَةِ» xayrlashuvda «Salomat bo‘ling / Xayr» ma’nosida ishlatiladi.",
+        vocab: [{ ar: "مَعَ السَّلَامَةِ", uz: "Salomat bo‘ling / Xayr" }, { ar: "إِلَى اللِّقَاءِ", uz: "Uchrashguncha" }]
+      },
+      {
+        id: 5,
+        q: "«إِلَى اللِّقَاءِ» nimani anglatadi?",
+        options: ["Uchrashguncha / Ko‘rishguncha", "Yaxshi, Allohga shukr", "Men shifokorman", "Bu mening do‘stim"],
+        ans: 0,
+        exp: "«إِلَى اللِّقَاءِ» — Uchrashguncha / Ko‘rishguncha.",
+        vocab: [{ ar: "إِلَى اللِّقَاءِ", uz: "Uchrashguncha" }, { ar: "اللِّقَاءُ", uz: "Uchrashuv" }]
+      },
+      {
+        id: 6,
+        q: "«سَعِيدٌ بِلِقَائِكَ» iborasi qanday tarjima qilinadi?",
+        options: ["Siz bilan uchrashganimdan xursandman", "Qayerda ishlaysiz?", "Bugun havo yaxshi", "Men talabaman"],
+        ans: 0,
+        exp: "«سَعِيدٌ بِلِقَائِكَ» — Siz bilan uchrashganimdan xursandman.",
+        vocab: [{ ar: "سَعِيدٌ", uz: "Xursand / baxtiyor" }, { ar: "بِلِقَائِكَ", uz: "Siz bilan uchrashganimdan" }]
+      },
+      {
+        id: 7,
+        q: "«أَهْلًا وَسَهْلًا» iborasining ma’nosi qaysi?",
+        options: ["Xush kelibsiz", "Uchrashguncha", "Ahvolingiz qanday?", "Men misrlikman"],
+        ans: 0,
+        exp: "«أَهْلًا وَسَهْلًا» — Xush kelibsiz.",
+        vocab: [{ ar: "أَهْلًا وَسَهْلًا", uz: "Xush kelibsiz" }, { ar: "أَهْلًا بِكَ", uz: "Xush ko‘rdik" }]
+      },
+      {
+        id: 8,
+        q: "«كَيْفَ حَالُكَ؟» savoli kimga qaratilgan?",
+        options: ["Erkak kishiga (muzakkar)", "Ayol kishiga (muannas)", "Ko‘plikdagi guruhga", "Faqat o‘qituvchiga"],
+        ans: 0,
+        exp: "Oxirida fatha bilan «ـكَ» bo‘lgani uchun erkak kishiga qaratilgan.",
+        vocab: [{ ar: "كَيْفَ حَالُكَ؟", uz: "Ahvolingiz qanday? (erkakka)" }, { ar: "كَيْفَ", uz: "Qanday" }]
+      },
+      {
+        id: 9,
+        q: "Ayol kishidan «Ahvolingiz qanday?» deb so‘rashning to‘g‘ri shakli qaysi?",
+        options: ["كَيْفَ حَالُكَ؟", "كَيْفَ حَالُكِ؟", "كَيْفَ حَالُهُ؟", "كَيْفَ حَالُهَا؟"],
+        ans: 1,
+        exp: "Ayol kishiga murojaatda oxirida kasra bilan «ـكِ» keladi.",
+        vocab: [{ ar: "كَيْفَ حَالُكِ؟", uz: "Ahvolingiz qanday? (ayolga)" }, { ar: "حَالٌ", uz: "Ahvol" }]
+      },
+      {
+        id: 10,
+        q: "«بِخَيْرٍ، وَالْحَمْدُ لِلَّهِ» iborasining ma’nosi nima?",
+        options: ["Yaxshi, Allohga shukr", "Xayrli kech", "Qayerdan keldingiz?", "Men maktabda ishlayman"],
+        ans: 0,
+        exp: "Hol-ahvol so‘ralganda «Yaxshi, Allohga shukr» deb javob beriladi.",
+        vocab: [{ ar: "بِخَيْرٍ", uz: "Yaxshi" }, { ar: "الْحَمْدُ لِلَّهِ", uz: "Allohga shukr" }]
+      },
+      {
+        id: 11,
+        q: "«وَأَنَا أَيْضًا» iborasi nimani bildiradi?",
+        options: ["Va men ham", "Hech qisi yo‘q", "Ertalab", "Shahar"],
+        ans: 0,
+        exp: "«وَأَنَا أَيْضًا» — Va men ham.",
+        vocab: [{ ar: "وَأَنَا", uz: "Va men" }, { ar: "أَيْضًا", uz: "Ham / shuningdek" }]
+      },
+      {
+        id: 12,
+        q: "«تَشَرَّفْتُ بِكَ» iborasining ma’nosi qaysi?",
+        options: ["Siz bilan tanishganimdan sharafmandman", "Xayrli tong", "Qayerda o‘qiysiz?", "Men o‘ttiz yoshdaman"],
+        ans: 0,
+        exp: "Tanishuv chog‘ida «Siz bilan tanishganimdan xursandman / sharafmandman» ma’nosida aytiladi.",
+        vocab: [{ ar: "تَشَرَّفْتُ بِكَ", uz: "Tanishganimdan xursandman" }]
+      },
+      {
+        id: 13,
+        q: "«مَا اسْمُكَ؟» savoliga mos javob qaysi?",
+        options: ["أَنَا مِنَ الْأُرْدُنِّ", "اسْمِي زَايِدٌ", "بِخَيْرٍ، وَالْحَمْدُ لِلَّهِ", "إِلَى اللِّقَاءِ"],
+        ans: 1,
+        exp: "Ism so‘ralganda «اسْمِي ...» (Mening ismim...) deb javob beriladi.",
+        vocab: [{ ar: "مَا اسْمُكَ؟", uz: "Ismingiz nima?" }, { ar: "اسْمِي", uz: "Mening ismim" }]
+      },
+      {
+        id: 14,
+        q: "Ayol kishidan ism so‘rash shakli qaysi?",
+        options: ["مَا اسْمُكَ؟", "مَا اسْمُكِ؟", "مَا عَمَلُكَ؟", "مِنْ أَيْنَ أَنْتَ؟"],
+        ans: 1,
+        exp: "Ayol kishiga «مَا اسْمُكِ؟» tarzida murojaat qilinadi.",
+        vocab: [{ ar: "مَا اسْمُكِ؟", uz: "Ismingiz nima? (ayolga)" }]
+      },
+      {
+        id: 15,
+        q: "«مَرْحَبًا» so‘zining ma’nosi nima?",
+        options: ["Salom", "Xayr", "Kasb", "Davlat"],
+        ans: 0,
+        exp: "«مَرْحَبًا» — Salom / Xush kelibsiz.",
+        vocab: [{ ar: "مَرْحَبًا", uz: "Salom" }]
+      },
+      {
+        id: 16,
+        q: "«مِنْ أَيْنَ أَنْتَ؟» savoli nimani anglatadi?",
+        options: ["Siz qayerdansiz? (erkakka)", "Ismingiz nima?", "Nima ish qilasiz?", "Necha yoshdasiz?"],
+        ans: 0,
+        exp: "«مِنْ أَيْنَ أَنْتَ؟» — Siz qayerdansiz?",
+        vocab: [{ ar: "مِنْ أَيْنَ", uz: "Qayerdan" }, { ar: "أَنْتَ", uz: "Sen / Siz (erkak)" }]
+      },
+      {
+        id: 17,
+        q: "«مِنْ أَيْنَ أَنْتِ؟» savoli kimga qaratilgan?",
+        options: ["Ayol kishiga", "Erkak kishiga", "Ko‘plikka", "Faqat shifokorga"],
+        ans: 0,
+        exp: "«أَنْتِ» olmoshi ayol kishiga nisbatan ishlatiladi.",
+        vocab: [{ ar: "أَنْتِ", uz: "Sen / Siz (ayol)" }]
+      },
+      {
+        id: 18,
+        q: "«مَا عَمَلُكِ؟» savolining ma’nosi nima?",
+        options: ["Kasbingiz / ishingiz nima? (ayolga)", "Qayerdansiz? (ayolga)", "Ahvolingiz qanday? (ayolga)", "Qaysi shahardansiz?"],
+        ans: 0,
+        exp: "«عَمَلٌ» — ish / kasb; «مَا عَمَلُكِ؟» — Ishingiz / kasbingiz nima?",
+        vocab: [{ ar: "مَا عَمَلُكِ؟", uz: "Ishingiz nima? (ayolga)" }, { ar: "عَمَلٌ", uz: "Ish / kasb" }]
+      },
+      {
+        id: 19,
+        q: "«فِي أَمَانِ اللَّهِ» iborasi qanday holatda ishlatiladi?",
+        options: ["Xayrlashuvda", "Tanishuv boshida", "Kasb so‘rashda", "Shahar nomini aytishda"],
+        ans: 0,
+        exp: "«فِي أَمَانِ اللَّهِ» — Allohning omonligida bo‘ling (xayrlashuvda).",
+        vocab: [{ ar: "فِي أَمَانِ اللَّهِ", uz: "Allohning panohida bo‘ling" }]
+      },
+      {
+        id: 20,
+        q: "«أَهْلًا بِكَ» iborasi kimga aytiladi?",
+        options: ["Erkak kishiga («Xush kelibsiz»)", "Faqat shaharga", "Faqat maktabga", "Faqat raqamlarga"],
+        ans: 0,
+        exp: "«أَهْلًا وَسَهْلًا» ga erkak kishiga javoban «أَهْلًا بِكَ» deyiladi.",
+        vocab: [{ ar: "أَهْلًا بِكَ", uz: "Xush ko‘rdik (erkakka)" }]
+      },
+      {
+        id: 21,
+        q: "«وَعَلَيْكُمُ السَّلَامُ» so‘zidagi «وَعَلَيْكُمْ» nimani bildiradi?",
+        options: ["Va sizlarga", "Qayerda", "Qachon", "Nima uchun"],
+        ans: 0,
+        exp: "«وَعَلَيْكُمْ» — Va sizlarga (ham).",
+        vocab: [{ ar: "عَلَيْكُمْ", uz: "Sizlarga" }]
+      },
+      {
+        id: 22,
+        q: "«اسْمِي عَائِشَةُ» gapining ma’nosi nima?",
+        options: ["Mening ismim Oysha", "Mening ismim Nur", "Men suriyalikman", "Men talabaman"],
+        ans: 0,
+        exp: "«اسْمِي عَائِشَةُ» — Mening ismim Oysha.",
+        vocab: [{ ar: "عَائِشَةُ", uz: "Oysha" }]
+      },
+      {
+        id: 23,
+        q: "«أَنَا سَعِيدَةٌ بِلِقَائِكِ» gapini kim aytadi?",
+        options: ["Ayol kishi (muannas)", "Erkak kishi (muzakkar)", "Faqat bolalar", "Faqat mehmonlar"],
+        ans: 0,
+        exp: "«سَعِيدَةٌ» so‘zidagi ة (to marbuta) ayol kishi gapirayotganini bildiradi.",
+        vocab: [{ ar: "سَعِيدَةٌ", uz: "Xursand (ayol)" }]
+      },
+      {
+        id: 24,
+        q: "«أَنَا سَعِيدٌ بِلِقَائِكَ» gapini kim aytadi?",
+        options: ["Erkak kishi (muzakkar)", "Ayol kishi (muannas)", "Faqat o‘qituvchi ayol", "Faqat hamshira"],
+        ans: 0,
+        exp: "«سَعِيدٌ» muzakkar shakli bo‘lib, erkak kishi tomonidan aytiladi.",
+        vocab: [{ ar: "سَعِيدٌ", uz: "Xursand (erkak)" }]
+      },
+      {
+        id: 25,
+        q: "Salomlashish va tanishish mavzusining arabcha nomi qaysi?",
+        options: ["التَّحِيَّةُ وَالتَّعَارُفُ", "الْأُسْرَةُ وَالْبَيْتُ", "الطَّعَامُ وَالشَّرَابُ", "السَّفَرُ وَالْمُوَاصَلَاتُ"],
+        ans: 0,
+        exp: "1-vahda nomi: «التَّحِيَّةُ وَالتَّعَارُفُ» (Salomlashish va tanishish).",
+        vocab: [{ ar: "التَّحِيَّةُ", uz: "Salomlashish" }, { ar: "التَّعَارُفُ", uz: "Tanishish" }]
+      },
+      {
+        id: 26,
+        q: "Birinchi matnda Zayd kim bilan gaplashadi?",
+        options: ["Mahmud bilan", "Ahmad bilan", "Qosim bilan", "Oysha bilan"],
+        ans: 0,
+        exp: "Matn boshida Zayd va Mahmud suhbatlashadi.",
+        vocab: [{ ar: "زَايِدٌ", uz: "Zayd" }, { ar: "مَحْمُودٌ", uz: "Mahmud" }]
+      },
+      {
+        id: 27,
+        q: "Birinchi matnda Zayd qaysi davlatdan?",
+        options: ["الْإِمَارَاتِ (Birlashgan Arab Amirliklari)", "الْأُرْدُنِّ (Iordaniya)", "مِصْرَ (Misr)", "سُورِيَا (Suriya)"],
+        ans: 0,
+        exp: "Zayd: «وَأَنَا مِنَ الْإِمَارَاتِ» deydi.",
+        vocab: [{ ar: "الْإِمَارَاتُ", uz: "Birlashgan Arab Amirliklari" }]
+      },
+      {
+        id: 28,
+        q: "Zayd qaysi shaharda yashaydi (`يَسْكُنُ`)?",
+        options: ["عَمَّانَ", "دُبَيَّ", "الْقَاهِرَةِ", "دِمَشْقَ"],
+        ans: 1,
+        exp: "Zayd Dubay shahridan (`مِنْ مَدِينَةِ دُبَيَّ`).",
+        vocab: [{ ar: "دُبَيّ", uz: "Dubay" }, { ar: "يَسْكُنُ", uz: "Yashaydi" }]
+      },
+      {
+        id: 29,
+        q: "Mahmud qaysi davlatdan?",
+        options: ["الْأُرْدُنِّ", "الْإِمَارَاتِ", "السُّودَانِ", "مِصْرَ"],
+        ans: 0,
+        exp: "Mahmud: «أَنَا مِنَ الْأُرْدُنِّ» deydi.",
+        vocab: [{ ar: "الْأُرْدُنُّ", uz: "Iordaniya" }]
+      },
+      {
+        id: 30,
+        q: "Mahmud qaysi shahardan?",
+        options: ["عَمَّانَ", "دُبَيَّ", "الرِّيَاضِ", "حَلَبٍ"],
+        ans: 0,
+        exp: "Mahmud Iordaniyaning Amman shahridan (`مِنْ مَدِينَةِ عَمَّانَ`).",
+        vocab: [{ ar: "عَمَّانُ", uz: "Amman" }]
+      },
+      {
+        id: 31,
+        q: "Zaydning do‘sti (`صَدِيقِي`) kim va qayerdan?",
+        options: ["يَاسِرٌ — Misrdan (`مِنْ مِصْرَ`)", "أَحْمَدُ — Iordaniyadan", "كَمَالٌ — Suriyadan", "نُورُ — Qohiradan"],
+        ans: 0,
+        exp: "Zayd: «هَذَا صَدِيقِي يَاسِرٌ، هُوَ مِنْ مِصْرَ» deb tanishtiradi.",
+        vocab: [{ ar: "يَاسِرٌ", uz: "Yosir" }, { ar: "مِصْرُ", uz: "Misr" }]
+      },
+      {
+        id: 32,
+        q: "Ikkinchi matnda («صَبَاحُ الْخَيْرِ») qaysi ikki qahramon suhbatlashadi?",
+        options: ["عَائِشَةُ va نُورُ", "زَايِدٌ va مَحْمُودٌ", "أَحْمَدُ va قَاسِمٌ", "فَاطِمَةُ va رَاوِيَةُ"],
+        ans: 0,
+        exp: "Ikkinchi o‘qish matni Oysha va Nur o‘rtasidagi suhbatdir.",
+        vocab: [{ ar: "نُورُ", uz: "Nur" }]
+      },
+      {
+        id: 33,
+        q: "Oysha qaysi davlat va shahardan?",
+        options: ["مِصْرَ — الْقَاهِرَةِ", "سُورِيَا — دِمَشْقَ", "الْأُرْدُنِّ — عَمَّانَ", "الْإِمَارَاتِ — دُبَيَّ"],
+        ans: 0,
+        exp: "Oysha Misrning Qohira shahridan (`أَنَا مِنْ مِصْرَ، مِنَ الْقَاهِرَةِ`).",
+        vocab: [{ ar: "الْقَاهِرَةُ", uz: "Qohira" }]
+      },
+      {
+        id: 34,
+        q: "Nur qaysi davlat va shahardan?",
+        options: ["سُورِيَا — دِمَشْقَ", "مِصْرَ — الْقَاهِرَةِ", "السُّعُودِيَّةِ — الرِّيَاضِ", "السُّودَانِ"],
+        ans: 0,
+        exp: "Nur Suriyaning Damashq shahridan (`أَنَا مِنْ سُورِيَا، مِنْ دِمَشْقَ`).",
+        vocab: [{ ar: "سُورِيَا", uz: "Suriya" }, { ar: "دِمَشْقُ", uz: "Damashq" }]
+      },
+      {
+        id: 35,
+        q: "Oysha qayerda va kim bo‘lib ishlaydi?",
+        options: ["مُعَلِّمَةً فِي الْمَدْرَسَةِ (maktabda o‘qituvchi)", "طَبِيبَةً فِي الْمُسْتَشْفَى (kasalxonada shifokor)", "طَالِبَةً فِي الْجَامِعَةِ (universitet talabasi)", "رَبَّةَ بَيْتٍ (uy bekasi)"],
+        ans: 0,
+        exp: "Oysha: «أَعْمَلُ مُعَلِّمَةً فِي الْمَدْرَسَةِ» deydi.",
+        vocab: [{ ar: "فِي الْمَدْرَسَةِ", uz: "Maktabda" }]
+      },
+      {
+        id: 36,
+        q: "Nur qayerda o‘qiydi (`طَالِبَةٌ`)?",
+        options: ["فِي الْمَدْرَسَةِ", "فِي الْجَامِعَةِ", "فِي الْمُسْتَشْفَى", "فِي الْفُنْدُقِ"],
+        ans: 1,
+        exp: "Nur: «أَنَا طَالِبَةٌ فِي الْجَامِعَةِ» deydi.",
+        vocab: [{ ar: "فِي الْجَامِعَةِ", uz: "Universitetda" }]
+      },
+      {
+        id: 37,
+        q: "Nur universitetda nechanchi yilda (`فِي السَّنَةِ الثَّالِثَةِ`) o‘qiydi?",
+        options: ["Birinchi yilda", "Ikkinchi yilda", "Uchinchi yilda", "To‘rtinchi yilda"],
+        ans: 2,
+        exp: "«فِي السَّنَةِ الثَّالِثَةِ» — uchinchi kurs / uchinchi yil.",
+        vocab: [{ ar: "السَّنَةُ الثَّالِثَةُ", uz: "Uchinchi yil / 3-kurs" }]
+      },
+      {
+        id: 38,
+        q: "Tinglash matnida Zaynab qaysi davlat va shahardan?",
+        options: ["السُّعُودِيَّةِ — الرِّيَاضِ", "مِصْرَ — الْقَاهِرَةِ", "سُورِيَا — دِمَشْقَ", "الْأُرْدُنِّ — عَمَّانَ"],
+        ans: 0,
+        exp: "Zaynab: «أَنَا سُعُودِيَّةٌ، أَنَا مِنْ مَدِينَةِ الرِّيَاضِ» deydi.",
+        vocab: [{ ar: "السُّعُودِيَّةُ", uz: "Saudiya Arabistoni" }, { ar: "الرِّيَاضُ", uz: "Ar-Riyod" }]
+      },
+      {
+        id: 39,
+        q: "Zaynabning yoshi (`عُمْرِي`) nechada?",
+        options: ["عِشْرُونَ عَامًا (20)", "ثَلَاثُونَ عَامًا (30)", "أَرْبَعُونَ عَامًا (40)", "خَمْسَةٌ وَثَلَاثُونَ عَامًا (35)"],
+        ans: 1,
+        exp: "Zaynab: «عُمْرِي ثَلَاثُونَ عَامًا» (Yoshim 30 da) deydi.",
+        vocab: [{ ar: "عُمْرِي", uz: "Mening yoshim" }, { ar: "ثَلَاثُونَ عَامًا", uz: "30 yosh" }]
+      },
+      {
+        id: 40,
+        q: "Zaynab qayerda va qanday ishlaydi?",
+        options: ["طَبِيبَةً فِي الْمُسْتَشْفَى", "مُعَلِّمَةً فِي الْمَدْرَسَةِ", "طَالِبَةً فِي الْجَامِعَةِ", "مُدِيرَةَ مَدْرَسَةٍ"],
+        ans: 0,
+        exp: "Zaynab kasalxonada shifokor bo‘lib ishlaydi (`أَعْمَلُ طَبِيبَةً فِي الْمُسْتَشْفَى`).",
+        vocab: [{ ar: "طَبِيبَةٌ", uz: "Shifokor (ayol)" }, { ar: "الْمُسْتَشْفَى", uz: "Kasalxona" }]
+      },
+      {
+        id: 41,
+        q: "Zaynab har kuni (`كُلَّ يَوْمٍ`) necha soat ishlaydi?",
+        options: ["خَمْسَ سَاعَاتٍ (5 soat)", "سَبْعَ سَاعَاتٍ (7 soat)", "ثَمَانِيَ سَاعَاتٍ (8 soat)", "عَشْرَ سَاعَاتٍ (10 soat)"],
+        ans: 0,
+        exp: "Matnda: «أَعْمَلُ خَمْسَ سَاعَاتٍ كُلَّ يَوْمٍ» deyilgan.",
+        vocab: [{ ar: "خَمْسَ سَاعَاتٍ", uz: "5 soat" }, { ar: "كُلَّ يَوْمٍ", uz: "Har kuni" }]
+      },
+      {
+        id: 42,
+        q: "Kartochkadagi كَمَالُ عَبْدُ اللَّهِ qaysi davlatdan va kasbi nima?",
+        options: ["سُورِيَا — مُعَلِّمٌ", "الْأُرْدُنِّ — طَبِيبٌ", "مِصْرَ — رَبَّةُ بَيْتٍ", "السُّودَانِ — مُدِيرَةُ مَدْرَسَةٍ"],
+        ans: 0,
+        exp: "Kamol Abdulloh Suriyadan, kasbi o‘qituvchi (`مُعَلِّمٌ`).",
+        vocab: [{ ar: "مُعَلِّمٌ", uz: "O‘qituvchi (erkak)" }]
+      },
+      {
+        id: 43,
+        q: "Kartochkadagi أَحْمَدُ صَابِر nechada va kasbi nima?",
+        options: ["أَرْبَعُونَ عَامًا — طَبِيبٌ", "ثَلَاثُونَ عَامًا — مُعَلِّمٌ", "خَمْسَةٌ وَثَلَاثُونَ عَامًا — رَبَّةُ بَيْتٍ", "ثَمَانِيَةٌ وَثَلَاثُونَ عَامًا — مُدِيرَةُ مَدْرَسَةٍ"],
+        ans: 0,
+        exp: "Ahmad Sobir 40 yoshda va shifokor (`طَبِيبٌ`).",
+        vocab: [{ ar: "أَرْبَعُونَ عَامًا", uz: "40 yosh" }]
+      },
+      {
+        id: 44,
+        q: "Kartochkadagi فَاطِمَةُ مُحَمَّدُ الْبَكْرِي qaysi davlatdan?",
+        options: ["مِصْرَ", "السُّودَانِ", "سُورِيَا", "الْأُرْدُنِّ"],
+        ans: 0,
+        exp: "Fotima Muhammad al-Bakriy Misrdan (`مِصْرَ`).",
+        vocab: [{ ar: "فَاطِمَةُ", uz: "Fotima" }]
+      },
+      {
+        id: 45,
+        q: "Kartochkadagi رَاوِيَةُ حَمَّاد qaysi davlatdan va kasbi nima?",
+        options: ["السُّودَانِ — مُدِيرَةُ مَدْرَسَةٍ", "مِصْرَ — رَبَّةُ بَيْتٍ", "الْأُرْدُنِّ — طَبِيبٌ", "سُورِيَا — مُعَلِّمٌ"],
+        ans: 0,
+        exp: "Roviya Hammod Sudandan, maktab direktori (`مُدِيرَةُ مَدْرَسَةٍ`).",
+        vocab: [{ ar: "السُّودَانُ", uz: "Sudan" }, { ar: "مُدِيرَةُ مَدْرَسَةٍ", uz: "Maktab direktori (ayol)" }]
+      },
+      {
+        id: 46,
+        q: "Rasm mashqida (`خَامِسًا`) piramidalar qaysi davlatga tegishli?",
+        options: ["مِصْرَ", "مَكَّةَ", "دُبَيَّ", "الْقُدْسِ"],
+        ans: 0,
+        exp: "Ehromlar (piramidalar) Misrda joylashgan.",
+        vocab: [{ ar: "مِصْرُ", uz: "Misr" }]
+      },
+      {
+        id: 47,
+        q: "Rasm mashqida Ka’ba qayerda joylashgan?",
+        options: ["مَكَّةَ", "دُبَيَّ", "الْقُدْسِ", "مِصْرَ"],
+        ans: 0,
+        exp: "Ka’ba Makka shahrida (`مَكَّةَ`).",
+        vocab: [{ ar: "مَكَّةُ", uz: "Makka" }]
+      },
+      {
+        id: 48,
+        q: "Rasm mashqida baland osmono‘par bino qaysi shaharda?",
+        options: ["دُبَيَّ", "مَكَّةَ", "مِصْرَ", "عَمَّانَ"],
+        ans: 0,
+        exp: "Rasmdagi Burj Xalifa Dubay shahrida (`دُبَيَّ`).",
+        vocab: [{ ar: "دُبَيّ", uz: "Dubay" }]
+      },
+      {
+        id: 49,
+        q: "Rasm mashqida Qubbat as-Saxra qaysi shaharda?",
+        options: ["الْقُدْسِ", "دُبَيَّ", "مَكَّةَ", "مِصْرَ"],
+        ans: 0,
+        exp: "Qubbat as-Saxra Quddus shahrida (`الْقُدْسِ`).",
+        vocab: [{ ar: "الْقُدْسُ", uz: "Quddus" }]
+      },
+      {
+        id: 50,
+        q: "«أَنَا مِنْ أُوزْبَكِسْتَانَ» gapining ma’nosi nima?",
+        options: ["Men O‘zbekistondanman", "Men Misrdanman", "Men Makkadanman", "Men Sudandanman"],
+        ans: 0,
+        exp: "«أَنَا مِنْ أُوزْبَكِسْتَانَ» — Men O‘zbekistondanman.",
+        vocab: [{ ar: "أُوزْبَكِسْتَانُ", uz: "O‘zbekiston" }]
+      },
+      {
+        id: 51,
+        q: "«جَامِعَةٌ» so‘zining ma’nosi nima?",
+        options: ["Universitet", "Shahar", "Do‘st", "Shifokor"],
+        ans: 0,
+        exp: "«جَامِعَةٌ» — universitet.",
+        vocab: [{ ar: "جَامِعَةٌ", uz: "Universitet" }]
+      },
+      {
+        id: 52,
+        q: "«مَدِينَةٌ» so‘zining ma’nosi qaysi?",
+        options: ["Shahar", "Maktab", "Talaba qiz", "Ishlayman"],
+        ans: 0,
+        exp: "«مَدِينَةٌ» — shahar.",
+        vocab: [{ ar: "مَدِينَةٌ", uz: "Shahar" }]
+      },
+      {
+        id: 53,
+        q: "«طَالِبَةٌ» so‘zi nimani anglatadi?",
+        options: ["Talaba qiz", "O‘qituvchi ayol", "Direktor", "Do‘st"],
+        ans: 0,
+        exp: "«طَالِبَةٌ» — talaba qiz / o‘quvchi qiz.",
+        vocab: [{ ar: "طَالِبَةٌ", uz: "Talaba qiz" }]
+      },
+      {
+        id: 54,
+        q: "«مُعَلِّمَةٌ» so‘zining ma’nosi nima?",
+        options: ["O‘qituvchi ayol", "Talaba yigit", "Shifokor", "Shahar"],
+        ans: 0,
+        exp: "«مُعَلِّمَةٌ» — o‘qituvchi ayol / muallima.",
+        vocab: [{ ar: "مُعَلِّمَةٌ", uz: "O‘qituvchi ayol" }]
+      },
+      {
+        id: 55,
+        q: "«طَبِيبٌ» so‘zi nimani bildiradi?",
+        options: ["Shifokor", "Maktab", "Universitet", "Xush kelibsiz"],
+        ans: 0,
+        exp: "«طَبِيبٌ» — shifokor (erkak).",
+        vocab: [{ ar: "طَبِيبٌ", uz: "Shifokor" }]
+      },
+      {
+        id: 56,
+        q: "«مُدِيرٌ» so‘zining tarjimasi qaysi?",
+        options: ["Direktor / mudir", "Do‘st", "Shahar", "Yaxshi"],
+        ans: 0,
+        exp: "«مُدِيرٌ» — direktor, mudir.",
+        vocab: [{ ar: "مُدِيرٌ", uz: "Direktor / mudir" }]
+      },
+      {
+        id: 57,
+        q: "«صَدِيقٌ» so‘zining ma’nosi nima?",
+        options: ["Do‘st", "Shifokor", "Maktab", "Shahar"],
+        ans: 0,
+        exp: "«صَدِيقٌ» — do‘st.",
+        vocab: [{ ar: "صَدِيقٌ", uz: "Do‘st" }]
+      },
+      {
+        id: 58,
+        q: "«مَدْرَسَةٌ» so‘zining ma’nosi qaysi?",
+        options: ["Maktab", "Universitet", "Kasalxona", "Mehmonxona"],
+        ans: 0,
+        exp: "«مَدْرَسَةٌ» — maktab.",
+        vocab: [{ ar: "مَدْرَسَةٌ", uz: "Maktab" }]
+      },
+      {
+        id: 59,
+        q: "«أَعْمَلُ» fe’lining ma’nosi nima?",
+        options: ["Ishlayman", "O‘qiyman", "Yozaman", "Kelaman"],
+        ans: 0,
+        exp: "«أَعْمَلُ» — ishlayman.",
+        vocab: [{ ar: "أَعْمَلُ", uz: "Ishlayman" }]
+      },
+      {
+        id: 60,
+        q: "«مَطْعَمٌ» so‘zining ma’nosi nima?",
+        options: ["Restoran / ovqatlanish joyi", "Maktab", "Universitet", "Institut / markaz"],
+        ans: 0,
+        exp: "«مَطْعَمٌ» — restoran / oshxona.",
+        vocab: [{ ar: "مَطْعَمٌ", uz: "Restoran" }]
+      },
+      {
+        id: 61,
+        q: "«مَعْهَدٌ» so‘zi nimani anglatadi?",
+        options: ["Institut / o‘quv markazi", "Kasalxona", "Uy", "Daftar"],
+        ans: 0,
+        exp: "«مَعْهَدٌ» — institut / bilim yurti.",
+        vocab: [{ ar: "مَعْهَدٌ", uz: "Institut" }]
+      },
+      {
+        id: 62,
+        q: "«رَبَّةُ بَيْتٍ» iborasining ma’nosi qaysi?",
+        options: ["Uy bekasi", "Muhandis ayol", "Shifokor ayol", "Talaba qiz"],
+        ans: 0,
+        exp: "«رَبَّةُ بَيْتٍ» — uy bekasi.",
+        vocab: [{ ar: "رَبَّةُ بَيْتٍ", uz: "Uy bekasi" }]
+      },
+      {
+        id: 63,
+        q: "«مُهَنْدِسَةٌ» so‘zi qanday tarjima qilinadi?",
+        options: ["Muhandis (ayol)", "O‘qituvchi (erkak)", "Direktor (ayol)", "Do‘st (erkak)"],
+        ans: 0,
+        exp: "«مُهَنْدِسَةٌ» — muhandis ayol.",
+        vocab: [{ ar: "مُهَنْدِسَةٌ", uz: "Muhandis (ayol)" }]
+      },
+      {
+        id: 64,
+        q: "«الْفُنْدُقُ» so‘zining ma’nosi nima?",
+        options: ["Mehmonxona", "Shahar", "Davlat", "Maktab"],
+        ans: 0,
+        exp: "«الْفُنْدُقُ» — mehmonxona.",
+        vocab: [{ ar: "الْفُنْدُقُ", uz: "Mehmonxona" }]
+      },
+      {
+        id: 65,
+        q: "1-guruhdagi ortiqcha (`الْغَرِيبَةُ`) so‘zni toping: جَامِعَةٌ، مَدْرَسَةٌ، مَطْعَمٌ، مَعْهَدٌ",
+        options: ["جَامِعَةٌ", "مَدْرَسَةٌ", "مَطْعَمٌ", "مَعْهَدٌ"],
+        ans: 2,
+        exp: "«مَطْعَمٌ» (restoran) ovqatlanish joyi, qolgan uchtasi o‘quv maskani.",
+        vocab: [{ ar: "الْكَلِمَةُ الْغَرِيبَةُ", uz: "Ortiqcha / begona so‘z" }]
+      },
+      {
+        id: 66,
+        q: "2-guruhdagi ortiqcha (`الْغَرِيبَةُ`) so‘zni toping: مُعَلِّمَةٌ، رَبَّةُ بَيْتٍ، طَبِيبَةٌ، مُهَنْدِسَةٌ",
+        options: ["مُعَلِّمَةٌ", "رَبَّةُ بَيْتٍ", "طَبِيبَةٌ", "مُهَنْدِسَةٌ"],
+        ans: 1,
+        exp: "«رَبَّةُ بَيْتٍ» (uy bekasi), qolganlari tashqarida ishlanadigan kasblar.",
+        vocab: [{ ar: "رَبَّةُ بَيْتٍ", uz: "Uy bekasi" }]
+      },
+      {
+        id: 67,
+        q: "3-guruhdagi ortiqcha (`الْغَرِيبَةُ`) so‘zni toping: الْفُنْدُقُ، الْقَاهِرَةُ، دِمَشْقُ، الْقُدْسُ",
+        options: ["الْفُنْدُقُ", "الْقَاهِرَةُ", "دِمَشْقُ", "الْقُدْسُ"],
+        ans: 0,
+        exp: "«الْفُنْدُقُ» (mehmonxona), qolgan uchtasi shahar nomlari.",
+        vocab: [{ ar: "الْفُنْدُقُ", uz: "Mehmonxona" }]
+      },
+      {
+        id: 68,
+        q: "4-guruhdagi ortiqcha (`الْغَرِيبَةُ`) so‘zni toping: أَنَا، أَنْتَ، هُوَ، هَذَا",
+        options: ["أَنَا", "أَنْتَ", "هُوَ", "هَذَا"],
+        ans: 3,
+        exp: "«هَذَا» ishoriy olmosh, qolganlari kishilik olmoshlari.",
+        vocab: [{ ar: "هَذَا", uz: "Bu (ishoriy olmosh)" }]
+      },
+      {
+        id: 69,
+        q: "«مَرْحَبًا» so‘zining to‘g‘ri imlo shakli qaysi?",
+        options: ["مَرْحَبًا", "مرحبن", "مَرحَبَنَّ", "مرحباا"],
+        ans: 0,
+        exp: "Tanvin fatha alif ustida «مَرْحَبًا» shaklida yoziladi.",
+        vocab: [{ ar: "مَرْحَبًا", uz: "Salom" }]
+      },
+      {
+        id: 70,
+        q: "«أَهْلًا وَسَهْلًا» iborasining to‘g‘ri yozilishi qaysi?",
+        options: ["أَهْلًا وَسَهْلًا", "أَهْلَن وَسَهْلَن", "أَهْلَان وَسَهْلَان", "أهل وسهل"],
+        ans: 0,
+        exp: "Tanvin fatha bilan «أَهْلًا وَسَهْلًا» yoziladi.",
+        vocab: [{ ar: "أَهْلًا وَسَهْلًا", uz: "Xush kelibsiz" }]
+      },
+      {
+        id: 71,
+        q: "«حَالُكَ» so‘zining to‘g‘ri yozilishi qaysi?",
+        options: ["حَالُكَ", "هَالُكَ", "حَلكَ", "خَالُكَ"],
+        ans: 0,
+        exp: "Cho‘ziq alif va ح harfi bilan «حَالُكَ» yoziladi.",
+        vocab: [{ ar: "حَالُكَ", uz: "Sening ahvoling" }]
+      },
+      {
+        id: 72,
+        q: "«السَّلَامُ عَلَيْكُمْ» iborasining to‘g‘ri shakli qaysi?",
+        options: ["السَّلَامُ عَلَيْكُمْ", "اسلامُ أَلَيكُم", "السلام عليكمم", "السلم عليكم"],
+        ans: 0,
+        exp: "Aniq artikl «ال» va «عَلَيْكُمْ» bilan to‘g‘ri yoziladi.",
+        vocab: [{ ar: "السَّلَامُ عَلَيْكُمْ", uz: "Assalomu alaykum" }]
+      },
+      {
+        id: 73,
+        q: "«ثَلَاثُونَ عَامًا» soni nechaga teng?",
+        options: ["30", "20", "40", "35"],
+        ans: 0,
+        exp: "«ثَلَاثُونَ» — 30.",
+        vocab: [{ ar: "ثَلَاثُونَ", uz: "O‘ttiz (30)" }]
+      },
+      {
+        id: 74,
+        q: "«أَرْبَعُونَ عَامًا» soni nechaga teng?",
+        options: ["40", "30", "35", "38"],
+        ans: 0,
+        exp: "«أَرْبَعُونَ» — 40.",
+        vocab: [{ ar: "أَرْبَعُونَ", uz: "Qirq (40)" }]
+      },
+      {
+        id: 75,
+        q: "«عُمْرِي عِشْرُونَ عَامًا» gapining ma’nosi nima?",
+        options: ["Mening yoshim yigirmada (20)", "Mening yoshim o‘ttizda (30)", "Mening yoshim qirqda (40)", "Mening yoshim o‘ttiz beshda (35)"],
+        ans: 0,
+        exp: "«عِشْرُونَ عَامًا» — 20 yosh.",
+        vocab: [{ ar: "عِشْرُونَ عَامًا", uz: "20 yosh" }]
+      },
+      {
+        id: 76,
+        q: "Muzakkar birlik uchun ishlatiladigan ishoriy olmosh qaysi?",
+        options: ["هَذَا", "هَذِهِ", "هِيَ", "أَنْتِ"],
+        ans: 0,
+        exp: "Muzakkar birlik uchun «هَذَا» ishlatiladi.",
+        vocab: [{ ar: "هَذَا", uz: "Bu (erkak jins)" }]
+      },
+      {
+        id: 77,
+        q: "Muannas birlik uchun ishlatiladigan ishoriy olmosh qaysi?",
+        options: ["هَذَا", "هَذِهِ", "هُوَ", "أَنْتَ"],
+        ans: 1,
+        exp: "Muannas birlik uchun «هَذِهِ» ishlatiladi.",
+        vocab: [{ ar: "هَذِهِ", uz: "Bu (ayol jins)" }]
+      },
+      {
+        id: 78,
+        q: "«___ رَجُلٌ» gapiga qaysi ishoriy olmosh mos keladi?",
+        options: ["هَذَا", "هَذِهِ", "أَنَا", "هِيَ"],
+        ans: 0,
+        exp: "«رَجُلٌ» (erkak kishi) muzakkar bo‘lgani uchun «هَذَا» keladi.",
+        vocab: [{ ar: "رَجُلٌ", uz: "Erkak kishi" }]
+      },
+      {
+        id: 79,
+        q: "«___ امْرَأَةٌ» gapiga qaysi ishoriy olmosh mos keladi?",
+        options: ["هَذَا", "هَذِهِ", "هُوَ", "أَنْتَ"],
+        ans: 1,
+        exp: "«امْرَأَةٌ» (ayol kishi) muannas bo‘lgani uchun «هَذِهِ» keladi.",
+        vocab: [{ ar: "امْرَأَةٌ", uz: "Ayol kishi" }]
+      },
+      {
+        id: 80,
+        q: "«___ طَالِبٌ» va «___ طَالِبَةٌ» ketma-ketligi qanday to‘ldiriladi?",
+        options: ["هَذَا / هَذِهِ", "هَذِهِ / هَذَا", "هَذَا / هَذَا", "هَذِهِ / هَذِهِ"],
+        ans: 0,
+        exp: "«طَالِبٌ» muzakkar (`هَذَا`), «طَالِبَةٌ» muannas (`هَذِهِ`).",
+        vocab: [{ ar: "طَالِبٌ", uz: "Talaba (yigit)" }, { ar: "طَالِبَةٌ", uz: "Talaba (qiz)" }]
+      },
+      {
+        id: 81,
+        q: "«___ قَلَمٌ» va «___ حَقِيبَةٌ» ketma-ketligi qanday to‘ldiriladi?",
+        options: ["هَذَا / هَذِهِ", "هَذِهِ / هَذَا", "هَذِهِ / هَذِهِ", "هَذَا / هَذَا"],
+        ans: 0,
+        exp: "«قَلَمٌ» (ruchka/qalam) muzakkar, «حَقِيبَةٌ» (sumka) muannas.",
+        vocab: [{ ar: "قَلَمٌ", uz: "Qalam / ruchka" }, { ar: "حَقِيبَةٌ", uz: "Sumka" }]
+      },
+      {
+        id: 82,
+        q: "«___ بَيْتٌ» va «___ سَبُّورَةٌ» ketma-ketligi qanday to‘ldiriladi?",
+        options: ["هَذَا / هَذِهِ", "هَذِهِ / هَذَا", "هَذَا / هَذَا", "هَذِهِ / هَذِهِ"],
+        ans: 0,
+        exp: "«بَيْتٌ» (uy) muzakkar, «سَبُّورَةٌ» (doska) muannas.",
+        vocab: [{ ar: "بَيْتٌ", uz: "Uy" }, { ar: "سَبُّورَةٌ", uz: "Doska" }]
+      },
+      {
+        id: 83,
+        q: "«___ كِتَابٌ» va «___ مَدْرَسَةٌ» ketma-ketligi qanday to‘ldiriladi?",
+        options: ["هَذَا / هَذِهِ", "هَذِهِ / هَذَا", "هَذَا / هَذَا", "هَذِهِ / هَذِهِ"],
+        ans: 0,
+        exp: "«كِتَابٌ» (kitob) muzakkar, «مَدْرَسَةٌ» (maktab) muannas.",
+        vocab: [{ ar: "كِتَابٌ", uz: "Kitob" }]
+      },
+      {
+        id: 84,
+        q: "«___ طَالِبٌ» (murojaat/xabarda) qaysi olmosh mos keladi?",
+        options: ["أَنْتَ", "أَنْتِ", "هِيَ", "هَذِهِ"],
+        ans: 0,
+        exp: "Muzakkar muxotab uchun «أَنْتَ» keladi.",
+        vocab: [{ ar: "أَنْتَ طَالِبٌ", uz: "Sen talabasan (yigitga)" }]
+      },
+      {
+        id: 85,
+        q: "«___ طَالِبَةٌ» (murojaatda) qaysi olmosh mos keladi?",
+        options: ["أَنْتِ", "أَنْتَ", "هُوَ", "هَذَا"],
+        ans: 0,
+        exp: "Muannas muxotab uchun «أَنْتِ» keladi.",
+        vocab: [{ ar: "أَنْتِ طَالِبَةٌ", uz: "Sen talabasan (qizga)" }]
+      },
+      {
+        id: 86,
+        q: "«___ طَبِيبَةٌ مُجْتَهِدَةٌ» gapiga qaysi olmosh mos keladi?",
+        options: ["هِيَ", "هُوَ", "أَنْتَ", "هَذَا"],
+        ans: 0,
+        exp: "Muannas g‘oib uchun «هِيَ» ishlatiladi.",
+        vocab: [{ ar: "هِيَ", uz: "U (ayol)" }, { ar: "مُجْتَهِدَةٌ", uz: "Tirishqoq (ayol)" }]
+      },
+      {
+        id: 87,
+        q: "«___ رَجُلٌ قَوِيٌّ» gapiga qaysi olmosh mos keladi?",
+        options: ["هُوَ", "هِيَ", "أَنْتِ", "هَذِهِ"],
+        ans: 0,
+        exp: "Muzakkar g‘oib uchun «هُوَ» ishlatiladi.",
+        vocab: [{ ar: "هُوَ", uz: "U (erkak)" }, { ar: "قَوِيٌّ", uz: "Kuchli" }]
+      },
+      {
+        id: 88,
+        q: "«___ مُهَنْدِسَةٌ نَشِيطَةٌ» gapiga qaysi olmosh mos keladi?",
+        options: ["هِيَ", "هُوَ", "أَنْتَ", "هَذَا"],
+        ans: 0,
+        exp: "«مُهَنْدِسَةٌ نَشِيطَةٌ» muannas bo‘lgani uchun «هِيَ» mos keladi.",
+        vocab: [{ ar: "نَشِيطَةٌ", uz: "Faol / g‘ayratli (ayol)" }]
+      },
+      {
+        id: 89,
+        q: "«___ اسْمُكَ عَامِرٌ» gapida qaysi olmosh keladi?",
+        options: ["أَنْتَ", "هِيَ", "أَنَا", "هَذِهِ"],
+        ans: 0,
+        exp: "«اسْمُكَ» (sening isming) bo‘lgani uchun «أَنْتَ» mos keladi.",
+        vocab: [{ ar: "عَامِرٌ", uz: "Omir" }]
+      },
+      {
+        id: 90,
+        q: "«___ اسْمِي مُحَمَّدٌ» gapida qaysi olmosh keladi?",
+        options: ["أَنَا", "أَنْتِ", "هُوَ", "هِيَ"],
+        ans: 0,
+        exp: "«اسْمِي» (mening ismim) bo‘lgani uchun «أَنَا» mos keladi.",
+        vocab: [{ ar: "أَنَا", uz: "Men" }, { ar: "مُحَمَّدٌ", uz: "Muhammad" }]
+      },
+      {
+        id: 91,
+        q: "«___ صَدِيقِي» gapiga mos olmosh qaysi?",
+        options: ["هُوَ", "هِيَ", "أَنْتِ", "هَذِهِ"],
+        ans: 0,
+        exp: "«صَدِيقِي» (mening do‘stim — muzakkar) uchun «هُوَ» keladi.",
+        vocab: [{ ar: "صَدِيقِي", uz: "Mening do‘stim" }]
+      },
+      {
+        id: 92,
+        q: "«___ مُدِيرَةٌ» gapiga mos olmosh qaysi?",
+        options: ["هِيَ", "هُوَ", "أَنْتَ", "هَذَا"],
+        ans: 0,
+        exp: "«مُدِيرَةٌ» (direktor ayol) uchun «هِيَ» keladi.",
+        vocab: [{ ar: "مُدِيرَةٌ", uz: "Direktor (ayol)" }]
+      },
+      {
+        id: 93,
+        q: "«___ هَذَا؟ هَذَا صَدِيقِي يَاسِرٌ.» bo‘sh o‘ringa qaysi so‘roq so‘zi tushadi?",
+        options: ["مَنْ", "أَيْنَ", "كَيْفَ", "مَاذَا"],
+        ans: 0,
+        exp: "Inson haqida so‘ralganda «مَنْ» (Kim?) ishlatiladi.",
+        vocab: [{ ar: "مَنْ", uz: "Kim" }]
+      },
+      {
+        id: 94,
+        q: "«___ هَذَا؟ هَذَا كِتَابٌ.» bo‘sh o‘ringa qaysi so‘roq so‘zi mos keladi?",
+        options: ["مَا", "مَنْ", "أَيْنَ", "كَيْفَ"],
+        ans: 0,
+        exp: "Narsa-predmet haqida so‘ralganda «مَا» (Nima?) ishlatiladi.",
+        vocab: [{ ar: "مَا", uz: "Nima" }]
+      },
+      {
+        id: 95,
+        q: "«___ تَعْمَلُ؟ أَعْمَلُ فِي الْجَامِعَةِ.» gapida qaysi so‘roq so‘zi keladi?",
+        options: ["أَيْنَ", "مَنْ", "مَا", "كَيْفَ"],
+        ans: 0,
+        exp: "Joy haqida so‘ralganda «أَيْنَ» (Qayerda?) keladi.",
+        vocab: [{ ar: "أَيْنَ", uz: "Qayerda" }]
+      },
+      {
+        id: 96,
+        q: "«___ حَالُكَ؟ بِخَيْرٍ، وَالْحَمْدُ لِلَّهِ.» gapida qaysi so‘roq so‘zi ishlatiladi?",
+        options: ["كَيْفَ", "مَنْ", "أَيْنَ", "مَاذَا"],
+        ans: 0,
+        exp: "Holat so‘ralganda «كَيْفَ» (Qanday?) keladi.",
+        vocab: [{ ar: "كَيْفَ", uz: "Qanday" }]
+      },
+      {
+        id: 97,
+        q: "«___ تَعْمَلُ؟ أَعْمَلُ مُعَلِّمًا.» gapida qaysi so‘roq so‘zi mos keladi?",
+        options: ["مَاذَا", "أَيْنَ", "مَنْ", "كَيْفَ"],
+        ans: 0,
+        exp: "Faoliyat / nima ish qilishini so‘rashda «مَاذَا» ishlatiladi.",
+        vocab: [{ ar: "مَاذَا", uz: "Nima (fe’l oldidan)" }]
+      },
+      {
+        id: 98,
+        q: "«أَعْمَلُ — فِي — مُعَلِّمًا — الْجَامِعَةِ» so‘zlaridan to‘g‘ri gap qaysi?",
+        options: ["أَعْمَلُ مُعَلِّمًا فِي الْجَامِعَةِ", "فِي الْجَامِعَةِ أَعْمَلُ مُعَلِّمًا", "مُعَلِّمًا أَعْمَلُ فِي الْجَامِعَةِ", "الْجَامِعَةِ فِي أَعْمَلُ مُعَلِّمًا"],
+        ans: 0,
+        exp: "Darslikdagi tartib: «أَعْمَلُ مُعَلِّمًا فِي الْجَامِعَةِ» (Universitetda o‘qituvchi bo‘lib ishlayman).",
+        vocab: [{ ar: "أَعْمَلُ مُعَلِّمًا فِي الْجَامِعَةِ", uz: "Universitetda o‘qituvchi bo‘lib ishlayman" }]
+      },
+      {
+        id: 99,
+        q: "«مَرْحَبًا — عَادِلٌ — اسْمِي — بِكُمْ» so‘zlaridan tabiiy tanishuv iborasi qaysi?",
+        options: ["مَرْحَبًا بِكُمْ، اسْمِي عَادِلٌ", "اسْمِي بِكُمْ مَرْحَبًا عَادِلٌ", "عَادِلٌ مَرْحَبًا اسْمِي بِكُمْ", "بِكُمْ اسْمِي عَادِلٌ مَرْحَبًا"],
+        ans: 0,
+        exp: "To‘g‘ri tartib: «مَرْحَبًا بِكُمْ، اسْمِي عَادِلٌ» (Salom sizlarga, ismim Odil).",
+        vocab: [{ ar: "عَادِلٌ", uz: "Odil" }]
+      },
+      {
+        id: 100,
+        q: "«أَنَا — مِنْ — مِصْرِيٌّ — مَدِينَةِ — الْقَاهِرَةِ» so‘zlaridan to‘g‘ri gap qaysi?",
+        options: ["أَنَا مِصْرِيٌّ مِنْ مَدِينَةِ الْقَاهِرَةِ", "مَدِينَةِ أَنَا مِنْ مِصْرِيٌّ الْقَاهِرَةِ", "الْقَاهِرَةِ مِصْرِيٌّ مِنْ أَنَا مَدِينَةِ", "مِنْ الْقَاهِرَةِ أَنَا مَدِينَةِ مِصْرِيٌّ"],
+        ans: 0,
+        exp: "To‘g‘ri tartib: «أَنَا مِصْرِيٌّ مِنْ مَدِينَةِ الْقَاهِرَةِ» (Men misrlikman, Qohira shahridanman).",
+        vocab: [{ ar: "مِصْرِيٌّ", uz: "Misrlik" }, { ar: "مِنْ مَدِينَةِ الْقَاهِرَةِ", uz: "Qohira shahridan" }]
+      }
+    ];
 
     const BASE_TRANSLATE = [
       {
