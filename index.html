@@ -1,5 +1,5 @@
 <!DOCTYPE html>
-<html lang="uz" data-theme="sepia" data-font="amiri" data-script="turkish">
+<html lang="uz" data-theme="sepia" data-font="amiri" data-script="latin">
 <head>
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no" />
@@ -217,6 +217,86 @@ body.ar-ui { font-family: var(--ar-font), var(--ui-font); }
 .brand-title { font-family: var(--head-font); font-size: 15px; font-weight: 800; white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
 .brand-sub { font-size: 11px; color: var(--muted); white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
 
+/* Hikmatlar bloki — faqat Bosh bo'lim (KITOBLAR) ichida ko'rinadi */
+.top-wisdom-banner {
+  background: var(--surface);
+  border: 1.5px solid var(--border);
+  border-radius: 15px;
+  padding: 9px 12px;
+  margin-bottom: 10px;
+  box-shadow: var(--shadow);
+  position: relative;
+  overflow: hidden;
+}
+.top-wisdom-banner::before {
+  content: "";
+  position: absolute;
+  left: 0; top: 0; bottom: 0;
+  width: 4px;
+  background: var(--accent);
+}
+.wisdom-top-row {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 8px;
+  margin-bottom: 4px;
+}
+.wisdom-tag-chip {
+  display: inline-flex;
+  align-items: center;
+  gap: 5px;
+  font-size: 10.5px;
+  font-weight: 800;
+  color: var(--gold);
+  background: var(--gold-soft);
+  padding: 2px 8px;
+  border-radius: 999px;
+  letter-spacing: .2px;
+}
+.wisdom-cycle-btn {
+  background: var(--surface-2);
+  border: 1px solid var(--border);
+  color: var(--accent);
+  border-radius: 8px;
+  padding: 2px 8px;
+  font-size: 10.5px;
+  font-weight: 800;
+  cursor: pointer;
+  transition: transform .15s ease, background .15s ease;
+}
+.wisdom-cycle-btn:hover {
+  background: var(--accent-soft);
+  transform: translateY(-1px);
+}
+.wisdom-content-grid {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 10px;
+  flex-wrap: wrap;
+  transition: opacity .22s ease, transform .22s ease;
+}
+.wisdom-content-grid.is-fading {
+  opacity: 0;
+  transform: translateY(-3px);
+}
+.wisdom-ar-line {
+  font-family: var(--ar-font), serif;
+  font-size: 19px;
+  font-weight: 700;
+  color: var(--accent);
+  direction: rtl;
+  line-height: 1.45;
+}
+.wisdom-tr-line {
+  font-size: 12px;
+  font-weight: 600;
+  color: var(--muted);
+  line-height: 1.35;
+  max-width: 100%;
+}
+
 .bottom-nav {
   position: fixed; bottom: 0; left: 0; right: 0; z-index: 30;
   background: var(--surface); border-top: 1.5px solid var(--border);
@@ -251,15 +331,6 @@ body.ar-ui { font-family: var(--ar-font), var(--ui-font); }
 .pill.ok { background: var(--ok-bg); color: var(--ok-text); }
 .pill.err { background: var(--err-bg); color: var(--err-text); }
 
-.books-zone-header {
-  background: var(--surface);
-  border: 1.5px solid var(--border);
-  border-left: 5px solid var(--accent);
-  border-radius: 16px;
-  padding: 12px 15px;
-  margin-bottom: 10px;
-  box-shadow: var(--shadow);
-}
 .geo-pattern {
   background: var(--book-grad);
   position: relative;
@@ -275,6 +346,7 @@ body.ar-ui { font-family: var(--ar-font), var(--ui-font); }
 }
 .geo-pattern > * { position: relative; z-index: 1; }
 
+/* 3-raqamidagi Davom ettirish bloki — doim tepada turadi */
 .continue-card {
   background: var(--surface);
   border: 2px solid var(--accent);
@@ -298,24 +370,15 @@ body.ar-ui { font-family: var(--ar-font), var(--ui-font); }
 .continue-title { font-family: var(--head-font); font-size: 15px; font-weight: 800; color: var(--text); }
 .continue-sub { font-size: 12px; color: var(--muted); margin-top: 2px; }
 
-.wisdom-strip {
-  margin-top: 12px;
-  background: var(--surface);
-  border: 1.5px dashed var(--border);
-  border-radius: 14px;
-  padding: 10px 14px;
-  display: flex;
-  align-items: center;
-  justify-content: space-between;
-  gap: 10px;
-  flex-wrap: wrap;
-}
-.wisdom-uz { font-size: 12px; font-weight: 700; color: var(--muted); }
-.wisdom-ar { font-family: var(--ar-font), serif; font-size: 19px; font-weight: 700; color: var(--accent); direction: rtl; }
-
 .book-showcase-card {
-  border: 2px solid var(--accent); border-radius: 16px; overflow: hidden;
-  background: var(--surface); box-shadow: var(--shadow); margin-bottom: 10px;
+  border: 2px solid var(--accent);
+  border-radius: 16px;
+  overflow: hidden;
+  background: var(--surface);
+  box-shadow: var(--shadow);
+  width: 100%;
+  max-width: 100%;
+  position: relative;
 }
 .book-banner { padding: 14px 16px; color: #FFFDF7; }
 .book-badge-tag {
@@ -331,12 +394,28 @@ body.ar-ui { font-family: var(--ar-font), var(--ui-font); }
   font-size: 11px; font-weight: 700; padding: 2px 8px; border-radius: 8px;
   background: var(--accent-soft); border: 1px solid var(--border); color: var(--accent);
 }
+
+/* 2-raqamidagi yashil Ochish tugmasi */
 .book-open-btn {
-  width: 100%; background: var(--book-grad); color: #fff; border: none;
-  border-radius: 12px; padding: 12px 16px; font-size: 14px; font-weight: 800;
-  cursor: pointer; margin-top: 8px; box-shadow: 0 6px 16px -6px rgba(0, 0, 0, .26);
-  transition: transform 0.14s ease, filter 0.14s ease;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  width: 100%;
+  max-width: 100%;
+  min-height: 46px;
+  margin-top: 10px;
+  background: var(--book-grad);
+  color: #fff;
+  border: none;
+  border-radius: 12px;
+  padding: 11px 16px;
+  font-size: 14.5px;
+  font-weight: 800;
+  cursor: pointer;
+  box-shadow: 0 6px 16px -6px rgba(0, 0, 0, .28);
+  transition: transform 0.14s ease, opacity 0.14s ease;
 }
+.book-open-btn:hover { opacity: 0.96; }
 .book-open-btn:active { transform: scale(0.99); }
 
 .levels-grid { display: grid; grid-template-columns: repeat(2, 1fr); gap: 10px; }
@@ -1068,11 +1147,6 @@ body.ar-ui { font-family: var(--ar-font), var(--ui-font); }
 }
 .theme-card.active { border-color: var(--accent); background: var(--accent-soft); }
 
-.task-img {
-  width: 100%; max-height: 260px; object-fit: contain; border-radius: 12px;
-  border: 1px solid var(--border); background: var(--surface-2); margin: 8px 0;
-}
-
 #celebrationCanvas {
   position: fixed; inset: 0; width: 100vw; height: 100vh;
   pointer-events: none; z-index: 9999;
@@ -1120,6 +1194,7 @@ body.ar-ui { font-family: var(--ar-font), var(--ui-font); }
   .gap-sentence-ar { font-size: 26px; }
   .passage-ar-flow { font-size: 20px; }
   .pair-item-btn.ar-pair { font-size: 18px; }
+  .wisdom-ar-line { font-size: 16.5px; }
 }
   </style>
 </head>
@@ -1131,7 +1206,7 @@ body.ar-ui { font-family: var(--ar-font), var(--ui-font); }
       <div class="brand-icon">ع</div>
       <div style="min-width:0;">
         <div class="brand-title" id="topTitle" data-t="booksTitle">KITOBLAR</div>
-        <div class="brand-sub" id="topSub">Al-Manhaj al-Alamiy • Arab tili platformasi</div>
+        <div class="brand-sub" id="topSub">Arab tili platformasi</div>
       </div>
     </div>
     <div class="topbar-right">
@@ -1140,23 +1215,28 @@ body.ar-ui { font-family: var(--ar-font), var(--ui-font); }
   </div>
 
   <div class="container" id="mainAppContainer">
-    <div class="screen active" id="screenBooks">
-      <div class="books-zone-header">
-        <span class="pill" data-t="booksPill">Bosh bo‘lim • الْكُتُبُ</span>
-        <h2 class="section-title" data-t="booksTitle">KITOBLAR</h2>
-        <p class="section-sub" data-t="booksSub">Kitobni tanlang — uning ichida darajalar (A1–C2), vahdalar va mashqlar mavjud.</p>
+    <!-- 3-raqamidagi Davom ettirish bloki — doim tepada turadi, Sozlamalar va Kirishda yashirin -->
+    <div id="topContinueSlot"></div>
+
+    <!-- Hikmatlar bo'limi — faqat Bosh bo'lim (screenBooks) da ko'rinadi -->
+    <div class="top-wisdom-banner" id="topWisdomBanner" aria-live="polite">
+      <div class="wisdom-top-row">
+        <span class="wisdom-tag-chip" id="wisdomBadgeLabel">✦ KUNDALIK HIKMAT</span>
+        <button class="wisdom-cycle-btn" type="button" onclick="cycleTopWisdom(true)" title="Boshqa hikmat">↻ Yangilash</button>
       </div>
-      <div id="continueBannerWrap"></div>
-      <div id="booksList"></div>
-      <div class="wisdom-strip">
-        <span class="wisdom-uz">💡 İlmli böliş — davomli amaldadır.</span>
-        <span class="wisdom-ar">طَلَبُ الْعِلْمِ فَرِيضَةٌ • خَيْرُ الْكَلَامِ مَا قَلَّ وَدَلَّ</span>
+      <div class="wisdom-content-grid" id="wisdomContentGrid">
+        <div class="wisdom-ar-line" id="topWisdomAr">آفَةُ الْعِلْمِ النِّسْيَانُ.</div>
+        <div class="wisdom-tr-line" id="topWisdomUz">“Ilmning ofati unutuvchanlikdir.”</div>
       </div>
     </div>
 
+    <div class="screen active" id="screenBooks">
+      <div id="booksList"></div>
+    </div>
+
     <div class="screen" id="screenLevels">
-      <div class="books-zone-header">
-        <span class="pill">Al-Manhaj al-Alamiy</span>
+      <div class="card">
+        <span class="pill">Al-Manhaj al-Alamiy • Manhaj bo‘limi</span>
         <h2 class="section-title" id="levelsHeader">DARAJALAR</h2>
         <p class="section-sub">Darajani tanlang (A1–C2) — hozircha A1 1-Vahda mashqlari tayyor.</p>
       </div>
@@ -1164,7 +1244,7 @@ body.ar-ui { font-family: var(--ar-font), var(--ui-font); }
     </div>
 
     <div class="screen" id="screenVahdas">
-      <div class="books-zone-header">
+      <div class="card">
         <span class="pill" id="vahdasBadge">A1 DARAJASI</span>
         <h2 class="section-title" id="vahdasHeader">VAHDA VA MASHQLAR</h2>
         <p class="section-sub">1-Vahda ochiq. Keyingi yangi vahdalar ruxsat berguncha qulf holatda turadi.</p>
@@ -1173,7 +1253,7 @@ body.ar-ui { font-family: var(--ar-font), var(--ui-font); }
     </div>
 
     <div class="screen" id="screenVahdaDetail">
-      <div class="books-zone-header">
+      <div class="card">
         <span class="pill" id="vahdaDetailBadge">Al-Manhaj al-Alamiy • A1 • 1-Vahda</span>
         <div style="display:flex;justify-content:space-between;align-items:center;gap:10px;flex-wrap:wrap;">
           <h2 class="section-title" id="vahdaDetailTitle">1-Vahda: Salomlashish va tanishish</h2>
@@ -1253,7 +1333,7 @@ body.ar-ui { font-family: var(--ar-font), var(--ui-font); }
     </div>
 
     <div class="screen" id="screenErrors">
-      <div class="books-zone-header">
+      <div class="card">
         <div style="display:flex;justify-content:space-between;align-items:center;gap:8px;flex-wrap:wrap;">
           <div>
             <span class="pill err" data-t="errPill">Xatolar tahlili</span>
@@ -1280,13 +1360,13 @@ body.ar-ui { font-family: var(--ar-font), var(--ui-font); }
 
         <div class="settings-lbl" data-t="scriptLbl">Alifbo turi:</div>
         <div class="script-grid">
-          <button class="choice-card" id="sc-turkish" onclick="setScript('turkish')">
-            <b>Yangi alifbo</b>
-            <span class="choice-sub">Şahar, çığır, ömür, ğazal</span>
-          </button>
           <button class="choice-card" id="sc-latin" onclick="setScript('latin')">
             <b>O‘zbek lotin</b>
             <span class="choice-sub">Shahar, chig‘ir, umr, g‘azal</span>
+          </button>
+          <button class="choice-card" id="sc-turkish" onclick="setScript('turkish')">
+            <b>Yangi alifbo</b>
+            <span class="choice-sub">Şahar, çığır, ömür, ğazal</span>
           </button>
           <button class="choice-card" id="sc-cyrillic" onclick="setScript('cyrillic')">
             <b>Кирилл алифбоси</b>
@@ -1426,6 +1506,89 @@ body.ar-ui { font-family: var(--ar-font), var(--ui-font); }
   </nav>
 
   <script>
+    const BOOK_WISDOMS = [
+      { ar: "آفَةُ الْعِلْمِ النِّسْيَانُ.", tr: "“Ilmning ofati unutuvchanlikdir.”" },
+      { ar: "الْعِلْمُ صَيْدٌ وَضَبْطُهُ قَيْدٌ.", tr: "“Ilm bir ovdir, uni tutib saqlash esa yozib qo‘yish bilandir.”" },
+      { ar: "الْبَعِيدُ عَنِ الْعَيْنِ بَعِيدٌ عَنِ الْقَلْبِ.", tr: "“Ko‘zdan uzoq bo‘lgan — qalbdan ham uzoq bo‘ladi.”" },
+      { ar: "الْعَاقِلُ مَنْ عَقَلَ لِسَانَهُ.", tr: "“Aqlli odam — tilini tiya olgan kishidir.”" },
+      { ar: "السَّعِيدُ مَنْ وُعِظَ.", tr: "“Baxtli odam — o‘zgalardan ibrat olgan kishidir.”" },
+      { ar: "كَثْرَةُ الْعِتَابِ تُفَرِّقُ الْأَحْبَابَ.", tr: "“Ko‘p gina-qudrat do‘stlarni bir-biridan ayiradi.”" },
+      { ar: "أَدَبُ الْمَرْءِ خَيْرٌ مِنْ ذَهَبِهِ.", tr: "“Kishining odobi oltinidan yaxshiroqdir.”" },
+      { ar: "العِلْمُ فِي الصِّغَرِ كَالنَّقْشِ عَلَى الْحَجَرِ وَالْعِلْمُ فِي الْكِبَرِ كَالنَّقْشِ عَلَى الْمَاءِ.", tr: "“Yoshlikda o‘rganilgan ilm toshga o‘yilgan naqsh kabidir, keksalikda o‘rganilgan ilm esa suvga yozilgan yozuv kabidir.”" },
+      { ar: "أطلُبْ الْعِلْمَ مِنَ الْمَهْدِ إِلَى اللَّحْدِ!", tr: "“Beshikdan qabrgacha ilm izla!”" },
+      { ar: "أَطْلُبُ الْعِلْمَ وَلَوْ بِالصَّينِ.", tr: "“Ilmni Xitoyda bo‘lsa ham o‘rganing.”" },
+      { ar: "عِلْمٌ لَا يَنْجَحُ كَدَوَاءِ لَا يَنْجَعُ.", tr: "“Foyda bermaydigan ilm — shifo bermaydigan doridir.”" },
+      { ar: "الْحَسَدُ دَاءً لَا يَبْرَأُ.", tr: "“Hasad — tuzalmaydigan darddir.”" },
+      { ar: "دَاءُ الْجَهْلِ لَيْسَ لَهُ دَوَاء.", tr: "“Johillik kasalining davosi yo‘qdir.”" },
+      { ar: "الانْتِظَارُ أَحَرُّ (أَشَدُّ) مِنَ النَّارِ.", tr: "“Kutish olovdan ham issiqroqdir.”" },
+      { ar: "الْجَاهِلُ عَدُوٌّ نَفْسِهِ فَكَيْفَ يَكُونُ صَدِيقًا لِغَيْرِهِ؟", tr: "“Johil o‘zining dushmanidir. Boshqaga qanday do‘st bo‘la oladi?”" },
+      { ar: "تَرْكُ الْجَوابِ عَلَى الْجَاهِلِ جَوَابُ.", tr: "“Johilga javob bermaslikning o‘zi javobdir.”" },
+      { ar: "التَّجْرِبَةُ بِدُونِ تَعَلَّم خَيْرٌ مِنْ تَعَلَّمٍ بِدُونِ تَجْرِبَةٍ.", tr: "“O‘qishsiz tajriba — tajribasiz o‘qishdan yaxshiroqdir.”" },
+      { ar: "تَجْرِبَةُ السَّلَفِ دَرْسُ لِلْخَلَفِ.", tr: "“O‘tmishdagilarning tajribasi — keyingi avlodga saboqdir.”" },
+      { ar: "سِلَاحُ الضَّعِيفَ الشَّكَايَةُ.", tr: "“Zaifning quroli — shikoyatdir.”" },
+      { ar: "الصَّدِيقُ الزَّائِفُ أَشَدُّ خَطَراً مِنَ الْعَدُوِّ الظَّاهِرِ.", tr: "“Soxta do‘st — ochiq dushmandan ham xavfliroqdir.”" },
+      { ar: "إِذَا أَصَابَكَ الْغِنَى فَكُلُّ النَّاسِ أَقَارِبُكَ.", tr: "“Boy bo‘lsang, barcha odamlar sening yaqining bo‘ladi.”" },
+      { ar: "خُبْرُ الْغَيْرِ لَا يُشْبِعُ الْبَطْنَ.", tr: "“O‘zganing noni qorinni to‘yg‘azmaydi.”" },
+      { ar: "اتَّقِ شَرَّ مَنْ أَحْسَنْتَ إِلَيْهِ!", tr: "“Yaxshilik qilgan odamingning yomonligidan ehtiyot bo‘l!”" },
+      { ar: "الْحَمْرَةُ لَا تَحْرُقُ إِلَّا مَحَلَّهَا.", tr: "“Olov tushgan joyini kuydiradi.”" },
+      { ar: "الْخَبَرُ السَّيِّئُ سَرِيعُ الْإِنْتِشَارِ.", tr: "“Yomon xabar tez tarqaladi.”" },
+      { ar: "الدُّنْيَا كَالْمَاءِ الْمَالِحِ، كُلَّمَا إِزْدَادَ صَاحِبُهُ شُرْبًا إِزْدَادَ عَطَشًا.", tr: "“Dunyo sho‘r suv kabidir: ichgan sari chanqoq ortadi.”" },
+      { ar: "مَنْ جَرَّبَ مُجَرَّباً كَانَ عَقْلُهُ مَخَرَّباً.", tr: "“Sinalgan narsani qayta sinaganning aqli noqisdir.”" },
+      { ar: "الذِّئْبُ الَّذِي يَجْرِي وَرَاءَ أَرْنَبَيْنِ لَنْ يَمْسِكَ بِأَيِّ مِنْهُمَا.", tr: "“Ikki quyonning ortidan quvgan bo‘ri ikkalasini ham tuta olmaydi.”" },
+      { ar: "زُرْ غِباً تَزْدَدْ حُبّاً.", tr: "“Orada-sira ziyorat qil — muhabbating ziyoda bo‘ladi.”" },
+      { ar: "الضَّيْفُ وَالسَّمَكُ يُنْتِنَانِ بَعْدَ ثَلَاثَةِ أَيَّامٍ.", tr: "“Mehmon va baliq uch kundan keyin og‘irlashadi.”" },
+      { ar: "السُّكُوتُ عَلَامَةُ الرِّضَاءِ.", tr: "“Sukut — rozilik alomatidir.”" },
+      { ar: "بَرَكَةُ الْعُمْرِ فِي حُسْنِ الْعَمَلِ.", tr: "“Umrning barakasi go‘zal amaldadir.”" },
+      { ar: "قَدْرُ الْمَرْءِ عَلَى قَدْرِ هِمَّتِهِ.", tr: "“Kishining qadri — himmati (g‘ayrati) qadaridir.”" },
+      { ar: "بَشَاشَةُ الْوَجْهِ عَطِيَّةٌ ثَابِتَةٌ.", tr: "“Xushchehralik — doimiy in’omdir.”" },
+      { ar: "الْعِدَةُ دَيْنٌ.", tr: "“Va’da — qarzdir.”" }
+    ];
+
+    const WISDOM_IDX_KEY = "manhaj_top_wisdom_idx_v2";
+    let currentWisdomIdx = 0;
+
+    function syncWisdomVisibility() {
+      const banner = document.getElementById("topWisdomBanner");
+      const isBooksScreen = document.getElementById("screenBooks")?.classList.contains("active");
+      if (banner) {
+        banner.style.display = isBooksScreen ? "block" : "none";
+      }
+    }
+
+    function pickNextWisdomIndex() {
+      const prev = parseInt(localStorage.getItem(WISDOM_IDX_KEY) || "-1", 10);
+      let next = Math.floor(Math.random() * BOOK_WISDOMS.length);
+      if (BOOK_WISDOMS.length > 1 && next === prev) {
+        next = (prev + 1 + Math.floor(Math.random() * (BOOK_WISDOMS.length - 1))) % BOOK_WISDOMS.length;
+      }
+      localStorage.setItem(WISDOM_IDX_KEY, String(next));
+      return next;
+    }
+
+    function renderTopWisdom() {
+      const w = BOOK_WISDOMS[currentWisdomIdx] || BOOK_WISDOMS[0];
+      const arEl = document.getElementById("topWisdomAr");
+      const uzEl = document.getElementById("topWisdomUz");
+      const badgeEl = document.getElementById("wisdomBadgeLabel");
+      if (badgeEl) badgeEl.textContent = `✦ ${tStr("HIKMAT")} #${currentWisdomIdx + 1}/${BOOK_WISDOMS.length}`;
+      if (arEl) arEl.textContent = w.ar;
+      if (uzEl) uzEl.textContent = tStr(w.tr);
+    }
+
+    function cycleTopWisdom(animated = true) {
+      currentWisdomIdx = pickNextWisdomIndex();
+      const grid = document.getElementById("wisdomContentGrid");
+      if (!animated || !grid) {
+        renderTopWisdom();
+        return;
+      }
+      grid.classList.add("is-fading");
+      setTimeout(() => {
+        renderTopWisdom();
+        grid.classList.remove("is-fading");
+      }, 170);
+    }
+
     const UNIT_ACCESS_CONFIG = {
       "vahda-1": { unlocked: true, requiresAuth: true },
       "vahda-2": { unlocked: false, requiresAuth: true },
@@ -1784,7 +1947,7 @@ body.ar-ui { font-family: var(--ar-font), var(--ui-font); }
       ]
     };
 
-    const W1_STORAGE_KEY = "manhaj_wohda_1_suite_v6";
+    const W1_STORAGE_KEY = "manhaj_wohda_1_suite_v7";
     let w1State = {
       selectedId: WOHDA_1_SUITE.exercises[0].id,
       completed: {},
@@ -1937,7 +2100,7 @@ body.ar-ui { font-family: var(--ar-font), var(--ui-font); }
           </div>
 
           <div class="w1-section-head">
-            <span>${tStr("Bölimlar")}</span>
+            <span>${tStr("Bo‘limlar")}</span>
             <span>${doneCount}/${total} ${tStr("BAJARILDI")}</span>
           </div>
           <div class="w1-ex-list" id="w1ExerciseList"></div>
@@ -1945,7 +2108,7 @@ body.ar-ui { font-family: var(--ar-font), var(--ui-font); }
           <button class="book-open-btn" style="margin-top:14px;" onclick="openW1Exercise(w1State.selectedId)">
             ${savedPos > 0
               ? `${tStr(selEx.title)} — ${tStr("Davom ettirish")} (${savedPos + 1}) →`
-              : `${tStr("Tanlangan bölimni boşlaş →")}`
+              : `${tStr("Tanlangan bo‘limni boshlash →")}`
             }
           </button>
         </div>
@@ -1959,7 +2122,7 @@ body.ar-ui { font-family: var(--ar-font), var(--ui-font); }
         const numLabel = String(index + 1).padStart(2, "0");
         const statusText = isDone
           ? tStr("Bajarildi")
-          : (posIdx > 0 ? `${tStr("Töxtagan joy")}: ${posIdx + 1}` : tStr("Boşlanmagan"));
+          : (posIdx > 0 ? `${tStr("To‘xtagan joy")}: ${posIdx + 1}` : tStr("Boshlanmagan"));
 
         const row = document.createElement("div");
         row.className = `w1-ex-item ${isSel ? "active" : ""}`;
@@ -1974,7 +2137,7 @@ body.ar-ui { font-family: var(--ar-font), var(--ui-font); }
             </div>
             <div class="w1-ex-meta">${tStr(ex.category)} · ${statusText}</div>
           </div>
-          <button class="w1-quick-go" title="${tStr("Boşlaş")}" onclick="event.stopPropagation(); openW1Exercise('${ex.id}')">${posIdx > 0 && !isDone ? "▶" : "→"}</button>
+          <button class="w1-quick-go" title="${tStr("Boshlash")}" onclick="event.stopPropagation(); openW1Exercise('${ex.id}')">${posIdx > 0 && !isDone ? "▶" : "→"}</button>
           <div class="w1-ex-dot ${isDone ? "done" : ""}">${isDone ? "✓" : ""}</div>
         `;
         row.onclick = () => {
@@ -2038,7 +2201,7 @@ body.ar-ui { font-family: var(--ar-font), var(--ui-font); }
 
       const topHeaderHtml = `
         <div class="fc-top-meta">
-          <button class="fc-exit-btn" onclick="closeWohda1Runner()">✕ ${tStr("Çiqiş")}</button>
+          <button class="fc-exit-btn" onclick="closeWohda1Runner()">✕ ${tStr("Chiqish")}</button>
           <span style="display:inline-flex;align-items:center;gap:6px;font-size:13px;font-weight:800;color:var(--muted);">
             <span style="background:${ex.stickerBg};padding:2px 7px;border-radius:8px;font-size:15px;">${ex.icon}</span>
             <span class="fc-counter">${counterLabel}</span>
@@ -2053,14 +2216,14 @@ body.ar-ui { font-family: var(--ar-font), var(--ui-font); }
         body.innerHTML = `
           ${topHeaderHtml}
           <div style="font-size:11px;font-weight:800;letter-spacing:.7px;color:var(--muted);text-transform:uppercase;margin-bottom:2px;">
-            ${tStr("KARTOÇKALAR")}
+            ${tStr("KARTOCHKALAR")}
           </div>
           <div class="vahda-title" style="margin-bottom:12px;">${tStr("1-Vahda • Mufradot va tarokib")}</div>
 
           <div class="fc-stage-card ${w1State.flashFlipped ? "flipped" : ""}" onclick="toggleW1Flash()">
             ${!w1State.flashFlipped ? `
               <div class="fc-front-ar">${fmtAr(item.ar)}</div>
-              <div class="fc-front-hint">❐ ${tStr("Tarjimani körış uçun bosing")}</div>
+              <div class="fc-front-hint">❐ ${tStr("Tarjimani ko‘rish uchun bosing")}</div>
               ${w1State.flashMasteredCount > 0 ? `<div class="fc-front-subhint">✓ ${w1State.flashMasteredCount} ${tStr("yodlangan")}</div>` : ""}
             ` : `
               <div class="fc-back-uz">${tStr(item.uz)}</div>
@@ -2085,10 +2248,10 @@ body.ar-ui { font-family: var(--ar-font), var(--ui-font); }
         body.innerHTML = `
           ${topHeaderHtml}
           <div style="font-size:11px;font-weight:800;letter-spacing:.7px;color:var(--muted);text-transform:uppercase;margin-bottom:2px;">
-            ${tStr("BÖŞ JOY")}
+            ${tStr("BO‘SH JOY")}
           </div>
-          <div class="vahda-title">${tStr("Gapda tushib qolgan söz")}</div>
-          <div class="vahda-sub" style="margin-bottom:12px;">${tStr("Böş joyga mos sözni tanlang.")}</div>
+          <div class="vahda-title">${tStr("Gapda tushib qolgan so‘z")}</div>
+          <div class="vahda-sub" style="margin-bottom:12px;">${tStr("Bo‘sh joyga mos so‘zni tanlang.")}</div>
 
           <div class="gap-sentence-card">
             <div class="gap-sentence-ar">
@@ -2109,7 +2272,7 @@ body.ar-ui { font-family: var(--ar-font), var(--ui-font); }
           </div>
 
           <div class="w1-feedback ${w1State.answered ? "show " + (w1State.isCorrect ? "ok" : "err") : ""}">
-            ${w1State.isCorrect ? "✅ " + tStr("Töğri! Ajoyib.") : "❌ " + tStr("Nötöğri. Töğri javob") + ": " + fmtAr(item.answer)}
+            ${w1State.isCorrect ? "✅ " + tStr("To‘g‘ri! Ajoyib.") : "❌ " + tStr("Noto‘g‘ri. To‘g‘ri javob") + ": " + fmtAr(item.answer)}
           </div>
 
           <div class="btn-row">
@@ -2137,11 +2300,11 @@ body.ar-ui { font-family: var(--ar-font), var(--ui-font); }
         body.innerHTML = `
           ${topHeaderHtml}
           <div style="font-size:11px;font-weight:800;letter-spacing:.7px;color:var(--muted);text-transform:uppercase;margin-bottom:2px;">
-            ${tStr("MATNDA BÖŞ JOYLAR")}
+            ${tStr("MATNDA BO‘SH JOYLAR")}
           </div>
           <div class="vahda-title">${tStr(item.title)}</div>
           <div class="vahda-sub" style="margin-bottom:12px;">
-            ${tStr("Pastdagi sözlarni tartib bilan bosing — ular navbatdagi böş joyga tuşadi. Xato qöysangiz, böş joyni bosib qaytaring. İkki söz ortiqça.")}
+            ${tStr("Pastdagi so‘zlarni tartib bilan bosing — ular navbatdagi bo‘sh joyga tushadi. Xato qo‘ysangiz, bo‘sh joyni bosib qaytaring. Ikki so‘z ortiqcha.")}
           </div>
 
           <div class="passage-box-card">
@@ -2156,7 +2319,7 @@ body.ar-ui { font-family: var(--ar-font), var(--ui-font); }
           </div>
 
           <div class="w1-feedback ${w1State.passageChecked ? "show " + (w1State.isCorrect ? "ok" : "err") : ""}">
-            ${w1State.isCorrect ? "✅ " + tStr("Barcha böş joylar töğri töldirildi!") : "❌ " + tStr("Töğri javoblar") + ": " + fmtAr(item.answers.join(" • "))}
+            ${w1State.isCorrect ? "✅ " + tStr("Barcha bo‘sh joylar to‘g‘ri to‘ldirildi!") : "❌ " + tStr("To‘g‘ri javoblar") + ": " + fmtAr(item.answers.join(" • "))}
           </div>
 
           <div class="fc-actions-row" style="margin-bottom:8px;">
@@ -2172,17 +2335,17 @@ body.ar-ui { font-family: var(--ar-font), var(--ui-font); }
 
       if (ex.type === "build30" || ex.type === "extra30") {
         const isExtra = ex.type === "extra30";
-        const headingUpper = isExtra ? tStr("ORTIQÇA SÖZ") : tStr("GAP TUZIŞ");
+        const headingUpper = isExtra ? tStr("ORTIQCHA SO‘Z") : tStr("GAP TUZISH");
         const subDesc = isExtra
-          ? tStr("Sözlardan gap tuzing. Bitta söz ortiqça — uni işlatmang.")
-          : tStr("Betartib sözlardan töğri gap tuzing. Sözlarni tartib bilan bosing.");
+          ? tStr("So‘zlardan gap tuzing. Bitta so‘z ortiqcha — uni ishlatmang.")
+          : tStr("Betartib so‘zlardan to‘g‘ri gap tuzing. So‘zlarni tartib bilan bosing.");
 
         body.innerHTML = `
           ${topHeaderHtml}
           <div style="font-size:11px;font-weight:800;letter-spacing:.7px;color:var(--muted);text-transform:uppercase;margin-bottom:2px;">
             ${headingUpper}
           </div>
-          <div class="vahda-title">${tStr(isExtra ? "Gap tuziş: ortiqça söz bor" : "Gap tuziş")}</div>
+          <div class="vahda-title">${tStr(isExtra ? "Gap tuzish: ortiqcha so‘z bor" : "Gap tuzish")}</div>
           <div class="vahda-sub" style="margin-bottom:12px;">${subDesc}</div>
 
           <div class="build-stage-card">
@@ -2190,7 +2353,7 @@ body.ar-ui { font-family: var(--ar-font), var(--ui-font); }
             <div class="build-answer-tray">
               ${w1State.builtTokens.length
                 ? w1State.builtTokens.map((t, i) => `<button class="placed-word-pill" onclick="removeBuiltToken(${i})">${fmtAr(t.word)}</button>`).join("")
-                : `<span class="build-placeholder">${tStr("Sözlarni bosing...")}</span>`
+                : `<span class="build-placeholder">${tStr("So‘zlarni bosing...")}</span>`
               }
             </div>
           </div>
@@ -2203,7 +2366,7 @@ body.ar-ui { font-family: var(--ar-font), var(--ui-font); }
           </div>
 
           <div class="w1-feedback ${w1State.answered ? "show " + (w1State.isCorrect ? "ok" : "err") : ""}">
-            ${w1State.isCorrect ? "✅ " + tStr("Töğri gap tuzildi!") : "❌ " + tStr("Töğri gap") + ": " + fmtAr(item.answer.join(" "))}
+            ${w1State.isCorrect ? "✅ " + tStr("To‘g‘ri gap tuzildi!") : "❌ " + tStr("To‘g‘ri gap") + ": " + fmtAr(item.answer.join(" "))}
           </div>
 
           <div class="fc-actions-row" style="margin-bottom:8px;">
@@ -2224,9 +2387,9 @@ body.ar-ui { font-family: var(--ar-font), var(--ui-font); }
           <div style="font-size:11px;font-weight:800;letter-spacing:.7px;color:var(--muted);text-transform:uppercase;margin-bottom:2px;">
             ${tStr("XATONI TOP")}
           </div>
-          <div class="vahda-title">${tStr("Xato sözni top va almaştir")}</div>
+          <div class="vahda-title">${tStr("Xato so‘zni top va almashtir")}</div>
           <div class="vahda-sub" style="margin-bottom:12px;">
-            1) ${tStr("Gapdagi xato sözni bosing.")} 2) ${tStr("Uni töğri söz bilan almaştiring.")} (${tStr(item.promptUz)})
+            1) ${tStr("Gapdagi xato so‘zni bosing.")} 2) ${tStr("Uni to‘g‘ri so‘z bilan almashtiring.")} (${tStr(item.promptUz)})
           </div>
 
           <div class="err-sentence-tray">
@@ -2245,7 +2408,7 @@ body.ar-ui { font-family: var(--ar-font), var(--ui-font); }
 
           ${hasSelectedWrong && !w1State.answered ? `
             <div class="fix-picker-box">
-              <div class="fix-picker-title">${tStr("Töğri sözni tanlang:")}</div>
+              <div class="fix-picker-title">${tStr("To‘g‘ri so‘zni tanlang:")}</div>
               <div class="fix-choices-row">
                 ${item.choices.map(ch => {
                   const safeCh = ch.replace(/'/g, "\\'");
@@ -2257,8 +2420,8 @@ body.ar-ui { font-family: var(--ar-font), var(--ui-font); }
 
           <div class="w1-feedback ${w1State.answered ? "show " + (w1State.isCorrect ? "ok" : "err") : ""}">
             ${w1State.isCorrect
-              ? "✅ " + tStr("Xato töğri düzätildi") + ": " + fmtAr(item.correct)
-              : "❌ " + tStr("Töğri söz") + ": " + fmtAr(item.correct) + " (" + fmtAr(item.words[item.wrongIdx]) + " " + tStr("örni̇da") + ")"
+              ? "✅ " + tStr("Xato to‘g‘ri tuzatildi") + ": " + fmtAr(item.correct)
+              : "❌ " + tStr("To‘g‘ri so‘z") + ": " + fmtAr(item.correct) + " (" + fmtAr(item.words[item.wrongIdx]) + " " + tStr("o‘rnida") + ")"
             }
           </div>
 
@@ -2274,10 +2437,10 @@ body.ar-ui { font-family: var(--ar-font), var(--ui-font); }
       if (isPairMode) {
         const isMeaning = ex.type === "pair30_meaning";
         const headingUpper = isMeaning ? tStr("MA'NOSINI TOP") : tStr("ZID MA'NO");
-        const titleText = isMeaning ? tStr("Juftini toping") : tStr("Zid ma'noli sözlar");
+        const titleText = isMeaning ? tStr("Juftini toping") : tStr("Zid ma'noli so‘zlar");
         const subText = isMeaning
-          ? tStr("Avval çapdan sözni, keyin uning arabçasini bosing.")
-          : tStr("Çap ustidagi sözni, keyin unga zid ma'noli sözni bosing.");
+          ? tStr("Avval chapdan so‘zni, keyin uning arabchasini bosing.")
+          : tStr("Chap ustundagi so‘zni, keyin unga zid ma'noli so‘zni bosing.");
 
         const allMatched = w1State.matchedPairIndices.length === item.pairs.length;
 
@@ -2587,9 +2750,9 @@ body.ar-ui { font-family: var(--ar-font), var(--ui-font); }
           id: "al-manhaj-al-alamiy",
           title: "Al-Manhaj al-Alamiy",
           arTitle: "الْمَنْهَجُ الْعَالَمِيُّ",
-          badge: "Asosiy kitob",
+          badge: "Manhaj bo‘limi • Asosiy kitob",
           tags: ["A1–C2 darajalar", "1-Vahda ochiq • Yangi vahdalar qulf", "Lug‘at yordamchi"],
-          desc: "Darajani tanlang (A1–C2) — 1-Vahda kirgan foydalanuvchiga ochiq, keyingi yangi vahdalar ruxsat berguncha qulf holatda turadi.",
+          desc: "Kitobni bosganingizda ichidan Manhaj bo‘limi (A1–C2 darajalar, vahdalar va mashqlar) ochiladi.",
           levels: [
             {
               level: "A1", stage: "Boshlang‘ich", bookNo: "1-kitob", statusText: "Ochiq • 1-Vahda",
@@ -2623,21 +2786,51 @@ body.ar-ui { font-family: var(--ar-font), var(--ui-font); }
     ];
 
     const UI_TEXT = {
-      booksPill: "Bosh bo‘lim • الْكُتُبُ", booksTitle: "KITOBLAR", booksSub: "Kitobni tanlang — uning ichida darajalar (A1–C2), vahdalar va mashqlar mavjud.",
-      errPill: "Xatolar tahlili", errTitle: "XATOLARIM", errSub: "Qaysi bo‘lim (Kitob • Daraja • Vahda) va qaysi mashqda xato qilganingiz shu yerda ko‘rinadi.",
-      vidPill: "Videolar", vidTitle: "Video vazifalar", vidSub: "Video link yoki rasm vazifasi tashlasangiz shu yerda chiqadi.",
-      setPill: "Sozlamalar", setTitle: "Alifbo, 2 ta shrift, rang va fon", scriptLbl: "Alifbo turi:",
-      fontLbl: "2 ta arabcha shrift (lotin/kirillda Plus Jakarta Sans):", colorTitle: "🎨 Rang funksiyasi", colorSub: "Urg‘u rangini tanlang",
-      themeLbl: "Fon va Sariq mutola:", navBooks: "Kitoblar", navErrors: "Xatolarim", navVideos: "Videolar", navSettings: "Sozlamalar", navAuth: "Kirish"
+      booksPill: "Bosh bo‘lim • الْكُتُبُ",
+      booksTitle: "KITOBLAR",
+      booksSub: "Kitobni bosing — ichidan Manhaj bo‘limi, darajalar (A1–C2), vahdalar va mashqlar chiqadi.",
+      errPill: "Xatolar tahlili",
+      errTitle: "XATOLARIM",
+      errSub: "Qaysi bo‘lim (Kitob • Daraja • Vahda) va qaysi mashqda xato qilganingiz shu yerda ko‘rinadi.",
+      vidPill: "Videolar",
+      vidTitle: "Video vazifalar",
+      vidSub: "Video link yoki rasm vazifasi tashlasangiz shu yerda chiqadi.",
+      setPill: "Sozlamalar",
+      setTitle: "Alifbo, 2 ta shrift, rang va fon",
+      scriptLbl: "Alifbo turi:",
+      fontLbl: "2 ta arabcha shrift (lotin/kirillda Plus Jakarta Sans):",
+      colorTitle: "🎨 Rang funksiyasi",
+      colorSub: "Urg‘u rangini tanlang",
+      themeLbl: "Fon va Sariq mutola:",
+      navBooks: "Kitoblar",
+      navErrors: "Xatolarim",
+      navVideos: "Videolar",
+      navSettings: "Sozlamalar",
+      navAuth: "Kirish"
     };
 
     const AR_TEXT = {
-      booksPill: "الْقِسْمُ الرَّئِيسِيُّ • الْكُتُبُ", booksTitle: "الْكُتُبُ", booksSub: "اخْتَرِ الْكِتَابَ — وَحَلَّ التَّمَارِينَ دَاخِلَ الْوَحْدَةِ.",
-      errPill: "تَحْلِيلُ الْأَخْطَاءِ", errTitle: "أَخْطَائِي", errSub: "يَظْهَرُ هُنَا فِي أَيِّ قِسْمٍ وَأَيِّ تَمْرِينٍ أَخْطَأْتَ.",
-      vidPill: "الْفِيدْيُو", vidTitle: "الْوَاجِبَاتُ الْفِيدْيُوِيَّةُ", vidSub: "عِنْدَ إِرْسَالِ فِيدْيُو أَوْ صُورَةٍ سَتَظْهَرُ هُنَا.",
-      setPill: "الْإِعْدَادَاتُ", setTitle: "الْأَبْجَدِيَّةُ وَخَطَّانِ وَاللَّوْنُ وَالْخَلْفِيَّةُ", scriptLbl: "نَوْعُ الْأَبْجَدِيَّةِ:",
-      fontLbl: "خَطَّانِ عَرَبِيَّانِ (Plus Jakarta Sans لِلَّاتِينِيَّةِ وَالْكِيرِيلِيَّةِ):", colorTitle: "🎨 وَظِيفَةُ الْأَلْوَانِ", colorSub: "اخْتَرْ لَوْنَ التَّمَيُّزِ",
-      themeLbl: "الْخَلْفِيَّاتُ وَالْقِرَاءَةُ الصَّفْرَاءُ:", navBooks: "الْكُتُبُ", navErrors: "أَخْطَائِي", navVideos: "الْفِيدْيُو", navSettings: "الْإِعْدَادَاتُ", navAuth: "الدُّخُولُ"
+      booksPill: "الْقِسْمُ الرَّئِيسِيُّ • الْكُتُبُ",
+      booksTitle: "الْكُتُبُ",
+      booksSub: "اضْغَطْ عَلَى الْكِتَابِ لِفَتْحِ قِسْمِ الْمَنْهَجِ وَالْمُسْتَوَيَاتِ وَالْوَحَدَاتِ.",
+      errPill: "تَحْلِيلُ الْأَخْطَاءِ",
+      errTitle: "أَخْطَائِي",
+      errSub: "يَظْهَرُ هُنَا فِي أَيِّ قِسْمٍ وَأَيِّ تَمْرِينٍ أَخْطَأْتَ.",
+      vidPill: "الْفِيدْيُو",
+      vidTitle: "الْوَاجِبَاتُ الْفِيدْيُوِيَّةُ",
+      vidSub: "عِنْدَ إِرْسَالِ فِيدْيُو أَوْ صُورَةٍ سَتَظْهَرُ هُنَا.",
+      setPill: "الْإِعْدَادَاتُ",
+      setTitle: "الْأَبْجَدِيَّةُ وَخَطَّانِ وَاللَّوْنُ وَالْخَلْفِيَّةُ",
+      scriptLbl: "نَوْعُ الْأَبْجَدِيَّةِ:",
+      fontLbl: "خَطَّانِ عَرَبِيَّانِ (Plus Jakarta Sans لِلَّاتِينِيَّةِ وَالْكِيرِيلِيَّةِ):",
+      colorTitle: "🎨 وَظِيفَةُ الْأَلْوَانِ",
+      colorSub: "اخْتَرْ لَوْنَ التَّمَيُّزِ",
+      themeLbl: "الْخَلْفِيَّاتُ وَالْقِرَاءَةُ الصَّفْرَاءُ:",
+      navBooks: "الْكُتُبُ",
+      navErrors: "أَخْطَائِي",
+      navVideos: "الْفِيدْيُو",
+      navSettings: "الْإِعْدَادَاتُ",
+      navAuth: "الدُّخُولُ"
     };
 
     function toNewAlphabet(s) {
@@ -2661,22 +2854,24 @@ body.ar-ui { font-family: var(--ar-font), var(--ui-font); }
       });
     }
     function tStr(uz, ar = "") {
-      const mode = document.documentElement.getAttribute("data-script") || "turkish";
+      const mode = document.documentElement.getAttribute("data-script") || "latin";
       if (mode === "arabic") return ar || uz;
       if (mode === "cyrillic") return uzLatinToCyrillic(uz);
       if (mode === "latin") return turkishToUzLatin(uz);
       return toNewAlphabet(uz);
     }
     function applyScriptToDOM() {
-      const mode = document.documentElement.getAttribute("data-script") || "turkish";
+      const mode = document.documentElement.getAttribute("data-script") || "latin";
       document.body.classList.toggle("ar-ui", mode === "arabic");
       document.querySelectorAll("[data-t]").forEach(el => {
         const k = el.getAttribute("data-t");
         if (UI_TEXT[k]) el.textContent = mode === "arabic" ? (AR_TEXT[k] || UI_TEXT[k]) : tStr(UI_TEXT[k]);
       });
       ["turkish","latin","cyrillic","arabic"].forEach(k => document.getElementById("sc-" + k)?.classList.toggle("active", k === mode));
+      renderTopWisdom();
       renderThemeOptions();
-      if (document.getElementById("screenBooks")?.classList.contains("active")) renderContinueBanner();
+      renderContinueBanner();
+      if (document.getElementById("screenBooks")?.classList.contains("active")) renderBooks();
       if (document.getElementById("screenVahdaDetail")?.classList.contains("active")) renderVahdaDetail();
       if (document.getElementById("screenWohda1Runner")?.classList.contains("active")) renderW1Runner();
       if (document.getElementById("screenMashqRun")?.classList.contains("active")) renderMashqItem();
@@ -2816,26 +3011,58 @@ body.ar-ui { font-family: var(--ar-font), var(--ui-font); }
       renderContinueBanner();
     }
     function readLastProgress() { try { return JSON.parse(localStorage.getItem(LAST_POS_STORE) || "null"); } catch (e) { return null; } }
+    function getDefaultContinueData() {
+      const firstEx = WOHDA_1_SUITE.exercises[0];
+      return {
+        sourceType: "w1_suite",
+        exerciseId: firstEx.id,
+        bookId: "al-manhaj-al-alamiy",
+        bookTitle: "Al-Manhaj al-Alamiy",
+        level: "A1",
+        vahdaId: 1,
+        vahdaCode: "VAHDA 1",
+        vahdaTitle: "1-Vahda: Salomlashish va tanishish",
+        mashqId: `w1-${firstEx.id}`,
+        mashqTitle: firstEx.title,
+        stickerIcon: firstEx.icon,
+        stickerBg: firstEx.stickerBg,
+        questionIndex: 0,
+        questionNumber: "1-qadam",
+        totalCount: firstEx.items.length,
+        isDefaultStart: true
+      };
+    }
+
+    /* 3-raqamidagi Davom ettirish bloki doim tepada turadi, Sozlamalar va Kirishda ko'rinmaydi */
     function renderContinueBanner() {
-      const wrap = document.getElementById("continueBannerWrap");
-      if (!wrap) return;
-      const last = readLastProgress();
-      if (!last || !last.mashqId) { wrap.innerHTML = ""; return; }
-      wrap.innerHTML = `
+      const slot = document.getElementById("topContinueSlot");
+      if (!slot) return;
+      const activeScreenId = document.querySelector(".screen.active")?.id || "screenBooks";
+      const hiddenScreens = ["screenSettings", "screenAuth", "screenWohda1Runner", "screenMashqRun"];
+      if (hiddenScreens.includes(activeScreenId)) {
+        slot.style.display = "none";
+        slot.innerHTML = "";
+        return;
+      }
+
+      const last = readLastProgress() || getDefaultContinueData();
+      const ctaLabel = last.isDefaultStart ? tStr("Boshlash →") : tStr("Davom ettirish →");
+      slot.style.display = "block";
+      slot.innerHTML = `
         <div class="continue-card">
           <div class="continue-sticker" style="background:${last.stickerBg || "#E8F5E9"};">${last.stickerIcon || "▶"}</div>
           <div style="min-width:0;flex:1;">
             <div class="continue-meta">▶ ${tStr("Davom ettirish")} • ${last.bookTitle} • ${last.level} • ${tStr(last.vahdaCode)}</div>
             <div class="continue-title">${tStr(last.mashqTitle)}</div>
-            <div class="continue-sub">${tStr("Töxtagan joy")}: <b>${tStr(String(last.questionNumber))} / ${last.totalCount}</b></div>
+            <div class="continue-sub">${tStr("To‘xtagan joy")}: <b>${tStr(String(last.questionNumber))} / ${last.totalCount}</b></div>
           </div>
-          <button class="btn" onclick="resumeLastProgress()">${tStr("Davom ettirish →")}</button>
+          <button type="button" class="btn" onclick="resumeLastProgress()">${ctaLabel}</button>
         </div>
       `;
     }
+
     function resumeLastProgress() {
-      const last = readLastProgress();
-      if (!last) return;
+      const last = readLastProgress() || getDefaultContinueData();
       const book = PLATFORM_DATA.books.find(b => b.id === last.bookId) || PLATFORM_DATA.books[0];
       const level = book.levels.find(l => l.level === last.level && l.active) || book.levels.find(l => l.active) || book.levels[0];
       const vahda = (level.vahdas || []).find(v => v.id === last.vahdaId || v.code === last.vahdaCode) || (level.vahdas || [])[0];
@@ -2872,7 +3099,7 @@ body.ar-ui { font-family: var(--ar-font), var(--ui-font); }
       if (!wrap) return;
       const list = readSavedErrors();
       if (!list.length) {
-        wrap.innerHTML = `<div class="card"><div class="vahda-title">${tStr("Hozirça xato qayd etilmagan")}</div><div class="vahda-sub">${tStr("Mashq i̇şlayotganingizda xato javob bersangiz, qaysi bölim va maşqda xato qilganingiz şu yerda çiqadi.")}</div></div>`;
+        wrap.innerHTML = `<div class="card"><div class="vahda-title">${tStr("Hozircha xato qayd etilmagan")}</div><div class="vahda-sub">${tStr("Mashq ishlayotganingizda xato javob bersangiz, qaysi bo‘lim va mashqda xato qilganingiz shu yerda chiqadi.")}</div></div>`;
         return;
       }
       wrap.innerHTML = "";
@@ -2884,10 +3111,10 @@ body.ar-ui { font-family: var(--ar-font), var(--ui-font); }
           <div class="err-q-line">${tStr(er.question)}</div>
           <div class="err-ans-box">
             <div><b>${tStr("Sizning javobingiz")}:</b> <span class="ar-text">${er.userAnswer || "—"}</span></div>
-            <div style="margin-top:4px;"><b>${tStr("Töğri javob")}:</b> <span class="ar-text" style="color:var(--ok-text);font-weight:700;">${er.correctAnswer}</span></div>
+            <div style="margin-top:4px;"><b>${tStr("To‘g‘ri javob")}:</b> <span class="ar-text" style="color:var(--ok-text);font-weight:700;">${er.correctAnswer}</span></div>
             ${er.note ? `<div style="margin-top:4px;color:var(--muted);">${tStr(er.note)}</div>` : ""}
           </div>
-          <div class="btn-row"><button class="btn" style="padding:6px 11px;font-size:12px;" onclick="openErrorInMashq(${idx})">${tStr("Maşqqa ötish →")}</button></div>
+          <div class="btn-row"><button class="btn" style="padding:6px 11px;font-size:12px;" onclick="openErrorInMashq(${idx})">${tStr("Mashqqa o‘tish →")}</button></div>
         `;
         wrap.appendChild(card);
       });
@@ -2953,25 +3180,25 @@ body.ar-ui { font-family: var(--ar-font), var(--ui-font); }
     async function syncAllSources(reRender = false) { await fetchAllUsers(); refreshAuthUI(); if (reRender) renderAdminRequests(); }
     function switchAuthMode(mode) {
       const reg = mode === "register";
-      document.getElementById("authCardTitle").textContent = tStr(reg ? "Röyxatdan ötish" : "Kiriş");
+      document.getElementById("authCardTitle").textContent = tStr(reg ? "Ro‘yxatdan o‘tish" : "Kirish");
       document.getElementById("tabRegBtn").classList.toggle("active", reg); document.getElementById("tabLoginBtn").classList.toggle("active", !reg);
       document.getElementById("boxRegister").style.display = reg ? "block" : "none"; document.getElementById("boxLogin").style.display = reg ? "none" : "block";
     }
     async function submitEmailRequest() {
       const name = document.getElementById("regNameInput").value.trim(), email = document.getElementById("regEmailInput").value.trim().toLowerCase(), msg = document.getElementById("regMessage");
-      if (!name || !email.includes("@")) { msg.className = "msg-box err"; msg.textContent = tStr("İsm va töğri email kiriting."); return; }
+      if (!name || !email.includes("@")) { msg.className = "msg-box err"; msg.textContent = tStr("Ism va to‘g‘ri email kiriting."); return; }
       const users = await fetchAllUsers(), found = users.find(u => u.email === email);
       if (found) {
         if (found.status === "approved") { document.getElementById("phonePassSetupArea").style.display = "block"; msg.className = "msg-box ok"; msg.textContent = tStr("Ruxsat berilgan! Telefon va parol kiriting."); return; }
-        msg.className = "msg-box warn"; msg.textContent = tStr("Söröv yuborilgan, admin ruxsatini kuting."); return;
+        msg.className = "msg-box warn"; msg.textContent = tStr("So‘rov yuborilgan, admin ruxsatini kuting."); return;
       }
       await saveUserRecord({ id: "USR-" + Date.now().toString(36).toUpperCase(), name, email, status: "pending_admin", phone: "", passHash: "", boundDeviceId: "", reqDeviceId: MY_DEVICE, unlockedUnits: ["vahda-1"], createdAtMs: Date.now() });
-      msg.className = "msg-box ok"; msg.textContent = tStr("Söröv yuborildi.");
+      msg.className = "msg-box ok"; msg.textContent = tStr("So‘rov yuborildi.");
     }
     async function savePhoneAndEnter() {
       const email = document.getElementById("regEmailInput").value.trim().toLowerCase(), phone = cleanDigits(document.getElementById("setupPhoneInput").value), pass = document.getElementById("setupPassInput").value, msg = document.getElementById("regMessage");
       const users = await fetchAllUsers(), u = users.find(x => x.email === email);
-      if (!u || u.status !== "approved" || phone.length < 7 || pass.length < 6) { msg.className = "msg-box err"; msg.textContent = tStr("Malumotlarni tekshiring (parol ≥ 6)."); return; }
+      if (!u || u.status !== "approved" || phone.length < 7 || pass.length < 6) { msg.className = "msg-box err"; msg.textContent = tStr("Ma'lumotlarni tekshiring (parol ≥ 6)."); return; }
       u.phone = phone; u.passHash = hashText(pass); u.status = "active"; u.boundDeviceId = MY_DEVICE;
       u.unlockedUnits = Array.isArray(u.unlockedUnits) && u.unlockedUnits.length ? u.unlockedUnits : ["vahda-1"];
       await saveUserRecord(u); writeSession({ role: "user", userId: u.id, name: u.name, email: u.email, unlockedUnits: u.unlockedUnits });
@@ -2983,7 +3210,7 @@ body.ar-ui { font-family: var(--ar-font), var(--ui-font); }
       const users = await fetchAllUsers(), digits = cleanDigits(idVal);
       const u = users.find(x => (digits.length >= 7 && x.phone === digits) || x.email === idVal.toLowerCase());
       if (!u || u.passHash !== hashText(pass)) { msg.className = "msg-box err"; msg.textContent = tStr("Login yoki parol xato."); return; }
-      if (u.boundDeviceId && u.boundDeviceId !== MY_DEVICE) { msg.className = "msg-box err"; msg.textContent = tStr("Faqat bitta qurilmadan kiriş mumkin."); return; }
+      if (u.boundDeviceId && u.boundDeviceId !== MY_DEVICE) { msg.className = "msg-box err"; msg.textContent = tStr("Faqat bitta qurilmadan kirish mumkin."); return; }
       const unlockedUnits = Array.isArray(u.unlockedUnits) && u.unlockedUnits.length ? u.unlockedUnits : ["vahda-1"];
       writeSession({ role: "user", userId: u.id, name: u.name, email: u.email, unlockedUnits }); openMainTab("screenBooks");
     }
@@ -2993,195 +3220,252 @@ body.ar-ui { font-family: var(--ar-font), var(--ui-font); }
     async function removeRequest(email) { await deleteUserRecord(email); renderAdminRequests(); }
     function renderAdminRequests() {
       const wrap = document.getElementById("adminRequestsList"), users = readLocalUsers();
-      wrap.innerHTML = users.length ? "" : `<div class="msg-box warn" style="display:block;">${tStr("Hozirça sörövlar yöq.")}</div>`;
+      wrap.innerHTML = users.length ? "" : `<div class="msg-box warn" style="display:block;">${tStr("Hozircha so‘rovlar yo‘q.")}</div>`;
       users.forEach(u => {
         const units = Array.isArray(u.unlockedUnits) ? u.unlockedUnits : ["vahda-1"], hasV2 = units.includes("vahda-2"), d = document.createElement("div");
         d.className = "user-row";
         d.innerHTML = `<div><b>${u.name}</b> (${u.email}) — <span>${u.status}</span><div style="font-size:11.5px;color:var(--muted);margin-top:2px;">Ochiq vahdalar: ${units.join(", ")}</div></div>
-          <div class="btn-row">${u.status === "pending_admin" ? `<button class="btn" onclick="approveRequest('${u.email}')">✓ ${tStr("Ruxsat")}</button>` : ""}<button class="btn secondary" onclick="grantNextUnit('${u.email}', 'vahda-2')">${hasV2 ? "🔒 2-Vahdani yopiş" : "🔓 2-Vahdani oçiş"}</button><button class="btn danger" onclick="removeRequest('${u.email}')">${tStr("Öçiriş")}</button></div>`;
+          <div class="btn-row">${u.status === "pending_admin" ? `<button class="btn" onclick="approveRequest('${u.email}')">✓ ${tStr("Ruxsat")}</button>` : ""}<button class="btn secondary" onclick="grantNextUnit('${u.email}', 'vahda-2')">${hasV2 ? "🔒 2-Vahda yopish" : "🔓 2-Vahda ochish"}</button><button class="btn danger" onclick="removeRequest('${u.email}')">✕</button></div>`;
         wrap.appendChild(d);
       });
+      document.getElementById("pendingCount").textContent = users.filter(u => u.status === "pending_admin").length;
     }
     function refreshAuthUI() {
-      document.getElementById("pendingCount").textContent = readLocalUsers().filter(u => u.status === "pending_admin").length;
-      const sess = readSession(), isAdmin = Boolean(sess && sess.role === "admin");
-      document.getElementById("adminPanelInline").style.display = isAdmin ? "block" : "none";
-      const info = document.getElementById("sessionInfoBox");
-      if (sess) { info.style.display = "block"; info.innerHTML = `${tStr("Kirilgan hisob")}: <b>${sess.name}</b> (${sess.email}) • <b>1-Vahda oçiq</b> <button class="btn secondary" style="margin-left:8px;padding:4px 9px;" onclick="logoutAll()">${tStr("Çiqiş")}</button>`; }
-      else { info.style.display = "none"; }
+      const sess = readSession(), users = readLocalUsers(), isAdmin = Boolean(sess && sess.role === "admin"), info = document.getElementById("sessionInfoBox"), badge = document.getElementById("deviceIdBadge"), adminPanel = document.getElementById("adminPanelInline");
+      document.getElementById("pendingCount").textContent = users.filter(u => u.status === "pending_admin").length;
+      if (sess) { info.style.display = "block"; info.textContent = `✓ ${sess.name} (${sess.email})`; if (isAdmin && badge) { badge.style.display = "inline"; badge.textContent = MY_DEVICE; } } else { info.style.display = "none"; if (badge) badge.style.display = "none"; }
+      adminPanel.style.display = isAdmin ? "block" : "none";
       if (isAdmin) renderAdminRequests();
     }
 
-    let stack = ["screenBooks"], currentBook = null, currentLevel = null, currentVahda = null;
-    function setNavActive(navId) { ["navBooks", "navErrors", "navVideos", "navSettings", "navAuth"].forEach(id => document.getElementById(id)?.classList.toggle("active", id === navId)); }
-    function showScreen(id, title, sub, navId = null) {
+    let currentBook = null, currentLevel = null, currentVahda = null, activeMashq = null, workingList = [], viewList = [], mPos = 0, resultsMap = {}, wrongOnlyMode = false, hideTashkilMode = false, navHistory = [];
+    function fmtAr(s) { return hideTashkilMode ? stripTashkil(s) : s; }
+    function activateScreen(id, title, sub, navId, showBack) {
       document.querySelectorAll(".screen").forEach(s => s.classList.remove("active"));
-      document.getElementById(id).classList.add("active");
-      if (title) document.getElementById("topTitle").textContent = tStr(title);
-      if (sub) document.getElementById("topSub").textContent = tStr(sub);
-      document.getElementById("backBtn").style.display = stack.length > 1 ? "inline-block" : "none";
-      if (navId) setNavActive(navId);
-    }
-    function navigate(id, title, sub, navId = null) { stack.push(id); showScreen(id, title, sub, navId); }
-    function goBack() {
-      if (stack.length <= 1) return; stack.pop();
-      const prev = stack[stack.length - 1];
-      if (prev === "screenBooks") { renderBooks(); showScreen(prev, "Kitoblar", "Al-Manhaj al-Alamiy", "navBooks"); }
-      else if (prev === "screenLevels") { renderLevels(); showScreen(prev, `${currentBook.title} — Darajalar`, "A1–C2 darajalar", "navBooks"); }
-      else if (prev === "screenVahdas") { renderVahdas(); showScreen(prev, `${currentLevel.level} Darajasi`, "Vahda va mashqlar", "navBooks"); }
-      else if (prev === "screenVahdaDetail") { renderVahdaDetail(); showScreen(prev, currentVahda.uzTitle, "Mashqlar", "navBooks"); }
-      else if (prev === "screenErrors") { renderErrorsPage(); showScreen(prev, "Xatolarim", "Xato qilingan savol va maşqlar", "navErrors"); }
-      else if (prev === "screenVideos") { renderVideos(); showScreen(prev, "Video vazifalar", "Videolar", "navVideos"); }
-      else if (prev === "screenSettings") { showScreen(prev, "Sozlamalar", "Alifbo, shrift, rang va fon", "navSettings"); }
-      else if (prev === "screenAuth") { refreshAuthUI(); showScreen(prev, "Kirish", "Hisob va ruxsatlar", "navAuth"); }
-    }
-    function openMainTab(tabId) {
-      stack = [tabId];
-      if (tabId === "screenBooks") { renderBooks(); showScreen(tabId, "Kitoblar", "Al-Manhaj al-Alamiy", "navBooks"); }
-      else if (tabId === "screenErrors") { renderErrorsPage(); showScreen(tabId, "Xatolarim", "Xato qilingan savol va maşqlar", "navErrors"); }
-      else if (tabId === "screenVideos") { renderVideos(); showScreen(tabId, "Video vazifalar", "Videolar", "navVideos"); }
-      else if (tabId === "screenSettings") { applyScriptToDOM(); showScreen(tabId, "Sozlamalar", "Alifbo, shrift, rang va fon", "navSettings"); }
-      else if (tabId === "screenAuth") { refreshAuthUI(); syncAllSources(true); showScreen(tabId, "Kirish", "Hisob va ruxsatlar", "navAuth"); }
-    }
-    function renderBooks() {
-      const wrap = document.getElementById("booksList"); wrap.innerHTML = "";
-      PLATFORM_DATA.books.forEach(b => {
-        const d = document.createElement("div"); d.className = "book-showcase-card";
-        d.innerHTML = `<div class="book-banner geo-pattern"><span class="book-badge-tag">${tStr(b.badge)}</span><h3 class="book-banner-title">${b.title}</h3><div class="book-banner-ar">${b.arTitle}</div></div>
-          <div class="book-body"><div class="book-tags">${b.tags.map(t => `<span class="mini-tag">${tStr(t)}</span>`).join("")}</div><div class="vahda-sub">${tStr(b.desc)}</div><button class="book-open-btn">${tStr("Darajalarni öçiş →")}</button></div>`;
-        d.onclick = () => { currentBook = b; renderLevels(); navigate("screenLevels", `${b.title} — Darajalar`, "A1–C2 darajalar", "navBooks"); };
-        wrap.appendChild(d);
-      });
+      document.getElementById(id)?.classList.add("active");
+      document.getElementById("topTitle").textContent = tStr(title);
+      document.getElementById("topSub").textContent = tStr(sub);
+      document.getElementById("backBtn").style.display = showBack ? "inline-flex" : "none";
+      if (navId) { document.querySelectorAll(".bnav-btn").forEach(b => b.classList.remove("active")); document.getElementById(navId)?.classList.add("active"); }
+      syncWisdomVisibility();
       renderContinueBanner();
+      window.scrollTo({ top: 0, behavior: "smooth" });
     }
-    function renderLevels() {
-      document.getElementById("levelsHeader").textContent = tStr(`${currentBook.title} — DARAJALAR (A1–C2)`);
-      const wrap = document.getElementById("levelsList"); wrap.innerHTML = "";
-      currentBook.levels.forEach(l => {
-        const d = document.createElement("div"); d.className = `level-tile ${l.active ? "active-lvl" : "locked-lvl"}`;
-        d.innerHTML = `<div><div class="level-top-art geo-pattern"><span class="level-mini-pill">${tStr(l.stage)}</span><div class="level-code">${l.level}</div></div>
-          <div class="level-mid"><div class="level-chips"><span class="level-chip">${tStr(l.bookNo)}</span><span class="level-chip ${l.active ? "" : "muted-chip"}">${tStr(l.statusText)}</span></div><div class="level-desc">${tStr(l.desc)}</div></div></div>
-          <div class="level-foot"><button class="level-btn ${l.active ? "primary" : "soon"}">${tStr(l.active ? "Vahda va Maşqlar →" : "Tez kunda")}</button></div>`;
-        if (l.active) d.onclick = () => { currentLevel = l; renderVahdas(); navigate("screenVahdas", `${l.level} Darajasi`, "Vahda va mashqlar", "navBooks"); };
-        wrap.appendChild(d);
+    function openMainTab(screenId) {
+      navHistory = [];
+      const map = { screenBooks: ["KITOBLAR", "Arab tili platformasi", "navBooks"], screenErrors: ["XATOLARIM", "Qaysi bo‘lim va mashqda xato qilingan", "navErrors"], screenVideos: ["VIDEOLAR", "Video vazifalar", "navVideos"], screenSettings: ["SOZLAMALAR", "Alifbo, shrift, rang va fon", "navSettings"], screenAuth: ["KIRISH", "Ro‘yxatdan o‘tish va kirish", "navAuth"] };
+      const [t, s, n] = map[screenId] || map.screenBooks;
+      if (screenId === "screenBooks") renderBooks();
+      if (screenId === "screenErrors") renderErrorsPage();
+      if (screenId === "screenVideos") renderVideos();
+      if (screenId === "screenAuth") syncAllSources(true);
+      activateScreen(screenId, t, s, n, false);
+    }
+    function navigate(screenId, title, sub, navId) {
+      const cur = document.querySelector(".screen.active");
+      if (cur && cur.id !== screenId) navHistory.push({ id: cur.id, title: document.getElementById("topTitle").textContent, sub: document.getElementById("topSub").textContent, navId });
+      activateScreen(screenId, title, sub, navId, navHistory.length > 0);
+    }
+    function goBack() {
+      const prev = navHistory.pop();
+      if (!prev) { openMainTab("screenBooks"); return; }
+      activateScreen(prev.id, prev.title, prev.sub, prev.navId, navHistory.length > 0);
+      if (prev.id === "screenBooks") renderBooks();
+      if (prev.id === "screenVahdaDetail") renderVahdaDetail();
+    }
+
+    /* 1-raqam olib tashlangan va 2-raqamda faqat "Ochish" yozuvi turib, srazi A1-C2 bo'limiga o'tadi */
+    function renderBooks() {
+      const wrap = document.getElementById("booksList");
+      wrap.innerHTML = "";
+      PLATFORM_DATA.books.forEach(book => {
+        const card = document.createElement("div");
+        card.className = "book-showcase-card";
+        card.innerHTML = `
+          <div class="book-banner geo-pattern" style="cursor:pointer;" onclick="openBook('${book.id}')">
+            <span class="book-badge-tag">${tStr(book.badge)}</span>
+            <h3 class="book-banner-title">${book.title}</h3>
+            <div class="book-banner-ar">${book.arTitle}</div>
+          </div>
+          <div class="book-body">
+            <div class="book-tags">${book.tags.map(tg => `<span class="mini-tag">${tStr(tg)}</span>`).join("")}</div>
+            <div class="vahda-sub">${tStr(book.desc)}</div>
+            <button type="button" class="book-open-btn" onclick="openBook('${book.id}')">${tStr("Ochish")}</button>
+          </div>
+        `;
+        wrap.appendChild(card);
       });
     }
-    function renderVahdas() {
-      document.getElementById("vahdasBadge").textContent = tStr(`${currentLevel.level} DARAJASI`);
-      document.getElementById("vahdasHeader").textContent = tStr("VAHDA VA MAŞQLAR");
-      const wrap = document.getElementById("vahdasList"); wrap.innerHTML = "";
+
+    function openBook(bookId) {
+      currentBook = PLATFORM_DATA.books.find(b => b.id === bookId) || PLATFORM_DATA.books[0];
+      document.getElementById("levelsHeader").textContent = `${currentBook.title} — ${tStr("DARAJALAR")}`;
+      const grid = document.getElementById("levelsList"); grid.innerHTML = "";
+      currentBook.levels.forEach(lvl => {
+        const tile = document.createElement("div");
+        tile.className = `level-tile ${lvl.active ? "active-lvl" : "locked-lvl"}`;
+        tile.innerHTML = `
+          <div class="level-top-art geo-pattern" style="${lvl.active ? "" : "opacity:0.75;"}">
+            <span class="level-mini-pill">${tStr(lvl.stage)}</span>
+            <div class="level-code">${lvl.level}</div>
+          </div>
+          <div class="level-mid">
+            <div class="level-chips">
+              <span class="level-chip">${tStr(lvl.bookNo)}</span>
+              <span class="level-chip ${lvl.active ? "" : "muted-chip"}">${tStr(lvl.statusText)}</span>
+            </div>
+            <div class="level-desc">${tStr(lvl.desc)}</div>
+          </div>
+          <div class="level-foot">
+            ${lvl.active
+              ? `<button class="level-btn primary" onclick="openLevel('${lvl.level}')">${tStr("Vahdalarni ochish →")}</button>`
+              : `<button class="level-btn soon" disabled>${tStr("Tez kunda")}</button>`
+            }
+          </div>
+        `;
+        grid.appendChild(tile);
+      });
+      navigate("screenLevels", currentBook.title, "A1–C2 darajalar", "navBooks");
+    }
+
+    function openLevel(lvlCode) {
+      currentLevel = currentBook.levels.find(l => l.level === lvlCode);
+      if (!currentLevel || !currentLevel.active) return;
+      document.getElementById("vahdasBadge").textContent = `${currentLevel.level} ${tStr("DARAJASI")}`;
+      document.getElementById("vahdasHeader").textContent = `${currentBook.title} • ${currentLevel.level}`;
+      const list = document.getElementById("vahdasList"); list.innerHTML = "";
       currentLevel.vahdas.forEach(v => {
-        const unlocked = canAccessVahda(v), d = document.createElement("div");
-        d.className = `vahda-row-card ${unlocked ? "" : "locked-vahda"}`;
-        d.innerHTML = `<div class="mashq-left-badge"><div class="mashq-tag-top">${v.code}</div><div class="mashq-ar-icon">${v.arTitle}</div><div class="mashq-btn-pill">${tStr(unlocked ? "Oçiq" : "🔒 Qulf")}</div></div>
-          <div style="flex:1;min-width:0;"><div class="vahda-title">${tStr(v.uzTitle)}</div><div class="vahda-ar" style="text-align:left;font-size:17px;margin-top:2px;">${v.arTitle}</div><div class="vahda-sub">${tStr(unlocked ? "Bölimlar tayyor" : "Yangi vahda — ruxsat berilguncha qulf holatda turadi.")}</div></div><b>${unlocked ? "→" : "🔒"}</b>`;
-        d.onclick = () => { if (!unlocked) { alert(tStr("Bu yangi vahda hali qulf. Ruxsat berilgach oçiladi.")); return; } currentVahda = v; renderVahdaDetail(); navigate("screenVahdaDetail", v.uzTitle, "Mashqlar", "navBooks"); };
-        wrap.appendChild(d);
+        const unlocked = canAccessVahda(v), row = document.createElement("div");
+        row.className = "vahda-row-card" + (unlocked ? "" : " locked-vahda");
+        row.innerHTML = `<div class="mashq-left-badge"><div class="mashq-tag-top">${unlocked ? tStr("OCHIQ") : tStr("YANGI")}</div><div class="mashq-ar-icon">تَمَارِين</div><div class="mashq-btn-pill">${unlocked ? tStr("Mashqlar →") : tStr("🔒 Qulf")}</div></div><div style="flex:1;"><span class="pill ${unlocked ? "ok" : "warn"}">${tStr(v.code)}</span><div class="vahda-title">${tStr(v.uzTitle)}</div><div class="vahda-ar" style="font-size:17px;margin-top:3px;">${v.arTitle}</div></div>`;
+        row.onclick = () => { if (!unlocked) return; openVahdaDetail(v.id); };
+        list.appendChild(row);
       });
+      navigate("screenVahdas", `${currentBook.title} • ${currentLevel.level}`, "Vahda va mashqlar", "navBooks");
     }
+
+    function openVahdaDetail(vahdaId) {
+      currentVahda = currentLevel.vahdas.find(v => v.id === vahdaId);
+      if (!currentVahda || !canAccessVahda(currentVahda)) return;
+      renderVahdaDetail();
+      navigate("screenVahdaDetail", `${currentLevel.level} • ${currentVahda.code}`, currentVahda.uzTitle, "navBooks");
+    }
+
     function renderVahdaDetail() {
-      document.getElementById("vahdaDetailBadge").textContent = `${currentBook.title} • ${currentLevel.level} • ${currentVahda.code}`;
+      if (!currentVahda) return;
+      document.getElementById("vahdaDetailBadge").textContent = `${currentBook.title} • ${currentLevel.level} • ${tStr(currentVahda.code)}`;
       document.getElementById("vahdaDetailTitle").textContent = tStr(currentVahda.uzTitle);
       document.getElementById("vahdaDetailAr").textContent = currentVahda.arTitle;
       renderWohda1Suite();
     }
 
-    let activeMashq = null, workingList = [], viewList = [], mPos = 0, hideTashkil = false, wrongOnly = false, vocabOpen = false, resultsMap = {};
-    function fmtAr(text) { return hideTashkil ? stripTashkil(text) : text; }
-    function startMashq(m) {
-      activeMashq = m; workingList = m.items.map(it => ({ ...it, options: it.options ? [...it.options] : undefined, vocab: it.vocab ? [...it.vocab] : [] }));
-      hideTashkil = false; wrongOnly = false; vocabOpen = false; resultsMap = {}; mPos = 0;
-      document.getElementById("btnHideTashkil").classList.remove("active"); document.getElementById("btnWrongFilter").classList.remove("active");
-      document.getElementById("btnVocabHelp").classList.remove("active"); document.getElementById("vocabHelperBox").style.display = "none";
-      rebuildViewList(0); navigate("screenMashqRun", m.title, currentVahda.uzTitle, "navBooks"); renderMashqItem(); saveLastProgress();
+    function startMashq(mObj) {
+      activeMashq = mObj; workingList = [...mObj.items]; resultsMap = {}; wrongOnlyMode = false; mPos = 0; rebuildViewList();
+      document.getElementById("btnWrongFilter").classList.remove("active"); document.getElementById("vocabHelperBox").style.display = "none";
+      navigate("screenMashqRun", `${currentVahda.code} • ${mObj.title}`, `${currentBook.title} • ${currentLevel.level}`, "navBooks");
+      renderMashqItem(); saveLastProgress();
     }
-    function toggleVocabHelp() { vocabOpen = !vocabOpen; document.getElementById("btnVocabHelp").classList.toggle("active", vocabOpen); document.getElementById("vocabHelperBox").style.display = vocabOpen ? "block" : "none"; if (vocabOpen) renderVocabForCurrentItem(); }
-    function renderVocabForCurrentItem() {
-      const item = viewList[mPos], wrap = document.getElementById("vocabChipsList"); if (!item || !wrap) return;
-      const list = item.vocab && item.vocab.length ? item.vocab : [{ ar: "السَّلَامُ عَلَيْكُمْ", uz: "Assalomu alaykum" }, { ar: "كَيْفَ حَالُكَ؟", uz: "Ahvolingiz qanday?" }];
-      wrap.innerHTML = "";
-      list.forEach(w => {
+    function rebuildViewList() { viewList = wrongOnlyMode ? workingList.filter(it => resultsMap[it.id] === false) : [...workingList]; if (mPos >= viewList.length) mPos = Math.max(0, viewList.length - 1); updateStats(); }
+    function updateStats() {
+      const vals = Object.values(resultsMap), ok = vals.filter(v => v === true).length, err = vals.filter(v => v === false).length, pct = vals.length ? Math.round((ok / vals.length) * 100) : 0;
+      document.getElementById("stCorrect").textContent = `${tStr("To‘g‘ri")}: ${ok}`; document.getElementById("stWrong").textContent = `${tStr("Xato")}: ${err}`; document.getElementById("stPct").textContent = `${tStr("Natija")}: ${pct}%`; document.getElementById("wrongFilterCount").textContent = err;
+    }
+    function toggleWrongOnly() { wrongOnlyMode = !wrongOnlyMode; document.getElementById("btnWrongFilter").classList.toggle("active", wrongOnlyMode); mPos = 0; rebuildViewList(); renderMashqItem(); }
+    function toggleTashkil() { hideTashkilMode = !hideTashkilMode; document.getElementById("btnHideTashkil").classList.toggle("active", hideTashkilMode); renderMashqItem(); }
+    function shuffleQuestions() { for (let i = workingList.length - 1; i > 0; i--) { const j = Math.floor(Math.random() * (i + 1)); [workingList[i], workingList[j]] = [workingList[j], workingList[i]]; } mPos = 0; rebuildViewList(); renderMashqItem(); saveLastProgress(); }
+    function resetMashq() { workingList = [...activeMashq.items]; resultsMap = {}; wrongOnlyMode = false; document.getElementById("btnWrongFilter").classList.remove("active"); mPos = 0; rebuildViewList(); renderMashqItem(); saveLastProgress(); }
+    function jumpToQuestion() { const num = parseInt(document.getElementById("jumpNumInput").value, 10); if (!num || num < 1) return; const idx = viewList.findIndex(it => it.id === num); mPos = idx >= 0 ? idx : Math.min(num - 1, Math.max(0, viewList.length - 1)); renderMashqItem(); saveLastProgress(); }
+    function toggleVocabHelp() { const box = document.getElementById("vocabHelperBox"); const show = box.style.display !== "block"; box.style.display = show ? "block" : "none"; if (show) renderVocabHelper(); }
+    function renderVocabHelper() {
+      const wrap = document.getElementById("vocabChipsList"); wrap.innerHTML = "";
+      if (!viewList.length) return;
+      const item = viewList[mPos], words = item.vocab || [];
+      words.forEach(w => {
         const card = document.createElement("div"); card.className = "vocab-word-card";
         card.innerHTML = `<span class="vocab-uz">${tStr(w.uz)}</span><span class="vocab-ar">${fmtAr(w.ar)}</span>`;
-        card.onclick = () => { if (activeMashq?.kind === "translate") { const inp = document.getElementById("mqArInput"); if (inp) { const cur = inp.value.trim(); inp.value = cur ? `${cur} ${fmtAr(w.ar)}` : fmtAr(w.ar); inp.focus(); } } };
+        card.onclick = () => { if (activeMashq.kind === "translate") { const inp = document.getElementById("mqArInput"); inp.value = (inp.value ? inp.value + " " : "") + w.ar; inp.focus(); } };
         wrap.appendChild(card);
       });
     }
-    function rebuildViewList(keepItemId = null) {
-      viewList = wrongOnly ? workingList.filter(it => resultsMap[it.id] === "err") : [...workingList];
-      if (!viewList.length && wrongOnly) { wrongOnly = false; document.getElementById("btnWrongFilter").classList.remove("active"); viewList = [...workingList]; }
-      const foundIdx = keepItemId ? viewList.findIndex(it => it.id === keepItemId) : -1;
-      mPos = foundIdx >= 0 ? foundIdx : Math.min(mPos, Math.max(0, viewList.length - 1));
-    }
-    function updateStatsBar() {
-      const total = workingList.length, okCount = Object.values(resultsMap).filter(v => v === "ok").length, errCount = Object.values(resultsMap).filter(v => v === "err").length, pct = total ? Math.round((okCount / total) * 100) : 0;
-      document.getElementById("wrongFilterCount").textContent = errCount;
-      document.getElementById("stCorrect").textContent = `${tStr("Töğri")}: ${okCount}`;
-      document.getElementById("stWrong").textContent = `${tStr("Xato")}: ${errCount}`;
-      document.getElementById("stPct").textContent = `${tStr("Natija")}: ${pct}%`;
-    }
     function renderMashqItem() {
-      saveLastProgress(); updateStatsBar(); const item = viewList[mPos]; if (!item) return;
-      document.getElementById("mqProgress").textContent = `${tStr("Savol")} ${mPos + 1} / ${viewList.length}`;
-      document.getElementById("mqModeLabel").textContent = tStr(wrongOnly ? "Rejim: Faqat xatolarim" : activeMashq.modeLabel);
-      document.getElementById("mqPrevBtn").disabled = mPos === 0; document.getElementById("mqNextBtn").disabled = mPos + 1 >= viewList.length;
-      if (vocabOpen) renderVocabForCurrentItem();
-      const exp = document.getElementById("mqExplain"); exp.style.display = "none"; exp.className = "box-note";
-      if (activeMashq.kind === "mcq") {
-        document.getElementById("mqMcqArea").style.display = "block"; document.getElementById("mqTranslateArea").style.display = "none";
-        document.getElementById("mqQuestion").textContent = `${item.id}. ${tStr(item.q)}`;
-        const mcqArea = document.getElementById("mqMcqArea"); mcqArea.innerHTML = "";
-        item.options.forEach((op, idx) => {
-          const btn = document.createElement("button"); btn.className = "opt-btn"; btn.textContent = fmtAr(op);
-          btn.onclick = () => {
-            const isOk = idx === item.ans;
-            mcqArea.querySelectorAll(".opt-btn").forEach((b, i) => { b.disabled = true; if (i === item.ans) b.classList.add("correct"); else if (i === idx) b.classList.add("wrong"); });
-            resultsMap[item.id] = isOk ? "ok" : "err"; updateStatsBar(); triggerAnswerFeedback(isOk);
-            exp.style.display = "block"; exp.className = `box-note ${isOk ? "ok" : "warn"}`; exp.textContent = tStr(item.exp);
-            if (!isOk) recordUserError({ bookId: currentBook.id, bookTitle: currentBook.title, level: currentLevel.level, vahdaCode: currentVahda.code, vahdaTitle: currentVahda.uzTitle, mashqId: activeMashq.id, mashqTitle: activeMashq.title, itemId: item.id, question: item.q, userAnswer: op, correctAnswer: item.options[item.ans], note: item.exp });
+      const qEl = document.getElementById("mqQuestion"), mcqArea = document.getElementById("mqMcqArea"), trArea = document.getElementById("mqTranslateArea"), expEl = document.getElementById("mqExplain");
+      expEl.style.display = "none"; expEl.className = "box-note";
+      if (document.getElementById("vocabHelperBox").style.display === "block") renderVocabHelper();
+      if (!viewList.length) { document.getElementById("mqProgress").textContent = "0 / 0"; qEl.textContent = tStr("Bu filtr bo‘yicha savol topilmadi."); mcqArea.innerHTML = ""; trArea.style.display = "none"; return; }
+      const item = viewList[mPos], isTr = activeMashq.kind === "translate";
+      document.getElementById("mqProgress").textContent = `${tStr("Savol")} ${mPos + 1} / ${viewList.length} (№${item.id})`;
+      document.getElementById("mqModeLabel").textContent = tStr(activeMashq.modeLabel);
+      qEl.textContent = isTr ? `${item.id}. ${tStr(item.uz)}` : `${item.id}. ${tStr(item.q)}`;
+      mcqArea.innerHTML = ""; trArea.style.display = isTr ? "block" : "none";
+      if (!isTr) {
+        item.options.forEach((opt, idx) => {
+          const b = document.createElement("button"); b.className = "opt-btn"; b.textContent = fmtAr(opt);
+          b.onclick = () => {
+            if (mcqArea.dataset.done === "1") return; mcqArea.dataset.done = "1"; const ok = idx === item.ans; resultsMap[item.id] = ok; updateStats();
+            triggerAnswerFeedback(ok);
+            if (!ok) recordUserError({ bookId: currentBook.id, bookTitle: currentBook.title, level: currentLevel.level, vahdaCode: currentVahda.code, vahdaTitle: currentVahda.uzTitle, mashqId: activeMashq.id, mashqTitle: `${currentVahda.code} • ${activeMashq.title}`, itemId: item.id, question: item.q, userAnswer: opt, correctAnswer: item.options[item.ans], note: item.exp });
+            [...mcqArea.children].forEach((btn, i) => { if (i === item.ans) btn.classList.add("correct"); else if (i === idx && !ok) btn.classList.add("wrong"); });
+            expEl.style.display = "block"; expEl.className = "box-note " + (ok ? "ok" : "warn"); expEl.textContent = `${ok ? "✅ " + tStr("To‘g‘ri!") : "❌ " + tStr("Xato.")} ${tStr(item.exp)}`;
             saveLastProgress();
           };
-          mcqArea.appendChild(btn);
+          mcqArea.appendChild(b);
         });
-      } else {
-        document.getElementById("mqMcqArea").style.display = "none"; document.getElementById("mqTranslateArea").style.display = "block";
-        document.getElementById("mqQuestion").textContent = `${item.id}. ${tStr(item.uz)}`; document.getElementById("mqArInput").value = "";
-      }
+        mcqArea.dataset.done = "0";
+      } else { document.getElementById("mqArInput").value = ""; }
+      document.getElementById("mqPrevBtn").disabled = mPos === 0;
+      document.getElementById("mqNextBtn").textContent = mPos === viewList.length - 1 ? tStr("Yakunlash ✓") : tStr("Keyingi savol →");
     }
     function checkTranslation() {
-      const item = viewList[mPos], userVal = document.getElementById("mqArInput").value.trim(), exp = document.getElementById("mqExplain");
-      if (!userVal) { exp.style.display = "block"; exp.className = "box-note warn"; exp.textContent = tStr("Avval arabcha tarjima yozing."); return; }
-      const isOk = normalizeArabic(userVal) === normalizeArabic(item.ar);
-      resultsMap[item.id] = isOk ? "ok" : "err"; updateStatsBar(); triggerAnswerFeedback(isOk);
-      exp.style.display = "block"; exp.className = `box-note ${isOk ? "ok" : "warn"}`;
-      exp.innerHTML = isOk ? `<b>✓ ${tStr("Töğri!")}</b> <span class="ar-text">${fmtAr(item.ar)}</span>` : `<b>✕ ${tStr("Nötöğri.")}</b> ${tStr("Namuna")}: <span class="ar-text">${fmtAr(item.ar)}</span><br/>${tStr(item.note)}`;
-      if (!isOk) recordUserError({ bookId: currentBook.id, bookTitle: currentBook.title, level: currentLevel.level, vahdaCode: currentVahda.code, vahdaTitle: currentVahda.uzTitle, mashqId: activeMashq.id, mashqTitle: activeMashq.title, itemId: item.id, question: item.uz, userAnswer: userVal, correctAnswer: item.ar, note: item.note });
+      const item = viewList[mPos], val = document.getElementById("mqArInput").value.trim(), expEl = document.getElementById("mqExplain");
+      if (!val) { expEl.style.display = "block"; expEl.className = "box-note warn"; expEl.textContent = tStr("Avval arabcha tarjimani yozing."); return; }
+      const ok = normalizeArabic(val) === normalizeArabic(item.ar); resultsMap[item.id] = ok; updateStats();
+      triggerAnswerFeedback(ok);
+      if (!ok) recordUserError({ bookId: currentBook.id, bookTitle: currentBook.title, level: currentLevel.level, vahdaCode: currentVahda.code, vahdaTitle: currentVahda.uzTitle, mashqId: activeMashq.id, mashqTitle: `${currentVahda.code} • ${activeMashq.title}`, itemId: item.id, question: item.uz, userAnswer: val, correctAnswer: item.ar, note: item.note });
+      expEl.style.display = "block"; expEl.className = "box-note " + (ok ? "ok" : "warn");
+      expEl.innerHTML = ok ? `✅ ${tStr("To‘g‘ri!")} <b class="ar-text">${fmtAr(item.ar)}</b>` : `❌ ${tStr("Namuna javob")}: <b class="ar-text">${fmtAr(item.ar)}</b><br/><small>${tStr(item.note)}</small>`;
       saveLastProgress();
     }
-    function showModelTranslation() { const item = viewList[mPos], exp = document.getElementById("mqExplain"); exp.style.display = "block"; exp.className = "box-note"; exp.innerHTML = `<b>${tStr("Töğri javob")}:</b> <span class="ar-text">${fmtAr(item.ar)}</span><br/>${tStr(item.note)}`; }
-    function nextMashq() { if (mPos + 1 < viewList.length) { mPos++; renderMashqItem(); } }
-    function prevMashq() { if (mPos > 0) { mPos--; renderMashqItem(); } }
-    function jumpToQuestion() { const n = parseInt(document.getElementById("jumpNumInput").value, 10); if (!n || n < 1) return; const idx = viewList.findIndex(it => it.id === n); if (idx >= 0) { mPos = idx; renderMashqItem(); } }
-    function toggleWrongOnly() { const cur = viewList[mPos]?.id; wrongOnly = !wrongOnly; document.getElementById("btnWrongFilter").classList.toggle("active", wrongOnly); rebuildViewList(cur); renderMashqItem(); }
-    function toggleTashkil() { hideTashkil = !hideTashkil; document.getElementById("btnHideTashkil").classList.toggle("active", hideTashkil); renderMashqItem(); }
-    function shuffleQuestions() { const cur = viewList[mPos]?.id; for (let i = workingList.length - 1; i > 0; i--) { const j = Math.floor(Math.random() * (i + 1)); [workingList[i], workingList[j]] = [workingList[j], workingList[i]]; } rebuildViewList(cur); renderMashqItem(); }
-    function resetMashq() { workingList = activeMashq.items.map(it => ({ ...it, options: it.options ? [...it.options] : undefined, vocab: it.vocab ? [...it.vocab] : [] })); resultsMap = {}; wrongOnly = false; document.getElementById("btnWrongFilter").classList.remove("active"); rebuildViewList(null); mPos = 0; renderMashqItem(); }
+    function showModelTranslation() { const item = viewList[mPos], expEl = document.getElementById("mqExplain"); expEl.style.display = "block"; expEl.className = "box-note"; expEl.innerHTML = `<b>${tStr("Namuna")}:</b> <span class="ar-text">${fmtAr(item.ar)}</span><br/><small>${tStr(item.note)}</small>`; }
+    function prevMashq() { if (mPos > 0) { mPos--; renderMashqItem(); saveLastProgress(); } }
+    function nextMashq() {
+      if (mPos < viewList.length - 1) { mPos++; renderMashqItem(); saveLastProgress(); }
+      else {
+        const done = Object.keys(resultsMap).length, ok = Object.values(resultsMap).filter(Boolean).length;
+        if (activeMashq?.id === "m1") { w1State.completed["test_100"] = true; saveW1SuiteProgress(); }
+        if (activeMashq?.id === "m2") { w1State.completed["translate_100"] = true; saveW1SuiteProgress(); }
+        saveLastProgress();
+        const expEl = document.getElementById("mqExplain"); expEl.style.display = "block"; expEl.className = "box-note ok";
+        expEl.textContent = `🎉 ${tStr("Mashq yakunlandi! Ishlangan")}: ${done} • ${tStr("To‘g‘ri")}: ${ok}`;
+      }
+    }
 
     function renderVideos() {
       const wrap = document.getElementById("videosList"); wrap.innerHTML = "";
       PLATFORM_DATA.videos.forEach(v => {
-        const d = document.createElement("div"); d.className = "card";
-        d.innerHTML = `<div style="display:flex;justify-content:space-between;align-items:center;gap:8px;flex-wrap:wrap;"><div><div class="vahda-title">${tStr(v.title)}</div><div class="vahda-sub">${tStr(v.desc)}</div></div><span class="vahda-ar">${v.arTitle}</span></div>${v.image ? `<img src="${v.image}" class="task-img" alt="Video vazifa" />` : ""}${v.url ? `<div style="margin-top:8px;"><a class="btn" href="${v.url}" target="_blank">▶ ${tStr("Videoni oçiş")}</a></div>` : ""}`;
-        wrap.appendChild(d);
+        const card = document.createElement("div"); card.className = "card";
+        card.innerHTML = `<span class="pill">Video vazifa</span><div class="vahda-title">${tStr(v.title)}</div><div class="vahda-ar" style="font-size:16px;margin:4px 0;">${v.arTitle}</div><div class="vahda-sub">${tStr(v.desc)}</div>`;
+        wrap.appendChild(card);
       });
     }
 
-    (function initPlatform() {
+    (function init() {
+      const savedTheme = localStorage.getItem("manhaj_theme") || "sepia";
+      applyTheme(savedTheme, false);
+      const customAccent = localStorage.getItem("manhaj_custom_accent");
+      if (customAccent) setAccentColor(customAccent);
+      applyFont(localStorage.getItem("manhaj_font") || "amiri", false);
+      document.documentElement.setAttribute("data-script", localStorage.getItem("manhaj_script") || "latin");
+
+      currentWisdomIdx = pickNextWisdomIndex();
+      renderTopWisdom();
+      setInterval(() => cycleTopWisdom(true), 24000);
+
       loadW1SuiteProgress();
-      document.getElementById("deviceIdBadge").textContent = MY_DEVICE;
-      applyScriptToDOM(); applyFont(localStorage.getItem("manhaj_font") || "amiri", false); applyTheme(localStorage.getItem("manhaj_theme") || "sepia", false);
-      const savedAccent = localStorage.getItem("manhaj_custom_accent"); if (savedAccent) setAccentColor(savedAccent);
-      renderBooks(); updateErrorNavBadge(); refreshAuthUI(); syncAllSources(false);
+      applyScriptToDOM();
+      renderBooks();
+      updateErrorNavBadge();
+      refreshAuthUI();
+      syncAllSources(false);
     })();
   </script>
 </body>
