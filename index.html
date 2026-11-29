@@ -219,6 +219,11 @@ body.ar-ui { font-family: var(--ar-font), var(--ui-font); }
   padding: 14px; display: flex; align-items: center; gap: 12px; cursor: pointer;
   box-shadow: var(--shadow); margin-bottom: 12px;
 }
+.vahda-row-card.locked-vahda {
+  border-color: var(--border);
+  background: var(--surface-2);
+  opacity: 0.85;
+}
 .mashq-card {
   background: var(--surface); border: 1.5px solid var(--border); border-radius: 16px;
   padding: 14px; display: flex; align-items: center; gap: 14px; cursor: pointer;
@@ -453,7 +458,7 @@ body.ar-ui { font-family: var(--ar-font), var(--ui-font); }
       <div class="books-zone-header">
         <span class="pill" id="vahdasBadge">A1 DARAJASI</span>
         <h2 class="section-title" id="vahdasHeader">VAHDA VA MASHQLAR</h2>
-        <p class="section-sub" style="margin-bottom:0;">Vahdani tanlang — ichida 1-Mashq va 2-Mashq turibdi.</p>
+        <p class="section-sub" style="margin-bottom:0;">1-Vahda ochiq. Keyingi yangi vahdalar ruxsat berguncha qulf holatda turadi.</p>
       </div>
       <div id="vahdasList"></div>
     </div>
@@ -706,6 +711,38 @@ body.ar-ui { font-family: var(--ar-font), var(--ui-font); }
   </nav>
 
   <script>
+    // =========================================================================
+    // VAHDA RUXSAT BOSHQARUVI (1-VAHDA OCHIQ, YANGI VAH DALAR QULF)
+    // =========================================================================
+    const UNIT_ACCESS_CONFIG = {
+      "vahda-1": { unlocked: true, requiresAuth: true },
+      "vahda-2": { unlocked: false, requiresAuth: true },
+      "vahda-3": { unlocked: false, requiresAuth: true },
+      "vahda-4": { unlocked: false, requiresAuth: true }
+    };
+
+    function getCurrentUserRecord() {
+      const sess = readSession();
+      if (!sess) return null;
+      if (sess.role === "admin") {
+        return { ...sess, unlockedUnits: ["vahda-1", "vahda-2", "vahda-3", "vahda-4"] };
+      }
+      const found = readLocalUsers().find(u => u.email === sess.email);
+      return {
+        ...sess,
+        unlockedUnits: Array.isArray(found?.unlockedUnits) ? found.unlockedUnits : ["vahda-1"]
+      };
+    }
+
+    function canAccessVahda(vahdaObj) {
+      const id = vahdaObj?.accessKey || `vahda-${vahdaObj?.id}`;
+      const user = getCurrentUserRecord();
+      if (user?.role === "admin") return true;
+      if (id === "vahda-1" && user) return true;
+      if (Array.isArray(user?.unlockedUnits) && user.unlockedUnits.includes(id)) return true;
+      return Boolean(UNIT_ACCESS_CONFIG[id]?.unlocked);
+    }
+
     const BASE_MCQ = [
       {
         q: "«السَّلَامُ عَلَيْكُمْ» iborasining to‘g‘ri javobi qaysi?",
@@ -937,16 +974,17 @@ body.ar-ui { font-family: var(--ar-font), var(--ui-font); }
           title: "Al-Manhaj al-Alamiy",
           arTitle: "الْمَنْهَجُ الْعَالَمِيُّ",
           badge: "Asosiy kitob",
-          tags: ["A1–C2 darajalar", "1-Vahda • 1- va 2-Mashq", "Lug‘at yordamchi"],
-          desc: "Darajani tanlang (A1–C2) — hozircha A1 1-Vahda ichida 1-Mashq (100) va 2-Mashq (100 ta tarjima yozish) tayyor.",
+          tags: ["A1–C2 darajalar", "1-Vahda ochiq • Yangi vahdalar qulf", "Lug‘at yordamchi"],
+          desc: "Darajani tanlang (A1–C2) — 1-Vahda kirgan foydalanuvchiga ochiq, keyingi yangi vahdalar ruxsat berguncha qulf holatda turadi.",
           levels: [
             {
-              level: "A1", stage: "Boshlang‘ich", bookNo: "1-kitob", statusText: "Ochiq • Mashqlar",
+              level: "A1", stage: "Boshlang‘ich", bookNo: "1-kitob", statusText: "Ochiq • 1-Vahda",
               desc: "Boshlang‘ich muloqot, lug‘at va 1-Vahda mashqlari.",
               active: true,
               vahdas: [
                 {
                   id: 1,
+                  accessKey: "vahda-1",
                   code: "VAHDA 1",
                   uzTitle: "1-Vahda: Salomlashish va tanishish",
                   arTitle: "التَّحِيَّةُ وَالتَّعَارُفُ",
@@ -965,6 +1003,23 @@ body.ar-ui { font-family: var(--ar-font), var(--ui-font); }
                       title: "2-Mashq (100 ta o‘zbekcha gapni arabchaga o‘girib yozish)",
                       sub: "O‘zbekcha gapni o‘qing va arabchaga o‘girib yozing • Lug‘at yordamchi mavjud",
                       items: MASHQ_2_100
+                    }
+                  ]
+                },
+                {
+                  id: 2,
+                  accessKey: "vahda-2",
+                  code: "VAHDA 2",
+                  uzTitle: "2-Vahda: Oila va kundalik hayot (Yangi vahda)",
+                  arTitle: "الْأُسْرَةُ وَالْحَيَاةُ الْيَوْمِيَّةُ",
+                  sub: "Yangi vahda — ruxsat berilguncha qulf holatda turadi.",
+                  mashqlar: [
+                    {
+                      id: "m1", kind: "mcq", badge: "1-MASHQ", count: "100", arWord: "اِخْتِبَارٌ", btnText: "Boshlash",
+                      modeLabel: "Rejim: 1-Mashq (100 mashq)",
+                      title: "1-Mashq (100 mashq)",
+                      sub: "2-Vahda test mashqlari",
+                      items: MASHQ_1_100
                     }
                   ]
                 }
@@ -1257,11 +1312,15 @@ body.ar-ui { font-family: var(--ar-font), var(--ui-font); }
       } catch (e) { return readLocalUsers(); }
     }
     async function saveUserRecord(u) {
+      const normalized = {
+        ...u,
+        unlockedUnits: Array.isArray(u.unlockedUnits) && u.unlockedUnits.length ? u.unlockedUnits : ["vahda-1"]
+      };
       const list = readLocalUsers();
-      const idx = list.findIndex(x => x.email === u.email);
-      if (idx >= 0) list[idx] = u; else list.unshift(u);
+      const idx = list.findIndex(x => x.email === normalized.email);
+      if (idx >= 0) list[idx] = normalized; else list.unshift(normalized);
       writeLocalUsers(list); refreshAuthUI();
-      try { await fetch(`${FIREBASE_DB_URL}/users/${emailKey(u.email)}.json`, { method: "PUT", headers: { "Content-Type": "application/json" }, body: JSON.stringify(u) }); } catch (e) {}
+      try { await fetch(`${FIREBASE_DB_URL}/users/${emailKey(normalized.email)}.json`, { method: "PUT", headers: { "Content-Type": "application/json" }, body: JSON.stringify(normalized) }); } catch (e) {}
     }
     async function deleteUserRecord(email) {
       writeLocalUsers(readLocalUsers().filter(x => x.email !== email)); refreshAuthUI();
@@ -1285,11 +1344,22 @@ body.ar-ui { font-family: var(--ar-font), var(--ui-font); }
       const users = await fetchAllUsers();
       const found = users.find(u => u.email === email);
       if (found) {
-        if (found.status === "approved") { document.getElementById("phonePassSetupArea").style.display = "block"; msg.className = "msg-box ok"; msg.textContent = tStr("Ruxsat berilgan! Telefon va parol kiriting."); return; }
+        if (found.status === "approved") { document.getElementById("phonePassSetupArea").style.display = "block"; msg.className = "msg-box ok"; msg.textContent = tStr("Ruxsat berilgan! Telefon va parol kiriting (1-vahda ochiq böladi)."); return; }
         msg.className = "msg-box warn"; msg.textContent = tStr("Söröv yuborilgan, admin ruxsatini kuting."); return;
       }
-      await saveUserRecord({ id: "USR-" + Date.now().toString(36).toUpperCase(), name, email, status: "pending_admin", phone: "", passHash: "", boundDeviceId: "", reqDeviceId: MY_DEVICE, createdAtMs: Date.now() });
-      msg.className = "msg-box ok"; msg.textContent = tStr("Söröv yuborildi. Admin ruxsat bergach telefon va parol örnatasiz.");
+      await saveUserRecord({
+        id: "USR-" + Date.now().toString(36).toUpperCase(),
+        name,
+        email,
+        status: "pending_admin",
+        phone: "",
+        passHash: "",
+        boundDeviceId: "",
+        reqDeviceId: MY_DEVICE,
+        unlockedUnits: ["vahda-1"],
+        createdAtMs: Date.now()
+      });
+      msg.className = "msg-box ok"; msg.textContent = tStr("Söröv yuborildi. Ruxsat bergach 1-vahda ochiladi, yangi vahdalar qulf turadi.");
     }
     async function savePhoneAndEnter() {
       const email = document.getElementById("regEmailInput").value.trim().toLowerCase();
@@ -1299,9 +1369,13 @@ body.ar-ui { font-family: var(--ar-font), var(--ui-font); }
       const users = await fetchAllUsers();
       const u = users.find(x => x.email === email);
       if (!u || u.status !== "approved" || phone.length < 7 || pass.length < 6) { msg.className = "msg-box err"; msg.textContent = tStr("Malumotlarni tekshiring (parol ≥ 6)."); return; }
-      u.phone = phone; u.passHash = hashText(pass); u.status = "active"; u.boundDeviceId = MY_DEVICE;
+      u.phone = phone;
+      u.passHash = hashText(pass);
+      u.status = "active";
+      u.boundDeviceId = MY_DEVICE;
+      u.unlockedUnits = Array.isArray(u.unlockedUnits) && u.unlockedUnits.length ? u.unlockedUnits : ["vahda-1"];
       await saveUserRecord(u);
-      writeSession({ role: "user", userId: u.id, name: u.name, email: u.email });
+      writeSession({ role: "user", userId: u.id, name: u.name, email: u.email, unlockedUnits: u.unlockedUnits });
       openMainTab("screenBooks");
     }
     async function loginAccount() {
@@ -1317,14 +1391,30 @@ body.ar-ui { font-family: var(--ar-font), var(--ui-font); }
       const u = users.find(x => (digits.length >= 7 && x.phone === digits) || x.email === idVal.toLowerCase());
       if (!u || u.passHash !== hashText(pass)) { msg.className = "msg-box err"; msg.textContent = tStr("Login yoki parol xato."); return; }
       if (u.boundDeviceId && u.boundDeviceId !== MY_DEVICE) { msg.className = "msg-box err"; msg.textContent = tStr("Faqat bitta qurilmadan kiriş mumkin."); return; }
-      writeSession({ role: "user", userId: u.id, name: u.name, email: u.email });
+      const unlockedUnits = Array.isArray(u.unlockedUnits) && u.unlockedUnits.length ? u.unlockedUnits : ["vahda-1"];
+      writeSession({ role: "user", userId: u.id, name: u.name, email: u.email, unlockedUnits });
       openMainTab("screenBooks");
     }
     function logoutAll() { writeSession(null); }
     async function approveRequest(email) {
       const users = await fetchAllUsers();
       const u = users.find(x => x.email === email);
-      if (!u) return; u.status = "approved"; await saveUserRecord(u); renderAdminRequests();
+      if (!u) return;
+      u.status = "approved";
+      u.unlockedUnits = Array.isArray(u.unlockedUnits) && u.unlockedUnits.length ? u.unlockedUnits : ["vahda-1"];
+      await saveUserRecord(u);
+      renderAdminRequests();
+    }
+    async function grantNextUnit(email, unitKey = "vahda-2") {
+      const users = await fetchAllUsers();
+      const u = users.find(x => x.email === email);
+      if (!u) return;
+      const cur = new Set(Array.isArray(u.unlockedUnits) ? u.unlockedUnits : ["vahda-1"]);
+      if (cur.has(unitKey)) cur.delete(unitKey);
+      else cur.add(unitKey);
+      u.unlockedUnits = Array.from(cur);
+      await saveUserRecord(u);
+      renderAdminRequests();
     }
     async function removeRequest(email) { await deleteUserRecord(email); renderAdminRequests(); }
     function renderAdminRequests() {
@@ -1332,9 +1422,21 @@ body.ar-ui { font-family: var(--ar-font), var(--ui-font); }
       const users = readLocalUsers();
       wrap.innerHTML = users.length ? "" : `<div class="msg-box warn" style="display:block;">${tStr("Hozirça sörövlar yöq.")}</div>`;
       users.forEach(u => {
+        const units = Array.isArray(u.unlockedUnits) ? u.unlockedUnits : ["vahda-1"];
+        const hasV2 = units.includes("vahda-2");
         const d = document.createElement("div");
         d.className = "user-row";
-        d.innerHTML = `<div><b>${u.name}</b> (${u.email}) — <span>${u.status}</span></div><div class="btn-row">${u.status === "pending_admin" ? `<button class="btn" onclick="approveRequest('${u.email}')">✓ ${tStr("Ruxsat")}</button>` : ""}<button class="btn danger" onclick="removeRequest('${u.email}')">${tStr("Öçiriş")}</button></div>`;
+        d.innerHTML = `
+          <div>
+            <b>${u.name}</b> (${u.email}) — <span>${u.status}</span>
+            <div style="font-size:11.5px;color:var(--muted);margin-top:2px;">Ochiq vahdalar: ${units.join(", ")}</div>
+          </div>
+          <div class="btn-row">
+            ${u.status === "pending_admin" ? `<button class="btn" onclick="approveRequest('${u.email}')">✓ ${tStr("Ruxsat")}</button>` : ""}
+            <button class="btn secondary" onclick="grantNextUnit('${u.email}', 'vahda-2')">${hasV2 ? "🔒 2-Vahdani yopiş" : "🔓 2-Vahdani oçiş"}</button>
+            <button class="btn danger" onclick="removeRequest('${u.email}')">${tStr("Öçiriş")}</button>
+          </div>
+        `;
         wrap.appendChild(d);
       });
     }
@@ -1348,7 +1450,7 @@ body.ar-ui { font-family: var(--ar-font), var(--ui-font); }
       const info = document.getElementById("sessionInfoBox");
       if (sess) {
         info.style.display = "block";
-        info.innerHTML = `${tStr("Kirilgan hisob")}: <b>${sess.name}</b> (${sess.email}) <button class="btn secondary" style="margin-left:8px;padding:4px 9px;" onclick="logoutAll()">${tStr("Çiqiş")}</button>`;
+        info.innerHTML = `${tStr("Kirilgan hisob")}: <b>${sess.name}</b> (${sess.email}) • <b>1-Vahda oçiq</b> <button class="btn secondary" style="margin-left:8px;padding:4px 9px;" onclick="logoutAll()">${tStr("Çiqiş")}</button>`;
       } else {
         info.style.display = "none";
       }
@@ -1463,27 +1565,32 @@ body.ar-ui { font-family: var(--ar-font), var(--ui-font); }
     }
 
     function renderVahdas() {
-      document.getElementById("vahdasBadge").textContent = tStr(`${currentLevel.level} DARAJASI • ${currentLevel.title}`);
+      document.getElementById("vahdasBadge").textContent = tStr(`${currentLevel.level} DARAJASI`);
       document.getElementById("vahdasHeader").textContent = tStr("VAHDA VA MAŞQLAR");
       const wrap = document.getElementById("vahdasList");
       wrap.innerHTML = "";
       currentLevel.vahdas.forEach(v => {
+        const unlocked = canAccessVahda(v);
         const d = document.createElement("div");
-        d.className = "vahda-row-card";
+        d.className = `vahda-row-card ${unlocked ? "" : "locked-vahda"}`;
         d.innerHTML = `
           <div class="mashq-left-badge">
             <div class="mashq-tag-top">${v.code}</div>
             <div class="mashq-ar-icon">${v.arTitle}</div>
-            <div class="mashq-btn-pill">${tStr("1- va 2-Maşq")}</div>
+            <div class="mashq-btn-pill">${tStr(unlocked ? "Oçiq" : "🔒 Qulf")}</div>
           </div>
           <div style="flex:1;min-width:0;">
             <div class="vahda-title">${tStr(v.uzTitle)}</div>
             <div class="vahda-ar" style="text-align:left;font-size:18px;margin-top:2px;">${v.arTitle}</div>
-            <div class="vahda-sub">${tStr(v.sub)}</div>
+            <div class="vahda-sub">${tStr(unlocked ? v.sub : "Yangi vahda — ruxsat berilguncha qulf holatda turadi.")}</div>
           </div>
-          <b>→</b>
+          <b>${unlocked ? "→" : "🔒"}</b>
         `;
         d.onclick = () => {
+          if (!unlocked) {
+            alert(tStr("Bu yangi vahda hali qulf. Ruxsat berilgach oçiladi."));
+            return;
+          }
           currentVahda = v;
           renderVahdaDetail();
           navigate("screenVahdaDetail", v.uzTitle, "1-Mashq va 2-Mashq", "navBooks");
