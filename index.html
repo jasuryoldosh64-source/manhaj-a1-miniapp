@@ -858,6 +858,112 @@ body.ar-ui { font-family: var(--ar-font), var(--ui-font); }
   color: #fff;
 }
 
+/* Matn + Audio bo'limi stillari */
+.ta-audio-bar {
+  background: var(--surface-2);
+  border: 1.5px solid var(--border);
+  border-radius: 14px;
+  padding: 11px 12px;
+  margin-bottom: 12px;
+  display: flex;
+  flex-direction: column;
+  gap: 8px;
+}
+.ta-controls-row {
+  display: flex;
+  align-items: center;
+  gap: 7px;
+  flex-wrap: wrap;
+}
+.ta-play-main {
+  background: var(--book-grad);
+  color: #fff;
+  border: none;
+  border-radius: 10px;
+  padding: 8px 14px;
+  font-size: 13px;
+  font-weight: 800;
+  cursor: pointer;
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
+  box-shadow: 0 4px 12px -4px rgba(0, 0, 0, .25);
+}
+.ta-play-main.is-playing {
+  background: var(--gold);
+}
+.ta-speed-btn {
+  background: var(--surface);
+  border: 1.5px solid var(--border);
+  color: var(--text);
+  border-radius: 9px;
+  padding: 6px 10px;
+  font-size: 11.5px;
+  font-weight: 800;
+  cursor: pointer;
+}
+.ta-speed-btn.active {
+  border-color: var(--accent);
+  background: var(--accent-soft);
+  color: var(--accent);
+}
+.ta-lines-list {
+  display: flex;
+  flex-direction: column;
+  gap: 9px;
+  margin-bottom: 14px;
+}
+.ta-line-card {
+  background: var(--surface);
+  border: 1.5px solid var(--border);
+  border-radius: 14px;
+  padding: 11px 13px;
+  cursor: pointer;
+  transition: all 0.16s ease;
+}
+.ta-line-card:hover {
+  border-color: var(--accent);
+}
+.ta-line-card.speaking {
+  border-color: var(--accent);
+  border-width: 2px;
+  background: var(--accent-soft);
+  box-shadow: 0 6px 16px -10px rgba(0, 0, 0, .25);
+}
+.ta-line-top {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 8px;
+  margin-bottom: 4px;
+}
+.ta-speaker-badge {
+  font-size: 11px;
+  font-weight: 800;
+  padding: 2px 8px;
+  border-radius: 999px;
+  background: var(--surface-2);
+  color: var(--accent);
+  border: 1px solid var(--border);
+}
+.ta-line-ar {
+  font-family: var(--ar-font), serif;
+  font-size: 24px;
+  font-weight: 700;
+  line-height: 1.75;
+  direction: rtl;
+  text-align: right;
+  color: var(--text);
+}
+.ta-line-uz {
+  margin-top: 5px;
+  padding-top: 5px;
+  border-top: 1px dashed var(--border);
+  font-size: 13px;
+  font-weight: 600;
+  color: var(--muted);
+}
+
 .fc-top-meta {
   display: flex; align-items: center; justify-content: space-between; gap: 10px;
   margin-bottom: 8px;
@@ -1447,6 +1553,7 @@ body.ar-ui { font-family: var(--ar-font), var(--ui-font); }
   .pair-item-btn.ar-pair { font-size: 18px; }
   .wisdom-ar-line { font-size: 16.5px; }
   .hr-kpi-row { grid-template-columns: 1fr; }
+  .ta-line-ar { font-size: 20px; }
 }
   </style>
 </head>
@@ -1462,7 +1569,7 @@ body.ar-ui { font-family: var(--ar-font), var(--ui-font); }
       </div>
     </div>
     <div class="topbar-right">
-      <span class="topbar-stat-chip" id="topCompletionChip">0/10</span>
+      <span class="topbar-stat-chip" id="topCompletionChip">0/11</span>
     </div>
   </div>
 
@@ -1657,7 +1764,7 @@ body.ar-ui { font-family: var(--ar-font), var(--ui-font); }
         <div class="hr-subcard">
           <div class="hr-subcard-title">
             <span>🔁 Odatlar (Habits) — haqiqiy bajarilish hisobi</span>
-            <span id="hrHabitsSummaryBadge">0/10</span>
+            <span id="hrHabitsSummaryBadge">0/11</span>
           </div>
           <div id="hrHabitsList"></div>
         </div>
@@ -1952,6 +2059,65 @@ body.ar-ui { font-family: var(--ar-font), var(--ui-font); }
       if (Array.isArray(user?.unlockedUnits) && user.unlockedUnits.includes(id)) return true;
       return Boolean(UNIT_ACCESS_CONFIG[id]?.unlocked);
     }
+
+    /* 1-Vahda Matn + Audio dialoglari va matnlari */
+    const WAHDA_1_TEXT_AUDIO = [
+      {
+        title: "1-Dialog: Salomlashish",
+        subtitle: "الْحِوَارُ الْأَوَّلُ: التَّحِيَّةُ",
+        lines: [
+          { speaker: "مَحْمُودٌ", ar: "السَّلَامُ عَلَيْكُمْ.", uz: "Assalomu alaykum." },
+          { speaker: "أَحْمَدُ", ar: "وَعَلَيْكُمُ السَّلَامُ وَرَحْمَةُ اللَّهِ.", uz: "Va alaykum assalom va rohmatulloh." },
+          { speaker: "مَحْمُودٌ", ar: "كَيْفَ حَالُكَ يَا أَحْمَدُ؟", uz: "Ahvolingiz qanday, ey Ahmad?" },
+          { speaker: "أَحْمَدُ", ar: "أَنَا بِخَيْرٍ، وَالْحَمْدُ لِلَّهِ. وَكَيْفَ حَالُكَ أَنْتَ؟", uz: "Men yaxshiman, Allohga shukr. O‘zingizning ahvolingiz qanday?" },
+          { speaker: "مَحْمُودٌ", ar: "بِخَيْرٍ، وَالْحَمْدُ لِلَّهِ.", uz: "Yaxshi, Allohga shukr." }
+        ]
+      },
+      {
+        title: "2-Dialog: Tanishuv (erkaklar)",
+        subtitle: "الْحِوَارُ الثَّانِي: التَّعَارُفُ",
+        lines: [
+          { speaker: "زَيْدٌ", ar: "أَهْلًا وَسَهْلًا، مَا اسْمُكَ؟", uz: "Xush kelibsiz, ismingiz nima?" },
+          { speaker: "مُحَمَّدٌ", ar: "اسْمِي مُحَمَّدٌ. وَمَا اسْمُكَ أَنْتَ؟", uz: "Mening ismim Muhammad. Sizning ismingiz nima?" },
+          { speaker: "زَيْدٌ", ar: "اسْمِي زَيْدٌ. تَشَرَّفْتُ بِكَ يَا مُحَمَّدُ.", uz: "Mening ismim Zayd. Siz bilan tanishganimdan xursandman, ey Muhammad." },
+          { speaker: "مُحَمَّدٌ", ar: "وَأَنَا سَعِيدٌ بِلِقَائِكَ يَا زَيْدُ.", uz: "Men ham siz bilan uchrashganimdan xursandman, ey Zayd." },
+          { speaker: "زَيْدٌ", ar: "إِلَى اللِّقَاءِ. — مَعَ السَّلَامَةِ.", uz: "Uchrashguncha. — Salomat bo‘ling." }
+        ]
+      },
+      {
+        title: "3-Dialog: Tanishuv (ayollar)",
+        subtitle: "الْحِوَارُ الثَّالِثُ: التَّعَارُفُ بَيْنَ الطَّالِبَاتِ",
+        lines: [
+          { speaker: "زَيْنَبُ", ar: "صَبَاحُ الْخَيْرِ، كَيْفَ حَالُكِ؟", uz: "Xayrli tong, ahvolingiz qanday?" },
+          { speaker: "مَرْيَمُ", ar: "صَبَاحُ النُّورِ، أَنَا بِخَيْرٍ، وَالْحَمْدُ لِلَّهِ.", uz: "Nurli tong bo‘lsin, men yaxshiman, Allohga shukr." },
+          { speaker: "زَيْنَبُ", ar: "مَا اسْمُكِ؟ وَمِنْ أَيْنَ أَنْتِ؟", uz: "Ismingiz nima? Va qayerdansiz?" },
+          { speaker: "مَرْيَمُ", ar: "اسْمِي مَرْيَمُ، وَأَنَا مِنْ أُوزْبَكِسْتَانَ.", uz: "Mening ismim Maryam, men O‘zbekistondanman." },
+          { speaker: "زَيْنَبُ", ar: "تَشَرَّفْتُ بِكِ يَا مَرْيَمُ. — وَأَنَا سَعِيدَةٌ بِلِقَائِكِ.", uz: "Siz bilan tanishganimdan xursandman, Maryam. — Men ham uchrashganimdan xursandman." }
+        ]
+      },
+      {
+        title: "4-Dialog: Vatan va kasb",
+        subtitle: "الْحِوَارُ الرَّابِعُ: الْبَلَدُ وَالْعَمَلُ",
+        lines: [
+          { speaker: "عُمَرُ", ar: "مِنْ أَيْنَ أَنْتَ يَا أَخِي؟", uz: "Siz qayerdansiz, birodarim?" },
+          { speaker: "عَلِيٌّ", ar: "أَنَا مِنْ مِصْرَ. وَمِنْ أَيْنَ أَنْتَ؟", uz: "Men Misrdanman. Siz qayerdansiz?" },
+          { speaker: "عُمَرُ", ar: "أَنَا مِنْ أُوزْبَكِسْتَانَ. مَا عَمَلُكَ؟", uz: "Men O‘zbekistondanman. Ishingiz (kasbingiz) nima?" },
+          { speaker: "عَلِيٌّ", ar: "أَنَا مُعَلِّمٌ فِي الْجَامِعَةِ. وَمَا عَمَلُكَ أَنْتَ؟", uz: "Men universitetda o‘qituvchiman. Sizning ishingiz nima?" },
+          { speaker: "عُمَرُ", ar: "أَنَا طَالِبٌ. شُكْرًا لَكَ، مَعَ السَّلَامَةِ.", uz: "Men talabaman. Sizga rahmat, salomat bo‘ling." }
+        ]
+      },
+      {
+        title: "5-Matn: O‘zini tanishtirish",
+        subtitle: "النَّصُّ الْخَامِسُ: التَّعْرِيفُ بِالنَّفْسِ",
+        lines: [
+          { speaker: "النَّصُّ", ar: "السَّلَامُ عَلَيْكُمْ وَرَحْمَةُ اللَّهِ.", uz: "Assalomu alaykum va rohmatulloh." },
+          { speaker: "النَّصُّ", ar: "اسْمِي مَحْمُودٌ، وَأَنَا مِنْ أُوزْبَكِسْتَانَ.", uz: "Mening ismim Mahmud, men O‘zbekistondanman." },
+          { speaker: "النَّصُّ", ar: "أَنَا طَالِبٌ فِي كُلِّيَّةِ اللُّغَةِ الْعَرَبِيَّةِ.", uz: "Men arab tili fakulteti talabasiman." },
+          { speaker: "النَّصُّ", ar: "أَنَا سَعِيدٌ جِدًّا بِدِرَاسَةِ اللُّغَةِ الْعَرَبِيَّةِ.", uz: "Men arab tilini o‘rganayotganimdan juda xursandman." },
+          { speaker: "النَّصُّ", ar: "شُكْرًا لَكُمْ، وَإِلَى اللِّقَاءِ.", uz: "Sizlarga rahmat, uchrashguncha." }
+        ]
+      }
+    ];
 
     const WAHDA_1_PAGE_1_CARDS = [
       { ar: "السَّلَامُ عَلَيْكُمْ", uz: "Assalomu alaykum", pos: "salomlashish", exampleAr: "السَّلَامُ عَلَيْكُمْ، يَا أَخِي" },
@@ -2284,6 +2450,7 @@ body.ar-ui { font-family: var(--ar-font), var(--ui-font); }
       wahdaNumber: 1,
       level: "A1",
       exercises: [
+        { id: "text_audio", title: "Matn + Audio", category: "1-Vahda • Dialoglar va audio matnlar", icon: "🎧", stickerBg: "#E0F2FE", type: "text_audio", items: WAHDA_1_TEXT_AUDIO },
         { id: "flashcards", title: "Kartochkalar", category: "1-Vahda • Mufradot va tarokib", icon: "🃏", stickerBg: "#E3F2FD", type: "flashcard", items: WAHDA_1_PAGE_1_CARDS },
         { id: "gap_fill", title: "Bo‘sh joy", category: "Gap • 30 savol", icon: "🧩", stickerBg: "#E8F5E9", type: "gap30", items: WAHDA_1_GAP_30 },
         { id: "passage_fill", title: "Matnda bo‘sh joylar", category: "Gap • 30 savol", icon: "📜", stickerBg: "#FFF3E0", type: "passage30", items: WAHDA_1_PASSAGE_30 },
@@ -2643,7 +2810,7 @@ body.ar-ui { font-family: var(--ar-font), var(--ui-font); }
       `;
     }
 
-    const W1_STORAGE_KEY = "manhaj_wohda_1_suite_v8";
+    const W1_STORAGE_KEY = "manhaj_wohda_1_suite_v9";
     let w1State = {
       selectedId: WOHDA_1_SUITE.exercises[0].id,
       completed: {},
@@ -2666,7 +2833,11 @@ body.ar-ui { font-family: var(--ar-font), var(--ui-font); }
       selectedRightIdx: null,
       matchedPairIndices: [],
       wrongPairFlash: null,
-      pairMistakeMade: false
+      pairMistakeMade: false,
+      audioPlayingAll: false,
+      audioSpeakingLineIdx: -1,
+      audioRate: 0.9,
+      audioShowUz: true
     };
 
     function loadW1SuiteProgress() {
@@ -2700,17 +2871,101 @@ body.ar-ui { font-family: var(--ar-font), var(--ui-font); }
       chip.textContent = `${done}/${total} • ${pct}%`;
     }
 
-    function speakArabic(text) {
+    function stopAudioPlayback() {
+      if ("speechSynthesis" in window) {
+        window.speechSynthesis.cancel();
+      }
+      w1State.audioPlayingAll = false;
+      w1State.audioSpeakingLineIdx = -1;
+    }
+
+    function speakArabic(text, rate = 0.9, onEndCb = null) {
       if ("speechSynthesis" in window && text) {
         window.speechSynthesis.cancel();
         const utter = new SpeechSynthesisUtterance(text);
         utter.lang = "ar-SA";
-        utter.rate = 0.9;
+        utter.rate = rate;
+        if (onEndCb) {
+          utter.onend = onEndCb;
+          utter.onerror = onEndCb;
+        }
         window.speechSynthesis.speak(utter);
+      } else if (onEndCb) {
+        onEndCb();
       }
     }
 
+    function playSingleAudioLine(lineIdx) {
+      const ex = WOHDA_1_SUITE.exercises.find(e => e.id === w1State.activeExerciseId);
+      const item = ex?.items?.[w1State.stepIndex];
+      const line = item?.lines?.[lineIdx];
+      if (!line) return;
+      stopAudioPlayback();
+      w1State.audioSpeakingLineIdx = lineIdx;
+      renderW1Runner();
+      speakArabic(line.ar, w1State.audioRate, () => {
+        w1State.audioSpeakingLineIdx = -1;
+        if (document.getElementById("screenWohda1Runner")?.classList.contains("active")) {
+          renderW1Runner();
+        }
+      });
+    }
+
+    function togglePlayAllAudio() {
+      if (w1State.audioPlayingAll) {
+        stopAudioPlayback();
+        renderW1Runner();
+        return;
+      }
+      const ex = WOHDA_1_SUITE.exercises.find(e => e.id === w1State.activeExerciseId);
+      const item = ex?.items?.[w1State.stepIndex];
+      if (!item || !item.lines || !item.lines.length) return;
+
+      stopAudioPlayback();
+      w1State.audioPlayingAll = true;
+      let idx = 0;
+
+      function playNext() {
+        if (!w1State.audioPlayingAll) return;
+        if (idx >= item.lines.length) {
+          w1State.audioPlayingAll = false;
+          w1State.audioSpeakingLineIdx = -1;
+          if (document.getElementById("screenWohda1Runner")?.classList.contains("active")) {
+            renderW1Runner();
+          }
+          return;
+        }
+        w1State.audioSpeakingLineIdx = idx;
+        if (document.getElementById("screenWohda1Runner")?.classList.contains("active")) {
+          renderW1Runner();
+        }
+        const currentLine = item.lines[idx];
+        idx++;
+        speakArabic(currentLine.ar, w1State.audioRate, () => {
+          if (w1State.audioPlayingAll) {
+            setTimeout(playNext, 260);
+          }
+        });
+      }
+
+      playNext();
+    }
+
+    function setAudioRate(newRate) {
+      w1State.audioRate = newRate;
+      if (w1State.audioPlayingAll) {
+        stopAudioPlayback();
+      }
+      renderW1Runner();
+    }
+
+    function toggleAudioTranslation() {
+      w1State.audioShowUz = !w1State.audioShowUz;
+      renderW1Runner();
+    }
+
     function initStepStateForExercise(ex, idx) {
+      stopAudioPlayback();
       const item = ex.items[idx];
       w1State.answered = false;
       w1State.isCorrect = false;
@@ -2880,6 +3135,7 @@ body.ar-ui { font-family: var(--ar-font), var(--ui-font); }
     }
 
     function closeWohda1Runner() {
+      stopAudioPlayback();
       goBack();
       renderWohda1Suite();
     }
@@ -2913,6 +3169,59 @@ body.ar-ui { font-family: var(--ar-font), var(--ui-font); }
           <div class="fc-progress-fill" style="width:${pct}%;"></div>
         </div>
       `;
+
+      if (ex.type === "text_audio") {
+        body.innerHTML = `
+          ${topHeaderHtml}
+          <div style="font-size:11px;font-weight:800;letter-spacing:.7px;color:var(--muted);text-transform:uppercase;margin-bottom:2px;">
+            ${tStr("MATN + AUDIO")}
+          </div>
+          <div style="display:flex;justify-content:space-between;align-items:center;gap:8px;flex-wrap:wrap;margin-bottom:10px;">
+            <div class="vahda-title">${tStr(item.title)}</div>
+            <span class="vahda-ar" style="font-size:17px;">${fmtAr(item.subtitle)}</span>
+          </div>
+
+          <div class="ta-audio-bar">
+            <div class="ta-controls-row">
+              <button type="button" class="ta-play-main ${w1State.audioPlayingAll ? "is-playing" : ""}" onclick="togglePlayAllAudio()">
+                ${w1State.audioPlayingAll ? "⏹ " + tStr("To‘xtatish") : "▶ " + tStr("Butun matnni tinglash")}
+              </button>
+              <button type="button" class="ta-speed-btn ${w1State.audioRate === 0.7 ? "active" : ""}" onclick="setAudioRate(0.7)">🐢 0.7x</button>
+              <button type="button" class="ta-speed-btn ${w1State.audioRate === 0.9 ? "active" : ""}" onclick="setAudioRate(0.9)">🎧 1.0x</button>
+              <button type="button" class="ta-speed-btn ${w1State.audioShowUz ? "active" : ""}" onclick="toggleAudioTranslation()">
+                ${w1State.audioShowUz ? "👁 " + tStr("Tarjima") : "🙈 " + tStr("Tarjima")}
+              </button>
+            </div>
+            <div class="vahda-sub" style="margin:0;">${tStr("Har bir qatorni alohida bosib ham eshitishingiz mumkin.")}</div>
+          </div>
+
+          <div class="ta-lines-list">
+            ${item.lines.map((ln, lIdx) => {
+              const isSpeaking = w1State.audioSpeakingLineIdx === lIdx;
+              return `
+                <div class="ta-line-card ${isSpeaking ? "speaking" : ""}" onclick="playSingleAudioLine(${lIdx})">
+                  <div class="ta-line-top">
+                    <span class="ta-speaker-badge ar-text">${fmtAr(ln.speaker)}</span>
+                    <span style="font-size:12px;font-weight:800;color:var(--accent);">${isSpeaking ? "🔊 ..." : "🔊"}</span>
+                  </div>
+                  <div class="ta-line-ar">${fmtAr(ln.ar)}</div>
+                  ${w1State.audioShowUz ? `<div class="ta-line-uz">${tStr(ln.uz)}</div>` : ""}
+                </div>
+              `;
+            }).join("")}
+          </div>
+
+          <div class="fc-actions-row">
+            <button class="fc-btn-repeat" ${w1State.stepIndex === 0 ? "disabled style='opacity:.45;cursor:not-allowed;'" : ""} onclick="prevW1AudioStep()">
+              ← ${tStr("Oldingi matn")}
+            </button>
+            <button class="fc-btn-know" onclick="nextW1Step()">
+              ${w1State.stepIndex + 1 === totalSteps ? tStr("Yakunlash ✓") : tStr("Keyingi matn →")}
+            </button>
+          </div>
+        `;
+        return;
+      }
 
       if (ex.type === "flashcard") {
         body.innerHTML = `
@@ -3110,11 +3419,11 @@ body.ar-ui { font-family: var(--ar-font), var(--ui-font); }
 
           ${hasSelectedWrong && !w1State.answered ? `
             <div class="fix-picker-box">
-              <div class="fix-picker-title">${tStr("To‘g‘ri so‘zni tanlang:")}</div>
+              <div class="fix-picker-title">${tStr("To‘g‘ri variantni tanlang")}:</div>
               <div class="fix-choices-row">
                 ${item.choices.map(ch => {
                   const safeCh = ch.replace(/'/g, "\\'");
-                  return `<button class="bank-word-chip" onclick="applyReplacementChoice('${safeCh}')">${fmtAr(ch)}</button>`;
+                  return `<button class="bank-word-chip" onclick="applyReplacementWord('${safeCh}')">${fmtAr(ch)}</button>`;
                 }).join("")}
               </div>
             </div>
@@ -3122,114 +3431,136 @@ body.ar-ui { font-family: var(--ar-font), var(--ui-font); }
 
           <div class="w1-feedback ${w1State.answered ? "show " + (w1State.isCorrect ? "ok" : "err") : ""}">
             ${w1State.isCorrect
-              ? "✅ " + tStr("Xato to‘g‘ri tuzatildi") + ": " + fmtAr(item.correct)
-              : "❌ " + tStr("To‘g‘ri so‘z") + ": " + fmtAr(item.correct) + " (" + fmtAr(item.words[item.wrongIdx]) + " " + tStr("o‘rnida") + ")"
+              ? "✅ " + tStr("Ajoyib! Xato so‘z to‘g‘risiga almashtirildi.")
+              : "❌ " + tStr("Xato so‘z") + ": «" + fmtAr(item.words[item.wrongIdx]) + "» → " + tStr("To‘g‘risi") + ": «" + fmtAr(item.correct) + "»"
             }
           </div>
 
-          <div class="btn-row">
-            <button class="btn" style="width:100%;" onclick="nextW1Step()">
-              ${w1State.stepIndex + 1 === totalSteps ? tStr("Yakunlash ✓") : tStr("Keyingi savol →")}
-            </button>
-          </div>
+          <button class="btn" style="width:100%;" onclick="nextW1Step()">
+            ${w1State.stepIndex + 1 === totalSteps ? tStr("Yakunlash ✓") : tStr("Keyingi savol →")}
+          </button>
         `;
         return;
       }
 
-      if (isPairMode) {
-        const isMeaning = ex.type === "pair30_meaning";
-        const headingUpper = isMeaning ? tStr("MA'NOSINI TOP") : tStr("ZID MA'NO");
-        const titleText = isMeaning ? tStr("Juftini toping") : tStr("Zid ma'noli so‘zlar");
-        const subText = isMeaning
-          ? tStr("Avval chapdan so‘zni, keyin uning arabchasini bosing.")
-          : tStr("Chap ustundagi so‘zni, keyin unga zid ma'noli so‘zni bosing.");
-
-        const allMatched = w1State.matchedPairIndices.length === item.pairs.length;
+      if (ex.type === "pair30_meaning" || ex.type === "pair30_antonym") {
+        const isAntonym = ex.type === "pair30_antonym";
+        const headingUpper = isAntonym ? tStr("ZID MA’NO") : tStr("MA’NOSINI TOP");
+        const subTitle = isAntonym ? tStr("Qarama-qarshi ma’noli so‘zlarni juftlang") : tStr("So‘zlarni ma’nosi bilan juftlang");
+        const descText = isAntonym
+          ? tStr("Chap va o‘ng ustundagi qarama-qarshi ma’noli so‘zlarni ketma-ket bosing.")
+          : tStr("Chap ustundagi so‘zni bosing, keyin o‘ng ustundan uning ma’nosini tanlang.");
+        const matchedCount = w1State.matchedPairIndices.length;
+        const allMatched = matchedCount === item.pairs.length;
 
         body.innerHTML = `
           ${topHeaderHtml}
           <div style="font-size:11px;font-weight:800;letter-spacing:.7px;color:var(--muted);text-transform:uppercase;margin-bottom:2px;">
             ${headingUpper}
           </div>
-          <div class="vahda-title">${titleText}</div>
-          <div class="vahda-sub" style="margin-bottom:12px;">${subText}</div>
+          <div class="vahda-title">${subTitle}</div>
+          <div class="vahda-sub" style="margin-bottom:12px;">${descText}</div>
 
           <div class="pair-grid-wrap">
             <div class="pair-col">
               ${item.leftOrder.map(pairIdx => {
-                const p = item.pairs[pairIdx];
+                const pair = item.pairs[pairIdx];
                 const isMatched = w1State.matchedPairIndices.includes(pairIdx);
                 const isSel = w1State.selectedLeftIdx === pairIdx;
                 const isWrong = w1State.wrongPairFlash && w1State.wrongPairFlash.left === pairIdx;
-                let cls = "pair-item-btn" + (!isMeaning ? " ar-pair" : "");
-                if (isMatched) cls += " matched";
-                else if (isWrong) cls += " wrong-flash";
-                else if (isSel) cls += " selected";
-                const label = isMeaning ? tStr(p.uz) : fmtAr(p.leftAr);
-                return `<button class="${cls}" onclick="clickPairLeft(${pairIdx})">${label}</button>`;
+                const label = isAntonym ? fmtAr(pair.leftAr) : tStr(pair.uz);
+                const cls = `pair-item-btn ${isAntonym ? "ar-pair" : ""} ${isMatched ? "matched" : ""} ${isSel ? "selected" : ""} ${isWrong ? "wrong-flash" : ""}`;
+                return `<button class="${cls}" ${isMatched ? "disabled" : ""} onclick="selectPairLeft(${pairIdx})">${label}</button>`;
               }).join("")}
             </div>
-
             <div class="pair-col">
               ${item.rightOrder.map(pairIdx => {
-                const p = item.pairs[pairIdx];
+                const pair = item.pairs[pairIdx];
                 const isMatched = w1State.matchedPairIndices.includes(pairIdx);
                 const isSel = w1State.selectedRightIdx === pairIdx;
                 const isWrong = w1State.wrongPairFlash && w1State.wrongPairFlash.right === pairIdx;
-                let cls = "pair-item-btn ar-pair";
-                if (isMatched) cls += " matched";
-                else if (isWrong) cls += " wrong-flash";
-                else if (isSel) cls += " selected";
-                const label = isMeaning ? fmtAr(p.ar) : fmtAr(p.rightAr);
-                return `<button class="${cls}" onclick="clickPairRight(${pairIdx})">${label}</button>`;
+                const label = isAntonym ? fmtAr(pair.rightAr) : fmtAr(pair.ar);
+                const cls = `pair-item-btn ar-pair ${isMatched ? "matched" : ""} ${isSel ? "selected" : ""} ${isWrong ? "wrong-flash" : ""}`;
+                return `<button class="${cls}" ${isMatched ? "disabled" : ""} onclick="selectPairRight(${pairIdx})">${label}</button>`;
               }).join("")}
             </div>
           </div>
 
           <div class="pair-status-row">
-            <span>● ${w1State.matchedPairIndices.length}/${item.pairs.length} ${tStr("juftlik topildi")}</span>
-            <span>${tStr("Blok")} ${w1State.stepIndex + 1}/${totalSteps}</span>
+            <span>${tStr("Topilgan juftliklar")}: ${matchedCount}/${item.pairs.length}</span>
+            <span>${tStr("Blok")} ${w1State.stepIndex + 1} / ${totalSteps}</span>
           </div>
 
-          <button class="pair-continue-btn ${allMatched ? "ready" : ""}" onclick="${allMatched ? "nextW1Step()" : ""}">
-            ${w1State.stepIndex + 1 === totalSteps ? tStr("Yakunlash ✓") : tStr("Davom etish")}
+          <button class="pair-continue-btn ${allMatched ? "ready" : ""}" ${allMatched ? "" : "disabled"} onclick="nextW1Step()">
+            ${w1State.stepIndex + 1 === totalSteps ? tStr("Yakunlash ✓") : tStr("Davom etish →")}
           </button>
         `;
+        return;
       }
     }
 
-    function checkW1Gap30(chosen, answer) {
+    function prevW1AudioStep() {
+      const ex = WOHDA_1_SUITE.exercises.find(e => e.id === w1State.activeExerciseId);
+      if (!ex || w1State.stepIndex <= 0) return;
+      stopAudioPlayback();
+      w1State.stepIndex -= 1;
+      initStepStateForExercise(ex, w1State.stepIndex);
+      saveW1StepPosition(ex.id, w1State.stepIndex, ex.items.length);
+      renderW1Runner();
+    }
+
+    function toggleW1Flash() {
+      w1State.flashFlipped = !w1State.flashFlipped;
+      renderW1Runner();
+    }
+    function handleFlashRepeat() {
+      const ex = WOHDA_1_SUITE.exercises.find(e => e.id === w1State.activeExerciseId);
+      if (!ex) return;
+      w1State.flashFlipped = false;
+      nextW1Step(true);
+    }
+    function handleFlashKnow() {
+      w1State.flashMasteredCount += 1;
+      triggerRewardFX(true);
+      nextW1Step(true);
+    }
+
+    function checkW1Gap30(opt, ans) {
       if (w1State.answered) return;
       w1State.answered = true;
-      w1State.chosenOpt = chosen;
-      w1State.isCorrect = chosen === answer;
-      triggerAnswerFeedback(w1State.isCorrect);
-      if (!w1State.isCorrect && currentBook && currentLevel && currentVahda) {
+      w1State.chosenOpt = opt;
+      w1State.isCorrect = (opt === ans);
+      triggerRewardFX(w1State.isCorrect);
+      if (!w1State.isCorrect) {
         const ex = WOHDA_1_SUITE.exercises.find(e => e.id === w1State.activeExerciseId);
-        const item = ex?.items[w1State.stepIndex];
-        recordUserError({
-          bookId: currentBook.id, bookTitle: currentBook.title, level: currentLevel.level,
-          vahdaCode: currentVahda.code, vahdaTitle: currentVahda.uzTitle,
-          mashqId: `w1-${ex.id}`, mashqTitle: `${currentVahda.code} • ${ex.title}`,
-          itemId: w1State.stepIndex + 1,
-          question: `${item?.beforeAr || ""} [___] ${item?.afterAr || ""} (${item?.promptUz || ""})`,
-          userAnswer: chosen, correctAnswer: answer, note: ex.title
+        const item = ex?.items?.[w1State.stepIndex];
+        recordGlobalError({
+          uid: `w1-gap-${w1State.stepIndex}`,
+          bookTitle: currentBook?.title || "Al-Manhaj al-Alamiy",
+          level: currentLevel?.level || "A1",
+          vahdaCode: currentVahda?.code || "VAHDA 1",
+          mashqTitle: "Bo‘sh joy",
+          question: `${item?.beforeAr || ""} [ ... ] ${item?.afterAr || ""} (${item?.promptUz || ""})`,
+          userAnswer: opt,
+          correctAnswer: ans
         });
       }
       renderW1Runner();
     }
 
     function placePassageToken(uid) {
-      if (w1State.passageChecked) return;
-      const emptyIdx = w1State.passageSlots.findIndex(s => s === null);
-      if (emptyIdx === -1) return;
-      const tok = w1State.passageBank.find(b => b.uid === uid);
+      if (w1State.passageChecked && w1State.isCorrect) return;
+      w1State.passageChecked = false;
+      const tok = w1State.passageBank.find(t => t.uid === uid);
       if (!tok) return;
-      w1State.passageSlots[emptyIdx] = tok;
+      const emptySlotIdx = w1State.passageSlots.findIndex(s => s === null);
+      if (emptySlotIdx === -1) return;
+      w1State.passageSlots[emptySlotIdx] = tok;
       renderW1Runner();
     }
     function removePassageSlot(slotIdx) {
-      if (w1State.passageChecked) return;
+      if (w1State.passageChecked && w1State.isCorrect) return;
+      w1State.passageChecked = false;
       w1State.passageSlots[slotIdx] = null;
       renderW1Runner();
     }
@@ -3241,37 +3572,44 @@ body.ar-ui { font-family: var(--ar-font), var(--ui-font); }
     }
     function checkPassageSlots() {
       const ex = WOHDA_1_SUITE.exercises.find(e => e.id === w1State.activeExerciseId);
-      const item = ex?.items[w1State.stepIndex];
-      if (!item) return;
-      const userArr = w1State.passageSlots.map(s => (s ? s.word : ""));
+      const item = ex.items[w1State.stepIndex];
+      if (w1State.passageSlots.some(s => s === null)) {
+        w1State.passageChecked = true;
+        w1State.isCorrect = false;
+        triggerRewardFX(false);
+        renderW1Runner();
+        return;
+      }
       w1State.passageChecked = true;
-      w1State.isCorrect = JSON.stringify(userArr) === JSON.stringify(item.answers);
-      triggerAnswerFeedback(w1State.isCorrect);
-      if (!w1State.isCorrect && currentBook && currentLevel && currentVahda) {
-        recordUserError({
-          bookId: currentBook.id, bookTitle: currentBook.title, level: currentLevel.level,
-          vahdaCode: currentVahda.code, vahdaTitle: currentVahda.uzTitle,
-          mashqId: `w1-${ex.id}`, mashqTitle: `${currentVahda.code} • ${ex.title}`,
-          itemId: w1State.stepIndex + 1,
+      w1State.isCorrect = item.answers.every((ans, idx) => w1State.passageSlots[idx]?.word === ans);
+      triggerRewardFX(w1State.isCorrect);
+      if (!w1State.isCorrect) {
+        recordGlobalError({
+          uid: `w1-passage-${w1State.stepIndex}`,
+          bookTitle: currentBook?.title || "Al-Manhaj al-Alamiy",
+          level: currentLevel?.level || "A1",
+          vahdaCode: currentVahda?.code || "VAHDA 1",
+          mashqTitle: "Matnda bo‘sh joylar",
           question: item.title,
-          userAnswer: userArr.join(" / ") || "—",
-          correctAnswer: item.answers.join(" / "),
-          note: ex.title
+          userAnswer: w1State.passageSlots.map(s => s?.word || "—").join(" • "),
+          correctAnswer: item.answers.join(" • ")
         });
       }
       renderW1Runner();
     }
 
     function addBuiltToken(uid) {
-      if (w1State.answered) return;
-      const tok = w1State.bankTokens.find(b => b.uid === uid);
+      if (w1State.answered && w1State.isCorrect) return;
+      w1State.answered = false;
+      const tok = w1State.bankTokens.find(t => t.uid === uid);
       if (!tok) return;
       w1State.builtTokens.push(tok);
       renderW1Runner();
     }
-    function removeBuiltToken(posIdx) {
-      if (w1State.answered) return;
-      w1State.builtTokens.splice(posIdx, 1);
+    function removeBuiltToken(idx) {
+      if (w1State.answered && w1State.isCorrect) return;
+      w1State.answered = false;
+      w1State.builtTokens.splice(idx, 1);
       renderW1Runner();
     }
     function resetBuiltTokens() {
@@ -3282,22 +3620,21 @@ body.ar-ui { font-family: var(--ar-font), var(--ui-font); }
     }
     function checkBuiltTokens() {
       const ex = WOHDA_1_SUITE.exercises.find(e => e.id === w1State.activeExerciseId);
-      const item = ex?.items[w1State.stepIndex];
-      if (!item) return;
+      const item = ex.items[w1State.stepIndex];
       const userArr = w1State.builtTokens.map(t => t.word);
       w1State.answered = true;
-      w1State.isCorrect = JSON.stringify(userArr) === JSON.stringify(item.answer);
-      triggerAnswerFeedback(w1State.isCorrect);
-      if (!w1State.isCorrect && currentBook && currentLevel && currentVahda) {
-        recordUserError({
-          bookId: currentBook.id, bookTitle: currentBook.title, level: currentLevel.level,
-          vahdaCode: currentVahda.code, vahdaTitle: currentVahda.uzTitle,
-          mashqId: `w1-${ex.id}`, mashqTitle: `${currentVahda.code} • ${ex.title}`,
-          itemId: w1State.stepIndex + 1,
+      w1State.isCorrect = (userArr.length === item.answer.length && userArr.every((w, i) => w === item.answer[i]));
+      triggerRewardFX(w1State.isCorrect);
+      if (!w1State.isCorrect) {
+        recordGlobalError({
+          uid: `w1-${ex.id}-${w1State.stepIndex}`,
+          bookTitle: currentBook?.title || "Al-Manhaj al-Alamiy",
+          level: currentLevel?.level || "A1",
+          vahdaCode: currentVahda?.code || "VAHDA 1",
+          mashqTitle: ex.title,
           question: item.promptUz,
-          userAnswer: userArr.join(" ") || "—",
-          correctAnswer: item.answer.join(" "),
-          note: ex.title
+          userAnswer: userArr.join(" ") || "(bo‘sh)",
+          correctAnswer: item.answer.join(" ")
         });
       }
       renderW1Runner();
@@ -3308,126 +3645,90 @@ body.ar-ui { font-family: var(--ar-font), var(--ui-font); }
       w1State.selectedWrongWordIdx = idx;
       renderW1Runner();
     }
-    function applyReplacementChoice(chosenWord) {
-      if (w1State.answered || w1State.selectedWrongWordIdx === null) return;
+    function applyReplacementWord(replacement) {
       const ex = WOHDA_1_SUITE.exercises.find(e => e.id === w1State.activeExerciseId);
-      const item = ex?.items[w1State.stepIndex];
-      if (!item) return;
-      w1State.fixedWordVal = chosenWord;
+      const item = ex.items[w1State.stepIndex];
+      if (w1State.selectedWrongWordIdx === null) return;
       w1State.answered = true;
-      w1State.isCorrect = (w1State.selectedWrongWordIdx === item.wrongIdx) && (chosenWord === item.correct);
-      triggerAnswerFeedback(w1State.isCorrect);
-      if (!w1State.isCorrect && currentBook && currentLevel && currentVahda) {
-        recordUserError({
-          bookId: currentBook.id, bookTitle: currentBook.title, level: currentLevel.level,
-          vahdaCode: currentVahda.code, vahdaTitle: currentVahda.uzTitle,
-          mashqId: `w1-${ex.id}`, mashqTitle: `${currentVahda.code} • ${ex.title}`,
-          itemId: w1State.stepIndex + 1,
+      w1State.fixedWordVal = replacement;
+      w1State.isCorrect = (w1State.selectedWrongWordIdx === item.wrongIdx && replacement === item.correct);
+      triggerRewardFX(w1State.isCorrect);
+      if (!w1State.isCorrect) {
+        recordGlobalError({
+          uid: `w1-finderr-${w1State.stepIndex}`,
+          bookTitle: currentBook?.title || "Al-Manhaj al-Alamiy",
+          level: currentLevel?.level || "A1",
+          vahdaCode: currentVahda?.code || "VAHDA 1",
+          mashqTitle: "Xatoni top",
           question: `${item.words.join(" ")} (${item.promptUz})`,
-          userAnswer: `${item.words[w1State.selectedWrongWordIdx]} → ${chosenWord}`,
-          correctAnswer: `${item.words[item.wrongIdx]} → ${item.correct}`,
-          note: ex.title
+          userAnswer: `${item.words[w1State.selectedWrongWordIdx]} → ${replacement}`,
+          correctAnswer: `${item.words[item.wrongIdx]} → ${item.correct}`
         });
       }
       renderW1Runner();
     }
 
-    function clickPairLeft(pairIdx) {
+    function selectPairLeft(pairIdx) {
       if (w1State.matchedPairIndices.includes(pairIdx)) return;
       w1State.selectedLeftIdx = pairIdx;
-      if (w1State.selectedRightIdx !== null) {
-        evaluatePairSelection(w1State.selectedLeftIdx, w1State.selectedRightIdx);
-      } else {
-        renderW1Runner();
-      }
+      tryEvaluatePairMatch();
+      renderW1Runner();
     }
-    function clickPairRight(pairIdx) {
+    function selectPairRight(pairIdx) {
       if (w1State.matchedPairIndices.includes(pairIdx)) return;
       w1State.selectedRightIdx = pairIdx;
-      if (w1State.selectedLeftIdx !== null) {
-        evaluatePairSelection(w1State.selectedLeftIdx, w1State.selectedRightIdx);
-      } else {
-        renderW1Runner();
-      }
+      tryEvaluatePairMatch();
+      renderW1Runner();
     }
-    function evaluatePairSelection(leftIdx, rightIdx) {
-      const ex = WOHDA_1_SUITE.exercises.find(e => e.id === w1State.activeExerciseId);
-      const item = ex?.items[w1State.stepIndex];
-      if (leftIdx === rightIdx) {
-        w1State.matchedPairIndices.push(leftIdx);
+    function tryEvaluatePairMatch() {
+      if (w1State.selectedLeftIdx === null || w1State.selectedRightIdx === null) return;
+      const l = w1State.selectedLeftIdx;
+      const r = w1State.selectedRightIdx;
+      if (l === r) {
+        w1State.matchedPairIndices.push(l);
         w1State.selectedLeftIdx = null;
         w1State.selectedRightIdx = null;
-        if (w1State.matchedPairIndices.length === item.pairs.length) {
-          triggerAnswerFeedback(true);
+        w1State.wrongPairFlash = null;
+        const ex = WOHDA_1_SUITE.exercises.find(e => e.id === w1State.activeExerciseId);
+        const item = ex?.items?.[w1State.stepIndex];
+        if (item && w1State.matchedPairIndices.length === item.pairs.length) {
+          triggerRewardFX(!w1State.pairMistakeMade);
         }
-        renderW1Runner();
       } else {
         w1State.pairMistakeMade = true;
-        w1State.wrongPairFlash = { left: leftIdx, right: rightIdx };
-        showSadEmoji();
-        if (currentBook && currentLevel && currentVahda && item) {
-          const pLeft = item.pairs[leftIdx];
-          const pRight = item.pairs[rightIdx];
-          recordUserError({
-            bookId: currentBook.id, bookTitle: currentBook.title, level: currentLevel.level,
-            vahdaCode: currentVahda.code, vahdaTitle: currentVahda.uzTitle,
-            mashqId: `w1-${ex.id}`, mashqTitle: `${currentVahda.code} • ${ex.title}`,
-            itemId: w1State.stepIndex * 5 + leftIdx + 1,
-            question: ex.title,
-            userAnswer: `${pLeft.uz || pLeft.leftAr} ↔ ${pRight.ar || pRight.rightAr}`,
-            correctAnswer: `${pLeft.uz || pLeft.leftAr} ↔ ${pRight.ar || pRight.rightAr}`,
-            note: ex.title
+        w1State.wrongPairFlash = { left: l, right: r };
+        triggerRewardFX(false);
+        const ex = WOHDA_1_SUITE.exercises.find(e => e.id === w1State.activeExerciseId);
+        const item = ex?.items?.[w1State.stepIndex];
+        const leftPair = item?.pairs?.[l];
+        const rightPair = item?.pairs?.[r];
+        if (leftPair && rightPair) {
+          recordGlobalError({
+            uid: `w1-pair-${ex.id}-${w1State.stepIndex}-${l}`,
+            bookTitle: currentBook?.title || "Al-Manhaj al-Alamiy",
+            level: currentLevel?.level || "A1",
+            vahdaCode: currentVahda?.code || "VAHDA 1",
+            mashqTitle: ex.title,
+            question: leftPair.uz || leftPair.leftAr,
+            userAnswer: rightPair.ar || rightPair.rightAr,
+            correctAnswer: leftPair.ar || leftPair.rightAr
           });
         }
-        renderW1Runner();
         setTimeout(() => {
-          w1State.wrongPairFlash = null;
           w1State.selectedLeftIdx = null;
           w1State.selectedRightIdx = null;
+          w1State.wrongPairFlash = null;
           renderW1Runner();
         }, 420);
       }
     }
 
-    function toggleW1Flash() {
+    function nextW1Step(skipFX = false) {
+      stopAudioPlayback();
       const ex = WOHDA_1_SUITE.exercises.find(e => e.id === w1State.activeExerciseId);
-      const item = ex?.items?.[w1State.stepIndex];
-      w1State.flashFlipped = !w1State.flashFlipped;
-      if (w1State.flashFlipped && item?.ar) speakArabic(item.ar);
-      renderW1Runner();
-    }
-    function handleFlashRepeat() {
-      const ex = WOHDA_1_SUITE.exercises.find(e => e.id === w1State.activeExerciseId);
-      if (!ex || !ex.items) return;
-      const cur = ex.items.splice(w1State.stepIndex, 1)[0];
-      ex.items.push(cur);
-      if (w1State.stepIndex >= ex.items.length) w1State.stepIndex = 0;
-      w1State.flashFlipped = false;
-      saveW1StepPosition(ex.id, w1State.stepIndex, ex.items.length);
-      renderW1Runner();
-    }
-    function handleFlashKnow() {
-      const ex = WOHDA_1_SUITE.exercises.find(e => e.id === w1State.activeExerciseId);
-      if (!ex || !ex.items) return;
-      w1State.flashMasteredCount++;
-      w1State.flashFlipped = false;
+      if (!ex) return;
       if (w1State.stepIndex + 1 < ex.items.length) {
-        w1State.stepIndex++;
-        saveW1StepPosition(ex.id, w1State.stepIndex, ex.items.length);
-        renderW1Runner();
-      } else {
-        w1State.completed[ex.id] = true;
-        w1State.stepPositions[ex.id] = 0;
-        saveW1SuiteProgress();
-        closeWohda1Runner();
-      }
-    }
-
-    function nextW1Step() {
-      const ex = WOHDA_1_SUITE.exercises.find(e => e.id === w1State.activeExerciseId);
-      if (!ex || !ex.items) return;
-      if (w1State.stepIndex + 1 < ex.items.length) {
-        w1State.stepIndex++;
+        w1State.stepIndex += 1;
         initStepStateForExercise(ex, w1State.stepIndex);
         saveW1StepPosition(ex.id, w1State.stepIndex, ex.items.length);
         renderW1Runner();
@@ -3435,318 +3736,523 @@ body.ar-ui { font-family: var(--ar-font), var(--ui-font); }
         w1State.completed[ex.id] = true;
         w1State.stepPositions[ex.id] = 0;
         saveW1SuiteProgress();
+        recordCompletedTaskForToday(ex.title, `${currentVahda?.code || "VAHDA 1"} • To‘liq yakunlandi!`);
+        if (!skipFX) triggerRewardFX(true);
+        const curIdx = WOHDA_1_SUITE.exercises.findIndex(e => e.id === ex.id);
+        if (curIdx >= 0 && curIdx + 1 < WOHDA_1_SUITE.exercises.length) {
+          w1State.selectedId = WOHDA_1_SUITE.exercises[curIdx + 1].id;
+          saveW1SuiteProgress();
+        }
         closeWohda1Runner();
       }
     }
 
-    function stripTashkil(str) { return (str || "").replace(/[\u064B-\u065F\u0670]/g, ""); }
-    function normalizeArabic(str) {
-      return stripTashkil(str || "")
-        .replace(/[إأآا]/g, "ا").replace(/ى/g, "ي").replace(/ة/g, "ه")
-        .replace(/[؟،؛.]/g, "").replace(/\s+/g, " ").trim();
-    }
+    const ADMIN_EMAIL = "arabtili.ilmi@gmail.com";
+    const FIREBASE_DB_URL = "https://arab-tili-platformasi-default-rtdb.firebaseio.com";
+    const APP_ID = "arab_tili_platformasi_v1";
 
-    const PLATFORM_DATA = {
-      books: [
-        {
-          id: "al-manhaj-al-alamiy",
-          title: "Al-Manhaj al-Alamiy",
-          arTitle: "الْمَنْهَجُ الْعَالَمِيُّ",
-          badge: "Manhaj bo‘limi • Asosiy kitob",
-          tags: ["A1–C2 darajalar", "1-Vahda ochiq • Yangi vahdalar qulf", "Lug‘at yordamchi"],
-          desc: "Kitobni bosganingizda ichidan Manhaj bo‘limi (A1–C2 darajalar, vahdalar va mashqlar) ochiladi.",
-          levels: [
-            {
-              level: "A1", stage: "Boshlang‘ich", bookNo: "1-kitob", statusText: "Ochiq • 1-Vahda",
-              desc: "Boshlang‘ich muloqot, lug‘at va Vahda mashqlari.",
-              active: true,
-              vahdas: [
-                { id: 1, accessKey: "vahda-1", code: "VAHDA 1", uzTitle: "1-Vahda: Salomlashish va tanishish", arTitle: "التَّحِيَّةُ وَالتَّعَارُفُ" },
-                { id: 2, accessKey: "vahda-2", code: "VAHDA 2", uzTitle: "2-Vahda: Oila va kundalik hayot (Yangi vahda)", arTitle: "الْأُسْرَةُ وَالْحَيَاةُ الْيَوْمِيَّةُ" }
-              ]
-            },
-            { level: "A2", stage: "Asosiy", bookNo: "1-kitob", statusText: "Qulfda", desc: "Kundalik mavzular — ruxsat berilganda ochiladi.", active: false, vahdas: [] },
-            { level: "B1", stage: "O‘rta", bookNo: "2-kitob", statusText: "Qulfda", desc: "Matnlar va nutq — ruxsat berilganda ochiladi.", active: false, vahdas: [] },
-            { level: "B2", stage: "O‘rta-yuqori", bookNo: "2-kitob", statusText: "Qulfda", desc: "Murakkab mavzular — ruxsat berilganda ochiladi.", active: false, vahdas: [] },
-            { level: "C1", stage: "Yuqori", bookNo: "3-kitob", statusText: "Qulfda", desc: "Akademik daraja — ruxsat berilganda ochiladi.", active: false, vahdas: [] },
-            { level: "C2", stage: "Mukammal", bookNo: "3-kitob", statusText: "Qulfda", desc: "Oliy daraja — ruxsat berilganda ochiladi.", active: false, vahda: [] }
-          ]
-        }
-      ]
-    };
+    const USERS_STORE = "manhaj_users_v4";
+    const SESSION_STORE = "manhaj_session_v4";
+    const DEVICE_STORE = "manhaj_device_v4";
+    const THEME_STORE = "manhaj_theme_v4";
+    const FONT_STORE = "manhaj_font_v4";
+    const SCRIPT_STORE = "manhaj_script_v4";
+    const ACCENT_STORE = "manhaj_accent_v4";
+    const ERRORS_STORE = "manhaj_errors_v4";
+    const LAST_POS_STORE = "manhaj_last_pos_v4";
+    const VIDEOS_STORE = "manhaj_videos_v4";
 
-    const ADMIN_EMAIL = "muhammadjon09111997@gmail.com";
-    const ADMIN_PASS = "88888888";
-    const FIREBASE_DB_URL = "https://al-manhaj-al-alamiy-default-rtdb.firebaseio.com";
-    const SESSION_KEY = "manhaj_session_v1";
-    const DEVICE_ID_KEY = "manhaj_device_id_v1";
-    const LOCAL_USERS_KEY = "manhaj_local_users_v1";
-    const LOCAL_REQS_KEY = "manhaj_local_requests_v1";
-    const ERR_STORE = "manhaj_user_errors_v1";
-    const LAST_POS_STORE = "manhaj_last_position_v1";
-    const PREF_SCRIPT = "manhaj_pref_script_v1";
-    const PREF_FONT = "manhaj_pref_font_v1";
-    const PREF_THEME = "manhaj_pref_theme_v1";
-    const PREF_ACCENT = "manhaj_pref_accent_v1";
-
-    const THEMES = [
-      { id: "sepia", name: "Sariq mutola", sub: "Kitob sahifasi • Issiq krem fon" },
-      { id: "paper", name: "Yorug‘ qog‘oz", sub: "Oq-feruza mutola • Yengil soyalar" },
-      { id: "white", name: "Oq mutola", sub: "Sof oq qog‘oz • Toza ko‘rinish" },
-      { id: "night", name: "Tungi rejim", sub: "To‘q ko‘k-yashil • Ko‘zni toliqtirmaydi" },
-      { id: "graphite", name: "Grafit qora", sub: "To‘q grafit • Minimalist kechki fon" },
-      { id: "contrast", name: "Yuqori kontrast", sub: "Oq fon • Qora matn • Aniq chegara" }
+    const BOOKS_DATA = [
+      {
+        id: "manhaj-al-alamiy",
+        title: "Al-Manhaj al-Alamiy",
+        arTitle: "الْمَنْهَجُ الْعَالَمِيُّ",
+        badge: "Asosiy o‘quv qo‘llanma",
+        desc: "Arab tili o‘qitish dasturi — A1 dan C2 gacha bosqichma-bosqich vahda va mashqlar to‘plami.",
+        tags: ["6 daraja (A1–C2)", "1-Vahda: 11 bo‘lim"],
+        levels: [
+          {
+            level: "A1", name: "Boshlang‘ich (A1)", arName: "الْمُسْتَوَى التَّمْهِيدِيُّ",
+            unlocked: true, desc: "Salomlashish, tanishish va kundalik iboralar — 1-Vahda tayyor.",
+            vahdas: [
+              {
+                id: 1,
+                accessKey: "vahda-1",
+                code: "VAHDA 1",
+                uzTitle: "1-Vahda: Salomlashish va tanishish",
+                arTitle: "التَّحِيَّةُ وَالتَّعَارُفُ",
+                desc: "Matn + Audio, Kartochkalar, Bo‘sh joy, Matn, Gap tuzish, Ortiqcha so‘z, Xatoni top, Ma’nosini top, Zid ma’no, Test (30) va Tarjima (30).",
+                mashqs: [
+                  { id: "m1", suiteExId: "test_30", kind: "mcq", modeLabel: "Rejim: Test mashqi (30 savol)", title: "Test mashqi (30 ta)", items: MASHQ_1_30 },
+                  { id: "m2", suiteExId: "translate_30", kind: "translate", modeLabel: "Rejim: Tarjima yozish mashqi (30 savol)", title: "Tarjima yozish mashqi (30 ta)", items: MASHQ_2_30 }
+                ]
+              },
+              {
+                id: 2,
+                accessKey: "vahda-2",
+                code: "VAHDA 2",
+                uzTitle: "2-Vahda: Oila va qarindoshlar",
+                arTitle: "الْأُسْرَةُ وَالْأَقَارِبُ",
+                desc: "Yangi bo‘lim. Oila a’zolari va egalik qo‘shimchalari (ruxsat berilganda ochiladi).",
+                mashqs: []
+              },
+              {
+                id: 3,
+                accessKey: "vahda-3",
+                code: "VAHDA 3",
+                uzTitle: "3-Vahda: Uy va xonalar",
+                arTitle: "السَّكَنُ وَالْبَيْتُ",
+                desc: "Yangi bo‘lim. Uy jihozlari va joy ravishlari (ruxsat berilganda ochiladi).",
+                mashqs: []
+              }
+            ]
+          },
+          { level: "A2", name: "Elementar (A2)", arName: "الْمُسْتَوَى الْأَسَاسِيُّ", unlocked: false, desc: "Kundalik hayot, bozor, vaqt va transport mavzulari.", vahdas: [] },
+          { level: "B1", name: "O‘rta quyi (B1)", arName: "الْمُسْتَوَى الْمُتَوَسِّطُ", unlocked: false, desc: "Matn o‘qish, dialoglar va fe’l zamonlari.", vahdas: [] },
+          { level: "B2", name: "O‘rta yuqori (B2)", arName: "فَوْقَ الْمُتَوَسِّطِ", unlocked: false, desc: "Murakkab jumlalar va maqolalar tahlili.", vahdas: [] },
+          { level: "C1", name: "Yuqori (C1)", arName: "الْمُسْتَوَى الْمُتَقَدِّمُ", unlocked: false, desc: "Adabiy va ilmiy uslubdagi matnlar.", vahdas: [] },
+          { level: "C2", name: "Mukammal (C2)", arName: "مُسْتَوَى الْإِتْقَانِ", unlocked: false, desc: "Balog‘at, fasohat va erkin nutq mahorati.", vahdas: [] }
+        ]
+      }
     ];
 
-    const UZ_TO_TR = { "Sh": "Ş", "sh": "ş", "Ch": "Ç", "ch": "ç", "G‘": "Ğ", "g‘": "ğ", "Gʻ": "Ğ", "gʻ": "ğ", "O‘": "Ö", "o‘": "ö", "Oʻ": "Ö", "oʻ": "ö", "‘": "'", "ʻ": "'" };
-    const UZ_TO_CYR = {
-      "sh": "ш", "ch": "ч", "g‘": "ғ", "gʻ": "ғ", "o‘": "ў", "oʻ": "ў", "yo": "ё", "ya": "я", "yu": "ю", "ye": "е",
-      "a": "а", "b": "б", "d": "д", "e": "э", "f": "ф", "g": "г", "h": "ҳ", "i": "и", "j": "ж", "k": "к", "l": "л",
-      "m": "м", "n": "н", "o": "о", "p": "п", "q": "қ", "r": "р", "s": "с", "t": "т", "u": "у", "v": "в", "x": "х",
-      "y": "й", "z": "з", "'": "ъ", "‘": "ъ", "ʻ": "ъ", "’": "ъ", "ʼ": "ъ"
-    };
-    const UZ_TR = {
-      "KITOBLAR": { turkish: "KİTAPLAR", cyrillic: "КИТОБЛАР", arabic: "الْكُتُبُ" },
-      "DARAJALAR": { turkish: "DERECELER", cyrillic: "ДАРАЖАЛАР", arabic: "الْمُسْتَوَيَاتُ" },
-      "VAHDA VA MASHQLAR": { turkish: "VAHDA VE ALIŞTIRMALAR", cyrillic: "ВАҲДА ВА МАШҚЛАР", arabic: "الْوَحَدَاتُ وَالتَّدْرِيبَاتُ" },
-      "XATOLARIM": { turkish: "HATALARIM", cyrillic: "ХАТОЛАРИМ", arabic: "أَخْطَائِي" },
-      "HISOBOTLAR": { turkish: "RAPORLAR", cyrillic: "ҲИСОБОТЛАР", arabic: "التَّقَارِيرُ" },
-      "Videolar": { turkish: "Videolar", cyrillic: "Видеолар", arabic: "الْفِيدْيُوهَاتُ" },
-      "Sozlamalar": { turkish: "Ayarlar", cyrillic: "Созламалар", arabic: "الْإِعْدَادَاتُ" },
-      "Kirish": { turkish: "Giriş", cyrillic: "Кириш", arabic: "الدُّخُولُ" },
-      "HIKMAT": { turkish: "HİKMET", cyrillic: "ҲИКМАТ", arabic: "حِكْمَةٌ" },
-      "Vahda Mashqlari": { turkish: "Vahda Alıştırmaları", cyrillic: "Ваҳда Машқлари", arabic: "تَدْرِيبَاتُ الْوَحْدَةِ" },
-      "Bo‘limlar": { turkish: "Bölümler", cyrillic: "Бўлимлар", arabic: "الْأَقْسَامُ" },
-      "BAJARILDI": { turkish: "TAMAMLANDI", cyrillic: "БАЖАРИЛДИ", arabic: "تَمَّ" },
-      "Bajarildi": { turkish: "Tamamlandı", cyrillic: "Бажарилди", arabic: "مُكْتَمِلٌ" },
-      "Boshlanmagan": { turkish: "Başlanmadı", cyrillic: "Бошланмаган", arabic: "لَمْ يَبْدَأْ" },
-      "To‘xtagan joy": { turkish: "Kaldığınız yer", cyrillic: "Тўхтаган жой", arabic: "مَوْقِعُ التَّوَقُّفِ" },
-      "Tanlangan": { turkish: "Seçili", cyrillic: "Танланган", arabic: "مُخْتَارٌ" },
-      "Davom ettirish": { turkish: "Devam et", cyrillic: "Давом эттириш", arabic: "مُتَابَعَةٌ" },
-      "Tanlangan bo‘limni boshlash →": { turkish: "Seçili bölümü başlat →", cyrillic: "Танланган бўлимни бошлаш →", arabic: "← ابْدَأِ الْقِسْمَ الْمُخْتَارَ" },
-      "Chiqish": { turkish: "Çıkış", cyrillic: "Чиқиш", arabic: "خُرُوجٌ" },
-      "KARTOCHKALAR": { turkish: "KARTLAR", cyrillic: "КАРТОЧКАЛАР", arabic: "الْبِطَاقَاتُ" },
-      "1-Vahda • Mufradot va tarokib": { turkish: "1. Vahda • Kelimeler ve kalıplar", cyrillic: "1-Ваҳда • Муфрадот ва тарокиб", arabic: "الْوَحْدَةُ ١ • الْمُفْرَدَاتُ وَالتَّرَاكِيبُ" },
-      "Tarjimani ko‘rish uchun bosing": { turkish: "Çeviriyi görmek için dokunun", cyrillic: "Таржимани кўриш учун босинг", arabic: "اضْغَطْ لِرُؤْيَةِ التَّرْجَمَةِ" },
-      "yodlangan": { turkish: "ezberlendi", cyrillic: "ёдланган", arabic: "مَحْفُوظَةٌ" },
-      "Takrorlayman": { turkish: "Tekrarlayacağım", cyrillic: "Такрорлайман", arabic: "أُكَرِّرُهَا" },
-      "Bilaman": { turkish: "Biliyorum", cyrillic: "Биламан", arabic: "أَعْرِفُهَا" },
-      "BO‘SH JOY": { turkish: "BOŞLUK DOLDURMA", cyrillic: "БЎШ ЖОЙ", arabic: "إِكْمَالُ الْفَرَاغِ" },
-      "Gapda tushib qolgan so‘z": { turkish: "Cümlede eksik kelime", cyrillic: "Гапда тушиб қолган сўз", arabic: "الْكَلِمَةُ النَّاقِصَةُ فِي الْجُمْلَةِ" },
-      "Bo‘sh joyga mos so‘zni tanlang.": { turkish: "Boşluğa uygun kelimeyi seçin.", cyrillic: "Бўш жойга мос сўзни танланг.", arabic: "اخْتَرِ الْكَلِمَةَ الْمُنَاسِبَةَ لِلْفَرَاغِ." },
-      "To‘g‘ri! Ajoyib.": { turkish: "Doğru! Harika.", cyrillic: "Тўғри! Ажойиб.", arabic: "صَحِيحٌ! أَحْسَنْتَ." },
-      "Noto‘g‘ri. To‘g‘ri javob": { turkish: "Yanlış. Doğru cevap", cyrillic: "Нотўғри. Тўғри жавоб", arabic: "خَطَأٌ. الْإِجَابَةُ الصَّحِيحَةُ" },
-      "Yakunlash ✓": { turkish: "Bitir ✓", cyrillic: "Якунлаш ✓", arabic: "إِنْهَاءٌ ✓" },
-      "Keyingi savol →": { turkish: "Sonraki soru →", cyrillic: "Кейинги савол →", arabic: "← السُّؤَالُ التَّالِي" },
-      "MATNDA BO‘SH JOYLAR": { turkish: "METİNDE BOŞLUKLAR", cyrillic: "МАТНДА БЎШ ЖОЙЛАР", arabic: "فَرَاغَاتُ النَّصِّ" },
-      "Tozalash": { turkish: "Temizle", cyrillic: "Тозалаш", arabic: "مَسْحٌ" },
-      "Tekshirish": { turkish: "Kontrol et", cyrillic: "Текшириш", arabic: "تَحَقُّقٌ" },
-      "Keyingi matn →": { turkish: "Sonraki metin →", cyrillic: "Кейинги матн →", arabic: "← النَّصُّ التَّالِي" },
-      "GAP TUZISH": { turkish: "CÜMLE KURMA", cyrillic: "ГАП ТУЗИШ", arabic: "تَكْوِينُ الْجُمْلَةِ" },
-      "ORTIQCHA SO‘Z": { turkish: "FAZLA KELİME", cyrillic: "ОРТИҚЧА СЎЗ", arabic: "الْكَلِمَةُ الزَّائِدَةُ" },
-      "So‘zlarni bosing...": { turkish: "Kelimelere dokunun...", cyrillic: "Сўзларни босинг...", arabic: "اضْغَطْ عَلَى الْكَلِمَاتِ..." },
-      "XATONI TOP": { turkish: "HATAYI BUL", cyrillic: "ХАТОНИ ТОП", arabic: "اكْتَشِفِ الْخَطَأَ" },
-      "Xato so‘zni top va almashtir": { turkish: "Hatalı kelimeyi bul ve değiştir", cyrillic: "Хато сўзни топ ва алмаштир", arabic: "ابْحَثْ عَنِ الْكَلِمَةِ الْخَاطِئَةِ وَغَيِّرْهَا" },
-      "To‘g‘ri so‘zni tanlang:": { turkish: "Doğru kelimeyi seçin:", cyrillic: "Тўғри сўзни танланг:", arabic: "اخْتَرِ الْكَلِمَةَ الصَّحِيحَةَ:" },
-      "MA'NOSINI TOP": { turkish: "ANLAMINI BUL", cyrillic: "МАЪНОСИНИ ТОП", arabic: "جِدِ الْمَعْنَى" },
-      "ZID MA'NO": { turkish: "ZIT ANLAM", cyrillic: "ЗИД МАЪНО", arabic: "الْأَضْدَادُ" },
-      "Juftini toping": { turkish: "Eşini bulun", cyrillic: "Жуфтини топинг", arabic: "جِدِ الْمُطَابِقَ" },
-      "juftlik topildi": { turkish: "eşleşme bulundu", cyrillic: "жуфтлик топилди", arabic: "أَزْوَاجٌ مُطَابِقَةٌ" },
-      "Blok": { turkish: "Blok", cyrillic: "Блок", arabic: "مَجْمُوعَةٌ" },
-      "Davom etish": { turkish: "Devam et", cyrillic: "Давом этиш", arabic: "مُتَابَعَةٌ" },
-      "Bugun": { turkish: "Bugün", cyrillic: "Бугун", arabic: "الْيَوْمُ" },
-      "faol kun": { turkish: "aktif gün", cyrillic: "фаол кун", arabic: "أَيَّامٌ نَشِطَةٌ" },
-      "vazifa": { turkish: "görev", cyrillic: "вазифа", arabic: "مَهَامٌّ" },
-      "marta": { turkish: "kez", cyrillic: "марта", arabic: "مَرَّاتٌ" },
-      "kun": { turkish: "gün", cyrillic: "кун", arabic: "أَيَّامٌ" }
+    const THEMES = [
+      { id: "sepia", name: "Sariq mutola (Kitob sahifasi)", desc: "Ko‘zni charchatmaydigan issiq kitobiy fon", bg: "#F6EED8", card: "#FFFBF0", acc: "#14533B" },
+      { id: "paper", name: "Yumshoq yalpiz", desc: "Tiniq o‘qish va mashqlar uchun", bg: "#EDF3F2", card: "#FFFFFF", acc: "#0D6E7D" },
+      { id: "white", name: "Toza oq", desc: "Klassik yorug‘ rejim", bg: "#F6F7FB", card: "#FFFFFF", acc: "#2A45A8" },
+      { id: "night", name: "Tungi (Deep Teal)", desc: "Qorong‘uda o‘qish uchun qulay", bg: "#0A1A1F", card: "#112830", acc: "#3FC3CF" },
+      { id: "graphite", name: "Grafit qora", desc: "Zamonaviy to‘q kulrang", bg: "#15171C", card: "#1E2128", acc: "#8DA6FF" },
+      { id: "contrast", name: "Yuqori kontrast", desc: "Maksimal tiniqlik", bg: "#FFFFFF", card: "#FFFFFF", acc: "#005A66" }
+    ];
+
+    let navStack = [{ screen: "screenBooks", title: "KITOBLAR", sub: "Arab tili platformasi", tab: "navBooks" }];
+    let currentBook = BOOKS_DATA[0], currentLevel = null, currentVahda = null, currentMashq = null;
+    let activeQuestions = [], qIndex = 0, correctCount = 0, wrongCount = 0;
+    let wrongIds = new Set(), hideTashkil = false, wrongOnlyMode = false, currentQuestionAnswered = false;
+    let currentScript = "latin";
+    let pendingAuthEmail = "";
+
+    function toTurkish(str) {
+      if (!str || typeof str !== "string") return str;
+      return str
+        .replace(/O‘|O'|O`/g, "Ö").replace(/o‘|o'|o`/g, "ö")
+        .replace(/G‘|G'|G`/g, "Ğ").replace(/g‘|g'|g`/g, "ğ")
+        .replace(/Sh/g, "Ş").replace(/SH/g, "Ş").replace(/sh/g, "ş")
+        .replace(/Ch/g, "Ç").replace(/CH/g, "Ç").replace(/ch/g, "ç")
+        .replace(/Ng/g, "Ñ").replace(/NG/g, "Ñ").replace(/ng/g, "ñ")
+        .replace(/Q/g, "Q").replace(/q/g, "q")
+        .replace(/X/g, "X").replace(/x/g, "x")
+        .replace(/’|'/g, "");
+    }
+
+    function toCyrillic(str) {
+      if (!str || typeof str !== "string") return str;
+      let s = str
+        .replace(/O‘|O'|O`/g, "Ў").replace(/o‘|o'|o`/g, "ў")
+        .replace(/G‘|G'|G`/g, "Ғ").replace(/g‘|g'|g`/g, "ғ")
+        .replace(/Sh/g, "Ш").replace(/SH/g, "Ш").replace(/sh/g, "ш")
+        .replace(/Ch/g, "Ч").replace(/CH/g, "Ч").replace(/ch/g, "ч")
+        .replace(/Yo/g, "Ё").replace(/YO/g, "Ё").replace(/yo/g, "ё")
+        .replace(/Yu/g, "Ю").replace(/YU/g, "Ю").replace(/yu/g, "ю")
+        .replace(/Ya/g, "Я").replace(/YA/g, "Я").replace(/ya/g, "я")
+        .replace(/Ye/g, "Е").replace(/YE/g, "Е").replace(/ye/g, "е")
+        .replace(/Ts/g, "Ц").replace(/TS/g, "Ц").replace(/ts/g, "ц")
+        .replace(/’|'/g, "ъ");
+      const map = {
+        A:"А",B:"Б",D:"Д",E:"Э",F:"Ф",G:"Г",H:"Ҳ",I:"И",J:"Ж",K:"К",L:"Л",M:"М",
+        N:"Н",O:"О",P:"П",Q:"Қ",R:"Р",S:"С",T:"Т",U:"У",V:"В",X:"Х",Y:"Й",Z:"З",
+        a:"а",b:"б",d:"д",e:"е",f:"ф",g:"г",h:"ҳ",i:"и",j:"ж",k:"к",l:"л",m:"м",
+        n:"н",o:"о",p:"п",q:"қ",r:"р",s:"с",t:"т",u:"у",v:"в",x:"х",y:"й",z:"з"
+      };
+      return s.replace(/[A-Za-z]/g, ch => map[ch] || ch);
+    }
+
+    const AR_LABELS = {
+      booksTitle: "الْكُتُبُ",
+      navBooks: "الْكُتُبُ",
+      navErrors: "أَخْطَائِي",
+      navReports: "التَّقَارِيرُ",
+      navVideos: "الْفِيدْيُو",
+      navSettings: "الْإِعْدَادَاتُ",
+      navAuth: "الدُّخُولُ",
+      errPill: "تَحْلِيلُ الْأَخْطَاءِ",
+      errTitle: "أَخْطَائِي",
+      errSub: "تَظْهَرُ هُنَا الْأَسْئِلَةُ الَّتِي أَخْطَأْتَ فِيهَا.",
+      repPill: "التَّقَارِيرُ وَالْعَادَاتُ",
+      repTitle: "التَّقَارِيرُ",
+      repSub: "إِحْصَائِيَّاتُ التَّقَدُّمِ وَالْعَادَاتِ الْيَوْمِيَّةِ.",
+      vidPill: "الْفِيدْيُوهَاتُ",
+      vidTitle: "مَهَامُّ الْفِيدْيُو",
+      vidSub: "تَظْهَرُ هُنَا مَهَامُّ الْفِيدْيُو وَالصُّوَرِ.",
+      setPill: "الْإِعْدَادَاتُ",
+      setTitle: "الْأَبْجَدِيَّةُ وَالْخُطُوطُ وَالْأَلْوَانُ",
+      scriptLbl: "نَوْعُ الْأَبْجَدِيَّةِ:",
+      fontLbl: "خَطَّانِ عَرَبِيَّانِ:",
+      colorTitle: "🎨 لَوْنُ التَّمْيِيزِ",
+      colorSub: "اخْتَرِ اللَّوْنَ الْمُنَاسِبَ",
+      themeLbl: "الْخَلْفِيَّةُ وَالْمُطَالَعَةُ الصَّفْرَاءُ:"
     };
 
-    function convertUzText(text, script) {
-      if (!text || script === "latin") return text;
-      if (script === "arabic") {
-        if (UZ_TR[text] && UZ_TR[text].arabic) return UZ_TR[text].arabic;
-        return text;
-      }
-      if (script === "turkish") {
-        if (UZ_TR[text] && UZ_TR[text].turkish) return UZ_TR[text].turkish;
-        let out = text;
-        Object.entries(UZ_TO_TR).forEach(([k, v]) => { out = out.split(k).join(v); });
-        return out;
-      }
-      if (script === "cyrillic") {
-        if (UZ_TR[text] && UZ_TR[text].cyrillic) return UZ_TR[text].cyrillic;
-        let out = "";
-        let i = 0;
-        const lower = text.toLowerCase();
-        while (i < text.length) {
-          const two = lower.slice(i, i + 2);
-          if (UZ_TO_CYR[two]) {
-            const c = UZ_TO_CYR[two];
-            out += (text[i] === text[i].toUpperCase() && text[i] !== text[i].toLowerCase()) ? c.toUpperCase() : c;
-            i += 2; continue;
-          }
-          const one = lower[i];
-          if (UZ_TO_CYR[one]) {
-            const c = UZ_TO_CYR[one];
-            out += (text[i] === text[i].toUpperCase() && text[i] !== text[i].toLowerCase()) ? c.toUpperCase() : c;
-            i += 1; continue;
-          }
-          out += text[i];
-          i += 1;
-        }
-        return out;
-      }
+    function tStr(text) {
+      if (currentScript === "turkish") return toTurkish(text);
+      if (currentScript === "cyrillic") return toCyrillic(text);
       return text;
     }
 
-    function getScript() { return localStorage.getItem(PREF_SCRIPT) || "latin"; }
-    function tStr(str) { return convertUzText(str, getScript()); }
-    function applyScriptToStaticDom() {
-      const sc = getScript();
-      document.body.classList.toggle("ar-ui", sc === "arabic");
+    function setScript(mode) {
+      currentScript = mode;
+      localStorage.setItem(SCRIPT_STORE, mode);
+      document.documentElement.setAttribute("data-script", mode);
+      document.body.classList.toggle("ar-ui", mode === "arabic");
+      ["latin", "turkish", "cyrillic", "arabic"].forEach(m => {
+        const el = document.getElementById("sc-" + m);
+        if (el) el.classList.toggle("active", m === mode);
+      });
       document.querySelectorAll("[data-t]").forEach(el => {
+        const key = el.getAttribute("data-t");
         if (!el.dataset.orig) el.dataset.orig = el.textContent;
-        el.textContent = tStr(el.dataset.orig);
+        if (mode === "arabic" && AR_LABELS[key]) el.textContent = AR_LABELS[key];
+        else el.textContent = tStr(el.dataset.orig);
       });
-    }
-
-    function setScript(sc) {
-      localStorage.setItem(PREF_SCRIPT, sc);
-      ["latin", "turkish", "cyrillic", "arabic"].forEach(id => {
-        const el = document.getElementById("sc-" + id);
-        if (el) el.classList.toggle("active", id === sc);
-      });
-      applyScriptToStaticDom();
       renderTopWisdom();
-      renderContinueBanner();
       renderBooks();
-      if (currentBook) renderLevels(currentBook);
-      if (currentLevel) renderVahdas(currentLevel);
+      if (currentBook) renderLevels();
+      if (currentLevel) renderVahdas();
       if (currentVahda) renderWohda1Suite();
-      if (document.getElementById("screenReports")?.classList.contains("active")) renderHabitReport();
-      if (document.getElementById("screenErrors")?.classList.contains("active")) renderErrorsScreen();
-      if (document.getElementById("screenMashqRun")?.classList.contains("active")) renderMashqQuestion();
       if (document.getElementById("screenWohda1Runner")?.classList.contains("active")) renderW1Runner();
+      if (currentMashq) renderQuestion();
+      renderErrorsScreen();
+      renderHabitReport();
+      renderVideos();
+      renderThemes();
+      renderContinueBanner();
+      updateTopbar();
     }
 
-    function applyFont(fontId, save = false) {
-      document.documentElement.setAttribute("data-font", fontId);
-      if (save) localStorage.setItem(PREF_FONT, fontId);
-      ["amiri", "naskh"].forEach(id => {
-        const el = document.getElementById("fn-" + id);
-        if (el) el.classList.toggle("active", id === fontId);
+    function playCelebrationSound() {
+      try {
+        const AudioCtx = window.AudioContext || window.webkitAudioContext;
+        if (!AudioCtx) return;
+        const ctx = new AudioCtx();
+        const notes = [523.25, 659.25, 783.99, 1046.5];
+        notes.forEach((freq, i) => {
+          const osc = ctx.createOscillator();
+          const gain = ctx.createGain();
+          osc.type = "triangle";
+          osc.frequency.setValueAtTime(freq, ctx.currentTime + i * 0.08);
+          gain.gain.setValueAtTime(0.001, ctx.currentTime + i * 0.08);
+          gain.gain.exponentialRampToValueAtTime(0.14, ctx.currentTime + i * 0.08 + 0.02);
+          gain.gain.exponentialRampToValueAtTime(0.001, ctx.currentTime + i * 0.08 + 0.32);
+          osc.connect(gain);
+          gain.connect(ctx.destination);
+          osc.start(ctx.currentTime + i * 0.08);
+          osc.stop(ctx.currentTime + i * 0.08 + 0.34);
+        });
+      } catch (e) {}
+    }
+
+    function launchFireworksConfetti() {
+      let canvas = document.getElementById("celebrationCanvas");
+      if (!canvas) {
+        canvas = document.createElement("canvas");
+        canvas.id = "celebrationCanvas";
+        document.body.appendChild(canvas);
+      }
+      const ctx = canvas.getContext("2d");
+      canvas.width = window.innerWidth;
+      canvas.height = window.innerHeight;
+      const colors = ["#10B981", "#F59E0B", "#3B82F6", "#EC4899", "#8B5CF6", "#F97316", "#14B8A6"];
+      const particles = [];
+      const origins = [
+        { x: canvas.width * 0.25, y: canvas.height * 0.42 },
+        { x: canvas.width * 0.5,  y: canvas.height * 0.32 },
+        { x: canvas.width * 0.75, y: canvas.height * 0.42 }
+      ];
+      origins.forEach(orig => {
+        for (let i = 0; i < 42; i++) {
+          const angle = (Math.PI * 2 * i) / 42 + (Math.random() - 0.5) * 0.2;
+          const speed = 3 + Math.random() * 6.5;
+          particles.push({
+            x: orig.x, y: orig.y,
+            vx: Math.cos(angle) * speed,
+            vy: Math.sin(angle) * speed - 1.5,
+            size: 5 + Math.random() * 5,
+            color: colors[Math.floor(Math.random() * colors.length)],
+            rot: Math.random() * 360,
+            vRot: (Math.random() - 0.5) * 14,
+            alpha: 1,
+            shape: Math.random() > 0.45 ? "rect" : "circle"
+          });
+        }
       });
-      renderTopWisdom();
-      if (document.getElementById("screenMashqRun")?.classList.contains("active")) renderMashqQuestion();
-      if (document.getElementById("screenWohda1Runner")?.classList.contains("active")) renderW1Runner();
+
+      let frame = 0;
+      function animate() {
+        frame++;
+        ctx.clearRect(0, 0, canvas.width, canvas.height);
+        particles.forEach(p => {
+          p.x += p.vx;
+          p.y += p.vy;
+          p.vy += 0.16;
+          p.vx *= 0.985;
+          p.rot += p.vRot;
+          p.alpha -= 0.014;
+          if (p.alpha <= 0) return;
+          ctx.save();
+          ctx.globalAlpha = Math.max(0, p.alpha);
+          ctx.translate(p.x, p.y);
+          ctx.rotate((p.rot * Math.PI) / 180);
+          ctx.fillStyle = p.color;
+          if (p.shape === "rect") {
+            ctx.fillRect(-p.size / 2, -p.size / 2, p.size, p.size * 0.65);
+          } else {
+            ctx.beginPath();
+            ctx.arc(0, 0, p.size * 0.5, 0, Math.PI * 2);
+            ctx.fill();
+          }
+          ctx.restore();
+        });
+        if (frame < 78) requestAnimationFrame(animate);
+        else ctx.clearRect(0, 0, canvas.width, canvas.height);
+      }
+      animate();
     }
 
-    function hexToRgb(hex) {
-      const clean = (hex || "").replace("#", "");
-      if (clean.length !== 6) return { r: 20, g: 83, b: 59 };
-      return { r: parseInt(clean.slice(0, 2), 16), g: parseInt(clean.slice(2, 4), 16), b: parseInt(clean.slice(4, 6), 16) };
-    }
-    function shadeHex(hex, percent) {
-      const { r, g, b } = hexToRgb(hex);
-      const t = percent < 0 ? 0 : 255;
-      const p = Math.abs(percent) / 100;
-      const nr = Math.round((t - r) * p) + r;
-      const ng = Math.round((t - g) * p) + g;
-      const nb = Math.round((t - b) * p) + b;
-      return "#" + [nr, ng, nb].map(v => Math.max(0, Math.min(255, v)).toString(16).padStart(2, "0")).join("");
-    }
-    function setAccentColor(hex, save = true) {
-      if (!/^#[0-9A-Fa-f]{6}$/.test(hex)) return;
-      const root = document.documentElement.style;
-      const { r, g, b } = hexToRgb(hex);
-      const dark = shadeHex(hex, -28);
-      const light = shadeHex(hex, 22);
-      root.setProperty("--accent", hex);
-      root.setProperty("--accent-hover", dark);
-      root.setProperty("--accent-soft", `rgba(${r}, ${g}, ${b}, 0.14)`);
-      root.setProperty("--geo-bg", hex);
-      root.setProperty("--book-grad", `linear-gradient(135deg, ${dark} 0%, ${hex} 52%, ${light} 100%)`);
-      const picker = document.getElementById("customColorPicker");
-      if (picker) picker.value = hex;
-      if (save) localStorage.setItem(PREF_ACCENT, hex);
+    function showSadEmojiPopup() {
+      document.querySelectorAll(".sad-gif-toast").forEach(el => el.remove());
+      const box = document.createElement("div");
+      box.className = "sad-gif-toast";
+      box.innerHTML = `
+        <svg class="sad-gif-face" viewBox="0 0 72 72" fill="none" xmlns="http://www.w3.org/2000/svg">
+          <circle cx="36" cy="36" r="30" fill="#FDE68A" stroke="#D97706" stroke-width="3"/>
+          <path class="sad-brow-left" d="M18 25 C22 21, 27 21, 30 24" stroke="#78350F" stroke-width="3" stroke-linecap="round"/>
+          <path class="sad-brow-right" d="M54 25 C50 21, 45 21, 42 24" stroke="#78350F" stroke-width="3" stroke-linecap="round"/>
+          <circle cx="25" cy="32" r="3.5" fill="#451A03"/>
+          <circle cx="47" cy="32" r="3.5" fill="#451A03"/>
+          <path d="M24 51 C29 43, 43 43, 48 51" stroke="#78350F" stroke-width="3.5" stroke-linecap="round"/>
+          <path class="sad-tear-drop" d="M21 36 C21 36, 17 42, 21 45 C25 42, 21 36, 21 36 Z" fill="#38BDF8"/>
+        </svg>
+        <div style="font-size:13.5px;font-weight:800;">${tStr("Xato! Qayta urinib ko‘ring")}</div>
+      `;
+      document.body.appendChild(box);
+      setTimeout(() => box.remove(), 1780);
     }
 
-    function applyTheme(themeId, save = false) {
-      document.documentElement.setAttribute("data-theme", themeId);
-      if (save) localStorage.setItem(PREF_THEME, themeId);
-      renderThemeOptions();
+    function triggerRewardFX(isCorrect) {
+      if (isCorrect) {
+        playCelebrationSound();
+        launchFireworksConfetti();
+        if (window.Telegram?.WebApp?.HapticFeedback) {
+          window.Telegram.WebApp.HapticFeedback.notificationOccurred("success");
+        }
+      } else {
+        showSadEmojiPopup();
+        if (window.Telegram?.WebApp?.HapticFeedback) {
+          window.Telegram.WebApp.HapticFeedback.notificationOccurred("error");
+        }
+      }
     }
-    function renderThemeOptions() {
-      const wrap = document.getElementById("themeOptionsList");
+
+    function readSavedErrors() {
+      try { return JSON.parse(localStorage.getItem(ERRORS_STORE) || "[]"); } catch (e) { return []; }
+    }
+    function writeSavedErrors(list) {
+      localStorage.setItem(ERRORS_STORE, JSON.stringify(list));
+      updateErrorNavBadge();
+    }
+    function recordGlobalError(entry) {
+      const list = readSavedErrors();
+      const idx = list.findIndex(x => x.uid === entry.uid);
+      const item = { ...entry, time: new Date().toLocaleTimeString([], { hour: "2-digit", minute: "2-digit" }) };
+      if (idx >= 0) list[idx] = item;
+      else list.unshift(item);
+      writeSavedErrors(list);
+    }
+    function clearSavedErrors() {
+      writeSavedErrors([]);
+      renderErrorsScreen();
+    }
+    function updateErrorNavBadge() {
+      const count = readSavedErrors().length;
+      const badge = document.getElementById("errNavBadge");
+      if (!badge) return;
+      badge.textContent = count;
+      badge.classList.toggle("show", count > 0);
+    }
+
+    function renderErrorsScreen() {
+      const wrap = document.getElementById("errorsListWrap");
       if (!wrap) return;
-      const cur = document.documentElement.getAttribute("data-theme") || "sepia";
-      wrap.innerHTML = THEMES.map(th => `
-        <div class="theme-card ${th.id === cur ? "active" : ""}" onclick="applyTheme('${th.id}', true)">
-          <div>
-            <b>${tStr(th.name)}</b>
-            <div style="font-size:11.5px;color:var(--muted);">${tStr(th.sub)}</div>
+      const list = readSavedErrors();
+      if (!list.length) {
+        wrap.innerHTML = `<div class="card"><div class="vahda-sub">${tStr("Hozircha saqlangan xatolar yo‘q. Mashqlarda xato qilsangiz, shu yerda bo‘limi bilan ko‘rinadi.")}</div></div>`;
+        return;
+      }
+      wrap.innerHTML = list.map((err, idx) => `
+        <div class="err-item-card">
+          <div class="err-loc-line">📍 ${tStr(err.bookTitle)} • ${err.level} • ${tStr(err.vahdaCode)} • ${tStr(err.mashqTitle)}</div>
+          <div class="err-q-line">${tStr(err.question)}</div>
+          <div class="err-ans-box">
+            <div style="color:var(--err-text);font-weight:700;">❌ ${tStr("Sizning javob")}: <span class="ar-text">${err.userAnswer}</span></div>
+            <div style="color:var(--ok-text);font-weight:700;margin-top:3px;">✅ ${tStr("To‘g‘ri javob")}: <span class="ar-text">${err.correctAnswer}</span></div>
           </div>
-          <span style="font-weight:800;color:var(--accent);">${th.id === cur ? "✓" : ""}</span>
+          <button class="btn secondary" onclick="openErrorSource(${idx})">→ ${tStr("Shu mashqqa o‘tish")}</button>
+        </div>
+      `).join("");
+    }
+
+    function openErrorSource(idx) {
+      const err = readSavedErrors()[idx];
+      if (!err) return;
+      const b = BOOKS_DATA.find(x => x.title === err.bookTitle) || BOOKS_DATA[0];
+      currentBook = b;
+      const lv = b.levels.find(x => x.level === err.level) || b.levels[0];
+      currentLevel = lv;
+      const vh = lv.vahdas.find(x => x.code === err.vahdaCode) || lv.vahdas[0];
+      currentVahda = vh;
+      if (err.uid && err.uid.startsWith("w1-")) {
+        const parts = err.uid.split("-");
+        const stepNum = parseInt(parts[parts.length - 1], 10) || 0;
+        const matchedEx = WOHDA_1_SUITE.exercises.find(e => e.title === err.mashqTitle) || WOHDA_1_SUITE.exercises[2];
+        openW1Exercise(matchedEx.id, stepNum);
+        return;
+      }
+      const mq = vh.mashqs.find(x => x.title === err.mashqTitle) || vh.mashqs[0];
+      if (mq) startMashq(mq, Math.max(0, (err.qNumber || 1) - 1));
+    }
+
+    function saveLastPosition(qIdx) {
+      if (!currentBook || !currentLevel || !currentVahda || !currentMashq) return;
+      const qObj = activeQuestions[qIdx];
+      const suiteExId = currentMashq.suiteExId || (currentMashq.id === "m1" ? "test_30" : "translate_30");
+      w1State.stepPositions[suiteExId] = qIdx;
+      w1State.selectedId = suiteExId;
+      saveW1SuiteProgress();
+      recordCompletedTaskForToday(currentMashq.title, `${currentVahda.code} • ${qIdx + 1}/${activeQuestions.length}`);
+
+      const pos = {
+        sourceType: "classic_mashq",
+        exerciseId: suiteExId,
+        bookId: currentBook.id, bookTitle: currentBook.title, level: currentLevel.level,
+        vahdaId: currentVahda.id, vahdaCode: currentVahda.code, vahdaTitle: currentVahda.uzTitle,
+        mashqId: currentMashq.id, mashqTitle: currentMashq.title,
+        stickerIcon: suiteExId === "test_30" ? "🎯" : "🖋️",
+        stickerBg: suiteExId === "test_30" ? "#E8F5E9" : "#FFF8E1",
+        questionIndex: qIdx, questionNumber: qObj ? qObj.id : (qIdx + 1),
+        totalCount: activeQuestions.length,
+        doneCount: Object.values(w1State.completed || {}).filter(Boolean).length,
+        updatedAtMs: Date.now()
+      };
+      localStorage.setItem(LAST_POS_STORE, JSON.stringify(pos));
+      renderContinueBanner();
+    }
+
+    function renderContinueBanner() {
+      const slot = document.getElementById("topContinueSlot");
+      if (!slot) return;
+      const isBooksScreen = document.getElementById("screenBooks")?.classList.contains("active");
+      if (!isBooksScreen) {
+        slot.innerHTML = "";
+        return;
+      }
+
+      let pos = null;
+      try { pos = JSON.parse(localStorage.getItem(LAST_POS_STORE) || "null"); } catch (e) {}
+      if (!pos) { slot.innerHTML = ""; return; }
+
+      const icon = pos.stickerIcon || "🎯";
+      const bg = pos.stickerBg || "#E8F5E9";
+      const stepLabel = typeof pos.questionNumber === "number" ? `${pos.questionNumber}-${tStr("savol")}` : tStr(String(pos.questionNumber || "1-qadam"));
+
+      slot.innerHTML = `
+        <div class="continue-card">
+          <div style="display:flex;align-items:center;gap:11px;min-width:0;flex:1;">
+            <div class="continue-sticker" style="background:${bg};">${icon}</div>
+            <div style="min-width:0;">
+              <div class="continue-meta">⏱ ${tStr("OXIRGI TO‘XTAGAN JOYINGIZ")}</div>
+              <div class="continue-title">${tStr(pos.bookTitle)} • ${pos.level} • ${tStr(pos.vahdaCode)}</div>
+              <div class="continue-sub">${tStr(pos.mashqTitle)} — <b>${stepLabel}</b></div>
+            </div>
+          </div>
+          <button class="btn" onclick="resumeLastPosition()">▶ ${tStr("Davom ettirish")}</button>
+        </div>
+      `;
+    }
+
+    function resumeLastPosition() {
+      let pos = null;
+      try { pos = JSON.parse(localStorage.getItem(LAST_POS_STORE) || "null"); } catch (e) {}
+      if (!pos) return;
+      const b = BOOKS_DATA.find(x => x.id === pos.bookId) || BOOKS_DATA[0];
+      currentBook = b;
+      const lv = b.levels.find(x => x.level === pos.level) || b.levels[0];
+      currentLevel = lv;
+      const vh = lv.vahdas.find(x => x.id === pos.vahdaId) || lv.vahdas[0];
+      currentVahda = vh;
+
+      if (pos.sourceType === "w1_suite" && pos.exerciseId) {
+        openW1Exercise(pos.exerciseId, pos.questionIndex || 0);
+        return;
+      }
+      const mq = vh.mashqs.find(x => x.id === pos.mashqId) || vh.mashqs[0];
+      if (mq) startMashq(mq, pos.questionIndex || 0);
+    }
+
+    function renderVideos() {
+      const wrap = document.getElementById("videosList");
+      if (!wrap) return;
+      let vids = [];
+      try { vids = JSON.parse(localStorage.getItem(VIDEOS_STORE) || "[]"); } catch (e) {}
+      if (!vids.length) {
+        wrap.innerHTML = `<div class="card"><div class="vahda-sub">${tStr("Hozircha video vazifalar yo‘q.")}</div></div>`;
+        return;
+      }
+      wrap.innerHTML = vids.map(v => `
+        <div class="card">
+          <div class="vahda-title">${tStr(v.title || "Video dars")}</div>
+          <div class="vahda-sub">${tStr(v.desc || "")}</div>
         </div>
       `).join("");
     }
 
     function getDeviceId() {
-      let id = localStorage.getItem(DEVICE_ID_KEY);
+      let id = localStorage.getItem(DEVICE_STORE);
       if (!id) {
-        id = "dev-" + Math.random().toString(36).slice(2, 10) + "-" + Date.now().toString(36);
-        localStorage.setItem(DEVICE_ID_KEY, id);
+        id = "DEV-" + Math.random().toString(36).substring(2, 7).toUpperCase();
+        localStorage.setItem(DEVICE_STORE, id);
       }
       return id;
     }
+    function readLocalUsers() {
+      try { return JSON.parse(localStorage.getItem(USERS_STORE) || "[]"); } catch (e) { return []; }
+    }
+    function writeLocalUsers(list) { localStorage.setItem(USERS_STORE, JSON.stringify(list)); }
     function readSession() {
-      try {
-        const s = JSON.parse(localStorage.getItem(SESSION_KEY) || "null");
-        if (!s || !s.email) return null;
-        if (s.deviceId && s.deviceId !== getDeviceId()) { localStorage.removeItem(SESSION_KEY); return null; }
-        return s;
-      } catch (e) { return null; }
+      try { return JSON.parse(localStorage.getItem(SESSION_STORE) || "null"); } catch (e) { return null; }
     }
-    function writeSession(obj) { localStorage.setItem(SESSION_KEY, JSON.stringify({ ...obj, deviceId: getDeviceId() })); }
-    function readLocalUsers() { try { return JSON.parse(localStorage.getItem(LOCAL_USERS_KEY) || "[]"); } catch (e) { return []; } }
-    function writeLocalUsers(arr) { localStorage.setItem(LOCAL_USERS_KEY, JSON.stringify(arr)); }
-    function readLocalRequests() { try { return JSON.parse(localStorage.getItem(LOCAL_REQS_KEY) || "[]"); } catch (e) { return []; } }
-    function writeLocalRequests(arr) { localStorage.setItem(LOCAL_REQS_KEY, JSON.stringify(arr)); }
-    function hashPass(pw) {
-      let h = 2166136261;
-      for (let i = 0; i < pw.length; i++) { h ^= pw.charCodeAt(i); h = Math.imul(h, 16777619); }
-      return "p_" + (h >>> 0).toString(16);
+    function writeSession(obj) {
+      if (obj) localStorage.setItem(SESSION_STORE, JSON.stringify(obj));
+      else localStorage.removeItem(SESSION_STORE);
+      updateNavAuthLabel();
+      updateSessionBanner();
     }
 
-    async function fbGet(path) {
-      if (!FIREBASE_DB_URL) return null;
-      const r = await fetch(`${FIREBASE_DB_URL}/${path}.json`);
-      if (!r.ok) throw new Error("Firebase read error");
-      return await r.json();
+    async function fbRequest(path, method = "GET", body = null) {
+      const url = `${FIREBASE_DB_URL}/${APP_ID}/${path}.json`;
+      const opts = { method, headers: { "Content-Type": "application/json" } };
+      if (body !== null) opts.body = JSON.stringify(body);
+      const res = await fetch(url, opts);
+      if (!res.ok) throw new Error("HTTP " + res.status);
+      return await res.json();
     }
-    async function fbPut(path, data) {
-      if (!FIREBASE_DB_URL) return null;
-      const r = await fetch(`${FIREBASE_DB_URL}/${path}.json`, {
-        method: "PUT", headers: { "Content-Type": "application/json" }, body: JSON.stringify(data)
-      });
-      if (!r.ok) throw new Error("Firebase write error");
-      return await r.json();
+    function emailToKey(email) { return email.toLowerCase().replace(/[^a-z0-9]/g, "_"); }
+    function normalizePhone(raw) {
+      let d = String(raw || "").replace(/\D/g, "");
+      if (d.startsWith("998") && d.length === 12) d = d.slice(3);
+      return d;
     }
-    async function fbDelete(path) {
-      if (!FIREBASE_DB_URL) return null;
-      const r = await fetch(`${FIREBASE_DB_URL}/${path}.json`, { method: "DELETE" });
-      if (!r.ok) throw new Error("Firebase delete error");
-      return true;
-    }
-
-    let pendingRequests = [];
-    let approvedUsers = [];
-    let currentAuthMode = "register";
-    let verifiedEmailForSetup = "";
-    let verifiedNameForSetup = "";
 
     function switchAuthMode(mode) {
-      currentAuthMode = mode;
       document.getElementById("tabRegBtn").classList.toggle("active", mode === "register");
       document.getElementById("tabLoginBtn").classList.toggle("active", mode === "login");
       document.getElementById("boxRegister").style.display = mode === "register" ? "block" : "none";
@@ -3754,529 +4260,401 @@ body.ar-ui { font-family: var(--ar-font), var(--ui-font); }
       document.getElementById("authCardTitle").textContent = tStr(mode === "register" ? "Ro‘yxatdan o‘tish" : "Kirish");
     }
 
-    function showAuthMsg(id, text, type) {
-      const el = document.getElementById(id);
-      if (!el) return;
-      el.className = "msg-box " + (type || "warn");
-      el.textContent = tStr(text);
-      el.style.display = "block";
+    function showRegMsg(type, html) {
+      const el = document.getElementById("regMessage");
+      el.className = "msg-box " + type;
+      el.innerHTML = html;
     }
-
-    function refreshAuthUi() {
-      const sess = readSession();
-      const infoBox = document.getElementById("sessionInfoBox");
-      const adminPanel = document.getElementById("adminPanelInline");
-      const navAuth = document.getElementById("navAuth");
-      const badge = document.getElementById("deviceIdBadge");
-      if (badge) badge.textContent = "ID: " + getDeviceId();
-
-      if (sess) {
-        infoBox.style.display = "block";
-        infoBox.className = "msg-box ok";
-        infoBox.innerHTML = `✅ ${tStr("Kirilgan")}: <b>${sess.name}</b> (${sess.email}) • <a href="#" onclick="logoutAll();return false;">${tStr("Chiqish")}</a>`;
-        navAuth.querySelector("span:last-child").textContent = tStr("Profil");
-        if (sess.role === "admin") {
-          adminPanel.style.display = "block";
-          renderAdminPanel();
-        } else {
-          adminPanel.style.display = "none";
-        }
-      } else {
-        infoBox.style.display = "none";
-        adminPanel.style.display = "none";
-        navAuth.querySelector("span:last-child").textContent = tStr("Kirish");
-      }
-    }
-
-    async function syncAllSources(showFeedback = false) {
-      const pill = document.getElementById("cloudStatusPill");
-      let cloudReqs = null, cloudUsers = null;
-      try {
-        [cloudReqs, cloudUsers] = await Promise.all([fbGet("access_requests"), fbGet("approved_users")]);
-        if (pill) { pill.textContent = "Firebase ulandi ✓"; pill.className = "pill ok"; }
-      } catch (e) {
-        if (pill) { pill.textContent = "Lokal rejim (Firebase tekshirilmadi)"; pill.className = "pill warn"; }
-      }
-
-      const localReqs = readLocalRequests();
-      const mapReq = new Map();
-      localReqs.forEach(r => { if (r && r.email) mapReq.set(r.email.toLowerCase(), r); });
-      if (cloudReqs && typeof cloudReqs === "object") {
-        Object.values(cloudReqs).forEach(r => { if (r && r.email) mapReq.set(r.email.toLowerCase(), r); });
-      }
-      pendingRequests = Array.from(mapReq.values());
-      writeLocalRequests(pendingRequests);
-
-      const localUsers = readLocalUsers();
-      const mapUsers = new Map();
-      localUsers.forEach(u => { if (u && u.email) mapUsers.set(u.email.toLowerCase(), u); });
-      if (cloudUsers && typeof cloudUsers === "object") {
-        Object.values(cloudUsers).forEach(u => {
-          if (u && u.email) {
-            const prev = mapUsers.get(u.email.toLowerCase()) || {};
-            mapUsers.set(u.email.toLowerCase(), {
-              ...prev,
-              ...u,
-              unlockedUnits: Array.isArray(u.unlockedUnits) ? u.unlockedUnits : (prev.unlockedUnits || ["vahda-1"])
-            });
-          }
-        });
-      }
-      approvedUsers = Array.from(mapUsers.values());
-      writeLocalUsers(approvedUsers);
-
-      const sess = readSession();
-      if (sess && sess.role !== "admin") {
-        const me = approvedUsers.find(u => u.email.toLowerCase() === sess.email.toLowerCase());
-        if (me && me.deviceId && me.deviceId !== getDeviceId()) {
-          localStorage.removeItem(SESSION_KEY);
-          refreshAuthUi();
-          showAuthMsg("loginMessage", "Bu akkaunt boshqa qurilmada faol.", "err");
-        }
-      }
-      if (sess && sess.role === "admin") renderAdminPanel();
-      if (showFeedback) showAuthMsg("loginMessage", "Yangilandi.", "ok");
+    function showLoginMsg(type, html) {
+      const el = document.getElementById("loginMessage");
+      el.className = "msg-box " + type;
+      el.innerHTML = html;
     }
 
     async function submitEmailRequest() {
       const name = document.getElementById("regNameInput").value.trim();
       const email = document.getElementById("regEmailInput").value.trim().toLowerCase();
-      if (!name) return showAuthMsg("regMessage", "Ismingizni kiriting.", "err");
-      if (!email || !email.includes("@")) return showAuthMsg("regMessage", "To‘g‘ri email kiriting.", "err");
-      await syncAllSources(false);
-
-      const existsUser = approvedUsers.find(u => u.email.toLowerCase() === email);
-      if (existsUser) {
-        if (existsUser.phone && existsUser.passHash) {
-          return showAuthMsg("regMessage", "Bu email allaqachon tasdiqlangan. «Kirish» bo‘limidan kiring.", "ok");
-        }
-        verifiedEmailForSetup = email;
-        verifiedNameForSetup = existsUser.name || name;
-        document.getElementById("phonePassSetupArea").style.display = "block";
-        return showAuthMsg("regMessage", "Email tasdiqlangan! Telefon va parol kiriting.", "ok");
+      if (!name || !email.includes("@")) {
+        showRegMsg("err", tStr("Ism va to‘g‘ri email manzilini kiriting."));
+        return;
       }
+      if (email === ADMIN_EMAIL) {
+        writeSession({ name: "Admin", email: ADMIN_EMAIL, role: "admin" });
+        document.getElementById("adminPanelInline").style.display = "block";
+        showRegMsg("ok", tStr("Admin paneli ochildi!"));
+        syncAllSources(true);
+        return;
+      }
+      const btn = document.getElementById("btnSubmitReq");
+      btn.disabled = true; btn.textContent = tStr("Yuborilmoqda...");
+      const now = new Date().toLocaleString();
+      const devId = getDeviceId();
+      const key = emailToKey(email);
 
-      const reqObj = { name, email, status: "pending", requestedAt: new Date().toISOString() };
-      const idx = pendingRequests.findIndex(r => r.email.toLowerCase() === email);
-      if (idx >= 0) pendingRequests[idx] = { ...pendingRequests[idx], ...reqObj };
-      else pendingRequests.push(reqObj);
-      writeLocalRequests(pendingRequests);
-      try { await fbPut("access_requests/" + encodeURIComponent(email.replace(/\./g, "_")), reqObj); } catch (e) {}
+      let users = readLocalUsers();
+      let existing = users.find(u => u.email === email);
+      if (!existing) {
+        existing = { name, email, phone: "", password: "", status: "pending", deviceId: devId, unlockedUnits: ["vahda-1"], createdAt: now };
+        users.unshift(existing);
+      } else {
+        existing.name = name;
+      }
+      writeLocalUsers(users);
+      pendingAuthEmail = email;
 
-      document.getElementById("phonePassSetupArea").style.display = "none";
-      showAuthMsg("regMessage", "So‘rovingiz yuborildi. Admin ruxsat bergach, telefon va parol kiritib kirasiz.", "ok");
+      try {
+        const remote = await fbRequest(`users/${key}`, "GET");
+        if (remote && remote.status === "approved") {
+          existing.status = "approved";
+          existing.phone = remote.phone || existing.phone;
+          existing.password = remote.password || existing.password;
+          existing.unlockedUnits = remote.unlockedUnits || ["vahda-1"];
+          writeLocalUsers(users);
+        } else {
+          await fbRequest(`users/${key}`, "PUT", existing);
+        }
+      } catch (e) {}
+
+      btn.disabled = false; btn.textContent = tStr("Ro‘yxatdan o‘tish");
+      if (existing.status === "approved") {
+        document.getElementById("phonePassSetupArea").style.display = "block";
+        showRegMsg("ok", tStr("Ruxsat berilgan! Endi telefon raqam va parol o‘rnating."));
+      } else {
+        document.getElementById("phonePassSetupArea").style.display = "none";
+        showRegMsg("warn", `⏳ <b>${email}</b> ${tStr("uchun so‘rov yuborildi. Admin ruxsat berguncha kuting.")}`);
+      }
     }
 
     async function savePhoneAndEnter() {
-      const phone = document.getElementById("setupPhoneInput").value.trim();
-      const pass = document.getElementById("setupPassInput").value;
-      const email = (verifiedEmailForSetup || document.getElementById("regEmailInput").value.trim()).toLowerCase();
-      const name = verifiedNameForSetup || document.getElementById("regNameInput").value.trim() || "Foydalanuvchi";
-      if (!phone || phone.replace(/\D/g, "").length < 7) return showAuthMsg("regMessage", "Telefon raqamni to‘g‘ri kiriting.", "err");
-      if (!pass || pass.length < 6) return showAuthMsg("regMessage", "Parol kamida 6 belgidan iborat bo‘lsin.", "err");
+      const email = pendingAuthEmail || document.getElementById("regEmailInput").value.trim().toLowerCase();
+      const phone = normalizePhone(document.getElementById("setupPhoneInput").value);
+      const pass = document.getElementById("setupPassInput").value.trim();
+      if (phone.length < 7) { showRegMsg("err", tStr("Telefon raqamini to‘liq kiriting.")); return; }
+      if (pass.length < 6) { showRegMsg("err", tStr("Parol kamida 6 ta belgidan iborat bo‘lsin.")); return; }
 
-      await syncAllSources(false);
-      const userObj = {
-        name, email, phone, passHash: hashPass(pass),
-        role: "student", unlockedUnits: ["vahda-1"],
-        deviceId: getDeviceId(), approvedAt: new Date().toISOString()
-      };
-      const uIdx = approvedUsers.findIndex(u => u.email.toLowerCase() === email);
-      if (uIdx >= 0) approvedUsers[uIdx] = { ...approvedUsers[uIdx], ...userObj };
-      else approvedUsers.push(userObj);
-      writeLocalUsers(approvedUsers);
+      let users = readLocalUsers();
+      let u = users.find(x => x.email === email);
+      if (!u) { showRegMsg("err", tStr("Avval email orqali ro‘yxatdan o‘ting.")); return; }
+      u.phone = phone;
+      u.password = pass;
+      writeLocalUsers(users);
+      try { await fbRequest(`users/${emailToKey(email)}`, "PATCH", { phone, password: pass }); } catch (e) {}
 
-      pendingRequests = pendingRequests.filter(r => r.email.toLowerCase() !== email);
-      writeLocalRequests(pendingRequests);
-
-      try {
-        await fbPut("approved_users/" + encodeURIComponent(email.replace(/\./g, "_")), userObj);
-        await fbDelete("access_requests/" + encodeURIComponent(email.replace(/\./g, "_")));
-      } catch (e) {}
-
-      writeSession({ name, email, phone, role: "student", unlockedUnits: ["vahda-1"] });
-      refreshAuthUi();
-      showAuthMsg("regMessage", "Ma’lumotlar saqlandi! Platformaga kirdingiz.", "ok");
+      writeSession({ name: u.name, email: u.email, phone: u.phone, role: "student" });
+      showRegMsg("ok", tStr("Muvaffaqiyatli saqlandi! Tizimga kirdingiz."));
+      setTimeout(() => openMainTab("screenBooks"), 500);
     }
 
     async function loginAccount() {
-      const loginId = document.getElementById("loginIdInput").value.trim();
-      const pass = document.getElementById("loginPassInput").value;
-      if (!loginId || !pass) return showAuthMsg("loginMessage", "Email/telefon va parolni kiriting.", "err");
+      const idRaw = document.getElementById("loginIdInput").value.trim();
+      const pass = document.getElementById("loginPassInput").value.trim();
+      const lower = idRaw.toLowerCase();
+      if (!idRaw || !pass) { showLoginMsg("err", tStr("Login va parolni kiriting.")); return; }
 
-      if (loginId.toLowerCase() === ADMIN_EMAIL.toLowerCase() && pass === ADMIN_PASS) {
-        writeSession({ name: "Admin", email: ADMIN_EMAIL, role: "admin", unlockedUnits: ["vahda-1", "vahda-2", "vahda-3", "vahda-4"] });
-        refreshAuthUi();
-        await syncAllSources(false);
-        return showAuthMsg("loginMessage", "Admin sifatida kirdingiz.", "ok");
+      if (lower === ADMIN_EMAIL && pass === "14533B") {
+        writeSession({ name: "Admin", email: ADMIN_EMAIL, role: "admin" });
+        document.getElementById("adminPanelInline").style.display = "block";
+        showLoginMsg("ok", tStr("Admin sifatida kirdingiz!"));
+        syncAllSources(true);
+        return;
       }
 
-      await syncAllSources(false);
-      const normLogin = loginId.toLowerCase();
-      const digitsLogin = loginId.replace(/\D/g, "");
-      const found = approvedUsers.find(u => {
-        const em = (u.email || "").toLowerCase();
-        const phDigits = (u.phone || "").replace(/\D/g, "");
-        return (em && em === normLogin) || (digitsLogin.length >= 7 && phDigits === digitsLogin);
-      });
+      const normPhone = normalizePhone(idRaw);
+      let users = readLocalUsers();
+      try {
+        const all = await fbRequest("users", "GET");
+        if (all) {
+          users = Object.values(all);
+          writeLocalUsers(users);
+        }
+      } catch (e) {}
 
-      if (!found) {
-        const isPending = pendingRequests.some(r => r.email.toLowerCase() === normLogin);
-        return showAuthMsg("loginMessage", isPending ? "So‘rovingiz hali tasdiqlanmagan." : "Akkaunt topilmadi. Avval ro‘yxatdan o‘ting.", "err");
+      const found = users.find(u => u.email === lower || (normPhone && normalizePhone(u.phone) === normPhone));
+      if (!found) { showLoginMsg("err", tStr("Bunday foydalanuvchi topilmadi.")); return; }
+      if (found.status !== "approved") { showLoginMsg("warn", tStr("Hisobingizga hali admin ruxsat bermagan.")); return; }
+      if (!found.password) {
+        pendingAuthEmail = found.email;
+        switchAuthMode("register");
+        document.getElementById("regNameInput").value = found.name || "";
+        document.getElementById("regEmailInput").value = found.email;
+        document.getElementById("phonePassSetupArea").style.display = "block";
+        showRegMsg("ok", tStr("Ruxsat berilgan! Telefon raqam va parol o‘rnating."));
+        return;
       }
-      if (!found.passHash || found.passHash !== hashPass(pass)) {
-        return showAuthMsg("loginMessage", "Parol noto‘g‘ri.", "err");
-      }
-      if (found.deviceId && found.deviceId !== getDeviceId()) {
-        return showAuthMsg("loginMessage", "Bu akkaunt boshqa qurilmaga bog‘langan.", "err");
-      }
+      if (found.password !== pass) { showLoginMsg("err", tStr("Parol noto‘g‘ri.")); return; }
 
-      found.deviceId = getDeviceId();
-      if (!Array.isArray(found.unlockedUnits) || found.unlockedUnits.length === 0) {
-        found.unlockedUnits = ["vahda-1"];
-      }
-      writeLocalUsers(approvedUsers);
-      try { await fbPut("approved_users/" + encodeURIComponent(found.email.replace(/\./g, "_")), found); } catch (e) {}
-
-      writeSession({ name: found.name, email: found.email, phone: found.phone, role: "student", unlockedUnits: found.unlockedUnits });
-      refreshAuthUi();
-      showAuthMsg("loginMessage", "Xush kelibsiz, " + found.name + "!", "ok");
+      writeSession({ name: found.name, email: found.email, phone: found.phone, role: "student" });
+      showLoginMsg("ok", `${tStr("Xush kelibsiz")}, <b>${found.name}</b>!`);
+      setTimeout(() => openMainTab("screenBooks"), 500);
     }
 
     function logoutAll() {
-      localStorage.removeItem(SESSION_KEY);
-      refreshAuthUi();
+      writeSession(null);
+      document.getElementById("adminPanelInline").style.display = "none";
+      if (currentLevel) renderVahdas();
     }
 
-    function renderAdminPanel() {
-      const list = document.getElementById("adminRequestsList");
-      const cnt = document.getElementById("pendingCount");
-      if (!list || !cnt) return;
-      cnt.textContent = String(pendingRequests.length);
-
-      let html = "";
-      if (!pendingRequests.length) {
-        html += `<div class="vahda-sub" style="margin-bottom:10px;">Kutilayotgan so‘rov yo‘q.</div>`;
-      } else {
-        html += pendingRequests.map(r => `
-          <div class="user-row">
-            <div>
-              <b>${r.name}</b> <span class="pill warn">Kutilmoqda</span>
-              <div class="vahda-sub">${r.email}</div>
-            </div>
-            <div class="btn-row">
-              <button class="btn" onclick="approveReq('${encodeURIComponent(r.email)}')">Ruxsat berish</button>
-              <button class="btn danger" onclick="rejectReq('${encodeURIComponent(r.email)}')">Rad</button>
-            </div>
-          </div>
-        `).join("");
-      }
-
-      const students = approvedUsers.filter(u => u.role !== "admin");
-      if (students.length) {
-        html += `<div class="settings-lbl" style="margin-top:12px;">Tasdiqlangan talabalar (${students.length}):</div>`;
-        html += students.map(u => {
-          const units = Array.isArray(u.unlockedUnits) ? u.unlockedUnits : ["vahda-1"];
-          const hasV2 = units.includes("vahda-2");
-          return `
-            <div class="user-row">
-              <div>
-                <b>${u.name}</b> <span class="pill ok">Faol</span>
-                <div class="vahda-sub">${u.email} • ${u.phone || "—"} • Vahdalar: ${units.join(", ")}</div>
-              </div>
-              <div class="btn-row">
-                <button class="btn secondary" onclick="toggleStudentUnit('${encodeURIComponent(u.email)}', 'vahda-2')">
-                  ${hasV2 ? "2-Vahdani yopish" : "2-Vahdani ochish"}
-                </button>
-              </div>
-            </div>
-          `;
-        }).join("");
-      }
-
-      list.innerHTML = html;
+    function updateNavAuthLabel() {
+      const sess = readSession();
+      const btn = document.getElementById("navAuth");
+      if (!btn) return;
+      const lbl = btn.querySelector("span:last-child");
+      if (sess) lbl.textContent = sess.role === "admin" ? "Admin" : (sess.name.split(" ")[0] || tStr("Profil"));
+      else lbl.textContent = currentScript === "arabic" ? AR_LABELS.navAuth : tStr("Kirish");
     }
 
-    async function toggleStudentUnit(encEmail, unitKey) {
-      const email = decodeURIComponent(encEmail).toLowerCase();
-      const idx = approvedUsers.findIndex(u => u.email.toLowerCase() === email);
-      if (idx < 0) return;
-      const cur = Array.isArray(approvedUsers[idx].unlockedUnits) ? [...approvedUsers[idx].unlockedUnits] : ["vahda-1"];
-      if (cur.includes(unitKey)) {
-        approvedUsers[idx].unlockedUnits = cur.filter(x => x !== unitKey);
-      } else {
-        cur.push(unitKey);
-        approvedUsers[idx].unlockedUnits = cur;
+    function updateSessionBanner() {
+      const sess = readSession();
+      const box = document.getElementById("sessionInfoBox");
+      if (!box) return;
+      if (!sess) { box.style.display = "none"; return; }
+      box.style.display = "block";
+      box.innerHTML = `<div style="display:flex;justify-content:space-between;align-items:center;gap:8px;flex-wrap:wrap;">
+        <span>✅ <b>${sess.name}</b> (${sess.email})</span>
+        <button class="btn danger" style="padding:4px 9px;font-size:11.5px;" onclick="logoutAll()">${tStr("Chiqish")}</button>
+      </div>`;
+      if (sess.role === "admin") {
+        document.getElementById("adminPanelInline").style.display = "block";
       }
-      writeLocalUsers(approvedUsers);
-      try { await fbPut("approved_users/" + encodeURIComponent(email.replace(/\./g, "_")), approvedUsers[idx]); } catch (e) {}
-      renderAdminPanel();
     }
 
-    async function approveReq(encEmail) {
-      const email = decodeURIComponent(encEmail).toLowerCase();
-      const req = pendingRequests.find(r => r.email.toLowerCase() === email);
-      if (!req) return;
-      const userObj = {
-        name: req.name, email: req.email, phone: "", passHash: "",
-        role: "student", unlockedUnits: ["vahda-1"],
-        deviceId: "", approvedAt: new Date().toISOString()
-      };
-      const idx = approvedUsers.findIndex(u => u.email.toLowerCase() === email);
-      if (idx >= 0) approvedUsers[idx] = { ...approvedUsers[idx], ...userObj };
-      else approvedUsers.push(userObj);
-      writeLocalUsers(approvedUsers);
-
-      pendingRequests = pendingRequests.filter(r => r.email.toLowerCase() !== email);
-      writeLocalRequests(pendingRequests);
+    async function syncAllSources(manual = false) {
+      const pill = document.getElementById("cloudStatusPill");
+      if (pill) pill.textContent = tStr("Yangilanmoqda...");
       try {
-        await fbPut("approved_users/" + encodeURIComponent(email.replace(/\./g, "_")), userObj);
-        await fbDelete("access_requests/" + encodeURIComponent(email.replace(/\./g, "_")));
-      } catch (e) {}
-      renderAdminPanel();
-    }
-
-    async function rejectReq(encEmail) {
-      const email = decodeURIComponent(encEmail).toLowerCase();
-      pendingRequests = pendingRequests.filter(r => r.email.toLowerCase() !== email);
-      writeLocalRequests(pendingRequests);
-      try { await fbDelete("access_requests/" + encodeURIComponent(email.replace(/\./g, "_"))); } catch (e) {}
-      renderAdminPanel();
-    }
-
-    let currentBook = null, currentLevel = null, currentVahda = null, currentMashq = null;
-    let mqIndex = 0, mqCorrect = 0, mqWrong = 0, wrongOnly = false, hideTashkil = false;
-    let mqAnsweredMap = {}, activeQuestionList = [];
-    let navHistory = [{ screen: "screenBooks", title: "KITOBLAR", sub: "Arab tili platformasi", navId: "navBooks" }];
-
-    function fmtAr(text) { return hideTashkil ? stripTashkil(text || "") : (text || ""); }
-
-    function showScreen(id, title, sub, navId) {
-      document.querySelectorAll(".screen").forEach(s => s.classList.remove("active"));
-      const target = document.getElementById(id);
-      if (target) target.classList.add("active");
-      if (title) document.getElementById("topTitle").textContent = tStr(title);
-      if (sub) document.getElementById("topSub").textContent = tStr(sub);
-
-      document.querySelectorAll(".bnav-btn").forEach(b => b.classList.remove("active"));
-      if (navId) {
-        const nb = document.getElementById(navId);
-        if (nb) nb.classList.add("active");
+        const data = await fbRequest("users", "GET");
+        const list = data ? Object.values(data) : [];
+        writeLocalUsers(list);
+        if (pill) { pill.className = "pill ok"; pill.textContent = `Firebase ulangan (${list.length})`; }
+        renderAdminRequests(list);
+      } catch (e) {
+        if (pill) { pill.className = "pill warn"; pill.textContent = tStr("Lokal xotira rejimi"); }
+        renderAdminRequests(readLocalUsers());
       }
+    }
 
-      const backBtn = document.getElementById("backBtn");
-      backBtn.style.display = navHistory.length > 1 ? "inline-block" : "none";
+    function renderAdminRequests(list) {
+      const wrap = document.getElementById("adminRequestsList");
+      const cntEl = document.getElementById("pendingCount");
+      if (!wrap) return;
+      const pending = list.filter(u => u.status === "pending");
+      if (cntEl) cntEl.textContent = pending.length;
+      if (!list.length) {
+        wrap.innerHTML = `<div class="vahda-sub">${tStr("Hozircha so‘rovlar yo‘q.")}</div>`;
+        return;
+      }
+      wrap.innerHTML = list.map(u => `
+        <div class="user-row">
+          <div>
+            <b>${u.name || "Foydalanuvchi"}</b> <span class="pill ${u.status === "approved" ? "ok" : "warn"}">${u.status === "approved" ? "Ruxsat berilgan" : "Kutilmoqda"}</span>
+            <div style="font-size:12px;color:var(--muted);">${u.email} ${u.phone ? "• +998" + u.phone : ""}</div>
+          </div>
+          <div class="btn-row">
+            ${u.status !== "approved" ? `<button class="btn" onclick="approveUser('${u.email}')">✓ Ruxsat berish</button>` : ""}
+            <button class="btn danger" onclick="deleteUserReq('${u.email}')">✕</button>
+          </div>
+        </div>
+      `).join("");
+    }
 
+    async function approveUser(email) {
+      let users = readLocalUsers();
+      const u = users.find(x => x.email === email);
+      if (u) {
+        u.status = "approved";
+        if (!Array.isArray(u.unlockedUnits)) u.unlockedUnits = ["vahda-1"];
+        writeLocalUsers(users);
+      }
+      try { await fbRequest(`users/${emailToKey(email)}`, "PATCH", { status: "approved", unlockedUnits: ["vahda-1"] }); } catch (e) {}
+      syncAllSources(true);
+    }
+    async function deleteUserReq(email) {
+      let users = readLocalUsers().filter(x => x.email !== email);
+      writeLocalUsers(users);
+      try { await fbRequest(`users/${emailToKey(email)}`, "DELETE"); } catch (e) {}
+      syncAllSources(true);
+    }
+
+    function applyTheme(id, save = false) {
+      document.documentElement.setAttribute("data-theme", id);
+      if (save) localStorage.setItem(THEME_STORE, id);
+      renderThemes();
+    }
+    function applyFont(id, save = false) {
+      document.documentElement.setAttribute("data-font", id);
+      if (save) localStorage.setItem(FONT_STORE, id);
+      ["amiri", "naskh"].forEach(f => {
+        const el = document.getElementById("fn-" + f);
+        if (el) el.classList.toggle("active", f === id);
+      });
+    }
+    function setAccentColor(hex) {
+      if (!hex) return;
+      document.documentElement.style.setProperty("--accent", hex);
+      document.documentElement.style.setProperty("--book-grad", `linear-gradient(135deg, ${hex} 0%, ${hex}DD 60%, #111827 100%)`);
+      localStorage.setItem(ACCENT_STORE, hex);
+      const picker = document.getElementById("customColorPicker");
+      if (picker) picker.value = hex;
+    }
+    function renderThemes() {
+      const wrap = document.getElementById("themeOptionsList");
+      if (!wrap) return;
+      const cur = document.documentElement.getAttribute("data-theme") || "sepia";
+      wrap.innerHTML = THEMES.map(th => `
+        <div class="theme-card ${cur === th.id ? "active" : ""}" onclick="applyTheme('${th.id}', true)">
+          <div>
+            <b>${tStr(th.name)}</b>
+            <div style="font-size:11.5px;color:var(--muted);">${tStr(th.desc)}</div>
+          </div>
+          <div style="display:flex;gap:4px;">
+            <span style="width:18px;height:18px;border-radius:50%;background:${th.bg};border:1px solid #888;"></span>
+            <span style="width:18px;height:18px;border-radius:50%;background:${th.acc};"></span>
+          </div>
+        </div>
+      `).join("");
+    }
+
+    function setActiveNav(navId) {
+      document.querySelectorAll(".bnav-btn").forEach(b => b.classList.remove("active"));
+      const el = document.getElementById(navId);
+      if (el) el.classList.add("active");
+    }
+
+    function showScreen(screenId) {
+      document.querySelectorAll(".screen").forEach(s => s.classList.remove("active"));
+      const sc = document.getElementById(screenId);
+      if (sc) sc.classList.add("active");
       syncWisdomVisibility();
       renderContinueBanner();
-      if (id === "screenErrors") renderErrorsScreen();
-      if (id === "screenReports") renderHabitReport();
-      if (id === "screenVideos") renderVideosScreen();
+    }
+
+    function updateTopbar() {
+      const top = navStack[navStack.length - 1];
+      document.getElementById("topTitle").textContent = currentScript === "arabic" && top.screen === "screenBooks"
+        ? AR_LABELS.booksTitle : tStr(top.title);
+      document.getElementById("topSub").textContent = tStr(top.sub);
+      document.getElementById("backBtn").style.display = navStack.length > 1 ? "inline-block" : "none";
+      setActiveNav(top.tab);
+      updateTopCompletionChip();
+    }
+
+    function navigate(screenId, title, sub, tab = "navBooks") {
+      navStack.push({ screen: screenId, title, sub, tab });
+      showScreen(screenId);
+      updateTopbar();
       window.scrollTo({ top: 0, behavior: "smooth" });
     }
 
-    function navigate(id, title, sub, navId) {
-      navHistory.push({ screen: id, title, sub, navId });
-      showScreen(id, title, sub, navId);
-    }
     function goBack() {
-      if (navHistory.length <= 1) return;
-      navHistory.pop();
-      const prev = navHistory[navHistory.length - 1];
-      showScreen(prev.screen, prev.title, prev.sub, prev.navId);
+      stopAudioPlayback();
+      if (navStack.length <= 1) return;
+      navStack.pop();
+      const prev = navStack[navStack.length - 1];
+      showScreen(prev.screen);
+      updateTopbar();
     }
+
     function openMainTab(screenId) {
+      stopAudioPlayback();
       const map = {
-        screenBooks: { title: "KITOBLAR", sub: "Arab tili platformasi", navId: "navBooks" },
-        screenErrors: { title: "XATOLARIM", sub: "Xato qilingan savollar va mashqlar", navId: "navErrors" },
-        screenReports: { title: "HISOBOTLAR", sub: "Sana, oy, yil, odatlar va vazifalar", navId: "navReports" },
-        screenVideos: { title: "Videolar", sub: "Video vazifalar", navId: "navVideos" },
-        screenSettings: { title: "Sozlamalar", sub: "Alifbo, shrift, rang va fon", navId: "navSettings" },
-        screenAuth: { title: "Kirish", sub: "Akkaunt va ruxsatlar", navId: "navAuth" }
+        screenBooks: { title: "KITOBLAR", sub: "Arab tili platformasi", tab: "navBooks" },
+        screenErrors: { title: "XATOLARIM", sub: "Xatolar tahlili", tab: "navErrors" },
+        screenReports: { title: "HISOBOTLAR", sub: "Sana, oy, yil & odatlar", tab: "navReports" },
+        screenVideos: { title: "VIDEOLAR", sub: "Video vazifalar", tab: "navVideos" },
+        screenSettings: { title: "SOZLAMALAR", sub: "Alifbo, shrift va rang", tab: "navSettings" },
+        screenAuth: { title: "KIRISH", sub: "Profil va ruxsatlar", tab: "navAuth" }
       };
-      const cfg = map[screenId] || map.screenBooks;
-      navHistory = [{ screen: screenId, title: cfg.title, sub: cfg.sub, navId: cfg.navId }];
-      showScreen(screenId, cfg.title, cfg.sub, cfg.navId);
-    }
-
-    function readUserErrors() { try { return JSON.parse(localStorage.getItem(ERR_STORE) || "[]"); } catch (e) { return []; } }
-    function writeUserErrors(list) {
-      localStorage.setItem(ERR_STORE, JSON.stringify(list));
-      updateErrorBadge();
-    }
-    function updateErrorBadge() {
-      const cnt = readUserErrors().length;
-      const badge = document.getElementById("errNavBadge");
-      const wBadge = document.getElementById("wrongFilterCount");
-      if (badge) { badge.textContent = String(cnt); badge.classList.toggle("show", cnt > 0); }
-      if (wBadge) wBadge.textContent = String(cnt);
-    }
-    function recordUserError(errObj) {
-      const list = readUserErrors();
-      const idx = list.findIndex(x => x.bookId === errObj.bookId && x.mashqId === errObj.mashqId && String(x.itemId) === String(errObj.itemId));
-      const entry = { ...errObj, count: idx >= 0 ? (list[idx].count || 1) + 1 : 1, updatedAt: new Date().toLocaleString() };
-      if (idx >= 0) list[idx] = entry;
-      else list.unshift(entry);
-      writeUserErrors(list);
-    }
-    function clearSavedErrors() {
-      writeUserErrors([]);
-      renderErrorsScreen();
-    }
-    function removeSingleError(index) {
-      const list = readUserErrors();
-      list.splice(index, 1);
-      writeUserErrors(list);
-      renderErrorsScreen();
-    }
-    function renderErrorsScreen() {
-      const wrap = document.getElementById("errorsListWrap");
-      if (!wrap) return;
-      const list = readUserErrors();
-      if (!list.length) {
-        wrap.innerHTML = `<div class="card"><div class="vahda-title">${tStr("Hozircha xato qayd etilmagan")}</div><div class="vahda-sub">${tStr("Mashqlarda xato qilgan savollaringiz shu yerda ko‘rinadi.")}</div></div>`;
-        return;
-      }
-      wrap.innerHTML = list.map((e, i) => `
-        <div class="err-item-card">
-          <div class="err-loc-line">📘 ${tStr(e.bookTitle)} • ${tStr(e.level || "")} • ${tStr(e.vahdaCode || "")} • ${tStr(e.mashqTitle)} (№${e.itemId})</div>
-          <div class="err-q-line">${fmtAr(e.question)}</div>
-          <div class="err-ans-box">
-            <div><span class="pill err" style="margin-bottom:2px;">${tStr("Sizning javobingiz")}:</span> <span class="ar-text">${fmtAr(e.userAnswer || "—")}</span></div>
-            <div style="margin-top:4px;"><span class="pill ok" style="margin-bottom:2px;">${tStr("To‘g‘ri javob")}:</span> <span class="ar-text">${fmtAr(e.correctAnswer || "—")}</span></div>
-          </div>
-          <div style="display:flex;justify-content:space-between;align-items:center;gap:8px;flex-wrap:wrap;">
-            <span class="vahda-sub">${tStr("Xatolar soni")}: <b>${e.count || 1}</b> • ${e.updatedAt || ""}</span>
-            <button class="btn secondary" style="padding:5px 10px;font-size:11.5px;" onclick="removeSingleError(${i})">✓ ${tStr("Tuzatdim")}</button>
-          </div>
-        </div>
-      `).join("");
-    }
-
-    function renderContinueBanner() {
-      const slot = document.getElementById("topContinueSlot");
-      if (!slot) return;
-      const onBooks = document.getElementById("screenBooks")?.classList.contains("active");
-      if (!onBooks) { slot.innerHTML = ""; return; }
-      try {
-        const last = JSON.parse(localStorage.getItem(LAST_POS_STORE) || "null");
-        if (!last || !last.bookId) { slot.innerHTML = ""; return; }
-        const stickerIcon = last.stickerIcon || "🧩";
-        const stickerBg = last.stickerBg || "#E8F5E9";
-        slot.innerHTML = `
-          <div class="continue-card">
-            <div style="display:flex;align-items:center;gap:10px;min-width:0;">
-              <div class="continue-sticker" style="background:${stickerBg};">${stickerIcon}</div>
-              <div style="min-width:0;">
-                <div class="continue-meta">▶ ${tStr("OXIRGI TO‘XTAGAN JOY")}</div>
-                <div class="continue-title">${tStr(last.bookTitle)} • ${tStr(last.vahdaCode || "")} • ${tStr(last.mashqTitle)}</div>
-                <div class="continue-sub">${tStr("To‘xtagan o‘rin")}: <b>${tStr(String(last.questionNumber))}</b> / ${last.totalCount}</div>
-              </div>
-            </div>
-            <button class="btn" onclick="continueLastPosition()">${tStr("Davom ettirish →")}</button>
-          </div>
-        `;
-      } catch (e) { slot.innerHTML = ""; }
-    }
-
-    function continueLastPosition() {
-      try {
-        const last = JSON.parse(localStorage.getItem(LAST_POS_STORE) || "null");
-        if (!last) return;
-        const b = PLATFORM_DATA.books.find(x => x.id === last.bookId);
-        const l = b?.levels.find(x => x.level === last.level);
-        const v = l?.vahdas.find(x => x.id === last.vahdaId);
-        if (!b || !l || !v) return;
-        currentBook = b; currentLevel = l; currentVahda = v;
-        if (!canAccessVahda(v)) {
-          alert(tStr("Bu vahda hozircha qulf holatda."));
-          return;
-        }
-        if (last.sourceType === "w1_suite" && last.exerciseId) {
-          openW1Exercise(last.exerciseId, last.questionIndex || 0);
-          return;
-        }
-        const m = { id: "m1", kind: "mcq", modeLabel: "Rejim: Test mashqi (30 savol)", title: "Test mashqi (30 ta)", items: MASHQ_1_30 };
-        startMashq(m, last.questionIndex || 0);
-      } catch (e) {}
+      const meta = map[screenId] || map.screenBooks;
+      navStack = [{ screen: screenId, ...meta }];
+      showScreen(screenId);
+      updateTopbar();
+      if (screenId === "screenErrors") renderErrorsScreen();
+      if (screenId === "screenReports") renderHabitReport();
+      if (screenId === "screenVideos") renderVideos();
+      if (screenId === "screenAuth") { updateSessionBanner(); syncAllSources(false); }
     }
 
     function renderBooks() {
-      const list = document.getElementById("booksList");
-      if (!list) return;
-      list.innerHTML = PLATFORM_DATA.books.map(b => `
+      const wrap = document.getElementById("booksList");
+      if (!wrap) return;
+      wrap.innerHTML = BOOKS_DATA.map(b => `
         <div class="book-showcase-card">
           <div class="book-banner geo-pattern">
             <span class="book-badge-tag">${tStr(b.badge)}</span>
-            <h3 class="book-banner-title">${tStr(b.title)}</h3>
-            <div class="book-banner-ar">${fmtAr(b.arTitle)}</div>
+            <h2 class="book-banner-title">${b.title}</h2>
+            <div class="book-banner-ar">${b.arTitle}</div>
           </div>
           <div class="book-body">
-            <div class="book-tags">${b.tags.map(tg => `<span class="mini-tag">${tStr(tg)}</span>`).join("")}</div>
-            <div class="vahda-sub">${tStr(b.desc)}</div>
-            <button class="book-open-btn" onclick="openBook('${b.id}')">${tStr("Kitobni ochish →")}</button>
-          </div>
-        </div>
-      `).join("");
-    }
-
-    function openBook(bookId) {
-      const book = PLATFORM_DATA.books.find(b => b.id === bookId);
-      if (!book) return;
-      currentBook = book;
-      renderLevels(book);
-      navigate("screenLevels", book.title, `${tStr("Manhaj bo‘limi • A1–C2 darajalar")}`, "navBooks");
-    }
-
-    function renderLevels(book) {
-      const list = document.getElementById("levelsList");
-      if (!list) return;
-      list.innerHTML = book.levels.map(lv => `
-        <div class="level-tile ${lv.active ? "active-lvl" : "locked-lvl"}">
-          <div class="level-top-art geo-pattern">
-            <span class="level-mini-pill">${tStr(lv.stage)} • ${tStr(lv.bookNo)}</span>
-            <div class="level-code">${lv.level}</div>
-          </div>
-          <div class="level-mid">
-            <div class="level-chips">
-              <span class="level-chip ${lv.active ? "" : "muted-chip"}">${tStr(lv.statusText)}</span>
+            <div class="book-tags">
+              ${b.tags.map(tg => `<span class="mini-tag">${tStr(tg)}</span>`).join("")}
             </div>
-            <div class="level-desc">${tStr(lv.desc)}</div>
-          </div>
-          <div class="level-foot">
-            <button class="level-btn ${lv.active ? "primary" : "soon"}" onclick="${lv.active ? `openLevel('${lv.level}')` : ""}">
-              ${lv.active ? tStr("Ochish →") : tStr("Qulfda")}
+            <p class="section-sub" style="margin-bottom:4px;">${tStr(b.desc)}</p>
+            <button class="book-open-btn" onclick="openBook('${b.id}')">
+              📖 ${tStr("Kitobni ochish")} →
             </button>
           </div>
         </div>
       `).join("");
     }
 
-    function openLevel(levelCode) {
-      if (!currentBook) return;
-      const lv = currentBook.levels.find(l => l.level === levelCode);
-      if (!lv || !lv.active) return;
-      currentLevel = lv;
-      renderVahdas(lv);
-      navigate("screenVahdas", `${currentBook.title} • ${lv.level}`, tStr("Vahdani tanlang"), "navBooks");
+    function openBook(bookId) {
+      currentBook = BOOKS_DATA.find(b => b.id === bookId) || BOOKS_DATA[0];
+      renderLevels();
+      navigate("screenLevels", currentBook.title, "A1–C2 darajalar", "navBooks");
     }
 
-    function renderVahdas(lv) {
-      document.getElementById("vahdasBadge").textContent = tStr(`${lv.level} DARAJASI`);
-      const list = document.getElementById("vahdasList");
-      list.innerHTML = lv.vahdas.map(v => {
-        const unlocked = canAccessVahda(v);
+    function renderLevels() {
+      const wrap = document.getElementById("levelsList");
+      if (!wrap || !currentBook) return;
+      wrap.innerHTML = currentBook.levels.map(lv => `
+        <div class="level-tile ${lv.unlocked ? "active-lvl" : "locked-lvl"}">
+          <div>
+            <div class="level-top-art geo-pattern">
+              <span class="level-mini-pill">${lv.unlocked ? tStr("Ochiq") : tStr("Tez kunda")}</span>
+              <div class="level-code">${lv.level}</div>
+              <div class="ar-text" style="font-size:15px;opacity:.92;">${lv.arName}</div>
+            </div>
+            <div class="level-mid">
+              <div class="level-chips">
+                <span class="level-chip ${lv.unlocked ? "" : "muted-chip"}">${tStr(lv.name)}</span>
+              </div>
+              <div class="level-desc">${tStr(lv.desc)}</div>
+            </div>
+          </div>
+          <div class="level-foot">
+            <button class="level-btn ${lv.unlocked ? "primary" : "soon"}" ${lv.unlocked ? `onclick="openLevel('${lv.level}')"` : "disabled"}>
+              ${lv.unlocked ? `${tStr("Vahdalarni ochish")} →` : `🔒 ${tStr("Tayyorlanmoqda")}`}
+            </button>
+          </div>
+        </div>
+      `).join("");
+    }
+
+    function openLevel(lvlCode) {
+      currentLevel = currentBook.levels.find(l => l.level === lvlCode) || currentBook.levels[0];
+      document.getElementById("vahdasBadge").textContent = `${currentLevel.level} ${tStr("DARAJASI")}`;
+      renderVahdas();
+      navigate("screenVahdas", `${currentBook.title} • ${currentLevel.level}`, currentLevel.name, "navBooks");
+    }
+
+    function renderVahdas() {
+      const wrap = document.getElementById("vahdasList");
+      if (!wrap || !currentLevel) return;
+      wrap.innerHTML = currentLevel.vahdas.map(v => {
+        const isAllowed = canAccessVahda(v);
         return `
-          <div class="vahda-row-card ${unlocked ? "" : "locked-vahda"}" onclick="openVahda(${v.id})">
-            <div class="mashq-left-badge" style="${unlocked ? "" : "border-color:var(--border);background:var(--surface);"}">
-              <div class="mashq-tag-top" style="${unlocked ? "" : "color:var(--muted);"}">${unlocked ? "VAHDA" : "QULF"}</div>
-              <div class="mashq-ar-icon" style="${unlocked ? "" : "color:var(--muted);"}">${unlocked ? fmtAr(v.arTitle).slice(0, 12) : "🔒"}</div>
-              <div class="mashq-btn-pill" style="${unlocked ? "" : "background:var(--surface-2);color:var(--muted);"}">${unlocked ? tStr("Ochish") : tStr("Yopiq")}</div>
+          <div class="vahda-row-card ${isAllowed ? "" : "locked-vahda"}" onclick="openVahda(${v.id})">
+            <div class="mashq-left-badge">
+              <div class="mashq-tag-top">${v.code}</div>
+              <div class="mashq-ar-icon">${isAllowed ? "اِبْدَأْ" : "🔒"}</div>
+              <div class="mashq-btn-pill">${isAllowed ? tStr("Ochish") : tStr("Qulf")}</div>
             </div>
             <div style="flex:1;min-width:0;">
-              <div class="vahda-title">${tStr(v.uzTitle)}</div>
-              <div class="vahda-ar" style="font-size:16px;margin-top:2px;">${fmtAr(v.arTitle)}</div>
-              <div class="vahda-sub">${unlocked ? tStr("10 ta interaktiv mashq va bo‘lim mavjud") : tStr("Ruxsat berilganda ochiladi")}</div>
+              <div style="display:flex;justify-content:space-between;align-items:center;gap:6px;flex-wrap:wrap;">
+                <div class="vahda-title">${tStr(v.uzTitle)}</div>
+                <span class="vahda-ar" style="font-size:17px;">${v.arTitle}</span>
+              </div>
+              <div class="vahda-sub">${tStr(v.desc)}</div>
             </div>
           </div>
         `;
@@ -4284,383 +4662,316 @@ body.ar-ui { font-family: var(--ar-font), var(--ui-font); }
     }
 
     function openVahda(vahdaId) {
-      if (!currentLevel) return;
       const v = currentLevel.vahdas.find(x => x.id === vahdaId);
       if (!v) return;
       if (!canAccessVahda(v)) {
-        alert(tStr("Bu yangi vahda hozircha qulf holatda. Admin ruxsat bergach ochiladi."));
+        alert(tStr("Bu vahda hozircha qulf holatda. Admin ruxsat bergandan keyin ochiladi."));
         return;
       }
       currentVahda = v;
-      document.getElementById("vahdaDetailBadge").textContent = tStr(`${currentBook.title} • ${currentLevel.level} • ${v.code}`);
+      document.getElementById("vahdaDetailBadge").textContent = `${currentBook.title} • ${currentLevel.level} • ${v.code}`;
       document.getElementById("vahdaDetailTitle").textContent = tStr(v.uzTitle);
-      document.getElementById("vahdaDetailAr").textContent = fmtAr(v.arTitle);
+      document.getElementById("vahdaDetailAr").textContent = v.arTitle;
       renderWohda1Suite();
-      navigate("screenVahdaDetail", `${v.code} • ${currentLevel.level}`, tStr(v.uzTitle), "navBooks");
+      navigate("screenVahdaDetail", v.code, v.uzTitle, "navBooks");
+    }
+
+    function stripTashkil(str) {
+      return String(str || "").replace(/[\u064B-\u065F\u0670]/g, "");
+    }
+    function fmtAr(str) {
+      return hideTashkil ? stripTashkil(str) : str;
     }
 
     function startMashq(mashqObj, startIdx = 0) {
       currentMashq = mashqObj;
-      wrongOnly = false;
+      activeQuestions = mashqObj.items.map((item, idx) => ({ ...item, origIndex: idx }));
+      qIndex = Math.min(Math.max(0, startIdx), activeQuestions.length - 1);
+      correctCount = 0;
+      wrongCount = 0;
+      wrongIds = new Set();
+      wrongOnlyMode = false;
+      currentQuestionAnswered = false;
+
+      document.getElementById("mqModeLabel").textContent = tStr(mashqObj.modeLabel);
       document.getElementById("btnWrongFilter").classList.remove("active");
-      activeQuestionList = [...mashqObj.items];
-      mqIndex = Math.min(Math.max(0, startIdx), activeQuestionList.length - 1);
-      mqCorrect = 0; mqWrong = 0; mqAnsweredMap = {};
-      saveMashqPosition(mqIndex);
-      renderMashqQuestion();
-      navigate("screenMashqRun", `${currentVahda?.code || ""} • ${mashqObj.title}`, `${currentBook?.title || ""} • ${currentLevel?.level || ""}`, "navBooks");
+      document.getElementById("vocabHelperBox").style.display = "none";
+
+      navigate("screenMashqRun", mashqObj.title, `${currentVahda.code} • ${mashqObj.items.length} ${tStr("savol")}`, "navBooks");
+      updateMashqStats();
+      renderQuestion();
+      saveLastPosition(qIndex);
     }
 
-    function saveMashqPosition(idx) {
-      if (!currentMashq) return;
-      if (currentMashq.suiteExId) {
-        w1State.stepPositions[currentMashq.suiteExId] = idx;
-        saveW1SuiteProgress();
-      }
-      recordCompletedTaskForToday(currentMashq.title, `${currentVahda?.code || "VAHDA 1"} • ${idx + 1}/${activeQuestionList.length}`);
-      if (currentBook && currentLevel && currentVahda) {
-        const suiteRef = WOHDA_1_SUITE.exercises.find(e => e.id === currentMashq.suiteExId);
-        localStorage.setItem(LAST_POS_STORE, JSON.stringify({
-          sourceType: "mashq_30",
-          suiteExId: currentMashq.suiteExId || "",
-          bookId: currentBook.id, bookTitle: currentBook.title, level: currentLevel.level,
-          vahdaId: currentVahda.id, vahdaCode: currentVahda.code, vahdaTitle: currentVahda.uzTitle,
-          mashqId: currentMashq.id, mashqTitle: currentMashq.title,
-          stickerIcon: suiteRef?.icon || "🎯",
-          stickerBg: suiteRef?.stickerBg || "#E8F5E9",
-          questionIndex: idx, questionNumber: `${idx + 1}-savol`, totalCount: activeQuestionList.length,
-          updatedAtMs: Date.now()
-        }));
-        renderContinueBanner();
-      }
-    }
-
-    function renderMashqQuestion() {
-      if (!activeQuestionList.length || !currentMashq) return;
-      if (mqIndex >= activeQuestionList.length) mqIndex = 0;
-      const item = activeQuestionList[mqIndex];
-      const total = activeQuestionList.length;
-
-      document.getElementById("mqProgress").textContent = `${tStr("Savol")} ${mqIndex + 1} / ${total}`;
-      document.getElementById("mqModeLabel").textContent = tStr(currentMashq.modeLabel);
-
-      const totAns = mqCorrect + mqWrong;
-      const pct = totAns > 0 ? Math.round((mqCorrect / totAns) * 100) : 0;
-      document.getElementById("stCorrect").textContent = `${tStr("To‘g‘ri")}: ${mqCorrect}`;
-      document.getElementById("stWrong").textContent = `${tStr("Xato")}: ${mqWrong}`;
+    function updateMashqStats() {
+      document.getElementById("stCorrect").textContent = `${tStr("To‘g‘ri")}: ${correctCount}`;
+      document.getElementById("stWrong").textContent = `${tStr("Xato")}: ${wrongCount}`;
+      document.getElementById("wrongFilterCount").textContent = wrongIds.size;
+      const total = correctCount + wrongCount;
+      const pct = total ? Math.round((correctCount / total) * 100) : 0;
       document.getElementById("stPct").textContent = `${tStr("Natija")}: ${pct}%`;
+    }
 
+    function getVisibleList() {
+      if (!wrongOnlyMode) return activeQuestions;
+      const filtered = activeQuestions.filter(q => wrongIds.has(q.id));
+      return filtered.length ? filtered : activeQuestions;
+    }
+
+    function renderQuestion() {
+      const list = getVisibleList();
+      if (!list.length) return;
+      if (qIndex >= list.length) qIndex = 0;
+      const q = list[qIndex];
+      currentQuestionAnswered = false;
+
+      document.getElementById("mqProgress").textContent = `${tStr("Savol")} ${qIndex + 1} / ${list.length} (№${q.id})`;
       const expBox = document.getElementById("mqExplain");
       expBox.style.display = "none";
       expBox.className = "box-note";
-      expBox.innerHTML = "";
 
       const mcqArea = document.getElementById("mqMcqArea");
       const trArea = document.getElementById("mqTranslateArea");
-      const prevState = mqAnsweredMap[item.id];
 
       if (currentMashq.kind === "mcq") {
-        document.getElementById("mqQuestion").innerHTML = `${item.id}. ${fmtAr(tStr(item.q))}`;
         mcqArea.style.display = "block";
         trArea.style.display = "none";
-        mcqArea.innerHTML = item.options.map((opt, idx) => {
-          let cls = "opt-btn";
-          let dis = "";
-          if (prevState) {
-            dis = "disabled";
-            if (idx === item.ans) cls += " correct";
-            else if (idx === prevState.chosenIdx && idx !== item.ans) cls += " wrong";
-          }
-          return `<button class="${cls}" ${dis} onclick="chooseMcqOption(${idx})">${fmtAr(opt)}</button>`;
-        }).join("");
-        if (prevState) {
-          expBox.style.display = "block";
-          expBox.className = prevState.correct ? "box-note ok" : "box-note warn";
-          expBox.innerHTML = `${prevState.correct ? "✓ " + tStr("To‘g‘ri!") : "✕ " + tStr("Xato!")} ${fmtAr(tStr(item.exp))}`;
-        }
+        document.getElementById("mqQuestion").innerHTML = tStr(fmtAr(q.q));
+        mcqArea.innerHTML = q.options.map((opt, idx) => `
+          <button class="opt-btn" id="optBtn_${idx}" onclick="selectMcqOption(${idx})">${fmtAr(opt)}</button>
+        `).join("");
       } else {
-        document.getElementById("mqQuestion").innerHTML = `${item.id}. <b>${tStr(item.uz)}</b>`;
         mcqArea.style.display = "none";
         trArea.style.display = "block";
-        const inp = document.getElementById("mqArInput");
-        inp.value = prevState?.userText || "";
-        if (prevState) {
-          expBox.style.display = "block";
-          expBox.className = prevState.correct ? "box-note ok" : "box-note warn";
-          expBox.innerHTML = `<div><b>${tStr("Namuna javob")}:</b> <span class="ar-text" style="font-size:20px;">${fmtAr(item.ar)}</span></div><div style="margin-top:4px;">${tStr(item.note)}</div>`;
-        }
+        document.getElementById("mqQuestion").textContent = `${q.id}. ${tStr(q.uz)}`;
+        document.getElementById("mqArInput").value = "";
       }
 
-      if (document.getElementById("vocabHelperBox").style.display === "block") renderVocabHelper();
-      document.getElementById("mqPrevBtn").disabled = mqIndex === 0;
-      document.getElementById("mqNextBtn").textContent = mqIndex === total - 1 ? tStr("Yakunlash ✓") : tStr("Keyingi savol →");
+      renderVocabHelper(q);
+      document.getElementById("mqPrevBtn").disabled = (qIndex === 0);
+      document.getElementById("mqNextBtn").textContent = (qIndex + 1 === list.length) ? `${tStr("Yakunlash")} ✓` : `${tStr("Keyingi savol")} →`;
     }
 
-    function chooseMcqOption(chosenIdx) {
-      const item = activeQuestionList[mqIndex];
-      if (!item || mqAnsweredMap[item.id]) return;
-      const isRight = chosenIdx === item.ans;
-      mqAnsweredMap[item.id] = { answered: true, correct: isRight, chosenIdx };
-      if (isRight) mqCorrect++;
-      else {
-        mqWrong++;
-        if (currentBook && currentLevel && currentVahda) {
-          recordUserError({
-            bookId: currentBook.id, bookTitle: currentBook.title, level: currentLevel.level,
-            vahdaCode: currentVahda.code, vahdaTitle: currentVahda.uzTitle,
-            mashqId: currentMashq.id, mashqTitle: currentMashq.title, itemId: item.id,
-            question: item.q, userAnswer: item.options[chosenIdx], correctAnswer: item.options[item.ans], note: item.exp
-          });
-        }
+    function renderVocabHelper(q) {
+      const chipsWrap = document.getElementById("vocabChipsList");
+      if (!chipsWrap) return;
+      const voc = q.vocab || [];
+      chipsWrap.innerHTML = voc.map(v => `
+        <div class="vocab-word-card" onclick="insertVocabWord('${v.ar.replace(/'/g, "\\'")}')">
+          <span class="vocab-uz">${tStr(v.uz)}</span>
+          <span class="vocab-ar">${fmtAr(v.ar)}</span>
+        </div>
+      `).join("");
+    }
+
+    function insertVocabWord(arWord) {
+      const inp = document.getElementById("mqArInput");
+      if (!inp || document.getElementById("mqTranslateArea").style.display === "none") return;
+      inp.value = (inp.value ? inp.value.trim() + " " : "") + arWord;
+      inp.focus();
+    }
+
+    function toggleVocabHelp() {
+      const box = document.getElementById("vocabHelperBox");
+      box.style.display = box.style.display === "block" ? "none" : "block";
+    }
+
+    function selectMcqOption(chosenIdx) {
+      if (currentQuestionAnswered) return;
+      currentQuestionAnswered = true;
+      const list = getVisibleList();
+      const q = list[qIndex];
+      const isOk = chosenIdx === q.ans;
+
+      q.options.forEach((_, idx) => {
+        const btn = document.getElementById("optBtn_" + idx);
+        if (!btn) return;
+        btn.disabled = true;
+        if (idx === q.ans) btn.classList.add("correct");
+        else if (idx === chosenIdx && !isOk) btn.classList.add("wrong");
+      });
+
+      const expBox = document.getElementById("mqExplain");
+      expBox.style.display = "block";
+      if (isOk) {
+        correctCount++;
+        wrongIds.delete(q.id);
+        expBox.className = "box-note ok";
+        expBox.innerHTML = `✅ <b>${tStr("To‘g‘ri!")}</b> ${tStr(fmtAr(q.exp))}`;
+      } else {
+        wrongCount++;
+        wrongIds.add(q.id);
+        expBox.className = "box-note warn";
+        expBox.innerHTML = `❌ <b>${tStr("Xato.")}</b> ${tStr(fmtAr(q.exp))}`;
+        recordGlobalError({
+          uid: `m1-${q.id}`,
+          bookTitle: currentBook.title,
+          level: currentLevel.level,
+          vahdaCode: currentVahda.code,
+          mashqTitle: currentMashq.title,
+          qNumber: q.id,
+          question: q.q,
+          userAnswer: q.options[chosenIdx],
+          correctAnswer: q.options[q.ans]
+        });
       }
-      triggerAnswerFeedback(isRight);
-      renderMashqQuestion();
+      triggerRewardFX(isOk);
+      updateMashqStats();
+    }
+
+    function normalizeArabicForCompare(str) {
+      return stripTashkil(str)
+        .replace(/[؟?!.,،؛:"'()\-]/g, "")
+        .replace(/[أإآ]/g, "ا")
+        .replace(/ى/g, "ي")
+        .replace(/\s+/g, " ")
+        .trim();
     }
 
     function checkTranslation() {
-      const item = activeQuestionList[mqIndex];
-      if (!item) return;
-      const userVal = document.getElementById("mqArInput").value.trim();
-      if (!userVal) return;
-      const isMatch = normalizeArabic(userVal) === normalizeArabic(item.ar);
-      const prev = mqAnsweredMap[item.id];
-      if (!prev) {
-        if (isMatch) mqCorrect++;
+      const list = getVisibleList();
+      const q = list[qIndex];
+      const userRaw = document.getElementById("mqArInput").value.trim();
+      if (!userRaw) return;
+      const isOk = normalizeArabicForCompare(userRaw) === normalizeArabicForCompare(q.ar);
+      const expBox = document.getElementById("mqExplain");
+      expBox.style.display = "block";
+
+      if (!currentQuestionAnswered) {
+        currentQuestionAnswered = true;
+        if (isOk) { correctCount++; wrongIds.delete(q.id); }
         else {
-          mqWrong++;
-          if (currentBook && currentLevel && currentVahda) {
-            recordUserError({
-              bookId: currentBook.id, bookTitle: currentBook.title, level: currentLevel.level,
-              vahdaCode: currentVahda.code, vahdaTitle: currentVahda.uzTitle,
-              mashqId: currentMashq.id, mashqTitle: currentMashq.title, itemId: item.id,
-              question: item.uz, userAnswer: userVal, correctAnswer: item.ar, note: item.note
-            });
-          }
+          wrongCount++; wrongIds.add(q.id);
+          recordGlobalError({
+            uid: `m2-${q.id}`,
+            bookTitle: currentBook.title,
+            level: currentLevel.level,
+            vahdaCode: currentVahda.code,
+            mashqTitle: currentMashq.title,
+            qNumber: q.id,
+            question: q.uz,
+            userAnswer: userRaw,
+            correctAnswer: q.ar
+          });
         }
+        updateMashqStats();
       }
-      mqAnsweredMap[item.id] = { answered: true, correct: isMatch, userText: userVal };
-      triggerAnswerFeedback(isMatch);
-      renderMashqQuestion();
+
+      if (isOk) {
+        expBox.className = "box-note ok";
+        expBox.innerHTML = `✅ <b>${tStr("Ajoyib! To‘g‘ri tarjima:")}</b> <span class="ar-text" style="font-size:19px;">${fmtAr(q.ar)}</span>`;
+      } else {
+        expBox.className = "box-note warn";
+        expBox.innerHTML = `❌ <b>${tStr("To‘g‘ri namuna:")}</b> <span class="ar-text" style="font-size:19px;">${fmtAr(q.ar)}</span><div style="margin-top:4px;">${tStr(q.note)}</div>`;
+      }
+      triggerRewardFX(isOk);
     }
 
     function showModelTranslation() {
-      const item = activeQuestionList[mqIndex];
-      if (!item) return;
+      const q = getVisibleList()[qIndex];
       const expBox = document.getElementById("mqExplain");
-      expBox.style.display = "block"; expBox.className = "box-note warn";
-      expBox.innerHTML = `<div><b>${tStr("Namuna javob")}:</b> <span class="ar-text" style="font-size:20px;">${fmtAr(item.ar)}</span></div><div style="margin-top:4px;">${tStr(item.note)}</div>`;
+      expBox.style.display = "block";
+      expBox.className = "box-note";
+      expBox.innerHTML = `📖 <b>${tStr("Namuna javob:")}</b> <span class="ar-text" style="font-size:19px;">${fmtAr(q.ar)}</span><div style="margin-top:4px;">${tStr(q.note)}</div>`;
     }
 
     function nextMashq() {
-      if (mqIndex + 1 < activeQuestionList.length) {
-        mqIndex++; saveMashqPosition(mqIndex); renderMashqQuestion();
+      const list = getVisibleList();
+      if (qIndex + 1 < list.length) {
+        qIndex++;
+        renderQuestion();
+        saveLastPosition(qIndex);
       } else {
-        if (currentMashq?.suiteExId) {
-          w1State.completed[currentMashq.suiteExId] = true;
-          w1State.stepPositions[currentMashq.suiteExId] = 0;
-          saveW1SuiteProgress();
-        }
+        const suiteExId = currentMashq.suiteExId || (currentMashq.id === "m1" ? "test_30" : "translate_30");
+        w1State.completed[suiteExId] = true;
+        w1State.stepPositions[suiteExId] = 0;
+        saveW1SuiteProgress();
+        recordCompletedTaskForToday(currentMashq.title, `${currentVahda?.code || "VAHDA 1"} • 30/30 yakunlandi!`);
+        triggerRewardFX(true);
         goBack();
         renderWohda1Suite();
       }
     }
-    function prevMashq() { if (mqIndex > 0) { mqIndex--; saveMashqPosition(mqIndex); renderMashqQuestion(); } }
+
+    function prevMashq() {
+      if (qIndex > 0) {
+        qIndex--;
+        renderQuestion();
+        saveLastPosition(qIndex);
+      }
+    }
+
     function jumpToQuestion() {
-      const num = parseInt(document.getElementById("jumpNumInput").value, 10);
-      if (!num || num < 1) return;
-      const idx = activeQuestionList.findIndex(q => q.id === num);
-      if (idx >= 0) mqIndex = idx;
-      else mqIndex = Math.min(num - 1, activeQuestionList.length - 1);
-      saveMashqPosition(mqIndex);
-      renderMashqQuestion();
+      const val = parseInt(document.getElementById("jumpNumInput").value, 10);
+      const list = getVisibleList();
+      if (!val || val < 1 || val > list.length) return;
+      qIndex = val - 1;
+      renderQuestion();
+      saveLastPosition(qIndex);
     }
+
     function toggleWrongOnly() {
-      if (!currentMashq) return;
-      wrongOnly = !wrongOnly;
-      document.getElementById("btnWrongFilter").classList.toggle("active", wrongOnly);
-      if (wrongOnly) {
-        const savedErrIds = new Set(readUserErrors().filter(e => e.mashqId === currentMashq.id).map(e => String(e.itemId)));
-        const filtered = currentMashq.items.filter(q => savedErrIds.has(String(q.id)) || (mqAnsweredMap[q.id] && !mqAnsweredMap[q.id].correct));
-        if (!filtered.length) { wrongOnly = false; document.getElementById("btnWrongFilter").classList.remove("active"); return; }
-        activeQuestionList = filtered;
-      } else activeQuestionList = [...currentMashq.items];
-      mqIndex = 0; renderMashqQuestion();
+      if (!wrongIds.size && !wrongOnlyMode) {
+        alert(tStr("Hozircha bu mashqda xato qilingan savollar yo‘q!"));
+        return;
+      }
+      wrongOnlyMode = !wrongOnlyMode;
+      document.getElementById("btnWrongFilter").classList.toggle("active", wrongOnlyMode);
+      qIndex = 0;
+      renderQuestion();
     }
+
     function toggleTashkil() {
       hideTashkil = !hideTashkil;
-      const btn = document.getElementById("btnHideTashkil");
-      btn.classList.toggle("active", hideTashkil);
-      btn.textContent = hideTashkil ? tStr("Tashkilni ko‘rsatish") : tStr("Tashkilni yashirish");
-      renderMashqQuestion();
+      document.getElementById("btnHideTashkil").classList.toggle("active", hideTashkil);
+      document.getElementById("btnHideTashkil").textContent = tStr(hideTashkil ? "Tashkilni ko‘rsatish" : "Tashkilni yashirish");
+      renderQuestion();
     }
+
     function shuffleQuestions() {
-      activeQuestionList.sort(() => Math.random() - 0.5);
-      mqIndex = 0; renderMashqQuestion();
+      for (let i = activeQuestions.length - 1; i > 0; i--) {
+        const j = Math.floor(Math.random() * (i + 1));
+        [activeQuestions[i], activeQuestions[j]] = [activeQuestions[j], activeQuestions[i]];
+      }
+      qIndex = 0;
+      renderQuestion();
     }
+
     function resetMashq() {
-      if (!currentMashq) return;
-      wrongOnly = false; document.getElementById("btnWrongFilter").classList.remove("active");
-      activeQuestionList = [...currentMashq.items];
-      mqIndex = 0; mqCorrect = 0; mqWrong = 0; mqAnsweredMap = {};
-      saveMashqPosition(0); renderMashqQuestion();
-    }
-    function toggleVocabHelp() {
-      const box = document.getElementById("vocabHelperBox");
-      const show = box.style.display !== "block";
-      box.style.display = show ? "block" : "none";
-      if (show) renderVocabHelper();
-    }
-    function renderVocabHelper() {
-      const wrap = document.getElementById("vocabChipsList");
-      const item = activeQuestionList[mqIndex];
-      if (!wrap || !item) return;
-      const words = item.vocab && item.vocab.length ? item.vocab : [{ ar: "السَّلَامُ عَلَيْكُمْ", uz: "Assalomu alaykum" }, { ar: "كَيْفَ حَالُكَ؟", uz: "Ahvolingiz qanday?" }];
-      wrap.innerHTML = words.map(w => `
-        <div class="vocab-word-card" onclick="insertVocabToInput('${w.ar.replace(/'/g, "\\'")}')">
-          <span class="vocab-ar">${fmtAr(w.ar)}</span>
-          <span class="vocab-uz">${tStr(w.uz)}</span>
-        </div>
-      `).join("");
-    }
-    function insertVocabToInput(arWord) {
-      const inp = document.getElementById("mqArInput");
-      if (!inp) return;
-      inp.value = (inp.value ? inp.value.trim() + " " : "") + fmtAr(arWord);
-      inp.focus();
+      activeQuestions = currentMashq.items.map((item, idx) => ({ ...item, origIndex: idx }));
+      qIndex = 0;
+      correctCount = 0;
+      wrongCount = 0;
+      wrongIds.clear();
+      wrongOnlyMode = false;
+      document.getElementById("btnWrongFilter").classList.remove("active");
+      updateMashqStats();
+      renderQuestion();
     }
 
-    function renderVideosScreen() {
-      const wrap = document.getElementById("videosList");
-      if (!wrap) return;
-      wrap.innerHTML = `<div class="card"><div class="vahda-title">${tStr("Hozircha video vazifa qo‘shilmagan")}</div><div class="vahda-sub">${tStr("Video havola yoki rasm vazifasi tashlasangiz shu yerda chiqadi.")}</div></div>`;
-    }
-
-    function getOrCreateFxCanvas() {
-      let c = document.getElementById("celebrationCanvas");
-      if (!c) {
-        c = document.createElement("canvas");
-        c.id = "celebrationCanvas";
-        document.body.appendChild(c);
-      }
-      c.width = window.innerWidth;
-      c.height = window.innerHeight;
-      return c;
-    }
-
-    function launchFireworksCelebration() {
-      const canvas = getOrCreateFxCanvas();
-      const ctx = canvas.getContext("2d");
-      const colors = ["#10B981", "#F59E0B", "#3B82F6", "#EC4899", "#8B5CF6", "#06B6D4"];
-      const particles = [];
-      const cx = canvas.width * 0.5;
-      const cy = canvas.height * 0.36;
-
-      for (let i = 0; i < 68; i++) {
-        const angle = (Math.PI * 2 * i) / 68 + (Math.random() - 0.5) * 0.18;
-        const speed = 3.2 + Math.random() * 6.5;
-        particles.push({
-          x: cx, y: cy,
-          vx: Math.cos(angle) * speed,
-          vy: Math.sin(angle) * speed - 1.5,
-          size: 4 + Math.random() * 4.5,
-          color: colors[i % colors.length],
-          alpha: 1,
-          decay: 0.016 + Math.random() * 0.012
-        });
-      }
-
-      let frame = 0;
-      function tick() {
-        frame++;
-        ctx.clearRect(0, 0, canvas.width, canvas.height);
-        let alive = 0;
-        for (const p of particles) {
-          if (p.alpha <= 0) continue;
-          alive++;
-          p.x += p.vx;
-          p.y += p.vy;
-          p.vy += 0.14;
-          p.vx *= 0.985;
-          p.alpha -= p.decay;
-
-          ctx.save();
-          ctx.globalAlpha = Math.max(0, p.alpha);
-          ctx.fillStyle = p.color;
-          ctx.beginPath();
-          ctx.arc(p.x, p.y, p.size, 0, Math.PI * 2);
-          ctx.fill();
-          ctx.restore();
-        }
-        if (alive > 0 && frame < 110) {
-          requestAnimationFrame(tick);
-        } else {
-          ctx.clearRect(0, 0, canvas.width, canvas.height);
-        }
-      }
-      requestAnimationFrame(tick);
-    }
-
-    function showSadEmoji() {
-      document.querySelectorAll(".sad-gif-toast").forEach(el => el.remove());
-      const toast = document.createElement("div");
-      toast.className = "sad-gif-toast";
-      toast.innerHTML = `
-        <svg class="sad-gif-face" viewBox="0 0 72 72" fill="none" xmlns="http://www.w3.org/2000/svg">
-          <circle cx="36" cy="36" r="31" fill="#FDE68A" stroke="#D97706" stroke-width="3"/>
-          <path class="sad-brow-left" d="M18 26 Q24 21 29 25" stroke="#7C2D12" stroke-width="3" stroke-linecap="round"/>
-          <path class="sad-brow-right" d="M43 25 Q48 21 54 26" stroke="#7C2D12" stroke-width="3" stroke-linecap="round"/>
-          <circle cx="25" cy="33" r="3.6" fill="#7C2D12"/>
-          <circle cx="47" cy="33" r="3.6" fill="#7C2D12"/>
-          <path d="M24 50 Q36 40 48 50" stroke="#991B1B" stroke-width="3.2" stroke-linecap="round"/>
-          <path class="sad-tear-drop" d="M21 38 C21 38 17.5 44 17.5 46.8 C17.5 48.8 19 50.3 21 50.3 C23 50.3 24.5 48.8 24.5 46.8 C24.5 44 21 38 21 38 Z" fill="#38BDF8"/>
-        </svg>
-        <div style="font-size:14px;font-weight:800;">${tStr("Xato! Qayta urinib ko‘ring")}</div>
-      `;
-      document.body.appendChild(toast);
-      setTimeout(() => toast.remove(), 1800);
-    }
-
-    function triggerAnswerFeedback(isCorrect) {
-      if (isCorrect) launchFireworksCelebration();
-      else showSadEmoji();
-    }
-
-    window.addEventListener("DOMContentLoaded", () => {
+    (function initApp() {
       removeDuplicateChrome();
+      cycleTopWisdom(false);
 
-      const savedTheme = localStorage.getItem(PREF_THEME) || "sepia";
-      const savedFont = localStorage.getItem(PREF_FONT) || "amiri";
-      const savedScript = localStorage.getItem(PREF_SCRIPT) || "latin";
-      const savedAccent = localStorage.getItem(PREF_ACCENT) || "#14533B";
+      const savedTheme = localStorage.getItem(THEME_STORE) || "sepia";
+      const savedFont = localStorage.getItem(FONT_STORE) || "amiri";
+      const savedAccent = localStorage.getItem(ACCENT_STORE);
+      const savedScript = localStorage.getItem(SCRIPT_STORE) || "latin";
 
-      document.documentElement.setAttribute("data-theme", savedTheme);
-      document.documentElement.setAttribute("data-font", savedFont);
-      setAccentColor(savedAccent, false);
-      ["amiri", "naskh"].forEach(id => {
-        const el = document.getElementById("fn-" + id);
-        if (el) el.classList.toggle("active", id === savedFont);
-      });
-      ["latin", "turkish", "cyrillic", "arabic"].forEach(id => {
-        const el = document.getElementById("sc-" + id);
-        if (el) el.classList.toggle("active", id === savedScript);
-      });
-
-      currentWisdomIdx = pickNextWisdomIndex();
-      renderTopWisdom();
-      syncWisdomVisibility();
+      applyTheme(savedTheme, false);
+      applyFont(savedFont, false);
+      if (savedAccent) setAccentColor(savedAccent);
 
       loadW1SuiteProgress();
-      renderThemeOptions();
-      applyScriptToStaticDom();
+      updateErrorNavBadge();
+      updateNavAuthLabel();
+      updateSessionBanner();
+      setScript(savedScript);
       renderBooks();
-      renderContinueBanner();
-      updateErrorBadge();
-      refreshAuthUi();
       renderHabitReport();
-      syncAllSources(false);
-
-      document.getElementById("backBtn").style.display = "none";
-    });
+      syncWisdomVisibility();
+      renderContinueBanner();
+    })();
   </script>
 </body>
 </html>
