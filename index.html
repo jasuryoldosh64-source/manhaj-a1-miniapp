@@ -1492,4 +1492,956 @@ body.ar-ui { font-family: var(--ar-font), var(--ui-font); }
       liveAr.innerHTML = words.map((w, wi) => {
         const wTime = startT + (acc / totalW) * dur;
         acc += weights[wi];
-        return `<span clas
+        return `<span class="w-tok" id="wt-${wi}" onclick="seekToWord(${wTime.toFixed(2)})">${w}</span>`;
+      }).join(' ');
+    }
+
+    window.seekToWord = time => {
+      vid.currentTime = time;
+      aud.currentTime = time;
+      vid.play().catch(() => {});
+    };
+
+    function renderDialogList() {
+      if (!list) return;
+      updateTabLabels();
+      list.innerHTML = cues.map((c, i) => `
+        <div class="pod-cue-card ${c.s} ${i === activeIdx ? 'active' : ''}" id="c-${i}" onclick="go(${i})">
+          <div class="pod-card-top">
+            <span class="spk-pill ${c.s}">${tStr(c.n)}</span>
+            <span>${fmt(c.t)}</span>
+          </div>
+          <div class="pod-ar ${showSub ? '' : 'hidden-text'}">${formatAr(c.ar)}</div>
+          <div class="pod-uz ${showTrans ? '' : 'hidden-text'}">${tStr(c.uz)}</div>
+          <div class="pod-repeat-bar" onclick="event.stopPropagation()">
+            <span style="font-size:11px;color:var(--muted);">🎧 ${tStr("Gapni takror eshitish")}:</span>
+            <div class="pod-rep-btns">
+              <button type="button" class="rep-btn" onclick="playOnce(${i})">▶ 1×</button>
+              <button type="button" class="rep-btn ${loopIdx === i && remainingLoops === 3 ? 'looping' : ''}" id="rep3-${i}" onclick="startLoop(${i}, 3)">🔁 3×</button>
+              <button type="button" class="rep-btn ${loopIdx === i && remainingLoops === 0 ? 'looping' : ''}" id="repInf-${i}" onclick="startLoop(${i}, 0)">🔁 ∞</button>
+            </div>
+          </div>
+        </div>
+      `).join('');
+    }
+
+    function renderVocabList() {
+      if (!vocabGrid) return;
+      vocabGrid.innerHTML = vocabulary.map(v => `
+        <div class="pod-vocab-card" onclick="speakWord('${v.ar.replace(/'/g, "\\'")}')">
+          <div class="pod-vocab-ar">🔊 ${formatAr(v.ar)}</div>
+          <div class="pod-vocab-uz ${showTrans ? '' : 'hidden-text'}">${tStr(v.uz)}</div>
+        </div>
+      `).join('');
+    }
+
+    window.toggleSub = () => {
+      showSub = !showSub;
+      const btn = document.getElementById('btnSub');
+      btn.textContent = showSub ? '💬 Subtitr: ON' : '💬 Subtitr: OFF';
+      btn.className = `pod-ctrl-btn ${showSub ? 'toggle-on' : 'toggle-off'}`;
+      liveAr.classList.toggle('hidden-text', !showSub);
+      liveBox.classList.toggle('hidden-box', !showSub && !showTrans);
+      renderDialogList();
+    };
+
+    window.toggleTrans = () => {
+      showTrans = !showTrans;
+      const btn = document.getElementById('btnTrans');
+      btn.textContent = showTrans ? '🇺🇿 Tarjima: ON' : '🇺🇿 Tarjima: OFF';
+      btn.className = `pod-ctrl-btn ${showTrans ? 'toggle-on' : 'toggle-off'}`;
+      liveUz.classList.toggle('hidden-text', !showTrans);
+      liveBox.classList.toggle('hidden-box', !showSub && !showTrans);
+      renderDialogList();
+      renderVocabList();
+    };
+
+    window.toggleHarakat = () => {
+      showHarakat = !showHarakat;
+      const btn = document.getElementById('btnHarakat');
+      btn.textContent = showHarakat ? 'عَـ Harakat: ON' : 'عـ Harakat: OFF';
+      btn.className = `pod-ctrl-btn ${showHarakat ? 'toggle-on' : 'toggle-off'}`;
+      lastWordIdx = -1;
+      renderLiveWords(activeIdx);
+      renderDialogList();
+      renderVocabList();
+    };
+
+    window.togglePlay = () => {
+      if (vid.paused) {
+        recordCompletedTaskForToday("Podkast tinglash", "Luli va Yusuf Munozarasi");
+        vid.play().catch(() => {});
+      } else {
+        vid.pause();
+      }
+    };
+
+    window.skipTime = sec => {
+      const nt = Math.max(0, Math.min(vid.duration || fallbackDuration, vid.currentTime + sec));
+      vid.currentTime = nt;
+      aud.currentTime = nt;
+    };
+
+    window.prevCue = () => go(Math.max(0, activeIdx - 1));
+    window.nextCue = () => go(Math.min(cues.length - 1, activeIdx + 1));
+    window.repeatCurrentCue = () => playOnce(Math.max(0, activeIdx));
+
+    window.speakWord = text => {
+      if ('speechSynthesis' in window) {
+        speechSynthesis.cancel();
+        const u = new SpeechSynthesisUtterance(text);
+        u.lang = 'ar-SA';
+        speechSynthesis.speak(u);
+      }
+    };
+
+    function updateLoopUI() {
+      document.querySelectorAll('.rep-btn').forEach(b => b.classList.remove('looping'));
+      if (loopIdx === -1) {
+        loopBanner.classList.remove('show');
+      } else {
+        loopBanner.classList.add('show');
+        if (remainingLoops === 0) {
+          const btn = document.getElementById(`repInf-${loopIdx}`);
+          if (btn) btn.classList.add('looping');
+          loopInfo.textContent = `🔁 ${loopIdx + 1}-gap cheksiz takrorlanmoqda (${fmt(cues[loopIdx].t)})`;
+        } else {
+          const btn = document.getElementById(`rep3-${loopIdx}`);
+          if (btn) btn.classList.add('looping');
+          loopInfo.textContent = `🔁 ${loopIdx + 1}-gap takrorlanmoqda (yana ${remainingLoops} marta)`;
+        }
+      }
+    }
+
+    window.stopLoop = () => {
+      loopIdx = -1;
+      remainingLoops = 0;
+      updateLoopUI();
+    };
+
+    window.go = i => {
+      stopLoop();
+      vid.currentTime = cues[i].t;
+      aud.currentTime = cues[i].t;
+      vid.play().catch(() => {});
+    };
+
+    window.playOnce = i => {
+      loopIdx = i;
+      remainingLoops = 1;
+      updateLoopUI();
+      vid.currentTime = cues[i].t;
+      aud.currentTime = cues[i].t;
+      vid.play().catch(() => {});
+    };
+
+    window.startLoop = (i, count) => {
+      if (loopIdx === i && remainingLoops === count) {
+        stopLoop();
+        return;
+      }
+      loopIdx = i;
+      remainingLoops = count;
+      updateLoopUI();
+      vid.currentTime = cues[i].t;
+      aud.currentTime = cues[i].t;
+      vid.play().catch(() => {});
+    };
+
+    aud.addEventListener('error', () => { vid.muted = false; });
+    vid.addEventListener('error', () => {
+      const m = document.getElementById('liveUz');
+      if (m) m.textContent = "⚠️ Video yuklanmadi. Havola (catbox) ishlamayapti yoki internet yo'q.";
+    });
+
+    vid.addEventListener('play', () => {
+      btnPlayPause.textContent = '⏸ Pauza';
+      aud.currentTime = vid.currentTime;
+      aud.play().catch(() => {});
+    });
+
+    vid.addEventListener('pause', () => {
+      btnPlayPause.textContent = '▶ Davom etish';
+      aud.pause();
+    });
+
+    vid.addEventListener('seeked', () => { aud.currentTime = vid.currentTime; });
+
+    document.getElementById('speed').addEventListener('change', e => {
+      const r = parseFloat(e.target.value);
+      vid.playbackRate = r;
+      aud.playbackRate = r;
+    });
+
+    vid.addEventListener('timeupdate', () => {
+      const t = vid.currentTime;
+      if (Math.abs(aud.currentTime - t) > 0.35 && !vid.paused) aud.currentTime = t;
+
+      if (loopIdx !== -1 && !vid.paused) {
+        const startT = cues[loopIdx].t;
+        const endT = getCueEnd(loopIdx);
+        if (t >= endT - 0.12) {
+          if (remainingLoops === 0) {
+            vid.currentTime = startT;
+            aud.currentTime = startT;
+            return;
+          } else if (remainingLoops > 1) {
+            remainingLoops--;
+            updateLoopUI();
+            vid.currentTime = startT;
+            aud.currentTime = startT;
+            return;
+          } else {
+            vid.pause();
+            vid.currentTime = startT;
+            aud.currentTime = startT;
+            stopLoop();
+            return;
+          }
+        }
+      }
+
+      let idx = 0;
+      for (let i = cues.length - 1; i >= 0; i--) {
+        if (t >= cues[i].t) { idx = i; break; }
+      }
+
+      if (idx !== activeIdx) {
+        activeIdx = idx;
+        lastWordIdx = -1;
+        document.querySelectorAll('.pod-cue-card').forEach(el => el.classList.remove('active'));
+        const el = document.getElementById(`c-${idx}`);
+        if (el) {
+          el.classList.add('active');
+          el.scrollIntoView({ behavior: 'smooth', block: 'nearest' });
+        }
+        const spk = document.getElementById('liveSpk');
+        spk.textContent = tStr(cues[idx].n);
+        spk.className = `spk-pill ${cues[idx].s}`;
+        document.getElementById('liveTime').textContent = fmt(cues[idx].t);
+        liveUz.textContent = tStr(cues[idx].uz);
+        renderLiveWords(idx);
+      }
+
+      const c = cues[activeIdx];
+      const startT = c.t;
+      const endT = getCueEnd(activeIdx);
+      const dur = Math.max(0.5, endT - startT);
+      const words = stripHarakat(c.ar).split(/\s+/);
+      const weights = words.map(w => Math.max(2, w.length));
+      const totalW = weights.reduce((a, b) => a + b, 0);
+
+      const progress = Math.max(0, Math.min(1, (t - startT) / dur));
+      const targetWeight = progress * totalW;
+
+      let acc = 0;
+      let wIdx = 0;
+      for (let i = 0; i < weights.length; i++) {
+        acc += weights[i];
+        if (targetWeight <= acc) { wIdx = i; break; }
+      }
+
+      if (wIdx !== lastWordIdx) {
+        lastWordIdx = wIdx;
+        document.querySelectorAll('.w-tok').forEach(el => el.classList.remove('spoken'));
+        const activeWordEl = document.getElementById(`wt-${wIdx}`);
+        if (activeWordEl) activeWordEl.classList.add('spoken');
+      }
+    });
+
+    const tabDialog = document.getElementById('tabDialog');
+    const tabVocab = document.getElementById('tabVocab');
+
+    tabDialog.onclick = () => {
+      tabDialog.classList.add('primary');
+      tabVocab.classList.remove('primary');
+      list.classList.remove('hidden');
+      vocabGrid.classList.remove('visible');
+    };
+
+    tabVocab.onclick = () => {
+      tabVocab.classList.add('primary');
+      tabDialog.classList.remove('primary');
+      list.classList.add('hidden');
+      vocabGrid.classList.add('visible');
+    };
+
+    /* =========================================================================
+       3. HISOBOTLAR, XATOLARIM, SOZLAMALAR VA AUTH
+       ========================================================================= */
+    const HABIT_REPORT_KEY = "manhaj_habit_task_report_v2";
+    const UZ_MONTHS = ["Yanvar", "Fevral", "Mart", "Aprel", "May", "Iyun", "Iyul", "Avgust", "Sentabr", "Oktabr", "Noyabr", "Dekabr"];
+    const REPORT_HABITS = [
+      { title: "Podkast tinglash", category: "Audio va tinglash", icon: "🎙️", stickerBg: "#E0F2FE" },
+      { title: "Multfilm ko‘rish", category: "Ko‘rish va tushunish", icon: "🎬", stickerBg: "#E8F5E9" },
+      { title: "Asosiy lug‘at yodlash", category: "18 ta so‘z", icon: "📖", stickerBg: "#FFF3E0" },
+      { title: "Kundalik hikmat mutolaasi", category: "Hikmatlar", icon: "✦", stickerBg: "#F3E5F5" }
+    ];
+
+    function getRealNowParts() {
+      const d = new Date();
+      const year = d.getFullYear();
+      const month = d.getMonth();
+      const day = d.getDate();
+      const dateKey = `${year}-${String(month + 1).padStart(2, "0")}-${String(day).padStart(2, "0")}`;
+      const timeStr = d.toLocaleTimeString([], { hour: "2-digit", minute: "2-digit" });
+      return { year, month, day, dateKey, timeStr };
+    }
+
+    function readHabitReportData() {
+      try {
+        const parsed = JSON.parse(localStorage.getItem(HABIT_REPORT_KEY) || "{}");
+        if (parsed && typeof parsed === "object" && parsed.days && parsed.habitCounts) return parsed;
+      } catch (e) {}
+      return { days: {}, habitCounts: {} };
+    }
+
+    function writeHabitReportData(data) {
+      localStorage.setItem(HABIT_REPORT_KEY, JSON.stringify(data));
+    }
+
+    function recordCompletedTaskForToday(taskTitle, detailText = "") {
+      if (!taskTitle) return;
+      const store = readHabitReportData();
+      const now = getRealNowParts();
+      const dateKey = now.dateKey;
+      if (!store.days[dateKey]) store.days[dateKey] = { tasks: [], logs: [] };
+      if (!store.days[dateKey].tasks.includes(taskTitle)) store.days[dateKey].tasks.push(taskTitle);
+      store.habitCounts[taskTitle] = (store.habitCounts[taskTitle] || 0) + 1;
+      store.days[dateKey].logs.unshift({
+        title: taskTitle,
+        detail: detailText || `${now.day}-${tStr(UZ_MONTHS[now.month])} ${now.year}`,
+        time: now.timeStr
+      });
+      writeHabitReportData(store);
+      renderHabitReport();
+    }
+
+    const initNow = getRealNowParts();
+    let hrViewYear = initNow.year;
+    let hrViewMonth = initNow.month;
+    let hrSelectedDateKey = initNow.dateKey;
+
+    function jumpToRealToday() {
+      const now = getRealNowParts();
+      hrViewYear = now.year;
+      hrViewMonth = now.month;
+      hrSelectedDateKey = now.dateKey;
+      renderHabitReport();
+    }
+    function stepReportYear(delta) {
+      hrViewYear += delta;
+      hrSelectedDateKey = `${hrViewYear}-${String(hrViewMonth + 1).padStart(2, "0")}-01`;
+      renderHabitReport();
+    }
+    function stepReportMonth(delta) {
+      let nextM = hrViewMonth + delta;
+      let nextY = hrViewYear;
+      if (nextM < 0) { nextM = 11; nextY -= 1; }
+      else if (nextM > 11) { nextM = 0; nextY += 1; }
+      hrViewMonth = nextM;
+      hrViewYear = nextY;
+      hrSelectedDateKey = `${hrViewYear}-${String(hrViewMonth + 1).padStart(2, "0")}-01`;
+      renderHabitReport();
+    }
+    function selectReportDate(dateKey) {
+      hrSelectedDateKey = dateKey;
+      renderHabitReport();
+    }
+    function toggleManualTaskOnSelectedDate(taskTitle) {
+      const store = readHabitReportData();
+      const key = hrSelectedDateKey;
+      if (!store.days[key]) store.days[key] = { tasks: [], logs: [] };
+      const idx = store.days[key].tasks.indexOf(taskTitle);
+      if (idx >= 0) {
+        store.days[key].tasks.splice(idx, 1);
+        store.days[key].logs = store.days[key].logs.filter(l => l.title !== taskTitle);
+        store.habitCounts[taskTitle] = Math.max(0, (store.habitCounts[taskTitle] || 1) - 1);
+      } else {
+        store.days[key].tasks.push(taskTitle);
+        store.habitCounts[taskTitle] = (store.habitCounts[taskTitle] || 0) + 1;
+        store.days[key].logs.unshift({ title: taskTitle, detail: `${key} sanasida belgilandi`, time: getRealNowParts().timeStr });
+      }
+      writeHabitReportData(store);
+      renderHabitReport();
+    }
+
+    function renderHabitReport() {
+      const kpiEl = document.getElementById("hrKpiRow");
+      const matrixGrid = document.getElementById("hrYearMatrixGrid");
+      const calGrid = document.getElementById("hrMonthCalGrid");
+      const detailPanel = document.getElementById("hrSelectedDayPanel");
+      const livePill = document.getElementById("hrLiveTodayPill");
+      if (!kpiEl || !matrixGrid || !calGrid || !detailPanel) return;
+
+      const now = getRealNowParts();
+      if (livePill) livePill.textContent = `${tStr("Bugun")}: ${now.day}-${tStr(UZ_MONTHS[now.month])} ${now.year} (${now.timeStr})`;
+
+      const store = readHabitReportData();
+      const daysObj = store.days || {};
+      const habitCounts = store.habitCounts || {};
+
+      let yearActiveDays = 0, yearTaskCompletions = 0, monthTaskCompletions = 0;
+      const prefixYear = `${hrViewYear}-`;
+      const prefixMonth = `${hrViewYear}-${String(hrViewMonth + 1).padStart(2, "0")}-`;
+
+      Object.entries(daysObj).forEach(([dKey, info]) => {
+        const cnt = (info?.tasks?.length || 0);
+        if (dKey.startsWith(prefixYear) && cnt > 0) { yearActiveDays++; yearTaskCompletions += cnt; }
+        if (dKey.startsWith(prefixMonth) && cnt > 0) { monthTaskCompletions += cnt; }
+      });
+
+      kpiEl.innerHTML = `
+        <div class="hr-kpi-box"><div class="hr-kpi-num">${yearTaskCompletions}</div><div class="hr-kpi-lbl">${hrViewYear} ${tStr("yilda")}</div></div>
+        <div class="hr-kpi-box"><div class="hr-kpi-num">${monthTaskCompletions}</div><div class="hr-kpi-lbl">${tStr(UZ_MONTHS[hrViewMonth])} ${tStr("oyida")}</div></div>
+        <div class="hr-kpi-box"><div class="hr-kpi-num">${yearActiveDays} ${tStr("kun")}</div><div class="hr-kpi-lbl">${tStr("Faol kunlar")}</div></div>
+      `;
+
+      document.getElementById("hrYearLabel").textContent = String(hrViewYear);
+      document.getElementById("hrMonthLabel").textContent = tStr(UZ_MONTHS[hrViewMonth]);
+      document.getElementById("hrYearMatrixTitle").textContent = `${hrViewYear} ${tStr("yil faollik matritsasi")}`;
+      document.getElementById("hrYearTotalBadge").textContent = `${yearActiveDays} ${tStr("faol kun")}`;
+
+      matrixGrid.innerHTML = "";
+      const startOfYear = new Date(hrViewYear, 0, 1);
+      const endOfYear = new Date(hrViewYear, 11, 31);
+      const startDow = (startOfYear.getDay() + 6) % 7;
+      for (let pad = 0; pad < startDow; pad++) {
+        const sp = document.createElement("span");
+        sp.style.width = "11px"; sp.style.height = "11px";
+        matrixGrid.appendChild(sp);
+      }
+      const cur = new Date(startOfYear.getTime());
+      while (cur <= endOfYear) {
+        const k = `${cur.getFullYear()}-${String(cur.getMonth() + 1).padStart(2, "0")}-${String(cur.getDate()).padStart(2, "0")}`;
+        const count = daysObj[k]?.tasks?.length || 0;
+        const cell = document.createElement("button");
+        cell.type = "button";
+        cell.className = `hr-dot-cell ${count === 1 ? "lv1" : count === 2 ? "lv2" : count >= 3 ? "lv3" : ""} ${k === hrSelectedDateKey ? "is-selected" : ""}`;
+        cell.onclick = () => selectReportDate(k);
+        matrixGrid.appendChild(cell);
+        cur.setDate(cur.getDate() + 1);
+      }
+
+      document.getElementById("hrMonthCalTitle").textContent = `${tStr(UZ_MONTHS[hrViewMonth])} ${hrViewYear} ${tStr("taqvimi")}`;
+      document.getElementById("hrMonthCountBadge").textContent = `${monthTaskCompletions} ${tStr("vazifa")}`;
+      calGrid.innerHTML = "";
+      const firstDayOfMonth = new Date(hrViewYear, hrViewMonth, 1);
+      const daysInMonth = new Date(hrViewYear, hrViewMonth + 1, 0).getDate();
+      const leadingEmpty = (firstDayOfMonth.getDay() + 6) % 7;
+      for (let e = 0; e < leadingEmpty; e++) {
+        const em = document.createElement("div"); em.className = "hr-cal-empty"; calGrid.appendChild(em);
+      }
+      for (let d = 1; d <= daysInMonth; d++) {
+        const dKey = `${hrViewYear}-${String(hrViewMonth + 1).padStart(2, "0")}-${String(d).padStart(2, "0")}`;
+        const hasTask = Boolean(daysObj[dKey]?.tasks?.length);
+        const btn = document.createElement("button");
+        btn.type = "button";
+        btn.className = `hr-cal-day ${hasTask ? "has-task" : ""} ${dKey === now.dateKey ? "is-today" : ""} ${dKey === hrSelectedDateKey ? "is-selected" : ""}`;
+        btn.innerHTML = `<span>${d}</span>${hasTask ? `<span class="hr-cal-dot"></span>` : ""}`;
+        btn.onclick = () => selectReportDate(dKey);
+        calGrid.appendChild(btn);
+      }
+
+      const habitsListEl = document.getElementById("hrHabitsList");
+      if (habitsListEl) {
+        const maxCount = Math.max(1, ...REPORT_HABITS.map(e => habitCounts[e.title] || 0));
+        habitsListEl.innerHTML = REPORT_HABITS.map(ex => {
+          const cnt = habitCounts[ex.title] || 0;
+          const pct = Math.min(100, Math.round((cnt / maxCount) * 100));
+          return `
+            <div class="hr-habit-row">
+              <div style="display:flex;align-items:center;gap:8px;">
+                <span style="background:${ex.stickerBg};padding:4px 7px;border-radius:8px;font-size:15px;">${ex.icon}</span>
+                <div>
+                  <div style="font-size:13px;font-weight:800;">${tStr(ex.title)}</div>
+                  <div style="font-size:11px;color:var(--muted);">${tStr(ex.category)}</div>
+                </div>
+              </div>
+              <div style="text-align:right;">
+                <div style="font-size:12px;font-weight:800;color:var(--accent);">${cnt} ${tStr("marta")}</div>
+                <div class="hr-habit-meter-wrap"><div class="hr-habit-meter-fill" style="width:${cnt > 0 ? Math.max(12, pct) : 0}%;"></div></div>
+              </div>
+            </div>
+          `;
+        }).join("");
+      }
+
+      const selRec = daysObj[hrSelectedDateKey] || { tasks: [], logs: [] };
+      const selTasks = selRec.tasks || [];
+      detailPanel.innerHTML = `
+        <div style="display:flex;justify-content:space-between;align-items:center;">
+          <b>📅 ${hrSelectedDateKey}</b>
+          <span class="pill ${selTasks.length ? "ok" : "warn"}" style="margin:0;">${selTasks.length} ${tStr("vazifa")}</span>
+        </div>
+        <div class="hr-task-chips">
+          ${REPORT_HABITS.map(ex => {
+            const active = selTasks.includes(ex.title);
+            return `<button type="button" class="tool-chip ${active ? "active" : ""}" onclick="toggleManualTaskOnSelectedDate('${ex.title.replace(/'/g, "\\'")}')">${active ? "✓" : "+"} ${ex.icon} ${tStr(ex.title)}</button>`;
+          }).join("")}
+        </div>
+      `;
+    }
+
+    const ADMIN_EMAIL = "arabtili.ilmi@gmail.com";
+    const FIREBASE_DB_URL = "https://arab-tili-platformasi-default-rtdb.firebaseio.com";
+    const APP_ID = "arab_tili_platformasi_v1";
+    const USERS_STORE = "manhaj_users_v4";
+    const SESSION_STORE = "manhaj_session_v4";
+    const THEME_STORE = "manhaj_theme_v4";
+    const FONT_STORE = "manhaj_font_v4";
+    const SCRIPT_STORE = "manhaj_script_v4";
+    const ACCENT_STORE = "manhaj_accent_v4";
+    const ERRORS_STORE = "manhaj_errors_v4";
+
+    const THEMES = [
+      { id: "sepia", name: "Sariq mutola (Kitob sahifasi)", desc: "Ko‘zni charchatmaydigan issiq kitobiy fon", bg: "#F6EED8", acc: "#14533B" },
+      { id: "paper", name: "Yumshoq yalpiz", desc: "Tiniq o‘qish va mashqlar uchun", bg: "#EDF3F2", acc: "#0D6E7D" },
+      { id: "white", name: "Toza oq", desc: "Klassik yorug‘ rejim", bg: "#F6F7FB", acc: "#2A45A8" },
+      { id: "night", name: "Tungi (Deep Teal)", desc: "Qorong‘uda o‘qish uchun qulay", bg: "#0A1A1F", acc: "#3FC3CF" },
+      { id: "graphite", name: "Grafit qora", desc: "Zamonaviy to‘q kulrang", bg: "#15171C", acc: "#8DA6FF" },
+      { id: "contrast", name: "Yuqori kontrast", desc: "Maksimal tiniqlik", bg: "#FFFFFF", acc: "#005A66" }
+    ];
+
+    let navStack = [{ screen: "screenBooks", title: "KITOBLAR", sub: "Arab tili platformasi", tab: "navBooks" }];
+    let currentScript = "latin";
+    let pendingAuthEmail = "";
+
+    function toTurkish(str) {
+      if (!str || typeof str !== "string") return str;
+      return str
+        .replace(/O‘|O'|O`/g, "Ö").replace(/o‘|o'|o`/g, "ö")
+        .replace(/G‘|G'|G`/g, "Ğ").replace(/g‘|g'|g`/g, "ğ")
+        .replace(/Sh/g, "Ş").replace(/SH/g, "Ş").replace(/sh/g, "ş")
+        .replace(/Ch/g, "Ç").replace(/CH/g, "Ç").replace(/ch/g, "ç")
+        .replace(/Ng/g, "Ñ").replace(/NG/g, "Ñ").replace(/ng/g, "ñ")
+        .replace(/’|'/g, "");
+    }
+
+    function toCyrillic(str) {
+      if (!str || typeof str !== "string") return str;
+      let s = str
+        .replace(/O‘|O'|O`/g, "Ў").replace(/o‘|o'|o`/g, "ў")
+        .replace(/G‘|G'|G`/g, "Ғ").replace(/g‘|g'|g`/g, "ғ")
+        .replace(/Sh/g, "Ш").replace(/SH/g, "Ш").replace(/sh/g, "ш")
+        .replace(/Ch/g, "Ч").replace(/CH/g, "Ч").replace(/ch/g, "ч")
+        .replace(/Yo/g, "Ё").replace(/YO/g, "Ё").replace(/yo/g, "ё")
+        .replace(/Yu/g, "Ю").replace(/YU/g, "Ю").replace(/yu/g, "ю")
+        .replace(/Ya/g, "Я").replace(/YA/g, "Я").replace(/ya/g, "я")
+        .replace(/Ye/g, "Е").replace(/YE/g, "Е").replace(/ye/g, "е")
+        .replace(/’|'/g, "ъ");
+      const map = {
+        A:"А",B:"Б",D:"Д",E:"Э",F:"Ф",G:"Г",H:"Ҳ",I:"И",J:"Ж",K:"К",L:"Л",M:"М",
+        N:"Н",O:"О",P:"П",Q:"Қ",R:"Р",S:"С",T:"Т",U:"У",V:"В",X:"Х",Y:"Й",Z:"З",
+        a:"а",b:"б",d:"д",e:"е",f:"ф",g:"г",h:"ҳ",i:"и",j:"ж",k:"к",l:"л",m:"м",
+        n:"н",o:"о",p:"п",q:"қ",r:"р",s:"с",t:"т",u:"у",v:"в",x:"х",y:"й",z:"з"
+      };
+      return s.replace(/[A-Za-z]/g, ch => map[ch] || ch);
+    }
+
+    const AR_LABELS = {
+      booksTitle: "الْكُتُبُ",
+      navBooks: "الْكُتُبُ",
+      navErrors: "أَخْطَائِي",
+      navReports: "التَّقَارِيرُ",
+      navVideos: "الْفِيدْيُو",
+      navSettings: "الْإِعْدَادَاتُ",
+      navAuth: "الدُّخُولُ",
+      errPill: "تَحْلِيلُ الْأَخْطَاءِ",
+      errTitle: "أَخْطَائِي",
+      errSub: "تَظْهَرُ هُنَا الْأَسْئِلَةُ الَّتِي أَخْطَأْتَ فِيهَا.",
+      repPill: "التَّقَارِيرُ وَالْعَادَاتُ",
+      repTitle: "التَّقَارِيرُ",
+      repSub: "إِحْصَائِيَّاتُ التَّقَدُّمِ وَالْعَادَاتِ الْيَوْمِيَّةِ.",
+      vidTitle: "دُرُوسُ الْفِيدْيُو",
+      setPill: "الْإِعْدَادَاتُ",
+      setTitle: "الْأَبْجَدِيَّةُ وَالْخُطُوطُ وَالْأَلْوَانُ",
+      scriptLbl: "نَوْعُ الْأَبْجَدِيَّةِ:",
+      fontLbl: "خَطَّانِ عَرَبِيَّانِ:",
+      colorTitle: "🎨 لَوْنُ التَّمْيِيزِ",
+      colorSub: "اخْتَرِ اللَّوْنَ الْمُنَاسِبَ",
+      themeLbl: "الْخَلْفِيَّةُ وَالْمُطَالَعَةُ الصَّفْرَاءُ:"
+    };
+
+    function tStr(text) {
+      if (currentScript === "turkish") return toTurkish(text);
+      if (currentScript === "cyrillic") return toCyrillic(text);
+      return text;
+    }
+
+    function setScript(mode) {
+      currentScript = mode;
+      localStorage.setItem(SCRIPT_STORE, mode);
+      document.documentElement.setAttribute("data-script", mode);
+      document.body.classList.toggle("ar-ui", mode === "arabic");
+      ["latin", "turkish", "cyrillic", "arabic"].forEach(m => {
+        const el = document.getElementById("sc-" + m);
+        if (el) el.classList.toggle("active", m === mode);
+      });
+      document.querySelectorAll("[data-t]").forEach(el => {
+        const key = el.getAttribute("data-t");
+        if (!el.dataset.orig) el.dataset.orig = el.textContent;
+        if (mode === "arabic" && AR_LABELS[key]) el.textContent = AR_LABELS[key];
+        else el.textContent = tStr(el.dataset.orig);
+      });
+      renderTopWisdom();
+      renderBooks();
+      renderErrorsScreen();
+      renderHabitReport();
+      renderDialogList();
+      renderVocabList();
+      renderThemes();
+      updateTopbar();
+    }
+
+    function readSavedErrors() {
+      try { return JSON.parse(localStorage.getItem(ERRORS_STORE) || "[]"); } catch (e) { return []; }
+    }
+    function clearSavedErrors() {
+      localStorage.setItem(ERRORS_STORE, "[]");
+      updateErrorNavBadge();
+      renderErrorsScreen();
+    }
+    function updateErrorNavBadge() {
+      const count = readSavedErrors().length;
+      const badge = document.getElementById("errNavBadge");
+      if (!badge) return;
+      badge.textContent = count;
+      badge.classList.toggle("show", count > 0);
+    }
+    function renderErrorsScreen() {
+      const wrap = document.getElementById("errorsListWrap");
+      if (!wrap) return;
+      const list = readSavedErrors();
+      if (!list.length) {
+        wrap.innerHTML = `<div class="card"><div class="vahda-sub">${tStr("Hozircha saqlangan xatolar yo‘q.")}</div></div>`;
+        return;
+      }
+      wrap.innerHTML = list.map(err => `
+        <div class="err-item-card">
+          <div style="font-size:11.5px;font-weight:800;color:var(--accent);">📍 ${tStr(err.mashqTitle || "Podkast")}</div>
+          <div style="font-size:14.5px;font-weight:700;margin:4px 0;">${tStr(err.question || "")}</div>
+        </div>
+      `).join("");
+    }
+
+    function readLocalUsers() {
+      try { return JSON.parse(localStorage.getItem(USERS_STORE) || "[]"); } catch (e) { return []; }
+    }
+    function writeLocalUsers(list) { localStorage.setItem(USERS_STORE, JSON.stringify(list)); }
+    function readSession() {
+      try { return JSON.parse(localStorage.getItem(SESSION_STORE) || "null"); } catch (e) { return null; }
+    }
+    function writeSession(obj) {
+      if (obj) localStorage.setItem(SESSION_STORE, JSON.stringify(obj));
+      else localStorage.removeItem(SESSION_STORE);
+      updateNavAuthLabel();
+      updateSessionBanner();
+    }
+    async function fbRequest(path, method = "GET", body = null) {
+      const url = `${FIREBASE_DB_URL}/${APP_ID}/${path}.json`;
+      const opts = { method, headers: { "Content-Type": "application/json" } };
+      if (body !== null) opts.body = JSON.stringify(body);
+      const res = await fetch(url, opts);
+      if (!res.ok) throw new Error("HTTP " + res.status);
+      return await res.json();
+    }
+    function emailToKey(email) { return email.toLowerCase().replace(/[^a-z0-9]/g, "_"); }
+    function normalizePhone(raw) {
+      let d = String(raw || "").replace(/\D/g, "");
+      if (d.startsWith("998") && d.length === 12) d = d.slice(3);
+      return d;
+    }
+
+    function switchAuthMode(mode) {
+      document.getElementById("tabRegBtn").classList.toggle("active", mode === "register");
+      document.getElementById("tabLoginBtn").classList.toggle("active", mode === "login");
+      document.getElementById("boxRegister").style.display = mode === "register" ? "block" : "none";
+      document.getElementById("boxLogin").style.display = mode === "login" ? "block" : "none";
+      document.getElementById("authCardTitle").textContent = tStr(mode === "register" ? "Ro‘yxatdan o‘tish" : "Kirish");
+    }
+    function showRegMsg(type, html) {
+      const el = document.getElementById("regMessage");
+      el.className = "msg-box " + type; el.innerHTML = html;
+    }
+    function showLoginMsg(type, html) {
+      const el = document.getElementById("loginMessage");
+      el.className = "msg-box " + type; el.innerHTML = html;
+    }
+
+    async function submitEmailRequest() {
+      const name = document.getElementById("regNameInput").value.trim();
+      const email = document.getElementById("regEmailInput").value.trim().toLowerCase();
+      if (!name || !email.includes("@")) { showRegMsg("err", tStr("Ism va to‘g‘ri email manzilini kiriting.")); return; }
+      if (email === ADMIN_EMAIL) {
+        writeSession({ name: "Admin", email: ADMIN_EMAIL, role: "admin" });
+        document.getElementById("adminPanelInline").style.display = "block";
+        showRegMsg("ok", tStr("Admin paneli ochildi!"));
+        syncAllSources(true);
+        return;
+      }
+      const btn = document.getElementById("btnSubmitReq");
+      btn.disabled = true; btn.textContent = tStr("Yuborilmoqda...");
+      const now = new Date().toLocaleString();
+      const key = emailToKey(email);
+      let users = readLocalUsers();
+      let existing = users.find(u => u.email === email);
+      if (!existing) {
+        existing = { name, email, phone: "", password: "", status: "pending", createdAt: now };
+        users.unshift(existing);
+      } else { existing.name = name; }
+      writeLocalUsers(users);
+      pendingAuthEmail = email;
+      try {
+        const remote = await fbRequest(`users/${key}`, "GET");
+        if (remote && remote.status === "approved") {
+          existing.status = "approved";
+          existing.phone = remote.phone || existing.phone;
+          existing.password = remote.password || existing.password;
+          writeLocalUsers(users);
+        } else {
+          await fbRequest(`users/${key}`, "PUT", existing);
+        }
+      } catch (e) {}
+      btn.disabled = false; btn.textContent = tStr("Ro‘yxatdan o‘tish");
+      if (existing.status === "approved") {
+        document.getElementById("phonePassSetupArea").style.display = "block";
+        showRegMsg("ok", tStr("Ruxsat berilgan! Endi telefon raqam va parol o‘rnating."));
+      } else {
+        document.getElementById("phonePassSetupArea").style.display = "none";
+        showRegMsg("warn", `⏳ <b>${email}</b> ${tStr("uchun so‘rov yuborildi. Admin ruxsat berguncha kuting.")}`);
+      }
+    }
+
+    async function savePhoneAndEnter() {
+      const email = pendingAuthEmail || document.getElementById("regEmailInput").value.trim().toLowerCase();
+      const phone = normalizePhone(document.getElementById("setupPhoneInput").value);
+      const pass = document.getElementById("setupPassInput").value.trim();
+      if (phone.length < 7) { showRegMsg("err", tStr("Telefon raqamini to‘liq kiriting.")); return; }
+      if (pass.length < 6) { showRegMsg("err", tStr("Parol kamida 6 ta belgidan iborat bo‘lsin.")); return; }
+      let users = readLocalUsers();
+      let u = users.find(x => x.email === email);
+      if (!u) { showRegMsg("err", tStr("Avval email orqali ro‘yxatdan o‘ting.")); return; }
+      u.phone = phone; u.password = pass;
+      writeLocalUsers(users);
+      try { await fbRequest(`users/${emailToKey(email)}`, "PATCH", { phone, password: pass }); } catch (e) {}
+      writeSession({ name: u.name, email: u.email, phone: u.phone, role: "student" });
+      showRegMsg("ok", tStr("Muvaffaqiyatli saqlandi!"));
+      setTimeout(() => openMainTab("screenVideos"), 500);
+    }
+
+    async function loginAccount() {
+      const idRaw = document.getElementById("loginIdInput").value.trim();
+      const pass = document.getElementById("loginPassInput").value.trim();
+      const lower = idRaw.toLowerCase();
+      if (!idRaw || !pass) { showLoginMsg("err", tStr("Login va parolni kiriting.")); return; }
+      if (lower === ADMIN_EMAIL && pass === "14533B") {
+        writeSession({ name: "Admin", email: ADMIN_EMAIL, role: "admin" });
+        document.getElementById("adminPanelInline").style.display = "block";
+        showLoginMsg("ok", tStr("Admin sifatida kirdingiz!"));
+        syncAllSources(true);
+        return;
+      }
+      const normPhone = normalizePhone(idRaw);
+      let users = readLocalUsers();
+      try {
+        const all = await fbRequest("users", "GET");
+        if (all) { users = Object.values(all); writeLocalUsers(users); }
+      } catch (e) {}
+      const found = users.find(u => u.email === lower || (normPhone && normalizePhone(u.phone) === normPhone));
+      if (!found) { showLoginMsg("err", tStr("Bunday foydalanuvchi topilmadi.")); return; }
+      if (found.status !== "approved") { showLoginMsg("warn", tStr("Hisobingizga hali admin ruxsat bermagan.")); return; }
+      if (found.password !== pass) { showLoginMsg("err", tStr("Parol noto‘g‘ri.")); return; }
+      writeSession({ name: found.name, email: found.email, phone: found.phone, role: "student" });
+      showLoginMsg("ok", `${tStr("Xush kelibsiz")}, <b>${found.name}</b>!`);
+      setTimeout(() => openMainTab("screenVideos"), 500);
+    }
+
+    function logoutAll() {
+      writeSession(null);
+      document.getElementById("adminPanelInline").style.display = "none";
+    }
+
+    function updateNavAuthLabel() {
+      const sess = readSession();
+      const btn = document.getElementById("navAuth");
+      if (!btn) return;
+      const lbl = btn.querySelector("span:last-child");
+      if (sess) lbl.textContent = sess.role === "admin" ? "Admin" : (sess.name.split(" ")[0] || tStr("Profil"));
+      else lbl.textContent = currentScript === "arabic" ? AR_LABELS.navAuth : tStr("Kirish");
+    }
+
+    function updateSessionBanner() {
+      const sess = readSession();
+      const box = document.getElementById("sessionInfoBox");
+      if (!box) return;
+      if (!sess) { box.style.display = "none"; return; }
+      box.style.display = "block";
+      box.innerHTML = `<div style="display:flex;justify-content:space-between;align-items:center;gap:8px;flex-wrap:wrap;">
+        <span>✅ <b>${sess.name}</b> (${sess.email})</span>
+        <button class="btn danger" style="padding:4px 9px;font-size:11.5px;" onclick="logoutAll()">${tStr("Chiqish")}</button>
+      </div>`;
+      if (sess.role === "admin") document.getElementById("adminPanelInline").style.display = "block";
+    }
+
+    async function syncAllSources() {
+      const pill = document.getElementById("cloudStatusPill");
+      try {
+        const data = await fbRequest("users", "GET");
+        const list = data ? Object.values(data) : [];
+        writeLocalUsers(list);
+        if (pill) { pill.className = "pill ok"; pill.textContent = `Firebase ulangan (${list.length})`; }
+        renderAdminRequests(list);
+      } catch (e) {
+        if (pill) { pill.className = "pill warn"; pill.textContent = tStr("Lokal xotira rejimi"); }
+        renderAdminRequests(readLocalUsers());
+      }
+    }
+
+    function renderAdminRequests(list) {
+      const wrap = document.getElementById("adminRequestsList");
+      const cntEl = document.getElementById("pendingCount");
+      if (!wrap) return;
+      const pending = list.filter(u => u.status === "pending");
+      if (cntEl) cntEl.textContent = pending.length;
+      if (!list.length) { wrap.innerHTML = `<div class="vahda-sub">${tStr("Hozircha so‘rovlar yo‘q.")}</div>`; return; }
+      wrap.innerHTML = list.map(u => `
+        <div class="user-row">
+          <div>
+            <b>${u.name || "Foydalanuvchi"}</b> <span class="pill ${u.status === "approved" ? "ok" : "warn"}">${u.status === "approved" ? "Ruxsat berilgan" : "Kutilmoqda"}</span>
+            <div style="font-size:12px;color:var(--muted);">${u.email}</div>
+          </div>
+          <div class="btn-row">
+            ${u.status !== "approved" ? `<button class="btn" onclick="approveUser('${u.email}')">✓ Ruxsat berish</button>` : ""}
+            <button class="btn danger" onclick="deleteUserReq('${u.email}')">✕</button>
+          </div>
+        </div>
+      `).join("");
+    }
+
+    async function approveUser(email) {
+      let users = readLocalUsers();
+      const u = users.find(x => x.email === email);
+      if (u) { u.status = "approved"; writeLocalUsers(users); }
+      try { await fbRequest(`users/${emailToKey(email)}`, "PATCH", { status: "approved" }); } catch (e) {}
+      syncAllSources();
+    }
+    async function deleteUserReq(email) {
+      writeLocalUsers(readLocalUsers().filter(x => x.email !== email));
+      try { await fbRequest(`users/${emailToKey(email)}`, "DELETE"); } catch (e) {}
+      syncAllSources();
+    }
+
+    function applyTheme(id, save = false) {
+      document.documentElement.setAttribute("data-theme", id);
+      if (save) localStorage.setItem(THEME_STORE, id);
+      renderThemes();
+    }
+    function applyFont(id, save = false) {
+      document.documentElement.setAttribute("data-font", id);
+      if (save) localStorage.setItem(FONT_STORE, id);
+      ["amiri", "naskh"].forEach(f => {
+        const el = document.getElementById("fn-" + f);
+        if (el) el.classList.toggle("active", f === id);
+      });
+    }
+    function setAccentColor(hex) {
+      if (!hex) return;
+      document.documentElement.style.setProperty("--accent", hex);
+      document.documentElement.style.setProperty("--book-grad", `linear-gradient(135deg, ${hex} 0%, ${hex}DD 60%, #111827 100%)`);
+      localStorage.setItem(ACCENT_STORE, hex);
+      const picker = document.getElementById("customColorPicker");
+      if (picker) picker.value = hex;
+    }
+    function renderThemes() {
+      const wrap = document.getElementById("themeOptionsList");
+      if (!wrap) return;
+      const cur = document.documentElement.getAttribute("data-theme") || "sepia";
+      wrap.innerHTML = THEMES.map(th => `
+        <div class="theme-card ${cur === th.id ? "active" : ""}" onclick="applyTheme('${th.id}', true)">
+          <div>
+            <b>${tStr(th.name)}</b>
+            <div style="font-size:11.5px;color:var(--muted);">${tStr(th.desc)}</div>
+          </div>
+          <div style="display:flex;gap:4px;">
+            <span style="width:18px;height:18px;border-radius:50%;background:${th.bg};border:1px solid #888;"></span>
+            <span style="width:18px;height:18px;border-radius:50%;background:${th.acc};"></span>
+          </div>
+        </div>
+      `).join("");
+    }
+
+    function setActiveNav(navId) {
+      document.querySelectorAll(".bnav-btn").forEach(b => b.classList.remove("active"));
+      const el = document.getElementById(navId);
+      if (el) el.classList.add("active");
+    }
+
+    function showScreen(screenId) {
+      document.querySelectorAll(".screen").forEach(s => s.classList.remove("active"));
+      const sc = document.getElementById(screenId);
+      if (sc) sc.classList.add("active");
+      syncWisdomVisibility();
+    }
+
+    function updateTopbar() {
+      const top = navStack[navStack.length - 1];
+      document.getElementById("topTitle").textContent = currentScript === "arabic" && top.screen === "screenBooks"
+        ? AR_LABELS.booksTitle : tStr(top.title);
+      document.getElementById("topSub").textContent = tStr(top.sub);
+      document.getElementById("backBtn").style.display = navStack.length > 1 ? "inline-block" : "none";
+      setActiveNav(top.tab);
+    }
+
+    function goBack() {
+      pausePodcastMedia();
+      if (navStack.length <= 1) return;
+      navStack.pop();
+      const prev = navStack[navStack.length - 1];
+      showScreen(prev.screen);
+      updateTopbar();
+    }
+
+    function openMainTab(screenId) {
+      if (screenId !== "screenVideos") pausePodcastMedia();
+      const map = {
+        screenBooks: { title: "KITOBLAR", sub: "Manhaj bo‘limi (qulflangan)", tab: "navBooks" },
+        screenErrors: { title: "XATOLARIM", sub: "Xatolar tahlili", tab: "navErrors" },
+        screenReports: { title: "HISOBOTLAR", sub: "Sana, oy, yil & odatlar", tab: "navReports" },
+        screenVideos: { title: "VIDEO DARSLAR", sub: "Podkast • Multfilm", tab: "navVideos" },
+        screenSettings: { title: "SOZLAMALAR", sub: "Alifbo, shrift va rang", tab: "navSettings" },
+        screenAuth: { title: "KIRISH", sub: "Profil va ruxsatlar", tab: "navAuth" }
+      };
+      const meta = map[screenId] || map.screenBooks;
+      navStack = [{ screen: screenId, ...meta }];
+      showScreen(screenId);
+      updateTopbar();
+      if (screenId === "screenErrors") renderErrorsScreen();
+      if (screenId === "screenReports") renderHabitReport();
+      if (screenId === "screenAuth") { updateSessionBanner(); syncAllSources(); }
+    }
+
+    (function initApp() {
+      cycleTopWisdom(false);
+      const savedTheme = localStorage.getItem(THEME_STORE) || "sepia";
+      const savedFont = localStorage.getItem(FONT_STORE) || "amiri";
+      const savedAccent = localStorage.getItem(ACCENT_STORE);
+      const savedScript = localStorage.getItem(SCRIPT_STORE) || "latin";
+
+      applyTheme(savedTheme, false);
+      applyFont(savedFont, false);
+      if (savedAccent) setAccentColor(savedAccent);
+
+
+      updateErrorNavBadge();
+      updateNavAuthLabel();
+      updateSessionBanner();
+      setScript(savedScript);
+      loadPodcastsData();
+      renderBooks();
+      renderHabitReport();
+      syncWisdomVisibility();
+    })();
+  </script>
+</body>
+</html>
