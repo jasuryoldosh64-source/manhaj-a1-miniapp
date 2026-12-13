@@ -1,0 +1,39 @@
+[
+  {
+    "id": "luli-yusuf-1",
+    "badge": "🎙️ Oson Arab Tili Podkasti • So‘zma-so‘z kuzatuv",
+    "title": "Luli va Yusuf Munozarasi",
+    "arTitle": "هَلِ الْفُطُورُ أَهَمُّ مِنَ الْعَشَاءِ؟",
+    "tag": "Faqat arabcha",
+    "duration": "18:36",
+    "durationSec": 1116,
+    "videoSrc": "https://files.catbox.moe/g2atzm.mp4",
+    "audioSrc": "podcast.mp3",
+    "cues": [
+      {
+        "t": 8,
+        "s": "luli",
+        "n": "Luli (Ayol)",
+        "ar": "أَهْلًا بِكُمْ يَا أَصْدِقَاءُ فِي حَلْقَةٍ جَدِيدَةٍ مِنْ بُودْ كَاسْت تَعَلُّمِ الْعَرَبِيَّةِ. أَنَا لُولِي.",
+        "uz": "Xush kelibsiz, aziz do'stlar, «Arab tilini o'rganish podkastining yangi soniga! Men Luliman."
+      },
+      {
+        "t": 15,
+        "s": "yusuf",
+        "n": "Yusuf (Erkak)",
+        "ar": "وَأَنَا يُوسُفُ، أَهْلًا بِكُمْ فِي بُودْ كَاسْتِ الْعَرَبِيَّةِ السَّهْلَةِ. نَحْنُ هُنَا نَتَكَلَّمُ لُغَةً عَرَبِيَّةً بَسِيطَةً جِدًّا، لُغَةً عَرَبِيَّةً سَهْلَةً وَبَطِيئَةً لِكَيْ تَفْهَمُوا كُلَّ شَيْءٍ.",
+        "uz": "Men esa Yusufman, «Oson arab tili podkastiga xush kelibsiz! Biz bu yerda juda sodda arab tilida, hamma narsani tushunishingiz uchun oson va sekin arab tilida gaplashamiz."
+      }
+    ],
+    "vocabulary": [
+      {
+        "ar": "الْفُطُورُ / الْعَشَاءُ",
+        "uz": "Nonushta / Kechki ovqat"
+      },
+      {
+        "ar": "مُنَافَسَةٌ / تَحَدٍّ",
+        "uz": "Musobaqa / Bellashuv"
+      }
+    ]
+  }
+]
