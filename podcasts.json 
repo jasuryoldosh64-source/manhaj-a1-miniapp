@@ -1,0 +1,676 @@
+[
+  {
+    "id": "luli-yusuf-1",
+    "badge": "🎙️ Oson Arab Tili Podkasti • 1-qism",
+    "title": "Luli va Yusuf Munozarasi",
+    "arTitle": "هَلِ الْفُطُورُ أَهَمُّ مِنَ الْعَشَاءِ؟",
+    "tag": "Faqat arabcha",
+    "duration": "18:36",
+    "durationSec": 1116,
+    "videoSrc": "https://files.catbox.moe/g2atzm.mp4",
+    "audioSrc": "audio2.mp3",
+    "cues": [
+      {
+        "t": 8,
+        "s": "luli",
+        "n": "Luli (Ayol)",
+        "ar": "أَهْلًا بِكُمْ يَا أَصْدِقَاءُ فِي حَلْقَةٍ جَدِيدَةٍ مِنْ بُودْكَاسْتِ تَعَلُّمِ الْعَرَبِيَّةِ. أَنَا لُولِي.",
+        "uz": "Xush kelibsiz, aziz do'stlar, «Arab tilini o'rganish podkastining yangi soniga! Men Luliman."
+      },
+      {
+        "t": 15,
+        "s": "yusuf",
+        "n": "Yusuf (Erkak)",
+        "ar": "وَأَنَا يُوسُفُ، أَهْلًا بِكُمْ فِي بُودْكَاسْتِ الْعَرَبِيَّةِ السَّهْلَةِ. نَحْنُ هُنَا نَتَكَلَّمُ لُغَةً عَرَبِيَّةً بَسِيطَةً جِدًّا، لُغَةً عَرَبِيَّةً سَهْلَةً وَبَطِيئَةً لِكَيْ تَفْهَمُوا كُلَّ شَيْءٍ.",
+        "uz": "Men esa Yusufman, «Oson arab tili podkastiga xush kelibsiz! Biz bu yerda juda sodda arab tilida, hamma narsani tushunishingiz uchun oson va sekin arab tilida gaplashamiz."
+      }
+    ],
+    "vocabulary": [
+      {
+        "ar": "الْفُطُورُ / الْعَشَاءُ",
+        "uz": "Nonushta / Kechki ovqat"
+      },
+      {
+        "ar": "مُنَافَسَةٌ / تَحَدٍّ",
+        "uz": "Musobaqa / Bellashuv"
+      }
+    ]
+  },
+  {
+    "id": "luli-yusuf-2",
+    "badge": "🎙️ Oson Arab Tili Podkasti • 2-qism",
+    "title": "Nonushta va Kechki Ovqat Munozarasi",
+    "arTitle": "هَلِ الْفُطُورُ أَهَمُّ مِنَ الْعَشَاءِ؟ — نِقَاشٌ بَيْنَ لُولِي وَيُوسُفَ",
+    "tag": "Munozara • 2-qism",
+    "duration": "18:35",
+    "durationSec": 1115,
+    "videoSrc": "https://files.catbox.moe/g2atzm.mp4",
+    "audioSrc": "audio2.mp3",
+    "cues": [
+      {
+        "t": 8,
+        "s": "luli",
+        "n": "Luli (Ayol)",
+        "ar": "أَهْلًا بِكُمْ يَا أَصْدِقَاءُ فِي حَلْقَةٍ جَدِيدَةٍ مِنْ بُودْكَاسْتِ تَعَلُّمِ الْعَرَبِيَّةِ. أَنَا لُولِي.",
+        "uz": "Xush kelibsiz, aziz do'stlar, «Arab tilini o'rganish podkastining yangi soniga! Men Luliman."
+      },
+      {
+        "t": 15,
+        "s": "yusuf",
+        "n": "Yusuf (Erkak)",
+        "ar": "وَأَنَا يُوسُفُ، أَهْلًا بِكُمْ فِي بُودْكَاسْتِ الْعَرَبِيَّةِ السَّهْلَةِ. نَحْنُ هُنَا نَتَكَلَّمُ لُغَةً عَرَبِيَّةً بَسِيطَةً جِدًّا، لُغَةً عَرَبِيَّةً سَهْلَةً وَبَطِيئَةً لِكَيْ تَفْهَمُوا كُلَّ شَيْءٍ.",
+        "uz": "Men esa Yusufman, «Oson arab tili podkastiga xush kelibsiz! Biz bu yerda juda sodda arab tilida, hamma narsani tushunishingiz uchun oson va sekin arab tilida gaplashamiz."
+      },
+      {
+        "t": 27,
+        "s": "luli",
+        "n": "Luli (Ayol)",
+        "ar": "نَعَمْ، لُغَةٌ عَرَبِيَّةٌ وَاضِحَةٌ جِدًّا وَبِدُونِ كَلِمَاتٍ صَعْبَةٍ. الْيَوْمَ يَا أَصْدِقَاءُ حَلْقَتُنَا مُخْتَلِفَةٌ قَلِيلًا: الْيَوْمَ عِنْدَنَا نِقَاشٌ، عِنْدَنَا مُنَافَسَةٌ، عِنْدَنَا تَحَدٍّ بَيْنِي وَبَيْنَ يُوسُفَ.",
+        "uz": "Ha, juda tushunarli va qiyin so'zlarsiz arab tilida. Bugun, do'stlar, sonimiz biroz o'zgacha: bugun bizda bahs-munozara, musobaqa, men va Yusuf o'rtamizda bellashuv bor."
+      },
+      {
+        "t": 43,
+        "s": "yusuf",
+        "n": "Yusuf (Erkak)",
+        "ar": "نَعَمْ، تَحَدٍّ كَبِيرٌ جِدًّا. الْيَوْمَ نَحْنُ لَنْ نَتَّفِقَ. أَنَا عِنْدِي رَأْيٌ وَلُولِي عِنْدَهَا رَأْيٌ مُخْتَلِفٌ تَمَامًا. مَوْضُوعُنَا الْيَوْمَ عَنِ الطَّعَامِ، وَلَكِنَّ السُّؤَالَ هُوَ: هَلِ الْفُطُورُ أَهَمُّ مِنَ الْعَشَاءِ؟",
+        "uz": "Ha, juda katta bellashuv. Bugun biz bir fikrga kelmaymiz. Mening o'z fikrim bor, Lulining esa mutlaqo boshqa fikri bor. Bugungi mavzuimiz taom haqida, ammo savol shunday: nonushta kechki ovqatdan muhimroqmi?"
+      },
+      {
+        "t": 57,
+        "s": "luli",
+        "n": "Luli (Ayol)",
+        "ar": "أَنَا أَقُولُ إِنَّ الْفُطُورَ هُوَ أَهَمُّ طَعَامٍ فِي الْيَوْمِ. الْفُطُورُ هُوَ الْمَلِكُ، هَذَا هُوَ فَرِيقُ الْفُطُورِ.",
+        "uz": "Men aytamanki, nonushta kunning eng muhim taomi, nonushta qirol! Bu nonushta jamoasi."
+      },
+      {
+        "t": 65,
+        "s": "yusuf",
+        "n": "Yusuf (Erkak)",
+        "ar": "وَأَنَا أَقُولُ لَا، أَنَا لَا أَتَّفِقُ مَعَكِ يَا لُولِي. أَنَا أَقُولُ إِنَّ الْعَشَاءَ هُوَ أَهَمُّ وَأَجْمَلُ طَعَامٍ فِي الْيَوْمِ. الْعَشَاءُ هُوَ الْمَلِكُ، وَهَذَا هُوَ فَرِيقُ الْعَشَاءِ.",
+        "uz": "Men esa yo'q deyman, senga qo'shilmayman, Luli! Men aytamanki, kechki ovqat — kunning eng muhim va eng go'zal taomi. Kechki ovqat — qirol, bu esa kechki ovqat jamoasi!"
+      },
+      {
+        "t": 77,
+        "s": "luli",
+        "n": "Luli (Ayol)",
+        "ar": "حَسَنًا يَا يُوسُفُ، الْيَوْمَ سَوْفَ نَتَنَاقَشُ. أَنَا سَأَتَكَلَّمُ عَنِ الْفُطُورِ وَأَنْتَ سَتَتَكَلَّمُ عَنِ الْعَشَاءِ، وَالْمُسْتَمِعُونَ سَوْفَ يُقَرِّرُونَ مَنْ هُوَ الْفَائِزُ.",
+        "uz": "Yaxshi, Yusuf, bugun bahslashamiz. Men nonushta haqida gapiraman, sen esa kechki ovqat haqida gapirasan, tinglovchilar esa kim g'olib ekanini hal qilishadi."
+      },
+      {
+        "t": 89,
+        "s": "yusuf",
+        "n": "Yusuf (Erkak)",
+        "ar": "فِكْرَةٌ مُمْتَازَةٌ. قَبْلَ أَنْ نَبْدَأَ هَذَا التَّحَدِّيَ يَا أَصْدِقَاءُ، إِذَا كُنْتُمْ تُحِبُّونَ هَذَا الْبُودْكَاسْتَ مِنْ فَضْلِكُمُ اشْتَرِكُوا فِي الْقَنَاةِ، شَارِكُوا هَذَا الْبُودْكَاسْتَ مَعَ أَصْدِقَائِكُمْ وَمَعَ كُلِّ شَخْصٍ يَتَعَلَّمُ اللُّغَةَ الْعَرَبِيَّةَ، هَذَا يُسَاعِدُنَا كَثِيرًا.",
+        "uz": "Ajoyib fikr! Ushbu bellashuvni boshlashdan oldin, do'stlar, agar bu podkast sizga yoqsa, iltimos, kanalga obuna bo'ling, ushbu podkastni do'stlaringiz va arab tilini o'rganayotgan har bir kishi bilan ulashing, bu bizga katta yordam beradi."
+      },
+      {
+        "t": 106,
+        "s": "luli",
+        "n": "Luli (Ayol)",
+        "ar": "شُكْرًا لَكُمْ. وَالْآنَ، هَلْ أَنْتَ جَاهِزٌ يَا يُوسُفُ لِهَذَا النِّقَاشِ؟",
+        "uz": "Rahmat sizlarga! Endi esa, Yusuf, bu munozaraga tayyormisan?"
+      },
+      {
+        "t": 111,
+        "s": "yusuf",
+        "n": "Yusuf (Erkak)",
+        "ar": "أَنَا جَاهِزٌ جِدًّا، وَأَنَا مُتَأَكِّدٌ أَنَّنِي سَوْفَ أَفُوزُ. الْعَشَاءُ أَفْضَلُ مِنَ الْفُطُورِ دَائِمًا.",
+        "uz": "Men juda tayyorman va yutishimga ishonchim komil. Kechki ovqat har doim nonushtadan yaxshiroq."
+      },
+      {
+        "t": 118,
+        "s": "luli",
+        "n": "Luli (Ayol)",
+        "ar": "سَنَرَى يَا يُوسُفُ، دَعْنَا نَبْدَأُ. أَنَا سَأَبْدَأُ الْكَلَامَ. يَا يُوسُفُ، الْفُطُورُ هُوَ الْوَجْبَةُ الْأُولَى. الْفُطُورُ فِي الصَّبَاحِ، الصَّبَاحُ هُوَ بِدَايَةُ الْيَوْمِ. عِنْدَمَا نَسْتَيْقِظُ مِنَ النَّوْمِ الْجِسْمُ يَحْتَاجُ إِلَى طَعَامٍ.",
+        "uz": "Ko'ramiz, Yusuf, qani boshlaylik. Gapni men boshlayman. Yusuf, nonushta birinchi taom, nonushta ertalab bo'ladi, tong esa kunning boshlanishi. Uyqudan uyg'onganimizda tana ovqatga muhtoj bo'ladi."
+      },
+      {
+        "t": 133,
+        "s": "yusuf",
+        "n": "Yusuf (Erkak)",
+        "ar": "لِمَاذَا يَحْتَاجُ إِلَى طَعَامٍ؟ أَنَا أَسْتَيْقِظُ مِنَ النَّوْمِ وَلَا أُرِيدُ أَنْ آكُلَ أَبَدًا.",
+        "uz": "Nega ovqatga muhtoj bo'lar ekan? Men uyqudan uyg'onaman va umuman ovqat yegim kelmaydi."
+      },
+      {
+        "t": 139,
+        "s": "luli",
+        "n": "Luli (Ayol)",
+        "ar": "لِأَنَّكَ تَحْتَاجُ إِلَى طَاقَةٍ، طَاقَةٌ يَعْنِي قُوَّةٌ لِكَيْ تَعْمَلَ. أَنْتَ تَنَامُ فِي اللَّيْلِ لِمُدَّةِ سَبْعِ سَاعَاتٍ أَوْ ثَمَانِي سَاعَاتٍ، فِي هَذَا الْوَقْتِ أَنْتَ لَا تَأْكُلُ وَلَا تَشْرَبُ. عِنْدَمَا تَفْتَحُ عَيْنَيْكَ فِي الصَّبَاحِ مَعِدَتُكَ فَارِغَةٌ، الْمَعِدَةُ تَحْتَاجُ إِلَى طَعَامٍ لِكَيْ تُعْطِيَ الْعَقْلَ وَالْجِسْمَ نَشَاطًا.",
+        "uz": "Chunki senga energiya kerak; energiya deganda ishlashing uchun kuch-quvvat tushuniladi. Sen kechasi yetti yoki sakkiz soat uxlaysan, bu vaqtda na yeysan, na ichasan. Ertalab ko'zlaringni ochganingda oshqozoning bo'sh bo'ladi, aql va tanaga tetiklik berish uchun oshqozonga ovqat kerak."
+      },
+      {
+        "t": 160,
+        "s": "yusuf",
+        "n": "Yusuf (Erkak)",
+        "ar": "أَنَا لَا أَشْعُرُ بِهَذَا النَّشَاطِ يَا لُولِي. أَنَا أَسْتَيْقِظُ فِي السَّاعَةِ السَّابِعَةِ صَبَاحًا، أَكُونُ تَعْبَانًا جِدًّا، أَسْمَعُ صَوْتَ الْمُنَبِّهِ وَأُرِيدُ أَنْ أَنَامَ مَرَّةً أُخْرَى. أَنَا لَا أُفَكِّرُ فِي الطَّعَامِ أَبَدًا فِي الصَّبَاحِ، أَنَا أُفَكِّرُ فِي النَّوْمِ فَقَطْ.",
+        "uz": "Men bu tetiklikni his qilmayman, Luli. Men ertalab soat yettida uyg'onaman, juda charchagan bo'laman, budilnik ovozini eshitaman-u, yana uxlagim keladi. Ertalab ovqat haqida umuman o'ylamayman, faqat uyqu haqida o'ylayman."
+      },
+      {
+        "t": 176,
+        "s": "luli",
+        "n": "Luli (Ayol)",
+        "ar": "هَذَا لِأَنَّكَ لَا تُفْطِرُ. لَوْ كُنْتَ تَأْكُلُ فُطُورًا جَيِّدًا سَوْفَ تَشْعُرُ بِنَشَاطٍ كَبِيرٍ. أَنَا أَسْتَيْقِظُ فِي السَّاعَةِ السَّادِسَةِ صَبَاحًا، أَفْتَحُ النَّافِدَةَ، أَرَى الشَّمْسَ، أَسْمَعُ صَوْتَ الْعَصَافِيرِ، وَأَكُونُ جَوْعَانَةً جِدًّا وَسَعِيدَةً جِدًّا لِأَنَّنِي سَآكُلُ.",
+        "uz": "Bu nonushta qilmaganing uchun! Agar yaxshi nonushta qilganingda edi, katta tetiklik his qilgan bo'larding. Men ertalab soat oltida uyg'onaman, derazani ochaman, quyoshni ko'raman, qushlarning sayrashini eshitaman va ovqat yeyishimdan juda och hamda juda xursand bo'laman."
+      },
+      {
+        "t": 194,
+        "s": "yusuf",
+        "n": "Yusuf (Erkak)",
+        "ar": "يَا إِلَهِي! سَعِيدَةٌ فِي السَّاعَةِ السَّادِسَةِ صَبَاحًا؟ أَنَا أَكُونُ غَاضِبًا فِي الصَّبَاحِ. أَنَا أَغْسِلُ وَجْهِي بِسُرْعَةٍ، وَأَلْبَسُ مَلَابِسِي بِسُرْعَةٍ. لَا يُوجَدُ وَقْتٌ لِلْجُلُوسِ وَلَا يُوجَدُ وَقْتٌ لِرُؤْيَةِ الشَّمْسِ، وَلَا أَسْمَعُ صَوْتَ الْعَصَافِيرِ، أَنَا أَسْمَعُ صَوْتَ السَّيَّارَاتِ فَقَطْ.",
+        "uz": "Yo Xudoyim! Ertalab soat oltida xursand bo'lasanmi? Men ertalab jahldor bo'laman. Tezda yuzimni yuvaman, tezda kiyimlarimni kiyaman. O'tirishga ham vaqt yo'q, quyoshni ko'rishga ham vaqt yo'q, qushlar ovozini ham eshitmayman — faqat mashinalar shovqinini eshitaman."
+      },
+      {
+        "t": 212,
+        "s": "luli",
+        "n": "Luli (Ayol)",
+        "ar": "هَذِهِ هِيَ الْمُشْكِلَةُ يَا يُوسُفُ، أَنْتَ فِي عَجَلَةٍ دَائِمًا. الْفُطُورُ يَحْتَاجُ إِلَى وَقْتٍ. الْفُطُورُ يُعْطِيكَ فُرْصَةً لِلْجُلُوسِ وَالْهُدُوءِ قَبْلَ الْعَمَلِ. أَنَا أَجْلِسُ عَلَى الطَّاوِلَةِ، أَشْرَبُ الشَّايَ السَّاخِنَ مَعَ قَلِيلٍ مِنَ السُّكَّرِ، وَآكُلُ الْخُبْزَ الطَّازَجَ.",
+        "uz": "Muammo ham shunda-da, Yusuf, sen doim shoshilib yurasan. Nonushta vaqt talab qiladi, nonushta senga ishdan oldin o'tirish va xotirjamlikka erishish imkonini beradi. Men stolga o'tiraman, ozgina shakar bilan issiq choy ichaman va yangi non yeyman."
+      },
+      {
+        "t": 229,
+        "s": "yusuf",
+        "n": "Yusuf (Erkak)",
+        "ar": "وَمَاذَا تَأْكُلِينَ أَيْضًا مَعَ الْخُبْزِ الطَّازَجِ وَالشَّايِ فِي هَذَا الصَّبَاحِ الْهَادِئِ؟",
+        "uz": "Bu sokin tongda yangi non va choy bilan yana nimalar yeysan?"
+      },
+      {
+        "t": 234,
+        "s": "luli",
+        "n": "Luli (Ayol)",
+        "ar": "آكُلُ طَعَامًا مُفِيدًا وَصِحِّيًّا: آكُلُ الْجُبْنَ الْأَبْيَضَ، وَأَحْيَانًا الْبَيْضَ. الْبَيْضُ مُمْتَازٌ جِدًّا، فِيهِ بُرُوتِينٌ وَيُعْطِي طَاقَةً طَوِيلَةً. وَآكُلُ أَيْضًا بَعْضَ الْخَضْرَوَاتِ مِثْلَ الطَّمَاطِمِ وَالْخِيَارِ وَالْقَلِيلِ مِنَ الزَّيْتُونِ. هَذَا فُطُورٌ لَذِيذٌ وَيَجْعَلُنِي مُسْتَعِدَّةً لِيَوْمٍ طَوِيلٍ مِنَ الْعَمَلِ.",
+        "uz": "Foydali va sog'lom taom yeyman: oq pishloq yeyman, ba'zan tuxum; tuxum juda a'lo, unda oqsil bor va uzoq muddatli energiya beradi. Yana pomidor, bodring va ozgina zaytun kabi sabzavotlarni ham yeyman. Bu mazali nonushta bo'lib, meni uzoq ish kuniga tayyor qiladi."
+      },
+      {
+        "t": 255,
+        "s": "yusuf",
+        "n": "Yusuf (Erkak)",
+        "ar": "خُبْزٌ وَجُبْنٌ وَبَيْضٌ وَطَمَاطِمٌ وَخِيَارٌ وَزَيْتُونٌ وَشَايٌ فِي الصَّبَاحِ الْبَاكِرِ؟ لَا لَا، مَعِدَتِي لَا تَقْبَلُ هَذَا. أَنَا فَرِيقِي هُوَ فَرِيقُ الْعَشَاءِ. أَنَا سَأَتَكَلَّمُ عَنِ الْعَشَاءِ الْآنَ.",
+        "uz": "Erta tongda non, pishloq, tuxum, pomidor, bodring, zaytun va choymi? Yo'q-yo'q, oshqozonim buni qabul qilmaydi. Mening jamoam — kechki ovqat jamoasi. Endi men kechki ovqat haqida gapiraman."
+      },
+      {
+        "t": 269,
+        "s": "luli",
+        "n": "Luli (Ayol)",
+        "ar": "تَفَضَّلْ يَا يُوسُفُ، دَافِعْ عَنْ فَرِيقِكَ. قُلْ لِي لِمَاذَا الْعَشَاءُ أَفْضَلُ وَأَهَمُّ مِنَ الْفُطُورِ؟",
+        "uz": "Marhamat, Yusuf, jamoangni himoya qil. Menga ayt-chi, nega kechki ovqat nonushtadan yaxshiroq va muhimroq?"
+      },
+      {
+        "t": 276,
+        "s": "yusuf",
+        "n": "Yusuf (Erkak)",
+        "ar": "يَا أَصْدِقَاءُ اسْمَعُونِي جَيِّدًا: الْعَشَاءُ هُوَ وَقْتُ الرَّاحَةِ. فِي الصَّبَاحِ نَحْنُ نَذْهَبُ إِلَى الْعَمَلِ، نَحْنُ نَدْرُسُ، نَحْنُ نَجْرِي فِي الشَّارِعِ. الصَّبَاحُ كُلُّهُ تَعَبٌ وَعَمَلٌ. وَلَكِنْ فِي الْمَسَاءِ، فِي اللَّيْلِ، نَحْنُ نَعُودُ إِلَى الْبَيْتِ.",
+        "uz": "Do'stlar, meni yaxshilab eshiting: kechki ovqat — dam olish vaqti. Ertalab biz ishga boramiz, o'qiymiz, ko'chada yugurib-yelamiz; tong butunlay charchoq va ishdan iborat. Ammo kechqurun, tunda biz uyga qaytamiz."
+      },
+      {
+        "t": 291,
+        "s": "luli",
+        "n": "Luli (Ayol)",
+        "ar": "نَعَمْ، نَعُودُ إِلَى الْبَيْتِ وَنَحْنُ نَشْعُرُ بِالتَّعَبِ.",
+        "uz": "Ha, uyga charchoq his qilgan holda qaytamiz."
+      },
+      {
+        "t": 295,
+        "s": "yusuf",
+        "n": "Yusuf (Erkak)",
+        "ar": "بِالضَّبْطِ! نَعُودُ وَنَحْنُ نَشْعُرُ بِالتَّعَبِ وَنَشْعُرُ بِالْجُوعِ الشَّدِيدِ. أَنَا أَعُودُ إِلَى بَيْتِي فِي السَّاعَةِ السَّادِسَةِ مَسَاءً أَوِ السَّابِعَةِ مَسَاءً. أَنَا عَمِلْتُ طَوَالَ الْيَوْمِ، أَنَا أَسْتَحِقُّ طَعَامًا لَذِيذًا وَمُمْتَازًا. الْعَشَاءُ هُوَ الْجَائِزَةُ بَعْدَ يَوْمٍ طَوِيلٍ.",
+        "uz": "Xuddi shunday! Charchagan va qattiq och qolgan holda qaytamiz. Men uyimga kechki soat olti yoki yettida qaytaman. Kun bo'yi ishladim, mazali va a'lo taomga haqliman. Kechki ovqat — uzoq kundan keyingi mukofotdir."
+      },
+      {
+        "t": 313,
+        "s": "luli",
+        "n": "Luli (Ayol)",
+        "ar": "وَلَكِنْ مَاذَا تَأْكُلُ فِي هَذِهِ الْجَائِزَةِ يَا يُوسُفُ؟ هَلْ تَأْكُلُ طَعَامًا صِحِّيًّا؟",
+        "uz": "Lekin bu mukofotda nimalar yeysan, Yusuf? Sog'lom taom yeysanmi?"
+      },
+      {
+        "t": 319,
+        "s": "yusuf",
+        "n": "Yusuf (Erkak)",
+        "ar": "أَنَا آكُلُ طَعَامًا كَبِيرًا، طَعَامًا حَقِيقِيًّا. فِي الْفُطُورِ أَنْتِ تَأْكُلِينَ خُبْزًا وَجُبْنًا، هَذَا طَعَامٌ صَغِيرٌ. فِي الْعَشَاءِ أَنَا آكُلُ الدَّجَاجَ الْمُحَمَّرَ أَوِ اللَّحْمَ أَوِ السَّمَكَ، وَآكُلُ الْأَرْزَ السَّاخِنَ أَوِ الْمَعْكَرُونَةَ اللَّذِيذَةَ. وَأَحْيَانًا إِذَا كُنْتُ مُتْعَبًا جِدًّا، أَطْلُبُ الْبِيتْزَا. الْبِيتْزَا فِي اللَّيْلِ شَيْءٌ رَائِعٌ!",
+        "uz": "Men katta taom, haqiqiy taom yeyman! Nonushtada sen non va pishloq yeysan — bu kichkina ovqat. Kechki ovqatda esa men qovurilgan tovuq, go'sht yoki baliq yeyman, issiq guruch (palov) yoki mazali makaron yeyman. Ba'zan juda charchagan bo'lsam, pitsa buyurtma qilaman; kechasi pitsa ajoyib narsa!"
+      },
+      {
+        "t": 341,
+        "s": "luli",
+        "n": "Luli (Ayol)",
+        "ar": "بِيتْزَا وَلَحْمٌ وَأَرْزٌ فِي اللَّيْلِ؟ أَنَا لَا أَتَّفِقُ مَعَكَ أَبَدًا يَا يُوسُفُ، هَذَا خَطَأٌ كَبِيرٌ، هَذَا طَعَامٌ ثَقِيلٌ جِدًّا.",
+        "uz": "Kechasi pitsa, go'sht va guruchmi? Senga aslo qo'shilmayman, Yusuf, bu katta xato, bu juda og'ir taom."
+      },
+      {
+        "t": 351,
+        "s": "yusuf",
+        "n": "Yusuf (Erkak)",
+        "ar": "وَمَا الْمُشْكِلَةُ فِي الطَّعَامِ الثَّقِيلِ إِذَا كَانَ طَعْمُهُ لَذِيذًا؟ أَنَا أُحِبُّ الطَّعَامَ اللَّذِيذَ، وَأَنَا أَجْلِسُ عَلَى الْأَرِيكَةِ الْمُرِيحَةِ، أُشَاهِدُ التِّلْفَازَ، أُشَاهِدُ فِيلْمًا أَوْ مُبَارَاةَ كُرَةِ قَدَمٍ وَآكُلُ هَذَا الطَّعَامَ اللَّذِيذَ. هَذَا هُوَ السَّعَادَةُ الْحَقِيقِيَّةُ: لَا يُوجَدُ عَجَلَةٌ، لَا يُوجَدُ مُدِيرٌ فِي الْعَمَلِ، أَنَا وَالطَّعَامُ وَالتِّلْفَازُ.",
+        "uz": "Agar ta'mi mazali bo'lsa, og'ir taomning nimasi yomon? Men mazali ovqatni yaxshi ko'raman: qulay divanda o'tiraman, televizor ko'raman, film yoki futbol o'yinini tomosha qilib shu mazali taomni yeyman. Haqiqiy baxt mana shu: shoshilish yo'q, ishda boshliq yo'q — men, taom va televizor."
+      },
+      {
+        "t": 373,
+        "s": "luli",
+        "n": "Luli (Ayol)",
+        "ar": "أَنَا أَفْهَمُ أَنَّ هَذَا الشُّعُورَ مُرِيحٌ، وَلَكِنْ يَا يُوسُفُ فَكِّرْ فِي صِحَّتِكَ، فَكِّرْ فِي جِسْمِكَ. بَعْدَ هَذَا الْعَشَاءِ الْكَبِيرِ وَالثَّقِيلِ، مَاذَا تَفْعَلُ؟ أَنْتَ تَنَامُ، صَحِيحٌ؟",
+        "uz": "Bu tuyg'u rohatbaxsh ekanini tushunaman, lekin, Yusuf, sog'lig'ing haqida o'yla, tanang haqida o'yla. Mana shu katta va og'ir kechki ovqatdan keyin nima qilasan? Uxlaysan, to'g'rimi?"
+      },
+      {
+        "t": 386,
+        "s": "yusuf",
+        "n": "Yusuf (Erkak)",
+        "ar": "نَعَمْ، بَعْدَ الْعَشَاءِ وَالتِّلْفَازِ، أَنَا أَذْهَبُ إِلَى السَّرِيرِ لِكَيْ أَنَامَ.",
+        "uz": "Ha, kechki ovqat va televizordan keyin uxlash uchun yotoqqa boraman."
+      },
+      {
+        "t": 391,
+        "s": "luli",
+        "n": "Luli (Ayol)",
+        "ar": "وَهُنَا تَكْمُنُ الْمُشْكِلَةُ الْكَبِيرَةُ. جِسْمُكَ لَا يَحْتَاجُ إِلَى كُلِّ هَذِهِ الطَّاقَةِ مِنَ اللَّحْمِ وَالْأَرْزِ وَالْبِيتْزَا لِكَيْ يَنَامَ. أَنْتَ تَأْكُلُ طَعَامًا كَثِيرًا ثُمَّ لَا تَتَحَرَّكُ، الْمَعِدَةُ تَتْعَبُ جِدًّا فِي هَضْمِ هَذَا الطَّعَامِ فِي اللَّيْلِ. لِذَلِكَ الْعَشَاءُ الثَّقِيلُ سَيِّئٌ جِدًّا.",
+        "uz": "Katta muammo ham aynan shu yerda yotibdi! Tanang uxlash uchun go'sht, guruch va pitsadan keladigan buncha energiyaga muhtoj emas. Sen ko'p ovqat yeysan-u, keyin harakatlanmaysan, oshqozon tunda bu ovqatni hazm qilishda juda charchaydi. Shuning uchun og'ir kechki ovqat juda yomon."
+      },
+      {
+        "t": 411,
+        "s": "yusuf",
+        "n": "Yusuf (Erkak)",
+        "ar": "وَلَكِنَّنِي أَكُونُ جَوْعَانًا، لَا أَسْتَطِيعُ أَنْ أَنَامَ وَأَنَا جَوْعَانٌ. الْجُوعُ يُطَيِّرُ النَّوْمَ مِنْ عَيْنِي.",
+        "uz": "Lekin men och bo'laman-ku, och holda uxlay olmayman, ochlik ko'zimdan uyquni qochiradi."
+      },
+      {
+        "t": 418,
+        "s": "luli",
+        "n": "Luli (Ayol)",
+        "ar": "أَنَا لَا أَقُولُ لَكَ نَمْ وَأَنْتَ جَوْعَانٌ، أَنَا أَقُولُ يَجِبُ أَنْ يَكُونَ الْعَشَاءُ طَعَامًا خَفِيفًا، طَعَامًا صَغِيرًا وَبَسِيطًا مِثْلَ الْفُطُورِ.",
+        "uz": "Men senga och holda uxla demayapman, men kechki ovqat nonushta kabi yengil, kichik va sodda taom bo'lishi kerak deyapman."
+      },
+      {
+        "t": 428,
+        "s": "yusuf",
+        "n": "Yusuf (Erkak)",
+        "ar": "عَشَاءٌ خَفِيفٌ؟ هَلْ تُرِيدِينَ مِنِّي أَنْ آكُلَ جُبْنًا وَزَيْتُونًا فِي اللَّيْلِ أَيْضًا؟",
+        "uz": "Yengil kechki ovqatmi? Kechasi ham pishloq va zaytun yeyishimni xohlaysanmi?"
+      },
+      {
+        "t": 433,
+        "s": "luli",
+        "n": "Luli (Ayol)",
+        "ar": "وَلِمَاذَا لَا؟ أَوْ يُمْكِنُكَ أَنْ تَأْكُلَ طَبَقًا مِنَ الشُّورْبَةِ الدَّافِئَةِ، شُورْبَةِ خُضَارٍ، أَوْ يُمْكِنُكَ أَنْ تَأْكُلَ سَلَطَةً كَبِيرَةً، أَوْ رُبَّمَا عُلْبَةَ زَبَادِي. الزَّبَادِي مُمْتَازٌ جِدًّا قَبْلَ النَّوْمِ، يُهَدِّئُ الْمَعِدَةَ وَيَجْعَلُكَ تَنَامُ نَوْمًا عَمِيقًا وَهَادِئًا.",
+        "uz": "Nega endi yo'q? Yoki bir kosa iliq sho'rva — sabzavotli sho'rva yeyishing mumkin, yoki katta salat yeyishing mumkin, yoxud bir quti yogurt (qatiq); yogurt uyqudan oldin juda a'lo, oshqozonni tinchlantiradi va chuqur hamda sokin uxlashingni ta'minlaydi."
+      },
+      {
+        "t": 451,
+        "s": "yusuf",
+        "n": "Yusuf (Erkak)",
+        "ar": "زَبَادِي وَشُورْبَةٌ بَعْدَ يَوْمِ عَمَلٍ طَوِيلٍ؟ هَذَا حَزِينٌ جِدًّا يَا لُولِي! أَنَا عَمِلْتُ ثَمَانِيَ سَاعَاتٍ وَفِي النِّهَايَةِ آكُلُ زَبَادِي؟ لَا، أَنَا أَرْفُضُ هَذَا. الْعَشَاءُ يَجِبُ أَنْ يَكُونَ كَبِيرًا لِيَجْعَلَنِي سَعِيدًا.",
+        "uz": "Uzoq ish kunidan keyin yogurt va sho'rvami? Bu juda achinarli-ku, Luli! Men sakkiz soat ishladim-u, oxirida yogurt yeymanmi? Yo'q, men buni rad etaman, kechki ovqat meni xursand qilishi uchun katta bo'lishi kerak."
+      },
+      {
+        "t": 466,
+        "s": "luli",
+        "n": "Luli (Ayol)",
+        "ar": "أَصْدِقَائِي الْمُسْتَمِعُونَ، نَحْنُ الْآنَ فِي مُنْتَصَفِ النِّقَاشِ. فَكِّرُوا قَلِيلًا: مَعَ مَنْ تَتَّفِقُونَ حَتَّى الْآنَ؟ هَلْ أَنْتُمْ مَعَ فَرِيقِ لُولِي: فَرِيقِ الصَّبَاحِ وَالنَّشَاطِ وَالْفُطُورِ الْكَبِيرِ لِيُعْطِيَ طَاقَةً وَالْعَشَاءِ الْخَفِيفِ؟ أَمْ أَنْتُمْ مَعَ فَرِيقِ يُوسُفَ: فَرِيقِ الْمَسَاءِ وَالرَّاحَةِ وَالتِّلْفَازِ وَالْعَشَاءِ الْكَبِيرِ كَجَائِزَةٍ بَعْدَ الْعَمَلِ؟ لَا تَقُولُوا شَيْئًا الْآنَ، فَقَطْ فَكِّرُوا فِي حَيَاتِكُمُ الْيَوْمِيَّةِ.",
+        "uz": "Aziz tinglovchi do'stlarim, biz hozir bahsning o'rtasidamiz. Biroz o'ylab ko'ring: hozirgacha kimning fikriga qo'shilyapsiz? Siz Luli jamoasi — tong, tetiklik, energiya beruvchi katta nonushta va yengil kechki ovqat jamoasi tarafdamisiz? Yoki Yusuf jamoasi — oqshom, dam olish, televizor va ishdan keyingi mukofot sifatidagi katta kechki ovqat jamoasi tarafdamisiz? Hozir hech narsa demang, shunchaki kundalik hayotingiz haqida o'ylab ko'ring."
+      },
+      {
+        "t": 494,
+        "s": "yusuf",
+        "n": "Yusuf (Erkak)",
+        "ar": "نَعَمْ يَا أَصْدِقَاءُ، فَكِّرُوا فِي طَعَامِكُمُ الْمُفَضَّلِ. وَلَكِنْ يَا لُولِي هُنَاكَ شَيْءٌ آخَرُ مُهِمٌّ جِدًّا يَجْعَلُ الْعَشَاءَ أَفْضَلَ مِنَ الْفُطُورِ: شَيْءٌ اجْتِمَاعِيٌّ.",
+        "uz": "Ha, do'stlar, sevimli taomingiz haqida o'ylang. Lekin, Luli, kechki ovqatni nonushtadan yaxshiroq qiladigan yana bir juda muhim narsa bor: ijtimoiy jihat."
+      },
+      {
+        "t": 505,
+        "s": "luli",
+        "n": "Luli (Ayol)",
+        "ar": "شَيْءٌ اجْتِمَاعِيٌّ؟ مَاذَا تَقْصِدُ؟",
+        "uz": "Ijtimoiy jihat? Nimani nazarda tutyapsan?"
+      },
+      {
+        "t": 508,
+        "s": "yusuf",
+        "n": "Yusuf (Erkak)",
+        "ar": "أَقْصِدُ الْعَائِلَةَ، النَّاسَ. فِي الصَّبَاحِ كُلُّ شَخْصٍ فِي الْعَائِلَةِ عِنْدَهُ وَقْتٌ مُخْتَلِفٌ: الْأَبُ يَخْرُجُ مُبَكِّرًا إِلَى الْعَمَلِ، الْأُمُّ تُجَهِّزُ الْأَطْفَالَ لِلْمَدْرَسَةِ، الْأَطْفَالُ يَخْرُجُونَ بِسُرْعَةٍ. لَا يُوجَدُ وَقْتٌ لِكَيْ تَجْلِسَ الْعَائِلَةُ كُلُّهَا مَعًا عَلَى طَاوِلَةِ الْفُطُورِ. الْجَمِيعُ مَشْغُولٌ وَمُسْتَعْجِلٌ.",
+        "uz": "Oilani, odamlarni nazarda tutyapman. Ertalab oiladagi har bir kishining vaqti har xil bo'ladi: ota ishga barvaqt chiqib ketadi, ona bolalarni maktabga tayyorlaydi, bolalar shoshib chiqib ketishadi. Butun oila nonushta dasturxoni atrofida birga o'tirishi uchun vaqt yo'q, hamma band va shoshilgan."
+      },
+      {
+        "t": 528,
+        "s": "luli",
+        "n": "Luli (Ayol)",
+        "ar": "هَذَا يَحْدُثُ فِي بَعْضِ الْأَيَّامِ، نَعَمْ، أَيَّامِ الْعَمَلِ وَالدِّرَاسَةِ.",
+        "uz": "Ha, bu ayrim kunlarda — ish va o'qish kunlarida sodir bo'ladi."
+      },
+      {
+        "t": 532,
+        "s": "yusuf",
+        "n": "Yusuf (Erkak)",
+        "ar": "وَلَكِنْ فِي الْمَسَاءِ، فِي اللَّيْلِ، الْجَمِيعُ فِي الْبَيْتِ. الْأَبُ رَجَعَ مِنَ الْعَمَلِ، الْأُمُّ فِي الْبَيْتِ، الْأَطْفَالُ رَجَعُوا مِنَ الْمَدْرَسَةِ. الْعَشَاءُ هُوَ الْوَقْتُ الْوَحِيدُ فِي الْيَوْمِ الَّذِي تَجْلِسُ فِيهِ الْعَائِلَةُ مَعًا فِي مَكَانٍ وَاحِدٍ.",
+        "uz": "Ammo kechqurun, tunda hamma uyda bo'ladi: ota ishdan qaytgan, ona uyda, bolalar maktabdan qaytishgan. Kechki ovqat — kun davomida oila bir joyda jamlanib o'tiradigan yagona vaqtdir."
+      },
+      {
+        "t": 547,
+        "s": "luli",
+        "n": "Luli (Ayol)",
+        "ar": "هَذَا صَحِيحٌ، هَذِهِ نُقْطَةٌ قَوِيَّةٌ يَا يُوسُفُ.",
+        "uz": "Bu to'g'ri, bu kuchli dalil bo'ldi, Yusuf."
+      },
+      {
+        "t": 552,
+        "s": "yusuf",
+        "n": "Yusuf (Erkak)",
+        "ar": "نَعَمْ، نَحْنُ نَجْلِسُ عَلَى طَاوِلَةِ الْعَشَاءِ، نَأْكُلُ طَعَامًا دَافِئًا وَلَذِيذًا. الْأَبُ يَتَكَلَّمُ عَنْ عَمَلِهِ، الْأَطْفَالُ يَتَكَلَّمُونَ عَنْ أَصْدِقَائِهِمْ فِي الْمَدْرَسَةِ، نَحْنُ نَضْحَكُ وَنَتَكَلَّمُ وَنَتَشَارَكُ الْأَخْبَارَ. الْعَشَاءُ لَيْسَ فَقَطْ طَعَامًا، الْعَشَاءُ هُوَ وَقْتُ الْعَائِلَةِ، لِذَلِكَ الْعَشَاءُ هُوَ الْأَهَمُّ.",
+        "uz": "Ha, biz kechki ovqat dasturxoni atrofida o'tiramiz, iliq va mazali taom yeymiz. Ota ishi haqida gapiradi, bolalar maktabdagi do'stlari haqida gapirishadi, kulamiz, suhbatlashamiz va yangiliklar bilan bo'lishamiz. Kechki ovqat shunchaki taom emas, kechki ovqat oila vaqti, shuning uchun kechki ovqat eng muhimidir."
+      },
+      {
+        "t": 575,
+        "s": "luli",
+        "n": "Luli (Ayol)",
+        "ar": "أَنَا أَتَّفِقُ مَعَكَ أَنَّ وَقْتَ الْعَائِلَةِ مُهِمٌّ جِدًّا وَجَمِيلٌ جِدًّا. وَلَكِنْ أَنَا عِنْدِي رَدٌّ قَوِيٌّ عَلَى هَذِهِ النُّقْطَةِ.",
+        "uz": "Oila vaqti juda muhim va juda go'zal ekaniga qo'shilaman. Lekin mening bu fikrga qarshi kuchli javobim bor."
+      },
+      {
+        "t": 586,
+        "s": "yusuf",
+        "n": "Yusuf (Erkak)",
+        "ar": "تَفَضَّلِي، مَاذَا عِنْدَكِ؟",
+        "uz": "Marhamat, qanday javobing bor?"
+      },
+      {
+        "t": 588,
+        "s": "luli",
+        "n": "Luli (Ayol)",
+        "ar": "أَنْتَ تَتَكَلَّمُ عَنْ أَيَّامِ الْعَمَلِ، وَلَكِنْ مَاذَا عَنْ يَوْمِ الْإِجَازَةِ؟ يَوْمِ الْعُطْلَةِ، يَوْمِ السَّبْتِ أَوِ الْأَحَدِ أَوْ يَوْمِ الْجُمُعَةِ فِي الدُّوَلِ الْعَرَبِيَّةِ؟",
+        "uz": "Sen ish kunlari haqida gapiryapsan, lekin dam olish kuni-chi? Ta'til kuni — shanba yoki yakshanba, yoxud arab davlatlaridagi juma kuni-chi?"
+      },
+      {
+        "t": 599,
+        "s": "yusuf",
+        "n": "Yusuf (Erkak)",
+        "ar": "يَوْمُ الْإِجَازَةِ هُوَ يَوْمٌ جَمِيلٌ، نَعَمْ.",
+        "uz": "Dam olish kuni go'zal kun, ha."
+      },
+      {
+        "t": 602,
+        "s": "luli",
+        "n": "Luli (Ayol)",
+        "ar": "فِي يَوْمِ الْإِجَازَةِ الْعَائِلَةُ كُلُّهَا فِي الْبَيْتِ فِي الصَّبَاحِ، لَا يُوجَدُ مَدْرَسَةٌ وَلَا يُوجَدُ عَمَلٌ. وَفِي هَذَا الْيَوْمِ الْفُطُورُ هُوَ أَجْمَلُ شَيْءٍ فِي الْعَالَمِ.",
+        "uz": "Dam olish kunida ertalab butun oila uyda bo'ladi, maktab ham yo'q, ish ham yo'q. Bu kunda esa nonushta dunyodagi eng go'zal narsadir."
+      },
+      {
+        "t": 615,
+        "s": "yusuf",
+        "n": "Yusuf (Erkak)",
+        "ar": "ممْمْ، فُطُورُ يَوْمِ الْإِجَازَةِ، نَعَمْ أَنَا أَعْرِفُ هَذَا الْفُطُورَ.",
+        "uz": "Mmm, dam olish kuni nonushtasi, ha, men bu nonushtani bilaman."
+      },
+      {
+        "t": 621,
+        "s": "luli",
+        "n": "Luli (Ayol)",
+        "ar": "فِي فُطُورِ الْإِجَازَةِ نَحْنُ نَسْتَيْقِظُ فِي السَّاعَةِ التَّاسِعَةِ أَوِ الْعَاشِرَةِ صَبَاحًا، نَحْنُ لَسْنَا مُسْتَعْجِلِينَ وَلَسْنَا مُتْعَبِينَ. الْأُمُّ وَالْأَبُ وَالْأَطْفَالُ يَدْخُلُونَ الْمَطْبَخَ مَعًا وَيُجَهِّزُونَ فُطُورًا كَبِيرًا جِدًّا وَرَائِعًا.",
+        "uz": "Dam olish kuni nonushtasida biz ertalab soat to'qqiz yoki o'nda uyg'onamiz, shoshilmaymiz ham, charchamagan ham bo'lamiz. Ona, ota va bolalar birgalikda oshxonaga kirishadi va juda katta hamda ajoyib nonushta tayyorlashadi."
+      },
+      {
+        "t": 638,
+        "s": "yusuf",
+        "n": "Yusuf (Erkak)",
+        "ar": "صَحِيحٌ، فِي بَلَدِي يَوْمَ الْإِجَازَةِ نَحْنُ نَأْكُلُ الْفُولَ: الْفُولَ الْمُدَمَّسَ السَّاخِنَ مَعَ زَيْتِ الزَّيْتُونِ وَالْكَمُّونِ وَالْخُبْزِ السَّاخِنِ جِدًّا مِنَ الْمَخْبَزِ.",
+        "uz": "To'g'ri, mening yurtimda dam olish kunida biz ful yeymiz: zaytun moyi, zira va novvoyxonadan keltirilgan juda issiq non bilan dimlangan issiq ful (loviya taomi)."
+      },
+      {
+        "t": 650,
+        "s": "luli",
+        "n": "Luli (Ayol)",
+        "ar": "يَا سَلَامُ! الْفُولُ لَذِيذٌ جِدًّا. وَفِي بَلَدِي نَحْنُ نَأْكُلُ الزَّعْتَرَ مَعَ زَيْتِ الزَّيْتُونِ، وَأَيْضًا الْحُمُّصَ، وَأَحْيَانًا نَشْتَرِي الْفَلَافِلَ السَّاخِنَةَ وَالْمُقَرْمِشَةَ، وَنَجْلِسُ كُلُّنَا مَعًا، نَشْرَبُ الشَّايَ وَنَتَكَلَّمُ وَنَضْحَكُ لِعِدَّةِ سَاعَاتٍ. فُطُورُ يَوْمِ الْإِجَازَةِ هُوَ أَيْضًا وَقْتٌ لِلْعَائِلَةِ، وَهُوَ أَفْضَلُ مِنَ الْعَشَاءِ لِأَنَّنَا نَشْعُرُ بِالنَّشَاطِ وَلَيْسَ بِالتَّعَبِ، نَحْنُ نَأْكُلُ وَنُخَطِّطُ لِيَوْمِنَا: أَيْنَ سَنَذْهَبُ الْيَوْمَ؟ مَاذَا سَنَفْعَلُ الْيَوْمَ؟",
+        "uz": "Qanday ajoyib! Ful juda mazali. Mening yurtimda esa zaytun moyi bilan za'tar, shuningdek xummus yeymiz, ba'zan issiq va qarsildoq falafel sotib olamiz va hammamiz birga o'tiramiz, bir necha soat davomida choy ichamiz, suhbatlashamiz va kulamiz. Dam olish kuni nonushtasi ham oila vaqti bo'lib, u kechki ovqatdan yaxshiroq, chunki biz charchoq emas, tetiklik his qilamiz; ovqatlanamiz va kunimizni rejalashtiramiz: bugun qayerga boramiz, bugun nima qilamiz?"
+      },
+      {
+        "t": 686,
+        "s": "yusuf",
+        "n": "Yusuf (Erkak)",
+        "ar": "وَاوْ! أَنْتِ جَعَلْتِنِي أَشْعُرُ بِالْجُوعِ الْآنَ يَا لُولِي، أَنَا أَشُمُّ رَائِحَةَ الْفَلَافِلِ وَالْفُولِ وَالْخُبْزِ السَّاخِنِ. أَنَا أَعْتَرِفُ: فُطُورُ الْإِجَازَةِ عَظِيمٌ، فُطُورُ الْإِجَازَةِ يَخْتَلِفُ تَمَامًا عَنْ فُطُورِ أَيَّامِ الْعَمَلِ.",
+        "uz": "Voy! Hozir qornimni ochirib yubording, Luli, falafel, ful va issiq non hidini sezyapman. Tan olaman: dam olish kuni nonushtasi zo'r, u ish kunlari nonushtasidan mutlaqo farq qiladi."
+      },
+      {
+        "t": 702,
+        "s": "luli",
+        "n": "Luli (Ayol)",
+        "ar": "إِذَنْ، هَلْ تَعْتَرِفُ أَنَّ الْفُطُورَ يُمْكِنُ أَنْ يَكُونَ وَقْتَ عَائِلَةٍ رَائِعًا وَيُمْكِنُ أَنْ يَكُونَ لَذِيذًا وَمُمْتِعًا؟",
+        "uz": "Demak, nonushta ham ajoyib oila vaqti bo'la olishini hamda mazali va maroqli bo'lishi mumkinligini tan olasanmi?"
+      },
+      {
+        "t": 711,
+        "s": "yusuf",
+        "n": "Yusuf (Erkak)",
+        "ar": "نَعَمْ، أَعْتَرِفُ أَنَّ فُطُورَ الْإِجَازَةِ مُمْتَازٌ، وَلَكِنَّنِي مَا زِلْتُ فِي فَرِيقِ الْعَشَاءِ لِأَنَّ الْعَشَاءَ يَحْدُتُ كُلَّ يَوْمٍ. أَنَا أَسْتَمْتِعُ بِالْعَشَاءِ سَبْعَةَ أَيَّامٍ فِي الْأُسْبُوعِ، وَلَكِنَّ فُطُورَ الْإِجَازَةِ يَحْدُثُ يَوْمًا وَاحِدًا أَوْ يَوْمَيْنِ فَقَطْ فِي الْأُسْبُوعِ.",
+        "uz": "Ha, dam olish kuni nonushtasi a'lo ekanini tan olaman, lekin men baribir kechki ovqat jamoasidaman, chunki kechki ovqat har kuni bo'ladi. Men haftada yetti kun kechki ovqatdan zavqlanaman, dam olish kuni nonushtasi esa haftada faqat bir yoki ikki kun bo'ladi."
+      },
+      {
+        "t": 730,
+        "s": "luli",
+        "n": "Luli (Ayol)",
+        "ar": "حَسَنًا يَا يُوسُفُ، أَنْتَ عَنِيدٌ جِدًّا. وَلَكِنْ دَعْنِي أَسْأَلُكَ سُؤَالًا عَنِ الصِّحَّةِ: أَنْتَ قُلْتَ إِنَّ الْعَشَاءَ الْكَبِيرَ يَجْعَلُكَ سَعِيدًا، وَلَكِنْ مَاذَا عَنِ الْأَطِبَّاءِ؟ مَاذَا يَقُولُونَ؟",
+        "uz": "Yaxshi, Yusuf, juda o'jarsan. Lekin senga sog'liq haqida bir savol berishimga ruxsat ber: sen katta kechki ovqat seni xursand qilishini aytding, ammo shifokorlar-chi? Ular nima deyishadi?"
+      },
+      {
+        "t": 744,
+        "s": "yusuf",
+        "n": "Yusuf (Erkak)",
+        "ar": "مَاذَا يَقُولُ الْأَطِبَّاءُ؟",
+        "uz": "Shifokorlar nima deyishadi?"
+      },
+      {
+        "t": 746,
+        "s": "luli",
+        "n": "Luli (Ayol)",
+        "ar": "الْأَطِبَّاءُ يَقُولُونَ دَائِمًا: الْفُطُورُ هُوَ الْوَجْبَةُ الْأَهَمُّ لِلصِّحَّةِ. يَجِبُ أَنْ تَأْكُلَ فُطُورًا كَبِيرًا مِثْلَ الْمَلِكِ، وَغَدَاءً مُتَوَسِّطًا مِثْلَ الْأَمِيرِ، وَعَشَاءً صَغِيرًا مِثْلَ الْفَقِيرِ.",
+        "uz": "Shifokorlar doim shunday deyishadi: nonushta sog'liq uchun eng muhim taom; nonushtani qirol kabi katta, tushlikni shahzoda kabi o'rtacha, kechki ovqatni esa kambag'al kabi kichik yeyish kerak."
+      },
+      {
+        "t": 761,
+        "s": "yusuf",
+        "n": "Yusuf (Erkak)",
+        "ar": "هَكَذَا يَقُولُونَ: الْمَلِكُ وَالْأَمِيرُ وَالْفَقِيرُ؟",
+        "uz": "Shunday deyishadimi: qirol, shahzoda va kambag'al?"
+      },
+      {
+        "t": 764,
+        "s": "luli",
+        "n": "Luli (Ayol)",
+        "ar": "نَعَمْ، هَذَا مَثَلٌ مَشْهُورٌ جِدًّا، لِأَنَّ الْجِسْمَ يَحْرِقُ الطَّعَامَ فِي الصَّبَاحِ وَفِي الظُّهْرِ، وَلَكِنْ فِي اللَّيْلِ الْجِسْمُ يُخَزِّنُ الطَّعَامَ. إِذَا أَكَلْتَ عَشَاءً كَبِيرًا وَنِمْتَ سَوْفَ يَزْدَادُ وَزْنُكَ، سَوْفَ تُصْبِحُ سَمِينًا، وَسَوْفَ تَشْعُرُ بِالتَّعَبِ فِي الْيَوْمِ الثَّالِي.",
+        "uz": "Ha, bu juda mashhur maqol, chunki tana ertalab va tushda ovqatni yoqadi (sarflaydi), tunda esa tana ovqatni zaxira qilib yig'adi. Agar katta kechki ovqat yeb uxlasang, vazning ortadi, semirib ketasan va ertasi kuni charchoq his qilasan."
+      },
+      {
+        "t": 784,
+        "s": "yusuf",
+        "n": "Yusuf (Erkak)",
+        "ar": "هَذَا الْكَلَامُ يُخِيفُنِي قَلِيلًا، أَنَا لَا أُرِيدُ أَنْ يَزْدَادَ وَزْنِي وَلَا أُرِيدُ أَنْ أَكُونَ مُتْعَبًا وَمَرِيضًا.",
+        "uz": "Bu gaplar meni biroz qo'rqityapti, men vaznim ortishini ham, charchagan va kasal bo'lishni ham xohlamayman."
+      },
+      {
+        "t": 792,
+        "s": "luli",
+        "n": "Luli (Ayol)",
+        "ar": "لِذَلِكَ أَنَا أَقُولُ لَكَ وَلِجَمِيعِ الْأَصْدِقَاءِ: اهْتَمُّوا بِالْفُطُورِ حَتَّى لَوْ كُنْتُمْ فِي عَجَلَةٍ، كُلُوا شَيْئًا صَغِيرًا وَمُفِيدًا: مَوْزَةً أَوْ تُفَّاحَةً أَوْ زَبَادِي قَبْلَ أَنْ تَذْهَبُوا إِلَى الْعَمَلِ، وَفِي الْمَسَاءِ لَا تَأْكُلُوا كَثِيرًا.",
+        "uz": "Shuning uchun senga va barcha do'stlarga aytaman: nonushtaga e'tibor bering! Hatto shoshilib turgan bo'lsangiz ham, ishga ketishdan oldin kichik va foydali biror narsa — banan, olma yoki yogurt yeng, kechqurun esa ko'p yemang."
+      },
+      {
+        "t": 809,
+        "s": "yusuf",
+        "n": "Yusuf (Erkak)",
+        "ar": "طَيِّبُ يَا لُولِي، أَنَا سَوْفَ أُحَاوِلُ. أَنَا سَوْفَ أَسْتَيْقِظُ مُبَكِّرًا عَشْرَ دَقَائِقَ وَأُحَاوِلُ أَنْ آكُلَ مَوْزَةً وَأَشْرَبَ الْقَهْوَةَ فِي هُدُوءٍ، وَلَنْ آكُلَ وَجْبَةَ عَشَاءٍ ثَقِيلَةً جِدًّا، سَأُحَاوِلُ أَنْ آكُلَ السَّلَطَةَ أَحْيَانًا.",
+        "uz": "Xo'p, Luli, men harakat qilib ko'raman. O'n daqiqa barvaqtroq uyg'onib, banan yeyishga va xotirjam qahva ichishga harakat qilaman, juda og'ir kechki ovqat yemayman, ba'zan salat yeyishga harakat qilaman."
+      },
+      {
+        "t": 825,
+        "s": "luli",
+        "n": "Luli (Ayol)",
+        "ar": "هَذَا انْتِصَارٌ كَبِيرٌ لِي! هَلْ هَذَا يَعْنِي أَنَّنِي فُزْتُ فِي هَذَا النِّقَاشِ؟ هَلْ لُولِي وَفَرِيقُ الْفُطُورِ هُمُ الْفَائِزُونَ؟",
+        "uz": "Bu men uchun katta g'alaba! Bu munozarada men yutdim deganimi? Luli va nonushta jamoasi g'olib bo'ldimi?"
+      },
+      {
+        "t": 835,
+        "s": "yusuf",
+        "n": "Yusuf (Erkak)",
+        "ar": "لَا لَا، لَمْ تَفُوزِي! نَحْنُ فَقَطْ نَتَّفِقُ أَنَّ الصِّحَّةَ مُهِمَّةٌ، وَلَكِنْ فِي قَلْبِي أَنَا مَا زِلْتُ أُحِبُّ الْعَشَاءَ أَكْثَرَ. أَنَا أُحِبُّ طَعَامَ اللَّيْلِ، أُحِبُّ اللَّحْمَ وَالْبِيتْزَا وَالْجُلُوسَ أَمَامَ التِّلْفَازِ. أَنَا سَأَكُونُ حَذِرًا وَلَكِنَّنِي لَنْ أَتْرُكَ فَرِيقِي.",
+        "uz": "Yo'q-yo'q, yutmading! Biz shunchaki sog'liq muhim ekaniga kelishdik, ammo qalbimda men hanuz kechki ovqatni ko'proq yaxshi ko'raman. Tungi taomni, go'sht va pitsani, televizor qarshisida o'tirishni yaxshi ko'raman. Ehtiyotkor bo'laman, lekin jamoamni tark etmayman."
+      },
+      {
+        "t": 855,
+        "s": "luli",
+        "n": "Luli (Ayol)",
+        "ar": "حَسَنًا يَا يُوسُفُ، أَنَا أَحْتَرِمُ رَأْيَكَ، وَأَعْتَقِدُ أَنَّ النِّقَاشَ الْيَوْمَ كَانَ مُفِيدًا وَمُمْتِعًا جِدًّا. نَحْنُ تَكَلَّمْنَا عَنِ الْكَثِيرِ مِنَ الْأَشْيَاءِ الْمُهِمَّةِ وَاسْتَخْدَمْنَا كَلِمَاتٍ عَرَبِيَّةً كَثِيرَةً.",
+        "uz": "Yaxshi, Yusuf, fikringni hurmat qilaman va bugungi munozara juda foydali hamda qiziqarli bo'ldi deb o'ylayman. Biz ko'plab muhim narsalar haqida gaplashdik va ko'p arabcha so'zlarni ishlatdik."
+      },
+      {
+        "t": 870,
+        "s": "yusuf",
+        "n": "Yusuf (Erkak)",
+        "ar": "نَعَمْ، تَكَلَّمْنَا عَنْ أَطْعِمَةٍ مُخْتَلِفَةٍ وَعَنْ أَوْقَاتِ الْيَوْمِ وَعَنِ الْعَائِلَةِ وَالصِّحَّةِ. يَا أَصْدِقَاءُ هَلِ اسْتَمْتَعْتُمْ بِهَذَا النِّقَاشِ؟ قَبْلَ أَنْ نُنْهِيَ الْحَلْقَةَ دَعُونَا نُلَخِّصْ كُلَّ الْأَفْكَارِ وَالْكَلِمَاتِ الْمُهِمَّةِ الَّتِي اسْتَخْدَمْنَاهَا الْيَوْمَ فِي هَذَا التَّحَدِّي.",
+        "uz": "Ha, turli taomlar, kunning vaqtlari, oila va sog'liq haqida suhbatlashdik. Do'stlar, bu munozaradan zavq oldingizmi? Sonni yakunlashdan oldin bugungi bellashuvda ishlatgan barcha muhim fikr va so'zlarimizni xulosa qilib olaylik."
+      },
+      {
+        "t": 888,
+        "s": "luli",
+        "n": "Luli (Ayol)",
+        "ar": "فِكْرَةٌ مُمْتَازَةٌ. التَّلْخِيصُ دَائِمًا يُسَاعِدُ عَلَى تَذَكُّرِ الْكَلِمَاتِ الْجَدِيدَةِ. دَعُونَا نَبْدَأْ بِفَرِيقِي، فَرِيقِ الْفُطُورِ.",
+        "uz": "Ajoyib fikr, xulosa qilish har doim yangi so'zlarni eslab qolishga yordam beradi. Keling, mening jamoam — nonushta jamoasidan boshlaylik."
+      },
+      {
+        "t": 897,
+        "s": "yusuf",
+        "n": "Yusuf (Erkak)",
+        "ar": "حَسَنًا، لُولِي قَالَتْ إِنَّ الْفُطُورَ فِي الصَّبَاحِ مُهِمٌّ جِدًّا لِأَنَّهُ يُعْطِي الْجِسْمَ طَاقَةً، وَكَلِمَةُ طَاقَةٍ يَعْنِي قُوَّةً وَنَشَاطًا لِكَيْ نَعْمَلَ وَنَدْرُسَ.",
+        "uz": "Yaxshi: Luli ertalabki nonushta juda muhim, chunki u tanaga energiya beradi dedi; «toqa» (energiya) so'zi ishlashimiz va o'qishimiz uchun kuch-quvvat va tetiklik demakdir."
+      },
+      {
+        "t": 909,
+        "s": "luli",
+        "n": "Luli (Ayol)",
+        "ar": "وَقَالَتْ لُولِي إِنَّ الْفُطُورَ يَجِبُ أَنْ يَكُونَ طَعَامًا صِحِّيًّا وَمُفِيدًا مِثْلَ الْخُبْزِ وَالْجُبْنِ وَالْبَيْضِ وَالْخَضْرَوَاتِ، وَهَذِهِ الْأَطْعِمَةُ تَجْعَلُنَا مُسْتَعِدِّينَ لِلْيَوْمِ.",
+        "uz": "Va Luli aytdiki, nonushta non, pishloq, tuxum va sabzavotlar kabi sog'lom va foydali taom bo'lishi kerak, bu taomlar bizni kunga tayyor qiladi."
+      },
+      {
+        "t": 922,
+        "s": "yusuf",
+        "n": "Yusuf (Erkak)",
+        "ar": "ثُمَّ جَاءَ دَوْرِي، فَرِيقُ الْعَشَاءِ. أَنَا قُلْتُ إِنَّ الْعَشَاءَ فِي الْمَسَاءِ أَوْ فِي اللَّيْلِ هُوَ الْأَهَمُّ، لِمَاذَا؟ لِأَنَّهُ وَقْتُ الرَّاحَةِ بَعْدَ التَّعَبِ.",
+        "uz": "So'ngra mening navbatim — kechki ovqat jamoasi keldi. Men kechqurun yoki tungi ovqat eng muhimi dedim, nega? Chunki u charchoqdan keyingi dam olish vaqti."
+      },
+      {
+        "t": 933,
+        "s": "luli",
+        "n": "Luli (Ayol)",
+        "ar": "وَلَكِنَّ يُوسُفَ يُحِبُّ أَنْ يَأْكُلَ طَعَامًا ثَقِيلًا فِي الْعَشَاءِ مِثْلَ اللَّحْمِ وَالدَّجَاجِ وَالْأَرْزِّ وَالْبِيتْزَا، وَنَحْنُ تَعَلَّمْنَا الْيَوْمَ أَنَّ الطَّعَامَ الثَّقِيلَ فِي اللَّيْلِ فِكْرَةٌ سَيِّئَةٌ لِأَنَّنَا نَنَامُ بَعْدَهُ وَلَا نَتَحَرَّكُ.",
+        "uz": "Lekin Yusuf kechki ovqatda go'sht, tovuq, guruch va pitsa kabi og'ir taom yeyishni yaxshi ko'radi, biz esa bugun tunda og'ir taom yeyish yomon fikr ekanini o'rgandik, chunki undan keyin uxlaymiz va harakatlanmaymiz."
+      },
+      {
+        "t": 949,
+        "s": "yusuf",
+        "n": "Yusuf (Erkak)",
+        "ar": "وَلُولِي نَصَحَتْنِي وَنَصَحَتْكُمْ أَنْ تَأْكُلُوا طَعَامًا خَفِيفًا فِي الْمَسَاءِ؛ طَعَامٌ خَفِيفٌ يَعْنِي طَعَامًا صَغِيرًا وَمُرِيحًا لِلْمَعِدَةِ مِثْلَ الشُّورْبَةِ أَوِ السَّلَطَةِ أَوِ الزَّبَادِي.",
+        "uz": "Luli esa menga va sizlarga kechqurun yengil taom yeyishni maslahat berdi; yengil taom sho'rva, salat yoki yogurt kabi oshqozon uchun kichik va qulay taom demakdir."
+      },
+      {
+        "t": 962,
+        "s": "luli",
+        "n": "Luli (Ayol)",
+        "ar": "وَتَكَلَّمْنَا أَيْضًا عَنْ شَيْءٍ جَمِيلٍ جِدًّا وَهُوَ الْعَائِلَةُ: يُوسُفُ قَالَ إِنَّ الْعَشَاءَ هُوَ وَقْتُ الْعَائِلَةِ فِي أَيَّامِ الْعَمَلِ، وَأَنَا قُلْتُ إِنَّ الْفُطُورَ هُوَ وَقْتُ الْعَائِلَةِ الْجَمِيلُ فِي يَوْمِ الْإِجَازَةِ أَوْ يَوْمِ الْعُطْلَةِ.",
+        "uz": "Shuningdek, yana bir juda go'zal narsa — oila haqida gaplashdik: Yusuf ish kunlarida kechki ovqat oila vaqti ekanini aytdi, men esa dam olish yoki ta'til kunida nonushta go'zal oila vaqti ekanini aytdim."
+      },
+      {
+        "t": 978,
+        "s": "yusuf",
+        "n": "Yusuf (Erkak)",
+        "ar": "وَفِي يَوْمِ الْإِجَازَةِ نَحْنُ نَأْكُلُ طَعَامًا مُمَيَّزًا مِثْلَ الْفُولِ الْمُدَمَّسِ وَالْفَلَافِلِ وَالزَّيْتِ وَالزَّعْتَرِ، وَكُلُّنَا اتَّفَقْنَا أَنَّ هَذَا الْفُطُورَ هُوَ مِنْ أَجْمَلِ الْأَوْقَاتِ.",
+        "uz": "Dam olish kunida esa dimlangan ful, falafel, zaytun moyi va za'tar kabi o'zgacha taomlar yeymiz va hammamiz bu nonushta eng go'zal damlardan biri ekaniga qo'shildik."
+      },
+      {
+        "t": 991,
+        "s": "luli",
+        "n": "Luli (Ayol)",
+        "ar": "وَفِي النِّهَايَةِ تَعَلَّمْنَا مَثَلًا يَقُولُ: كُلِ الْفُطُورَ مِثْلَ الْمَلِكِ، وَالْغَدَاءَ مِثْلَ الْأَمِيرِ، وَالْعَشَاءَ مِثْلَ الْفَقِيرِ، لِكَيْ نُحَافِظَ عَلَى صِحَّتِنَا.",
+        "uz": "Va nihoyat, sog'lig'imizni asrashimiz uchun: «Nonushtani qirol kabi, tushlikni shahzoda kabi, kechki ovqatni esa kambag'al kabi ye» degan maqolni o'rgandik."
+      },
+      {
+        "t": 1003,
+        "s": "yusuf",
+        "n": "Yusuf (Erkak)",
+        "ar": "تَلْخِيصٌ مُمْتَازٌ يَا لُولِي! أَنَا مُتَأَكِّدٌ أَنَّ الْمُسْتَمِعِينَ الْآنَ يَعْرِفُونَ كَيْفَ يَتَكَلَّمُونَ عَنْ طَعَامِهِمْ فِي الصَّبَاحِ وَفِي الْمَسَاءِ بِاللُّغَةِ الْعَرَبِيَّةِ بِسُهُولَةٍ تَامَّةٍ.",
+        "uz": "A'lo xulosa, Luli! Ishonchim komilki, tinglovchilar endi ertalabki va kechki taomlari haqida arab tilida bemalol gapira olishadi."
+      },
+      {
+        "t": 1015,
+        "s": "luli",
+        "n": "Luli (Ayol)",
+        "ar": "نَعَمْ، لَقَدِ اسْتَخْدَمْنَا كَلِمَاتٍ بَسِيطَةً وَجُمَلًا قَصِيرَةً وَوَاضِحَةً. أَصْدِقَائِي الْمُسْتَمِعِينَ، اسْتَمِعُوا إِلَى هَذَا النِّقَاشِ مَرَّةً ثَانِيَةً أَوْ ثَالِثَةً، اسْتَمِعُوا إِلَيْهِ وَأَنْتُمْ فِي السَّيَّارَةِ ذَاهِبُونَ إِلَى الْعَمَلِ، أَوْ وَأَنْتُمْ تَجْلِسُونَ فِي الْبَيْتِ فِي الْمَسَاءِ. التَّكْرَارُ مُهِمٌّ جِدًّا لِتَعَلُّمِ اللُّغَةِ.",
+        "uz": "Ha, biz sodda so'zlar hamda qisqa va tushunarli gaplardan foydalandik. Aziz tinglovchi do'stlarim, ushbu munozarani ikkinchi yoki uchinchi marta ham tinglang; ishga mashinada ketayotganingizda yoki kechqurun uyda o'tirganingizda tinglang — til o'rganish uchun takrorlash juda muhim."
+      },
+      {
+        "t": 1038,
+        "s": "yusuf",
+        "n": "Yusuf (Erkak)",
+        "ar": "وَالْآنَ جَاءَ دَوْرُكُمْ! نَحْنُ نُرِيدُ أَنْ نَسْمَعَ مِنْكُمْ، نَحْنُ نُرِيدُ أَنْ نَعْرِفَ مَنْ هُوَ الْفَائِزُ فِي هَذَا النِّقَاشِ. اكْتُبُوا لَنَا فِي التَّعْلِيقَاتِ أَوْ أَرْسِلُوا لَنَا رِسَالَةً.",
+        "uz": "Endi esa sizning navbatingiz keldi! Sizlardan eshitishni xohlaymiz, bu bahsda kim g'olib ekanini bilishni istaymiz. Izohlarda bizga yozing yoki xabar yuboring."
+      },
+      {
+        "t": 1050,
+        "s": "luli",
+        "n": "Luli (Ayol)",
+        "ar": "نَعَمْ، اكْتُبُوا فِي التَّعْلِيقَاتِ: هَلْ أَنْتُمْ فَرِيقُ الْفُطُورِ أَمْ أَنْتُمْ فَرِيقُ الْعَشَاءِ، وَلِمَاذَا؟ اكْتُبُوا جُمَلًا بَسِيطَةً، مَثَلًا: أَنَا فَرِيقُ الْفُطُورِ لِأَنَّنِي أُحِبُّ الْبَيْضَ وَالنَّشَاطَ، أَوْ أَنَا فَرِيقُ الْعَشَاءِ لِأَنَّنِي أُحِبُّ الرَّاحَةَ وَالْبِيتْزَا.",
+        "uz": "Ha, izohlarda yozing: siz nonushta jamoasimisiz yoki kechki ovqat jamoasimi, va nima uchun? Sodda gaplar yozing, masalan: «Men nonushta jamoasiman, chunki tuxum va tetiklikni yaxshi ko'raman» yoki «Men kechki ovqat jamoasiman, chunki dam olish va pitsani yaxshi ko'raman»."
+      },
+      {
+        "t": 1070,
+        "s": "yusuf",
+        "n": "Yusuf (Erkak)",
+        "ar": "نَحْنُ نَقْرَأُ كُلَّ التَّعْلِيقَاتِ وَنَحْنُ سُعَدَاءُ جِدًّا بِتَوَاصُلِكُمْ مَعَنَا. شُكْرًا لَكُمْ عَلَى وَقْتِكُمْ وَاسْتِمَاعِكُمْ لَنَا الْيَوْمَ فِي هَذَا التَّحَدِّي.",
+        "uz": "Biz barcha izohlarni o'qiymiz va biz bilan muloqotda bo'lganingizdan juda xursandmiz. Vaqtingiz va bugungi bellashuvimizni tinglaganingiz uchun rahmat!"
+      },
+      {
+        "t": 1080,
+        "s": "luli",
+        "n": "Luli (Ayol)",
+        "ar": "أَنْتُمْ رَائِعُونَ وَمُمْتَازُونَ لِأَنَّكُمْ تَسْتَمِرُونَ فِي تَعَلُّمِ اللُّغَةِ الْعَرَبِيَّةِ. لَا تَتَوَقَّفُوا، اسْتَمِرُّوا فِي الِاسْتِمَاعِ وَالتَّدْرِيبِ كُلَّ يَوْمٍ. اللُّغَةُ الْعَرَبِيَّةُ لُغَةٌ جَمِيلَةٌ وَأَنْتُمْ فِي الطَّرِيقِ الصَّحِيحِ.",
+        "uz": "Sizlar ajoyib va a'losiz, chunki arab tilini o'rganishda davom etyapsiz. To'xtamang, har kuni tinglash va mashq qilishda davom eting; arab tili go'zal tildir va siz to'g'ri yo'ldasiz."
+      },
+      {
+        "t": 1095,
+        "s": "yusuf",
+        "n": "Yusuf (Erkak)",
+        "ar": "نَرَاكُمْ قَرِيبًا فِي حَلْقَةٍ جَدِيدَةٍ مِنَ الْبُودْكَاسْتِ مَعَ مَوْضُوعٍ جَدِيدٍ وَمُنَاقَشَةٍ جَدِيدَةٍ، وَإِلَى ذَلِكَ الْوَقْتِ أَتَمَنَّى لَكُمْ فُطُورًا لَذِيذًا وَعَشَاءً لَذِيذًا أَيْضًا.",
+        "uz": "Tez orada podkastning yangi sonida, yangi mavzu va yangi munozara bilan ko'rishguncha! Ungacha sizlarga mazali nonushta va mazali kechki ovqat tilayman."
+      },
+      {
+        "t": 1109,
+        "s": "luli",
+        "n": "Luli (Ayol)",
+        "ar": "إِلَى اللِّقَاءِ يَا أَصْدِقَاءُ، مَعَ السَّلَامَةِ!",
+        "uz": "Ko'rishguncha, do'stlar, xayr!"
+      },
+      {
+        "t": 1112,
+        "s": "yusuf",
+        "n": "Yusuf (Erkak)",
+        "ar": "فِي أَمَانِ اللَّهِ، مَعَ السَّلَامَةِ!",
+        "uz": "Allohning panohida bo'ling, xayr!"
+      }
+    ],
+    "vocabulary": [
+      { "ar": "الْفُطُورُ / الْعَشَاءُ", "uz": "Nonushta / Kechki ovqat" },
+      { "ar": "مُنَافَسَةٌ / تَحَدٍّ", "uz": "Musobaqa / Bellashuv" },
+      { "ar": "طَاقَةٌ: قُوَّةٌ وَنَشَاطٌ", "uz": "Energiya (kuch-quvvat va tetiklik)" },
+      { "ar": "مَعِدَةٌ فَارِغَةٌ", "uz": "Bo'sh oshqozon" },
+      { "ar": "فِي عَجَلَةٍ", "uz": "Shoshilib / shoshqaloqlikda" },
+      { "ar": "الْجُبْنُ الْأَبْيَضُ / الْبَيْضُ", "uz": "Oq pishloq / Tuxum" },
+      { "ar": "الدَّجَاجُ الْمُحَمَّرُ", "uz": "Qovurilgan tovuq" },
+      { "ar": "طَعَامٌ ثَقِيلٌ / خَفِيفٌ", "uz": "Og'ir taom / Yengil taom" },
+      { "ar": "هَضْمُ الطَّعَامِ", "uz": "Ovqat hazm qilish" },
+      { "ar": "عُلْبَةُ زَبَادِي", "uz": "Bir quti yogurt (qatiq)" },
+      { "ar": "شَيْءٌ اجْتِمَاعِيٌّ", "uz": "Ijtimoiy jihat / jamoaviy holat" },
+      { "ar": "يَوْمُ الْإِجَازَةِ / الْعُطْلَةِ", "uz": "Dam olish / ta'til kuni" },
+      { "ar": "الْفُولُ الْمُدَمَّسُ", "uz": "Dimlangan ful (arabcha loviya taomi)" },
+      { "ar": "الزَّعْتَرُ وَزَيْتُ الزَّيْتُونِ", "uz": "Za'tar va zaytun moyi" },
+      { "ar": "الْفَلَافِلُ الْمُقَرْمِشَةُ", "uz": "Qarsildoq falafel" },
+      { "ar": "عَنِيدٌ", "uz": "Qaysar / o'jar" },
+      { "ar": "يَزْدَادُ وَزْنُكَ", "uz": "Vazning ortadi" },
+      { "ar": "انْتِصَارٌ", "uz": "Katta g'alaba" },
+      { "ar": "التَّلْخِيصُ / التَّكْرَارُ", "uz": "Xulosa qilish / Takrorlash" },
+      { "ar": "فِي أَمَانِ اللَّهِ", "uz": "Allohning panohida bo'ling" }
+    ]
+  }
+]
