@@ -1,0 +1,232 @@
+:root[data-theme="sepia"] {
+  --bg: #F6EED8;
+  --card: #FFFBF0;
+  --card-2: #EDE1C2;
+  --border: #D7C59A;
+  --text: #2A1E0E;
+  --muted: #6E5837;
+  --accent: #14533B;
+  --accent-soft: #E5EFE9;
+}
+
+:root[data-theme="night"] {
+  --bg: #0D1B20;
+  --card: #152830;
+  --card-2: #1D3640;
+  --border: #2A4C59;
+  --text: #EAF4F4;
+  --muted: #98B6BE;
+  --accent: #38BDF8;
+  --accent-soft: rgba(56, 189, 248, 0.16);
+}
+
+* { box-sizing: border-box; }
+
+body {
+  margin: 0;
+  font-family: "Plus Jakarta Sans", system-ui, sans-serif;
+  background: var(--bg);
+  color: var(--text);
+}
+
+.topbar {
+  position: sticky;
+  top: 0;
+  z-index: 10;
+  background: var(--card);
+  border-bottom: 1.5px solid var(--border);
+  padding: 10px 14px;
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  justify-content: space-between;
+  gap: 8px;
+}
+
+.brand { font-weight: 800; font-size: 16px; }
+.sub { font-size: 12px; color: var(--muted); }
+.controls { display: flex; flex-wrap: wrap; gap: 6px; }
+
+.btn, .select {
+  background: var(--card-2);
+  color: var(--text);
+  border: 1px solid var(--border);
+  border-radius: 9px;
+  padding: 6px 10px;
+  font-size: 12.5px;
+  font-weight: 700;
+  cursor: pointer;
+}
+
+.btn.primary {
+  background: var(--accent);
+  border-color: var(--accent);
+  color: #fff;
+}
+
+.wrap {
+  max-width: 960px;
+  margin: 0 auto;
+  padding: 12px;
+  display: grid;
+  gap: 14px;
+}
+
+.ep-list {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(240px, 1fr));
+  gap: 10px;
+}
+
+.ep-card {
+  text-align: left;
+  background: var(--card);
+  border: 1.5px solid var(--border);
+  border-radius: 13px;
+  padding: 11px 13px;
+  color: var(--text);
+  cursor: pointer;
+}
+
+.ep-card.active {
+  border-color: var(--accent);
+  background: var(--accent-soft);
+}
+
+.ep-card-top {
+  display: flex;
+  justify-content: space-between;
+  font-size: 11.5px;
+  font-weight: 800;
+  color: var(--accent);
+  margin-bottom: 4px;
+}
+
+.ep-card-title { font-weight: 800; font-size: 14.5px; }
+
+.player-box {
+  background: var(--card);
+  border: 1.5px solid var(--border);
+  border-radius: 16px;
+  padding: 12px;
+}
+
+.ep-head h1 { margin: 0; font-size: 18px; font-weight: 800; }
+.ar-title {
+  font-family: "Amiri", serif;
+  font-size: 21px;
+  font-weight: 700;
+  color: var(--accent);
+  direction: rtl;
+  text-align: right;
+  margin: 4px 0 10px;
+}
+
+.video {
+  width: 100%;
+  aspect-ratio: 16 / 9;
+  border-radius: 12px;
+  background: #000;
+}
+
+.deck {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 6px;
+  margin-top: 10px;
+}
+
+.live-box {
+  margin-top: 10px;
+  background: var(--card-2);
+  border: 1px solid var(--border);
+  border-radius: 12px;
+  padding: 11px 13px;
+}
+
+.live-meta {
+  display: flex;
+  justify-content: space-between;
+  font-size: 12px;
+  font-weight: 700;
+  color: var(--muted);
+}
+
+.ar-line {
+  font-family: "Amiri", serif;
+  font-size: 22px;
+  font-weight: 700;
+  direction: rtl;
+  text-align: right;
+  line-height: 1.8;
+  margin-top: 6px;
+}
+
+.uz-line {
+  font-size: 13.5px;
+  color: var(--muted);
+  margin-top: 6px;
+  padding-top: 6px;
+  border-top: 1px dashed var(--border);
+}
+
+.hidden { display: none; }
+
+.tabs {
+  display: flex;
+  gap: 8px;
+  margin: 12px 0 10px;
+}
+
+.tab {
+  flex: 1;
+  background: var(--card-2);
+  color: var(--text);
+  border: 1px solid var(--border);
+  border-radius: 10px;
+  padding: 8px;
+  font-weight: 800;
+  cursor: pointer;
+}
+
+.tab.active {
+  background: var(--accent);
+  border-color: var(--accent);
+  color: #fff;
+}
+
+.script-list { display: grid; gap: 8px; }
+
+.cue-item {
+  background: var(--card-2);
+  border: 1px solid var(--border);
+  border-radius: 12px;
+  padding: 10px 12px;
+  cursor: pointer;
+}
+
+.cue-item.active { border-color: var(--accent); }
+
+.vocab-grid {
+  display: grid;
+  grid-template-columns: repeat(auto-fill, minmax(210px, 1fr));
+  gap: 8px;
+}
+
+.vocab-card {
+  background: var(--card-2);
+  border: 1px solid var(--border);
+  border-radius: 12px;
+  padding: 10px 12px;
+}
+
+.vocab-ar {
+  font-family: "Amiri", serif;
+  font-size: 20px;
+  font-weight: 700;
+  color: var(--accent);
+  direction: rtl;
+  text-align: right;
+}
+
+.vocab-uz { font-size: 13px; margin-top: 4px; }
