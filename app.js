@@ -2411,4 +2411,3 @@ body.ar-ui { font-family: var(--ar-font), var(--ui-font); }
       renderHabitReport();
       syncWisdomVisibility();
     })();
-
