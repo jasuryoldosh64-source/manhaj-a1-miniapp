@@ -1,0 +1,68 @@
+<!DOCTYPE html>
+<html lang="uz" data-theme="sepia">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Arab Podkast Platformasi</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Amiri:wght@400;700&family=Plus+Jakarta+Sans:wght@500;700;800&display=swap" rel="stylesheet" />
+  <link rel="stylesheet" href="./styles.css" />
+</head>
+<body>
+  <header class="topbar">
+    <div>
+      <div class="brand">🎙️ Arab Podkastlari</div>
+      <div class="sub" id="epCounter">Podkastlar yuklanmoqda...</div>
+    </div>
+    <div class="controls">
+      <button type="button" class="btn" id="btnSub" onclick="toggleSub()">💬 Subtitr: ON</button>
+      <button type="button" class="btn" id="btnUz" onclick="toggleUz()">🇺🇿 Tarjima: ON</button>
+      <button type="button" class="btn" id="btnTheme" onclick="toggleTheme()">🌗 Mavzu</button>
+    </div>
+  </header>
+
+  <main class="wrap">
+    <section class="ep-list" id="epList"></section>
+
+    <section class="player-box">
+      <div class="ep-head">
+        <h1 id="epTitle">—</h1>
+        <div class="ar-title" id="epArTitle"></div>
+      </div>
+
+      <video id="vid" class="video" controls playsinline preload="metadata"></video>
+
+      <div class="deck">
+        <button type="button" class="btn primary" id="btnPlay" onclick="togglePlay()">▶ Boshlash</button>
+        <button type="button" class="btn" onclick="prevCue()">⏮ Oldingi</button>
+        <button type="button" class="btn" onclick="nextCue()">⏭ Keyingi</button>
+        <select id="speed" class="select" onchange="changeSpeed(this.value)">
+          <option value="0.75">0.75x</option>
+          <option value="1" selected>1.0x</option>
+          <option value="1.25">1.25x</option>
+        </select>
+      </div>
+
+      <div class="live-box" id="liveBox">
+        <div class="live-meta">
+          <span class="speaker" id="liveSpeaker"></span>
+          <span id="liveTime">00:00</span>
+        </div>
+        <div class="ar-line" id="liveAr"></div>
+        <div class="uz-line" id="liveUz"></div>
+      </div>
+
+      <div class="tabs">
+        <button type="button" class="tab active" id="tabDialog" onclick="switchTab('dialog')">📜 Dialog</button>
+        <button type="button" class="tab" id="tabVocab" onclick="switchTab('vocab')">📚 Lug‘at</button>
+      </div>
+
+      <div id="dialogList" class="script-list"></div>
+      <div id="vocabList" class="vocab-grid" style="display:none;"></div>
+    </section>
+  </main>
+
+  <script src="./app.js"></script>
+</body>
+</html>
