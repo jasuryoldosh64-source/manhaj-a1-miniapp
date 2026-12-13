@@ -1,0 +1,264 @@
+<!DOCTYPE html>
+<html lang="uz" data-theme="sepia" data-font="amiri" data-script="latin">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no" />
+  <title>Arab tili platformasi</title>
+  <meta name="theme-color" content="#8E4B16" />
+  <script src="https://telegram.org/js/telegram-web-app.js"></script>
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Amiri:ital,wght@0,400;0,700;1,400&family=Noto+Naskh+Arabic:wght@400;600;700&family=Plus+Jakarta+Sans:wght@400;500;600;700;800&family=Bricolage+Grotesque:opsz,wght@12..96,700;12..96,800&family=Onest:wght@400;500;600;700&display=swap" rel="stylesheet" />
+  <link rel="stylesheet" href="./styles.css" />
+</head>
+<body>
+  <div class="topbar">
+    <div class="topbar-left">
+      <button class="back-btn" id="backBtn" onclick="goBack()">← Orqaga</button>
+      <div class="brand-icon">ع</div>
+      <div style="min-width:0;">
+        <div class="brand-title" id="topTitle" data-t="booksTitle">KITOBLAR</div>
+        <div class="brand-sub" id="topSub">Arab tili platformasi</div>
+      </div>
+    </div>
+    <div class="topbar-right">
+      <span class="topbar-stat-chip" id="topCompletionChip">🔒 Manhaj</span>
+    </div>
+  </div>
+
+  <div class="container" id="mainAppContainer">
+    <div class="top-wisdom-banner" id="topWisdomBanner" aria-live="polite">
+      <div class="wisdom-top-row">
+        <span class="wisdom-tag-chip" id="wisdomBadgeLabel">✦ KUNDALIK HIKMAT</span>
+        <button class="wisdom-cycle-btn" type="button" onclick="cycleTopWisdom(true)">↻ Yangilash</button>
+      </div>
+      <div class="wisdom-content-grid" id="wisdomContentGrid">
+        <div class="wisdom-ar-line" id="topWisdomAr">آفَةُ الْعِلْمِ النِّسْيَانُ.</div>
+        <div class="wisdom-tr-line" id="topWisdomUz">“Ilmning ofati unutuvchanlikdir.”</div>
+      </div>
+    </div>
+
+    <div class="screen active" id="screenBooks"><div id="booksList"></div></div>
+
+    <div class="screen" id="screenErrors">
+      <div class="card">
+        <div style="display:flex;justify-content:space-between;align-items:center;gap:8px;flex-wrap:wrap;">
+          <div>
+            <span class="pill err" data-t="errPill">Xatolar tahlili</span>
+            <h2 class="section-title" data-t="errTitle">XATOLARIM</h2>
+          </div>
+          <button class="btn danger" onclick="clearSavedErrors()">🗑 Xatolarni tozalash</button>
+        </div>
+        <p class="section-sub" data-t="errSub">Mashqlarda xato qilgan savollaringiz shu yerda saqlanadi.</p>
+      </div>
+      <div id="errorsListWrap"></div>
+    </div>
+
+    <div class="screen" id="screenReports">
+      <section class="habit-report-section" id="reportsSectionCard">
+        <div class="hr-header-top">
+          <div>
+            <span class="pill ok" style="margin-bottom:3px;" data-t="repPill">📊 HISOBOTLAR • SANA, OY, YIL &amp; ODATLAR</span>
+            <h2 class="section-title" data-t="repTitle">HISOBOTLAR</h2>
+            <p class="section-sub" data-t="repSub">Haqiqiy sana, oy, yil va odatlar bo‘yicha bajarilgan vazifalar avtomatik hisoblanadi.</p>
+          </div>
+          <span class="hr-live-date-pill" id="hrLiveTodayPill">Bugun: —</span>
+        </div>
+        <div class="hr-kpi-row" id="hrKpiRow"></div>
+        <div class="hr-nav-bar">
+          <div class="hr-stepper">
+            <button type="button" class="hr-step-btn" onclick="stepReportYear(-1)">‹</button>
+            <span class="hr-period-label" id="hrYearLabel">2026</span>
+            <button type="button" class="hr-step-btn" onclick="stepReportYear(1)">›</button>
+          </div>
+          <div class="hr-stepper">
+            <button type="button" class="hr-step-btn" onclick="stepReportMonth(-1)">‹</button>
+            <span class="hr-period-label" id="hrMonthLabel">Dekabr</span>
+            <button type="button" class="hr-step-btn" onclick="stepReportMonth(1)">›</button>
+          </div>
+          <button type="button" class="tool-chip" onclick="jumpToRealToday()" style="margin:0;">📍 Bugungi sana</button>
+        </div>
+        <div class="hr-subcard">
+          <div class="hr-subcard-title"><span id="hrYearMatrixTitle">2026 yil faollik matritsasi</span><span id="hrYearTotalBadge">0 faol kun</span></div>
+          <div class="hr-matrix-wrap"><div class="hr-matrix-grid" id="hrYearMatrixGrid"></div></div>
+        </div>
+        <div class="hr-subcard">
+          <div class="hr-subcard-title"><span id="hrMonthCalTitle">Dekabr 2026 taqvimi</span><span id="hrMonthCountBadge">0 vazifa</span></div>
+          <div class="hr-cal-weekdays"><div>Du</div><div>Se</div><div>Ch</div><div>Pa</div><div>Ju</div><div>Sh</div><div>Ya</div></div>
+          <div class="hr-cal-grid" id="hrMonthCalGrid"></div>
+        </div>
+        <div class="hr-subcard">
+          <div class="hr-subcard-title"><span>🔁 Odatlar (Habits) — haqiqiy bajarilish hisobi</span></div>
+          <div id="hrHabitsList"></div>
+        </div>
+        <div class="hr-day-detail" id="hrSelectedDayPanel"></div>
+      </section>
+    </div>
+
+    <div class="screen" id="screenVideos">
+      <div class="vd-header-bar">
+        <h2 class="vd-main-title" data-t="vidTitle">Video darslar</h2>
+        <button type="button" class="vd-words-chip" onclick="toggleMySavedWordsDrawer()">
+          <span>Mening so‘zlarim</span>
+          <span class="vd-words-count" id="vdMyWordsCount">0</span>
+        </button>
+      </div>
+      <div id="vdSavedWordsDrawer" style="display:none;" class="card">
+        <div style="display:flex;justify-content:space-between;align-items:center;margin-bottom:8px;">
+          <b style="font-size:13.5px;">📖 Saqlangan so‘zlarim</b>
+          <button type="button" class="tool-chip" onclick="toggleMySavedWordsDrawer()">Yopish</button>
+        </div>
+        <div id="vdSavedWordsList"></div>
+      </div>
+      <div class="vd-cats-two">
+        <button type="button" class="vd-cat-pill active" id="catPodcastBtn" onclick="selectVideoTab('podcast')">🎙️ Podkast</button>
+        <button type="button" class="vd-cat-pill" id="catCartoonBtn" onclick="selectVideoTab('cartoon')">🎬 Multfilm</button>
+      </div>
+      <div id="podcastPostSection">
+        <div class="continue-section-wrap">
+          <div class="continue-eyebrow" id="continueLabel">DAVOM ETISH</div>
+          <div class="episode-sequence-list" id="podcastEpisodesList"></div>
+        </div>
+        <div class="pod-layout" id="podcastActiveWorkspace">
+          <div class="pod-player-panel">
+            <div class="pod-post-head">
+              <span class="pill ok" style="margin-bottom:3px;" id="podBadgeChip">🎙️ Podkast</span>
+              <h3 class="pod-post-title" id="podActiveTitle"></h3>
+              <div class="pod-post-title-ar" id="podActiveArTitle"></div>
+            </div>
+            <video id="vid" class="pod-video" controls playsinline muted preload="metadata" crossorigin="anonymous"></video>
+            <audio id="aud" preload="auto"></audio>
+            <div class="pod-deck">
+              <div class="pod-deck-row">
+                <div class="pod-btn-group">
+                  <button type="button" class="pod-ctrl-btn" onclick="skipTime(-10)">↺ -10s</button>
+                  <button type="button" class="pod-ctrl-btn" onclick="prevCue()">⏮</button>
+                  <button type="button" class="pod-ctrl-btn play-main" id="btnPlayPause" onclick="togglePlay()">▶ Boshlash</button>
+                  <button type="button" class="pod-ctrl-btn" onclick="nextCue()">⏭</button>
+                  <button type="button" class="pod-ctrl-btn" onclick="skipTime(10)">+10s ↻</button>
+                </div>
+                <select class="pod-select" id="speed">
+                  <option value="0.75">0.75x</option>
+                  <option value="1" selected>1.0x</option>
+                  <option value="1.25">1.25x</option>
+                </select>
+              </div>
+              <div class="pod-deck-row">
+                <div class="pod-btn-group">
+                  <button type="button" class="pod-ctrl-btn toggle-on" id="btnSub" onclick="toggleSub()">💬 Subtitr: ON</button>
+                  <button type="button" class="pod-ctrl-btn toggle-on" id="btnTrans" onclick="toggleTrans()">🇺🇿 Tarjima: ON</button>
+                  <button type="button" class="pod-ctrl-btn toggle-on" id="btnHarakat" onclick="toggleHarakat()">عَـ Harakat: ON</button>
+                </div>
+                <button type="button" class="pod-ctrl-btn" onclick="repeatCurrentCue()">🔁 Gapni takrorlash</button>
+              </div>
+              <div class="pod-loop-banner" id="loopBanner">
+                <span id="loopInfo">🔁 Takrorlash yoqilgan</span>
+                <button type="button" class="rep-btn" onclick="stopLoop()">To‘xtatish ✕</button>
+              </div>
+            </div>
+            <div class="pod-live-sub" id="liveBox">
+              <div class="pod-sub-meta">
+                <span id="liveSpk" class="spk-pill luli"></span>
+                <span id="liveTime">00:00</span>
+              </div>
+              <div class="pod-ar" id="liveAr"></div>
+              <div class="pod-uz" id="liveUz"></div>
+            </div>
+          </div>
+          <div>
+            <div class="pod-tabs">
+              <button type="button" id="tabDialog" class="pod-tab-btn primary">📜 To‘liq dialog</button>
+              <button type="button" id="tabVocab" class="pod-tab-btn">📚 Asosiy lug‘at</button>
+            </div>
+            <div class="pod-script-list" id="list"></div>
+            <div class="pod-vocab-grid" id="vocabGrid"></div>
+          </div>
+        </div>
+      </div>
+      <div id="cartoonEmptySection" style="display:none;" class="card">
+        <span class="pill warn">🎬 Multfilm</span>
+        <h3 class="section-title" style="font-size:17px;">Multfilmlar bo‘limi</h3>
+        <p class="section-sub">Hozircha bu bo‘limga post yuklanmagan. Tez orada arabcha multfilmlar qo‘shiladi.</p>
+      </div>
+    </div>
+
+    <div class="screen" id="screenSettings">
+      <div class="card">
+        <span class="pill" data-t="setPill">Sozlamalar</span>
+        <h2 class="section-title" data-t="setTitle">Alifbo, 2 ta shrift, rang va fon</h2>
+        <div class="settings-lbl" data-t="scriptLbl">Alifbo turi:</div>
+        <div class="script-grid">
+          <button class="choice-card" id="sc-latin" onclick="setScript('latin')"><b>O‘zbek lotin</b><span class="choice-sub">Shahar, chig‘ir, umr, g‘azal</span></button>
+          <button class="choice-card" id="sc-turkish" onclick="setScript('turkish')"><b>Yangi alifbo</b><span class="choice-sub">Şahar, çığır, ömür, ğazal</span></button>
+          <button class="choice-card" id="sc-cyrillic" onclick="setScript('cyrillic')"><b>Кирилл алифбоси</b><span class="choice-sub">Шаҳар, чиғир, умр, ғазал</span></button>
+          <button class="choice-card" id="sc-arabic" onclick="setScript('arabic')"><b>العربية</b><span class="choice-sub ar-text">الْكُتُبُ • الْفِيدْيُو</span></button>
+        </div>
+        <div class="settings-lbl" data-t="fontLbl">2 ta arabcha shrift:</div>
+        <div class="font-grid">
+          <button class="choice-card" id="fn-amiri" onclick="applyFont('amiri', true)"><b>1. Amiri</b><span class="choice-sub">Kitobiy shrift</span><span class="choice-ar" style="font-family:'Amiri',serif;">السَّلَامُ عَلَيْكُمْ</span></button>
+          <button class="choice-card" id="fn-naskh" onclick="applyFont('naskh', true)"><b>2. Noto Naskh</b><span class="choice-sub">Ravon shrift</span><span class="choice-ar" style="font-family:'Noto Naskh Arabic',serif;">السَّلَامُ عَلَيْكُمْ</span></button>
+        </div>
+        <div class="color-bar">
+          <div><b style="font-size:13px;" data-t="colorTitle">🎨 Rang funksiyasi</b><div style="font-size:11.5px;color:var(--muted);" data-t="colorSub">Urg‘u rangini tanlang</div></div>
+          <div class="color-dots">
+            <button class="color-dot" style="background:#14533B;" onclick="setAccentColor('#14533B')"></button>
+            <button class="color-dot" style="background:#9A5B13;" onclick="setAccentColor('#9A5B13')"></button>
+            <button class="color-dot" style="background:#0D6E7D;" onclick="setAccentColor('#0D6E7D')"></button>
+            <button class="color-dot" style="background:#2A45A8;" onclick="setAccentColor('#2A45A8')"></button>
+            <button class="color-dot" style="background:#9B2C4F;" onclick="setAccentColor('#9B2C4F')"></button>
+            <input type="color" id="customColorPicker" value="#14533B" oninput="setAccentColor(this.value)" style="width:36px;height:30px;border:none;background:transparent;cursor:pointer;" />
+          </div>
+        </div>
+        <div class="settings-lbl" data-t="themeLbl">Fon va Sariq mutola:</div>
+        <div id="themeOptionsList"></div>
+      </div>
+    </div>
+
+    <div class="screen" id="screenAuth">
+      <div class="card" style="max-width:460px;margin:0 auto;">
+        <h2 class="section-title" id="authCardTitle" style="margin-bottom:12px;">Ro‘yxatdan o‘tish</h2>
+        <div id="sessionInfoBox" style="display:none;margin-bottom:12px;" class="msg-box ok"></div>
+        <div class="seg-bar">
+          <button class="seg-tab active" id="tabRegBtn" onclick="switchAuthMode('register')">Ro‘yxatdan o‘tish</button>
+          <button class="seg-tab" id="tabLoginBtn" onclick="switchAuthMode('login')">Kirish</button>
+        </div>
+        <div id="boxRegister">
+          <div class="f-group"><label class="f-label">Ismingiz</label><input type="text" id="regNameInput" class="f-input" placeholder="Ismingiz" /></div>
+          <div class="f-group"><label class="f-label">Email manzilingiz</label><input type="email" id="regEmailInput" class="f-input" placeholder="name@gmail.com" /></div>
+          <button class="submit-green" id="btnSubmitReq" onclick="submitEmailRequest()">Ro‘yxatdan o‘tish</button>
+          <div id="phonePassSetupArea" style="display:none;margin-top:14px;padding-top:12px;border-top:1px dashed var(--border);">
+            <div class="f-group"><label class="f-label">Telefon raqam</label><input type="tel" id="setupPhoneInput" class="f-input" placeholder="991234567" /></div>
+            <div class="f-group"><label class="f-label">Parol</label><input type="password" id="setupPassInput" class="f-input" placeholder="••••••••" /></div>
+            <button class="submit-green" id="btnSavePhone" onclick="savePhoneAndEnter()">Saqlab kirish</button>
+          </div>
+          <div class="msg-box" id="regMessage"></div>
+        </div>
+        <div id="boxLogin" style="display:none;">
+          <div class="f-group"><label class="f-label">Email yoki telefon raqam</label><input type="text" id="loginIdInput" class="f-input" placeholder="Email yoki 991234567" /></div>
+          <div class="f-group"><label class="f-label">Parol</label><input type="password" id="loginPassInput" class="f-input" placeholder="••••••••" /></div>
+          <button class="submit-green" id="btnLoginSubmit" onclick="loginAccount()">Kirish</button>
+          <div class="msg-box" id="loginMessage"></div>
+        </div>
+        <div id="adminPanelInline" style="display:none;margin-top:16px;padding-top:14px;border-top:1.5px solid var(--border);">
+          <div style="display:flex;justify-content:space-between;align-items:center;gap:8px;flex-wrap:wrap;">
+            <div><span class="pill warn" id="cloudStatusPill">Firebase...</span><h3 class="section-title" style="font-size:17px;">Ruxsatlar (<span id="pendingCount">0</span>)</h3></div>
+            <div class="btn-row"><button class="btn secondary" onclick="syncAllSources()">🔄</button><button class="btn danger" onclick="logoutAll()">Chiqish</button></div>
+          </div>
+          <div id="adminRequestsList" style="margin-top:10px;"></div>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <nav class="bottom-nav" id="bottomNav">
+    <button class="bnav-btn active" id="navBooks" onclick="openMainTab('screenBooks')"><span class="bnav-ico">📚</span><span data-t="navBooks">Kitoblar</span></button>
+    <button class="bnav-btn" id="navErrors" onclick="openMainTab('screenErrors')"><span class="bnav-badge" id="errNavBadge">0</span><span class="bnav-ico">❌</span><span data-t="navErrors">Xatolarim</span></button>
+    <button class="bnav-btn" id="navReports" onclick="openMainTab('screenReports')"><span class="bnav-ico">📊</span><span data-t="navReports">Hisobotlar</span></button>
+    <button class="bnav-btn" id="navVideos" onclick="openMainTab('screenVideos')"><span class="bnav-ico">🎬</span><span data-t="navVideos">Videolar</span></button>
+    <button class="bnav-btn" id="navSettings" onclick="openMainTab('screenSettings')"><span class="bnav-ico">⚙️</span><span data-t="navSettings">Sozlamalar</span></button>
+    <button class="bnav-btn" id="navAuth" onclick="openMainTab('screenAuth')"><span class="bnav-ico">👤</span><span data-t="navAuth">Kirish</span></button>
+  </nav>
+
+  <script src="./app.js"></script>
+</body>
+</html>
