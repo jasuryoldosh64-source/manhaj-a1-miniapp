@@ -13,107 +13,109 @@
 
   <script>
     (function createHomeScreenShortcutIcon() {
-      const canvas = document.createElement("canvas");
-      canvas.width = 512;
-      canvas.height = 512;
-      const ctx = canvas.getContext("2d");
+      try {
+        const canvas = document.createElement("canvas");
+        canvas.width = 512;
+        canvas.height = 512;
+        const ctx = canvas.getContext("2d");
 
-      const bgGrad = ctx.createLinearGradient(0, 0, 512, 512);
-      bgGrad.addColorStop(0, "#A45B18");
-      bgGrad.addColorStop(0.55, "#7E410E");
-      bgGrad.addColorStop(1, "#4A2406");
-      ctx.fillStyle = bgGrad;
-      ctx.fillRect(0, 0, 512, 512);
+        const bgGrad = ctx.createLinearGradient(0, 0, 512, 512);
+        bgGrad.addColorStop(0, "#A45B18");
+        bgGrad.addColorStop(0.55, "#7E410E");
+        bgGrad.addColorStop(1, "#4A2406");
+        ctx.fillStyle = bgGrad;
+        ctx.fillRect(0, 0, 512, 512);
 
-      ctx.save();
-      ctx.strokeStyle = "rgba(255, 240, 196, 0.16)";
-      ctx.lineWidth = 3;
-      const step = 64;
-      for (let i = -512; i < 1024; i += step) {
-        ctx.beginPath();
-        ctx.moveTo(i, 0);
-        ctx.lineTo(i + 512, 512);
-        ctx.stroke();
+        ctx.save();
+        ctx.strokeStyle = "rgba(255, 240, 196, 0.16)";
+        ctx.lineWidth = 3;
+        const step = 64;
+        for (let i = -512; i < 1024; i += step) {
+          ctx.beginPath();
+          ctx.moveTo(i, 0);
+          ctx.lineTo(i + 512, 512);
+          ctx.stroke();
 
-        ctx.beginPath();
-        ctx.moveTo(i + 512, 0);
-        ctx.lineTo(i, 512);
-        ctx.stroke();
-      }
-      ctx.restore();
-
-      ctx.save();
-      ctx.translate(256, 256);
-      ctx.rotate(Math.PI / 4);
-      ctx.strokeStyle = "rgba(255, 224, 148, 0.45)";
-      ctx.lineWidth = 5;
-      ctx.strokeRect(-122, -122, 244, 244);
-
-      ctx.strokeStyle = "rgba(255, 224, 148, 0.22)";
-      ctx.lineWidth = 2.5;
-      ctx.strokeRect(-142, -142, 284, 284);
-      ctx.restore();
-
-      ctx.strokeStyle = "rgba(255, 232, 175, 0.45)";
-      ctx.lineWidth = 6;
-      ctx.strokeRect(20, 20, 472, 472);
-
-      ctx.fillStyle = "#FFF9E6";
-      ctx.shadowColor = "rgba(0, 0, 0, 0.45)";
-      ctx.shadowBlur = 18;
-      ctx.shadowOffsetY = 6;
-      ctx.font = "700 230px 'Amiri', 'Noto Naskh Arabic', serif";
-      ctx.textAlign = "center";
-      ctx.textBaseline = "middle";
-      ctx.fillText("ع", 256, 268);
-
-      ctx.shadowColor = "transparent";
-      ctx.strokeStyle = "#F5CB6C";
-      ctx.lineWidth = 4;
-      ctx.beginPath();
-      ctx.moveTo(186, 405);
-      ctx.lineTo(326, 405);
-      ctx.stroke();
-
-      const pngDataUrl = canvas.toDataURL("image/png");
-
-      function upsertLink(rel, sizes) {
-        let el = document.querySelector(`link[rel="${rel}"]${sizes ? `[sizes="${sizes}"]` : ""}`);
-        if (!el) {
-          el = document.createElement("link");
-          el.rel = rel;
-          if (sizes) el.sizes = sizes;
-          document.head.appendChild(el);
+          ctx.beginPath();
+          ctx.moveTo(i + 512, 0);
+          ctx.lineTo(i, 512);
+          ctx.stroke();
         }
-        el.href = pngDataUrl;
-      }
+        ctx.restore();
 
-      upsertLink("icon");
-      upsertLink("apple-touch-icon", "192x192");
-      upsertLink("apple-touch-icon", "512x512");
+        ctx.save();
+        ctx.translate(256, 256);
+        ctx.rotate(Math.PI / 4);
+        ctx.strokeStyle = "rgba(255, 224, 148, 0.45)";
+        ctx.lineWidth = 5;
+        ctx.strokeRect(-122, -122, 244, 244);
 
-      const manifestData = {
-        name: "Arab tili platformasi",
-        short_name: "Arab tili",
-        start_url: window.location.href,
-        display: "standalone",
-        background_color: "#F6EED8",
-        theme_color: "#8E4B16",
-        icons: [
-          { src: pngDataUrl, sizes: "192x192", type: "image/png" },
-          { src: pngDataUrl, sizes: "512x512", type: "image/png" }
-        ]
-      };
+        ctx.strokeStyle = "rgba(255, 224, 148, 0.22)";
+        ctx.lineWidth = 2.5;
+        ctx.strokeRect(-142, -142, 284, 284);
+        ctx.restore();
 
-      const blob = new Blob([JSON.stringify(manifestData)], { type: "application/json" });
-      const manifestUrl = URL.createObjectURL(blob);
-      let manifestLink = document.querySelector('link[rel="manifest"]');
-      if (!manifestLink) {
-        manifestLink = document.createElement("link");
-        manifestLink.rel = "manifest";
-        document.head.appendChild(manifestLink);
-      }
-      manifestLink.href = manifestUrl;
+        ctx.strokeStyle = "rgba(255, 232, 175, 0.45)";
+        ctx.lineWidth = 6;
+        ctx.strokeRect(20, 20, 472, 472);
+
+        ctx.fillStyle = "#FFF9E6";
+        ctx.shadowColor = "rgba(0, 0, 0, 0.45)";
+        ctx.shadowBlur = 18;
+        ctx.shadowOffsetY = 6;
+        ctx.font = "700 230px 'Amiri', 'Noto Naskh Arabic', serif";
+        ctx.textAlign = "center";
+        ctx.textBaseline = "middle";
+        ctx.fillText("ع", 256, 268);
+
+        ctx.shadowColor = "transparent";
+        ctx.strokeStyle = "#F5CB6C";
+        ctx.lineWidth = 4;
+        ctx.beginPath();
+        ctx.moveTo(186, 405);
+        ctx.lineTo(326, 405);
+        ctx.stroke();
+
+        const pngDataUrl = canvas.toDataURL("image/png");
+
+        function upsertLink(rel, sizes) {
+          let el = document.querySelector(`link[rel="${rel}"]${sizes ? `[sizes="${sizes}"]` : ""}`);
+          if (!el) {
+            el = document.createElement("link");
+            el.rel = rel;
+            if (sizes) el.sizes = sizes;
+            document.head.appendChild(el);
+          }
+          el.href = pngDataUrl;
+        }
+
+        upsertLink("icon");
+        upsertLink("apple-touch-icon", "192x192");
+        upsertLink("apple-touch-icon", "512x512");
+
+        const manifestData = {
+          name: "Arab tili platformasi",
+          short_name: "Arab tili",
+          start_url: window.location.href,
+          display: "standalone",
+          background_color: "#F6EED8",
+          theme_color: "#8E4B16",
+          icons: [
+            { src: pngDataUrl, sizes: "192x192", type: "image/png" },
+            { src: pngDataUrl, sizes: "512x512", type: "image/png" }
+          ]
+        };
+
+        const blob = new Blob([JSON.stringify(manifestData)], { type: "application/json" });
+        const manifestUrl = URL.createObjectURL(blob);
+        let manifestLink = document.querySelector('link[rel="manifest"]');
+        if (!manifestLink) {
+          manifestLink = document.createElement("link");
+          manifestLink.rel = "manifest";
+          document.head.appendChild(manifestLink);
+        }
+        manifestLink.href = manifestUrl;
+      } catch (e) {}
     })();
   </script>
 
@@ -121,7 +123,1373 @@
   <link rel="preconnect" href="https://fonts.googleapis.com" />
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
   <link href="https://fonts.googleapis.com/css2?family=Amiri:ital,wght@0,400;0,700;1,400&family=Noto+Naskh+Arabic:wght@400;600;700&family=Plus+Jakarta+Sans:wght@400;500;600;700;800&family=Bricolage+Grotesque:opsz,wght@12..96,700;12..96,800&family=Onest:wght@400;500;600;700&display=swap" rel="stylesheet" />
-  <link rel="stylesheet" href="./styles.css" />
-  <script src="./app.js" defer></script>
-</body>
-</html>
+  <style>
+:root[data-theme="sepia"] {
+  --bg: #F6EED8; --surface: #FFFBF0; --surface-2: #EDE1C2; --border: #D7C59A;
+  --text: #2A1E0E; --muted: #6E5837; --accent: #14533B; --accent-hover: #0E3E2C;
+  --accent-soft: #E5EFE9; --gold: #8A4B08; --gold-soft: #FDE7B8;
+  --ok-bg: #DDF4E4; --ok-text: #14532D; --err-bg: #FDE4E2; --err-text: #8A1C1C;
+  --geo-bg: #8E4B16; --geo-line: rgba(255, 246, 219, 0.26);
+  --book-grad: linear-gradient(135deg, #14533B 0%, #1F6E50 55%, #0D3B2A 100%);
+  --shadow: 0 2px 6px rgba(42, 30, 14, .06), 0 10px 24px -14px rgba(20, 83, 59, .28);
+}
+:root[data-theme="paper"] {
+  --bg: #EDF3F2; --surface: #FFFFFF; --surface-2: #E3EDEC; --border: #C9DAD8;
+  --text: #0F232B; --muted: #566E76; --accent: #0D6E7D; --accent-hover: #0A5864;
+  --accent-soft: #D3ECEE; --gold: #A8620A; --gold-soft: #FAEDCF;
+  --ok-bg: #DDF4E4; --ok-text: #14532D; --err-bg: #FDE4E2; --err-text: #8A1C1C;
+  --geo-bg: #0D6E7D; --geo-line: rgba(255, 255, 255, 0.24);
+  --book-grad: linear-gradient(135deg, #0A5864 0%, #127E8E 55%, #07444E 100%);
+  --shadow: 0 2px 6px rgba(15, 35, 43, .06), 0 10px 24px -14px rgba(13, 110, 125, .28);
+}
+:root[data-theme="white"] {
+  --bg: #F6F7FB; --surface: #FFFFFF; --surface-2: #ECEEF6; --border: #D6DAEA;
+  --text: #141A33; --muted: #5E6586; --accent: #2A45A8; --accent-hover: #1F3586;
+  --accent-soft: #DEE4F8; --gold: #A8620A; --gold-soft: #FAEDCF;
+  --ok-bg: #DDF4E4; --ok-text: #14532D; --err-bg: #FDE4E2; --err-text: #8A1C1C;
+  --geo-bg: #2A45A8; --geo-line: rgba(255, 255, 255, 0.24);
+  --book-grad: linear-gradient(135deg, #1E358A 0%, #3454C8 55%, #172768 100%);
+  --shadow: 0 2px 6px rgba(20, 26, 51, .06), 0 10px 24px -14px rgba(42, 69, 168, .28);
+}
+:root[data-theme="night"] {
+  --bg: #0A1A1F; --surface: #112830; --surface-2: #173640; --border: #26505C;
+  --text: #E7F4F3; --muted: #8DB0B5; --accent: #3FC3CF; --accent-hover: #2BA8B4;
+  --accent-soft: rgba(63, 195, 207, .15); --gold: #EDB44C; --gold-soft: rgba(237, 180, 76, .15);
+  --ok-bg: rgba(52, 199, 110, .16); --ok-text: #8FEAB0; --err-bg: rgba(240, 90, 90, .16); --err-text: #FFB0B0;
+  --geo-bg: #144958; --geo-line: rgba(231, 244, 243, 0.2);
+  --book-grad: linear-gradient(135deg, #113C49 0%, #1D6477 55%, #0B2831 100%);
+  --shadow: 0 10px 28px -14px rgba(0, 0, 0, .65);
+}
+:root[data-theme="graphite"] {
+  --bg: #15171C; --surface: #1E2128; --surface-2: #272B34; --border: #393E4A;
+  --text: #F0F2F6; --muted: #A2A9B8; --accent: #8DA6FF; --accent-hover: #6F8CF5;
+  --accent-soft: rgba(141, 166, 255, .15); --gold: #F2C265; --gold-soft: rgba(242, 194, 101, .15);
+  --ok-bg: rgba(52, 199, 110, .16); --ok-text: #8FEAB0; --err-bg: rgba(240, 90, 90, .16); --err-text: #FFB0B0;
+  --geo-bg: #2C364E; --geo-line: rgba(240, 242, 246, 0.18);
+  --book-grad: linear-gradient(135deg, #242C40 0%, #384666 55%, #191E2D 100%);
+  --shadow: 0 10px 28px -14px rgba(0, 0, 0, .7);
+}
+:root[data-theme="contrast"] {
+  --bg: #FFFFFF; --surface: #FFFFFF; --surface-2: #F1F2F4; --border: #111827;
+  --text: #000000; --muted: #1F2937; --accent: #005A66; --accent-hover: #00444D;
+  --accent-soft: #CDEFF3; --gold: #7A3F00; --gold-soft: #FFEFC9;
+  --ok-bg: #D1FAE5; --ok-text: #064E3B; --err-bg: #FEE2E2; --err-text: #7F1D1D;
+  --geo-bg: #005A66; --geo-line: rgba(255, 255, 255, 0.25);
+  --book-grad: linear-gradient(135deg, #004A54 0%, #006D7C 100%);
+  --shadow: none;
+}
+:root[data-font="amiri"] { --ar-font: "Amiri", "Noto Naskh Arabic", serif; }
+:root[data-font="naskh"] { --ar-font: "Noto Naskh Arabic", "Amiri", serif; }
+:root {
+  --ui-font: "Plus Jakarta Sans", "Onest", system-ui, -apple-system, "Segoe UI", sans-serif;
+  --head-font: "Bricolage Grotesque", "Plus Jakarta Sans", "Onest", system-ui, sans-serif;
+}
+
+* { box-sizing: border-box; -webkit-tap-highlight-color: transparent; }
+body {
+  margin: 0; padding: 0 0 84px; font-family: var(--ui-font); font-size: 15px;
+  background: var(--bg); color: var(--text); line-height: 1.5;
+}
+body.ar-ui { font-family: var(--ar-font), var(--ui-font); }
+.ar-text, .ar-big, .q-text, .opt-btn, .ar-input, .arabic-word, .prompt-ar, .token-btn, .pod-ar {
+  font-family: var(--ar-font), var(--ui-font);
+}
+
+.topbar {
+  position: sticky; top: 0; z-index: 25; background: var(--surface);
+  border-bottom: 1.5px solid var(--border); padding: 9px 14px;
+  display: flex; align-items: center; justify-content: space-between; gap: 8px;
+}
+.topbar-left { display: flex; align-items: center; gap: 10px; min-width: 0; }
+.topbar-right { display: flex; align-items: center; gap: 6px; flex-shrink: 0; }
+.topbar-stat-chip {
+  background: var(--accent-soft); border: 1px solid var(--border); color: var(--accent);
+  font-size: 11px; font-weight: 800; padding: 4px 9px; border-radius: 999px; white-space: nowrap;
+}
+.back-btn {
+  display: none; background: var(--surface-2); border: 1px solid var(--border);
+  color: var(--text); border-radius: 9px; padding: 6px 10px; font-size: 12.5px;
+  font-weight: 700; cursor: pointer;
+}
+.brand-icon {
+  width: 34px; height: 34px; border-radius: 10px; background: var(--accent); color: #fff;
+  display: flex; align-items: center; justify-content: center;
+  font-family: var(--ar-font), serif; font-weight: 700; font-size: 19px; flex-shrink: 0;
+}
+.brand-title { font-family: var(--head-font); font-size: 15px; font-weight: 800; white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
+.brand-sub { font-size: 11px; color: var(--muted); white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
+
+/* Hikmatlar bloki */
+.top-wisdom-banner {
+  background: var(--surface);
+  border: 1.5px solid var(--border);
+  border-radius: 15px;
+  padding: 9px 12px;
+  margin-bottom: 10px;
+  box-shadow: var(--shadow);
+  position: relative;
+  overflow: hidden;
+}
+.top-wisdom-banner::before {
+  content: "";
+  position: absolute;
+  left: 0; top: 0; bottom: 0;
+  width: 4px;
+  background: var(--accent);
+}
+.wisdom-top-row {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 8px;
+  margin-bottom: 4px;
+}
+.wisdom-tag-chip {
+  display: inline-flex;
+  align-items: center;
+  gap: 5px;
+  font-size: 10.5px;
+  font-weight: 800;
+  color: var(--gold);
+  background: var(--gold-soft);
+  padding: 2px 8px;
+  border-radius: 999px;
+  letter-spacing: .2px;
+}
+.wisdom-cycle-btn {
+  background: var(--surface-2);
+  border: 1px solid var(--border);
+  color: var(--accent);
+  border-radius: 8px;
+  padding: 2px 8px;
+  font-size: 10.5px;
+  font-weight: 800;
+  cursor: pointer;
+}
+.wisdom-content-grid {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 10px;
+  flex-wrap: wrap;
+  transition: opacity .22s ease, transform .22s ease;
+}
+.wisdom-content-grid.is-fading { opacity: 0; transform: translateY(-3px); }
+.wisdom-ar-line {
+  font-family: var(--ar-font), serif;
+  font-size: 19px;
+  font-weight: 700;
+  color: var(--accent);
+  direction: rtl;
+  line-height: 1.45;
+}
+.wisdom-tr-line { font-size: 12px; font-weight: 600; color: var(--muted); line-height: 1.35; }
+
+.bottom-nav {
+  position: fixed; bottom: 0; left: 0; right: 0; z-index: 30;
+  background: var(--surface); border-top: 1.5px solid var(--border);
+  display: grid; grid-template-columns: repeat(6, 1fr); padding: 6px 2px; gap: 2px;
+  box-shadow: 0 -6px 20px rgba(0, 0, 0, .08);
+}
+.bnav-btn {
+  position: relative; background: transparent; border: none; border-radius: 10px; padding: 6px 2px;
+  color: var(--muted); font-size: 9.8px; font-weight: 700; cursor: pointer;
+  display: flex; flex-direction: column; align-items: center; gap: 2px; min-width: 0;
+}
+.bnav-btn span:last-child { white-space: nowrap; overflow: hidden; text-overflow: ellipsis; max-width: 100%; }
+.bnav-btn.active { background: var(--accent-soft); color: var(--accent); }
+.bnav-ico { font-size: 14px; line-height: 1.1; }
+.bnav-badge {
+  position: absolute; top: 3px; right: 4px;
+  background: var(--err-text); color: #fff; border-radius: 999px;
+  font-size: 9px; font-weight: 800; padding: 0 4px; line-height: 13px; display: none;
+}
+.bnav-badge.show { display: inline-block; }
+
+.container { max-width: 960px; margin: 0 auto; padding: 10px 14px; display: block; }
+.screen { display: none; }
+.screen.active { display: block; }
+
+.section-title { font-family: var(--head-font); font-size: 20px; font-weight: 800; margin: 0; }
+.section-sub { font-size: 12.5px; color: var(--muted); margin: 3px 0 0; }
+.pill {
+  display: inline-block; font-size: 11px; font-weight: 700; padding: 2px 9px;
+  border-radius: 999px; background: var(--accent-soft); color: var(--accent); margin-bottom: 4px;
+}
+.pill.warn { background: var(--gold-soft); color: var(--gold); }
+.pill.ok { background: var(--ok-bg); color: var(--ok-text); }
+.pill.err { background: var(--err-bg); color: var(--err-text); }
+
+.geo-pattern {
+  background: var(--book-grad);
+  position: relative;
+}
+.geo-pattern::before {
+  content: "";
+  position: absolute;
+  inset: 0;
+  background-image:
+    repeating-linear-gradient(45deg, var(--geo-line) 0, var(--geo-line) 1px, transparent 1px, transparent 20px),
+    repeating-linear-gradient(-45deg, var(--geo-line) 0, var(--geo-line) 1px, transparent 1px, transparent 20px);
+  pointer-events: none;
+}
+.geo-pattern > * { position: relative; z-index: 1; }
+
+/* Qulflangan Manhaj kartasi */
+.book-showcase-card {
+  border: 2px solid var(--border);
+  border-radius: 16px;
+  overflow: hidden;
+  background: var(--surface);
+  box-shadow: var(--shadow);
+  width: 100%;
+  position: relative;
+}
+.book-showcase-card.locked-book { opacity: 0.92; filter: grayscale(0.28); }
+.book-banner { padding: 16px; color: #FFFDF7; }
+.book-badge-tag {
+  display: inline-block; background: rgba(255, 255, 255, 0.22); color: #FFFDF7;
+  font-size: 11px; font-weight: 700; padding: 3px 10px; border-radius: 999px; margin-bottom: 6px;
+  border: 1px solid rgba(255, 255, 255, 0.28);
+}
+.book-banner-title { font-family: var(--head-font); font-size: 19px; font-weight: 800; margin: 0; }
+.book-banner-ar { font-size: 22px; font-weight: 700; margin-top: 4px; direction: rtl; text-align: left; opacity: 0.92; }
+.book-body { padding: 13px 14px; }
+.book-tags { display: flex; gap: 6px; flex-wrap: wrap; margin-bottom: 8px; }
+.mini-tag {
+  font-size: 11px; font-weight: 700; padding: 2px 8px; border-radius: 8px;
+  background: var(--surface-2); border: 1px solid var(--border); color: var(--muted);
+}
+.book-open-btn {
+  display: flex; align-items: center; justify-content: center;
+  width: 100%; min-height: 46px; margin-top: 10px;
+  background: var(--surface-2); color: var(--muted);
+  border: 1.5px solid var(--border); border-radius: 12px;
+  padding: 11px 16px; font-size: 14px; font-weight: 800; cursor: not-allowed;
+}
+
+/* =========================================================================
+   VIDEOLAR BO'LIMI: FAQAT PODKAST & MULTFILM + 1 TA ASOSIY POST (LULI VA YUSUF)
+   ========================================================================= */
+.vd-header-bar {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 10px;
+  margin-bottom: 10px;
+}
+.vd-main-title {
+  font-family: var(--head-font);
+  font-size: 21px;
+  font-weight: 800;
+  margin: 0;
+  color: var(--text);
+}
+.vd-words-chip {
+  background: var(--surface);
+  border: 1.5px solid var(--border);
+  color: var(--text);
+  border-radius: 11px;
+  padding: 6px 11px;
+  font-size: 12px;
+  font-weight: 700;
+  cursor: pointer;
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
+  box-shadow: var(--shadow);
+}
+.vd-words-count {
+  background: var(--accent-soft);
+  color: var(--accent);
+  padding: 1px 6px;
+  border-radius: 6px;
+  font-weight: 800;
+}
+
+/* Tepada faqat Podkast va Multfilm tugmalari */
+.vd-cats-two {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  margin-bottom: 12px;
+}
+.vd-cat-pill {
+  padding: 8px 16px;
+  border-radius: 11px;
+  border: 1.5px solid var(--border);
+  background: var(--surface);
+  color: var(--text);
+  font-size: 13px;
+  font-weight: 800;
+  cursor: pointer;
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
+  box-shadow: var(--shadow);
+  transition: all .14s ease;
+}
+.vd-cat-pill.active {
+  background: var(--accent);
+  border-color: var(--accent);
+  color: #FFFFFF;
+}
+
+/* Luli va Yusuf Podkast Pleyer va 72 qismli dialog uslublari */
+.pod-layout {
+  display: grid;
+  grid-template-columns: 1fr;
+  gap: 14px;
+}
+@media (min-width: 860px) {
+  .pod-layout {
+    grid-template-columns: 1.05fr 1.15fr;
+    align-items: start;
+  }
+}
+.pod-player-panel {
+  background: var(--surface);
+  border: 1.5px solid var(--border);
+  border-radius: 16px;
+  padding: 12px;
+  box-shadow: var(--shadow);
+}
+.pod-post-head {
+  margin-bottom: 10px;
+}
+.pod-post-title {
+  font-family: var(--head-font);
+  font-size: 16px;
+  font-weight: 800;
+  margin: 2px 0 0;
+}
+.pod-post-title-ar {
+  font-family: var(--ar-font), serif;
+  font-size: 19px;
+  font-weight: 700;
+  color: var(--accent);
+  direction: rtl;
+  text-align: right;
+}
+.pod-video {
+  width: 100%;
+  border-radius: 12px;
+  background: #000;
+  aspect-ratio: 16 / 9;
+  display: block;
+}
+.pod-deck {
+  margin-top: 10px;
+  background: var(--surface-2);
+  border: 1.5px solid var(--border);
+  border-radius: 12px;
+  padding: 9px;
+  display: flex;
+  flex-direction: column;
+  gap: 8px;
+}
+.pod-deck-row {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  justify-content: space-between;
+  gap: 6px;
+}
+.pod-btn-group {
+  display: flex;
+  align-items: center;
+  gap: 5px;
+  flex-wrap: wrap;
+}
+.pod-ctrl-btn {
+  background: var(--surface);
+  color: var(--text);
+  border: 1px solid var(--border);
+  border-radius: 9px;
+  padding: 6px 10px;
+  font-size: 12px;
+  font-weight: 700;
+  cursor: pointer;
+  display: inline-flex;
+  align-items: center;
+  gap: 4px;
+  user-select: none;
+}
+.pod-ctrl-btn.play-main {
+  background: var(--accent);
+  border-color: var(--accent);
+  color: #fff;
+  padding: 6px 14px;
+  font-weight: 800;
+}
+.pod-ctrl-btn.toggle-on {
+  background: var(--accent-soft);
+  border-color: var(--accent);
+  color: var(--accent);
+}
+.pod-ctrl-btn.toggle-off {
+  opacity: 0.55;
+  color: var(--muted);
+}
+.pod-select {
+  background: var(--surface);
+  color: var(--text);
+  border: 1px solid var(--border);
+  border-radius: 9px;
+  padding: 6px 9px;
+  font-size: 12px;
+  font-weight: 700;
+  cursor: pointer;
+}
+.pod-loop-banner {
+  display: none;
+  padding: 6px 10px;
+  border-radius: 8px;
+  background: var(--gold-soft);
+  border: 1px solid var(--gold);
+  color: var(--gold);
+  font-size: 11.5px;
+  font-weight: 700;
+  justify-content: space-between;
+  align-items: center;
+  gap: 6px;
+}
+.pod-loop-banner.show { display: flex; }
+
+/* Jonli subtitr va so'zma-so'z karaoke */
+.pod-live-sub {
+  margin-top: 10px;
+  padding: 12px 13px;
+  border-radius: 13px;
+  background: var(--surface-2);
+  border: 1.5px solid var(--border);
+  min-height: 104px;
+}
+.pod-live-sub.hidden-box { display: none; }
+.pod-sub-meta {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  font-size: 11.5px;
+  color: var(--muted);
+  margin-bottom: 6px;
+}
+.spk-pill {
+  padding: 2px 9px;
+  border-radius: 999px;
+  font-size: 11px;
+  font-weight: 800;
+}
+.spk-pill.luli { background: rgba(219, 39, 119, 0.14); color: #BE185D; }
+.spk-pill.yusuf { background: rgba(2, 132, 199, 0.15); color: #0369A1; }
+:root[data-theme="night"] .spk-pill.luli,
+:root[data-theme="graphite"] .spk-pill.luli { background: rgba(244, 114, 182, 0.18); color: #F472B6; }
+:root[data-theme="night"] .spk-pill.yusuf,
+:root[data-theme="graphite"] .spk-pill.yusuf { background: rgba(56, 189, 248, 0.18); color: #38BDF8; }
+
+.pod-ar {
+  font-family: var(--ar-font), serif;
+  font-size: 22px;
+  direction: rtl;
+  text-align: right;
+  line-height: 1.85;
+  color: var(--text);
+  margin: 4px 0;
+  font-weight: 700;
+}
+.pod-ar.hidden-text, .pod-uz.hidden-text { display: none; }
+.w-tok {
+  display: inline-block;
+  padding: 0 4px;
+  margin: 0 1px;
+  border-radius: 6px;
+  transition: background 0.12s, color 0.12s;
+  cursor: pointer;
+}
+.w-tok.spoken {
+  background: #84CC16;
+  color: #0F172A;
+  font-weight: 800;
+  box-shadow: 0 2px 8px rgba(132, 204, 22, 0.4);
+}
+.pod-uz {
+  font-size: 13px;
+  color: var(--muted);
+  margin-top: 6px;
+  padding-top: 6px;
+  border-top: 1px dashed var(--border);
+  font-weight: 600;
+}
+
+.pod-tabs {
+  display: flex;
+  gap: 8px;
+  margin-bottom: 10px;
+}
+.pod-tab-btn {
+  flex: 1;
+  background: var(--surface);
+  color: var(--text);
+  border: 1.5px solid var(--border);
+  border-radius: 10px;
+  padding: 8px 12px;
+  font-size: 12.5px;
+  font-weight: 800;
+  cursor: pointer;
+}
+.pod-tab-btn.primary {
+  background: var(--accent);
+  border-color: var(--accent);
+  color: #fff;
+}
+
+.pod-script-list {
+  display: flex;
+  flex-direction: column;
+  gap: 9px;
+}
+.pod-script-list.hidden { display: none; }
+
+.pod-cue-card {
+  background: var(--surface);
+  border: 1.5px solid var(--border);
+  border-left: 4px solid transparent;
+  border-radius: 13px;
+  padding: 11px 13px;
+  cursor: pointer;
+  box-shadow: var(--shadow);
+  transition: 0.15s;
+}
+.pod-cue-card.luli { border-left-color: #DB2777; }
+.pod-cue-card.yusuf { border-left-color: #0284C7; }
+.pod-cue-card.active {
+  border-color: #84CC16;
+  background: var(--accent-soft);
+}
+.pod-card-top {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  font-size: 11.5px;
+  font-weight: 800;
+  color: var(--gold);
+  margin-bottom: 4px;
+}
+.pod-repeat-bar {
+  margin-top: 8px;
+  padding-top: 7px;
+  border-top: 1px dashed var(--border);
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  flex-wrap: wrap;
+  gap: 6px;
+}
+.pod-rep-btns { display: flex; align-items: center; gap: 5px; }
+.rep-btn {
+  padding: 4px 8px;
+  font-size: 11px;
+  font-weight: 700;
+  border-radius: 7px;
+  background: var(--surface-2);
+  border: 1px solid var(--border);
+  color: var(--text);
+  cursor: pointer;
+}
+.rep-btn.looping {
+  background: #84CC16;
+  border-color: #84CC16;
+  color: #0F172A;
+  font-weight: 800;
+}
+
+.pod-vocab-grid {
+  display: none;
+  grid-template-columns: repeat(auto-fill, minmax(220px, 1fr));
+  gap: 9px;
+}
+.pod-vocab-grid.visible { display: grid; }
+.pod-vocab-card {
+  background: var(--surface);
+  border: 1.5px solid var(--border);
+  border-radius: 12px;
+  padding: 11px;
+  box-shadow: var(--shadow);
+}
+.pod-vocab-ar {
+  font-family: var(--ar-font), serif;
+  font-size: 20px;
+  font-weight: 700;
+  direction: rtl;
+  text-align: right;
+  color: var(--accent);
+  margin-bottom: 4px;
+  cursor: pointer;
+}
+.pod-vocab-uz { font-size: 12.5px; font-weight: 600; color: var(--text); }
+
+/* Hisobotlar, Xatolarim, Sozlamalar va Auth */
+.habit-report-section {
+  background: var(--surface);
+  border: 1.5px solid var(--border);
+  border-radius: 18px;
+  padding: 14px;
+  box-shadow: var(--shadow);
+}
+.hr-header-top {
+  display: flex;
+  align-items: flex-start;
+  justify-content: space-between;
+  gap: 10px;
+  flex-wrap: wrap;
+  margin-bottom: 10px;
+}
+.hr-live-date-pill {
+  font-size: 11.5px;
+  font-weight: 800;
+  padding: 5px 10px;
+  border-radius: 10px;
+  background: var(--accent-soft);
+  color: var(--accent);
+  border: 1px solid var(--border);
+}
+.hr-kpi-row {
+  display: grid;
+  grid-template-columns: repeat(3, 1fr);
+  gap: 8px;
+  margin-bottom: 12px;
+}
+.hr-kpi-box {
+  background: var(--surface-2);
+  border: 1px solid var(--border);
+  border-radius: 12px;
+  padding: 8px 10px;
+}
+.hr-kpi-num { font-family: var(--head-font); font-size: 17px; font-weight: 800; color: var(--accent); }
+.hr-kpi-lbl { font-size: 11px; font-weight: 700; color: var(--muted); margin-top: 2px; }
+.hr-nav-bar {
+  display: flex; align-items: center; justify-content: space-between; gap: 8px; flex-wrap: wrap;
+  background: var(--surface-2); border: 1px solid var(--border); border-radius: 12px; padding: 7px 10px; margin-bottom: 10px;
+}
+.hr-stepper { display: inline-flex; align-items: center; gap: 6px; }
+.hr-step-btn {
+  width: 28px; height: 28px; border-radius: 8px; border: 1px solid var(--border);
+  background: var(--surface); color: var(--text); font-weight: 800; cursor: pointer; display: grid; place-items: center;
+}
+.hr-period-label { font-size: 13px; font-weight: 800; color: var(--text); min-width: 96px; text-align: center; }
+.hr-subcard {
+  background: var(--bg); border: 1px solid var(--border); border-radius: 14px; padding: 11px 12px; margin-bottom: 10px;
+}
+.hr-subcard-title {
+  display: flex; align-items: center; justify-content: space-between; gap: 8px;
+  font-size: 12px; font-weight: 800; color: var(--muted); margin-bottom: 8px;
+}
+.hr-matrix-wrap { overflow-x: auto; padding-bottom: 4px; }
+.hr-matrix-grid {
+  display: grid; grid-template-rows: repeat(7, 11px); grid-auto-flow: column; grid-auto-columns: 11px; gap: 3px; width: max-content;
+}
+.hr-dot-cell {
+  width: 11px; height: 11px; border-radius: 3px; background: var(--surface-2); border: 1px solid rgba(0, 0, 0, .06); cursor: pointer; padding: 0;
+}
+.hr-dot-cell.lv1 { background: rgba(20, 83, 59, .32); }
+.hr-dot-cell.lv2 { background: rgba(20, 83, 59, .62); }
+.hr-dot-cell.lv3 { background: var(--accent); }
+.hr-dot-cell.is-selected { outline: 2px solid var(--gold); outline-offset: 1px; }
+.hr-cal-weekdays {
+  display: grid; grid-template-columns: repeat(7, 1fr); gap: 4px; text-align: center; font-size: 10.5px; font-weight: 800; color: var(--muted); margin-bottom: 5px;
+}
+.hr-cal-grid { display: grid; grid-template-columns: repeat(7, 1fr); gap: 5px; }
+.hr-cal-empty { height: 34px; }
+.hr-cal-day {
+  height: 36px; border-radius: 9px; border: 1px solid var(--border); background: var(--surface); color: var(--text);
+  font-size: 12px; font-weight: 800; cursor: pointer; display: flex; flex-direction: column; align-items: center; justify-content: center;
+}
+.hr-cal-day.has-task { background: var(--ok-bg); border-color: var(--ok-text); color: var(--ok-text); }
+.hr-cal-day.is-today { box-shadow: inset 0 0 0 2px var(--accent); }
+.hr-cal-day.is-selected { outline: 2px solid var(--gold); outline-offset: 1px; }
+.hr-cal-dot { width: 5px; height: 5px; border-radius: 50%; background: var(--ok-text); margin-top: 1px; }
+.hr-habit-row {
+  display: flex; align-items: center; justify-content: space-between; gap: 10px; padding: 8px 0; border-bottom: 1px dashed var(--border);
+}
+.hr-habit-row:last-child { border-bottom: none; }
+.hr-habit-meter-wrap {
+  width: 110px; height: 7px; border-radius: 999px; background: var(--surface-2); overflow: hidden; border: 1px solid var(--border); margin-top: 4px;
+}
+.hr-habit-meter-fill { height: 100%; background: var(--accent); border-radius: 999px; }
+.hr-day-detail { background: var(--surface); border: 1.5px solid var(--border); border-radius: 14px; padding: 11px 12px; }
+.hr-task-chips { display: flex; flex-wrap: wrap; gap: 6px; margin-top: 8px; }
+
+.card {
+  background: var(--surface); border: 1.5px solid var(--border); border-radius: 14px;
+  padding: 13px 14px; margin-bottom: 10px; box-shadow: var(--shadow);
+}
+.vahda-sub { font-size: 12.5px; color: var(--muted); margin-top: 2px; }
+.tool-chip {
+  background: var(--surface-2); border: 1.5px solid var(--border); color: var(--text);
+  border-radius: 9px; padding: 5px 10px; font-size: 12px; font-weight: 700; cursor: pointer;
+}
+.tool-chip.active { outline: 2px solid var(--accent); outline-offset: -1px; }
+.err-item-card {
+  background: var(--surface); border: 1.5px solid var(--border); border-left: 4px solid var(--err-text);
+  border-radius: 13px; padding: 12px 13px; margin-bottom: 10px; box-shadow: var(--shadow);
+}
+.btn-row { display: flex; gap: 8px; flex-wrap: wrap; }
+.btn {
+  background: var(--accent); color: #fff; border: 1.5px solid var(--accent);
+  border-radius: 10px; padding: 8px 13px; font-size: 12.5px; font-weight: 700; cursor: pointer;
+}
+.btn:disabled { opacity: 0.45; cursor: not-allowed; }
+.btn.secondary { background: transparent; color: var(--text); border-color: var(--border); }
+.btn.danger { background: var(--err-bg); color: var(--err-text); border-color: var(--err-text); }
+
+.seg-bar { display: grid; grid-template-columns: 1fr 1fr; background: var(--surface-2); border-radius: 11px; padding: 4px; gap: 4px; margin-bottom: 14px; }
+.seg-tab { border: none; background: transparent; padding: 8px; border-radius: 8px; font-size: 13px; font-weight: 700; color: var(--muted); cursor: pointer; }
+.seg-tab.active { background: var(--surface); color: var(--accent); }
+.f-group { margin-bottom: 11px; }
+.f-label { display: block; font-size: 12.5px; font-weight: 700; margin-bottom: 4px; }
+.f-input {
+  width: 100%; padding: 10px 12px; border-radius: 10px;
+  border: 1.5px solid var(--border); background: var(--surface-2); color: var(--text); font-size: 14px;
+}
+.submit-green {
+  width: 100%; padding: 11px 14px; border-radius: 11px; border: none;
+  background: var(--accent); color: #fff; font-size: 14px; font-weight: 700; cursor: pointer;
+}
+.msg-box { display: none; margin-top: 10px; padding: 10px 12px; border-radius: 10px; font-size: 12.5px; }
+.msg-box.ok { display: block; background: var(--ok-bg); color: var(--ok-text); }
+.msg-box.warn { display: block; background: var(--gold-soft); color: var(--gold); }
+.msg-box.err { display: block; background: var(--err-bg); color: var(--err-text); }
+.user-row {
+  background: var(--surface); border: 1px solid var(--border); border-left: 4px solid var(--accent);
+  border-radius: 12px; padding: 11px; margin-bottom: 8px;
+  display: flex; justify-content: space-between; align-items: center; gap: 10px; flex-wrap: wrap;
+}
+.settings-lbl { margin-top: 12px; font-size: 13px; font-weight: 800; }
+.script-grid, .font-grid { display: grid; grid-template-columns: repeat(2, 1fr); gap: 8px; margin-top: 6px; }
+.choice-card {
+  background: var(--surface); border: 2px solid var(--border); border-radius: 12px;
+  padding: 9px 11px; color: var(--text); cursor: pointer; text-align: left;
+}
+.choice-card.active { border-color: var(--accent); background: var(--accent-soft); color: var(--accent); }
+.choice-sub { display: block; font-size: 11px; color: var(--muted); margin-top: 2px; }
+.choice-ar { display: block; font-size: 17px; font-weight: 700; color: var(--accent); direction: rtl; text-align: right; margin-top: 3px; }
+.color-bar {
+  margin-top: 10px; padding: 10px 12px; border-radius: 12px; background: var(--surface-2);
+  border: 1.5px solid var(--border); display: flex; align-items: center; justify-content: space-between; gap: 10px; flex-wrap: wrap;
+}
+.color-dots { display: flex; align-items: center; gap: 8px; flex-wrap: wrap; }
+.color-dot { width: 25px; height: 25px; border-radius: 50%; border: 2px solid var(--surface); box-shadow: 0 0 0 1.5px var(--border); cursor: pointer; }
+.theme-card {
+  background: var(--surface); border: 2px solid var(--border); border-radius: 12px;
+  padding: 10px 12px; margin-top: 7px; display: flex; align-items: center; justify-content: space-between; cursor: pointer;
+}
+.theme-card.active { border-color: var(--accent); background: var(--accent-soft); }
+
+@media (max-width: 520px) {
+  .script-grid, .font-grid { grid-template-columns: 1fr; }
+  .bnav-btn { font-size: 9px; padding: 5px 1px; }
+  .wisdom-ar-line { font-size: 16.5px; }
+  .hr-kpi-row { grid-template-columns: 1fr; }
+}
+  </style>
+</head>
+<body>
+
+  <div class="topbar">
+    <div class="topbar-left">
+      <button class="back-btn" id="backBtn" onclick="goBack()">← Orqaga</button>
+      <div class="brand-icon">ع</div>
+      <div style="min-width:0;">
+        <div class="brand-title" id="topTitle" data-t="booksTitle">KITOBLAR</div>
+        <div class="brand-sub" id="topSub">Arab tili platformasi</div>
+      </div>
+    </div>
+    <div class="topbar-right">
+      <span class="topbar-stat-chip" id="topCompletionChip">🔒 Manhaj</span>
+    </div>
+  </div>
+
+  <div class="container" id="mainAppContainer">
+    <div class="top-wisdom-banner" id="topWisdomBanner" aria-live="polite">
+      <div class="wisdom-top-row">
+        <span class="wisdom-tag-chip" id="wisdomBadgeLabel">✦ KUNDALIK HIKMAT</span>
+        <button class="wisdom-cycle-btn" type="button" onclick="cycleTopWisdom(true)" title="Boshqa hikmat">↻ Yangilash</button>
+      </div>
+      <div class="wisdom-content-grid" id="wisdomContentGrid">
+        <div class="wisdom-ar-line" id="topWisdomAr">آفَةُ الْعِلْمِ النِّسْيَانُ.</div>
+        <div class="wisdom-tr-line" id="topWisdomUz">“Ilmning ofati unutuvchanlikdir.”</div>
+      </div>
+    </div>
+
+    <!-- KITOBLAR (MANHAJ) — NOMI KO'RINMAYDIGAN QILIB QULFLANGAN -->
+    <div class="screen active" id="screenBooks">
+      <div id="booksList"></div>
+    </div>
+
+    <!-- XATOLARIM -->
+    <div class="screen" id="screenErrors">
+      <div class="card">
+        <div style="display:flex;justify-content:space-between;align-items:center;gap:8px;flex-wrap:wrap;">
+          <div>
+            <span class="pill err" data-t="errPill">Xatolar tahlili</span>
+            <h2 class="section-title" data-t="errTitle">XATOLARIM</h2>
+          </div>
+          <button class="btn danger" onclick="clearSavedErrors()">🗑 Xatolarni tozalash</button>
+        </div>
+        <p class="section-sub" data-t="errSub">Mashqlarda xato qilgan savollaringiz shu yerda saqlanadi.</p>
+      </div>
+      <div id="errorsListWrap"></div>
+    </div>
+
+    <!-- HISOBOTLAR -->
+    <div class="screen" id="screenReports">
+      <section class="habit-report-section" id="reportsSectionCard" aria-label="Faollik, sana, odatlar va vazifalar hisoboti">
+        <div class="hr-header-top">
+          <div>
+            <span class="pill ok" style="margin-bottom:3px;" data-t="repPill">📊 HISOBOTLAR • SANA, OY, YIL &amp; ODATLAR</span>
+            <h2 class="section-title" data-t="repTitle">HISOBOTLAR</h2>
+            <p class="section-sub" data-t="repSub">Haqiqiy sana, oy, yil va odatlar bo‘yicha bajarilgan vazifalar avtomatik hisoblanadi.</p>
+          </div>
+          <span class="hr-live-date-pill" id="hrLiveTodayPill">Bugun: —</span>
+        </div>
+
+        <div class="hr-kpi-row" id="hrKpiRow"></div>
+
+        <div class="hr-nav-bar">
+          <div class="hr-stepper">
+            <button type="button" class="hr-step-btn" onclick="stepReportYear(-1)" title="Oldingi yil">‹</button>
+            <span class="hr-period-label" id="hrYearLabel">2026</span>
+            <button type="button" class="hr-step-btn" onclick="stepReportYear(1)" title="Keyingi yil">›</button>
+          </div>
+
+          <div class="hr-stepper">
+            <button type="button" class="hr-step-btn" onclick="stepReportMonth(-1)" title="Oldingi oy">‹</button>
+            <span class="hr-period-label" id="hrMonthLabel">Dekabr</span>
+            <button type="button" class="hr-step-btn" onclick="stepReportMonth(1)" title="Keyingi oy">›</button>
+          </div>
+
+          <button type="button" class="tool-chip" onclick="jumpToRealToday()" style="margin:0;">📍 Bugungi sana</button>
+        </div>
+
+        <div class="hr-subcard">
+          <div class="hr-subcard-title">
+            <span id="hrYearMatrixTitle">2026 yil faollik matritsasi</span>
+            <span id="hrYearTotalBadge">0 faol kun</span>
+          </div>
+          <div class="hr-matrix-wrap">
+            <div class="hr-matrix-grid" id="hrYearMatrixGrid"></div>
+          </div>
+        </div>
+
+        <div class="hr-subcard">
+          <div class="hr-subcard-title">
+            <span id="hrMonthCalTitle">Dekabr 2026 taqvimi</span>
+            <span id="hrMonthCountBadge">0 vazifa</span>
+          </div>
+          <div class="hr-cal-weekdays">
+            <div>Du</div><div>Se</div><div>Ch</div><div>Pa</div><div>Ju</div><div>Sh</div><div>Ya</div>
+          </div>
+          <div class="hr-cal-grid" id="hrMonthCalGrid"></div>
+        </div>
+
+        <div class="hr-subcard">
+          <div class="hr-subcard-title">
+            <span>🔁 Odatlar (Habits) — haqiqiy bajarilish hisobi</span>
+          </div>
+          <div id="hrHabitsList"></div>
+        </div>
+
+        <div class="hr-day-detail" id="hrSelectedDayPanel"></div>
+      </section>
+    </div>
+
+    <!-- VIDEOLAR: FAQAT PODKAST VA MULTFILM + 1 TA ASOSIY POST (LULI VA YUSUF) -->
+    <div class="screen" id="screenVideos">
+      <div class="vd-header-bar">
+        <h2 class="vd-main-title" data-t="vidTitle">Video darslar</h2>
+        <button type="button" class="vd-words-chip" onclick="toggleMySavedWordsDrawer()">
+          <span>Mening so‘zlarim</span>
+          <span class="vd-words-count" id="vdMyWordsCount">18</span>
+        </button>
+      </div>
+
+      <div id="vdSavedWordsDrawer" style="display:none;" class="card">
+        <div style="display:flex;justify-content:space-between;align-items:center;margin-bottom:8px;">
+          <b style="font-size:13.5px;">📖 Saqlangan so‘zlarim</b>
+          <button type="button" class="tool-chip" onclick="toggleMySavedWordsDrawer()">Yopish</button>
+        </div>
+        <div id="vdSavedWordsList"></div>
+      </div>
+
+      <!-- Tepada faqat Podkast va Multfilm -->
+      <div class="vd-cats-two">
+        <button type="button" class="vd-cat-pill active" id="catPodcastBtn" onclick="selectVideoTab('podcast')">🎙️ Podkast</button>
+        <button type="button" class="vd-cat-pill" id="catCartoonBtn" onclick="selectVideoTab('cartoon')">🎬 Multfilm</button>
+      </div>
+
+      <!-- PODKAST BO'LIMI: 1 TA POST — OSON ARAB TILI PODKASTI (LULI VA YUSUF MUNOZARASI) -->
+      <div id="podcastPostSection" class="pod-layout">
+        <div class="pod-player-panel">
+          <div class="pod-post-head">
+            <span class="pill ok" id="podEpisodeBadge" style="margin-bottom:3px;">🎙️ Oson Arab Tili Podkasti • So‘zma-so‘z kuzatuv</span>
+            <h3 class="pod-post-title" id="podEpisodeTitle">Luli va Yusuf Munozarasi</h3>
+            <div class="pod-post-title-ar" id="podEpisodeTitleAr">هَلِ الْفُطُورُ أَهَمُّ مِنَ الْعَشَاءِ؟</div>
+          </div>
+
+          <video id="vid" class="pod-video" controls playsinline muted preload="metadata" src="https://files.catbox.moe/2c9kby.mp4"></video>
+          <audio id="aud" src="podcast.mp3" preload="auto"></audio>
+
+          <!-- Boshqaruv pulti -->
+          <div class="pod-deck">
+            <div class="pod-deck-row">
+              <div class="pod-btn-group">
+                <button type="button" class="pod-ctrl-btn" onclick="skipTime(-10)" title="10 soniya orqaga">↺ -10s</button>
+                <button type="button" class="pod-ctrl-btn" onclick="prevCue()" title="Oldingi gap">⏮</button>
+                <button type="button" class="pod-ctrl-btn play-main" id="btnPlayPause" onclick="togglePlay()">▶ Boshlash</button>
+                <button type="button" class="pod-ctrl-btn" onclick="nextCue()" title="Keyingi gap">⏭</button>
+                <button type="button" class="pod-ctrl-btn" onclick="skipTime(10)" title="10 soniya oldinga">+10s ↻</button>
+              </div>
+
+              <select class="pod-select" id="speed" title="Ijro tezligi">
+                <option value="0.75">0.75x</option>
+                <option value="1" selected>1.0x</option>
+                <option value="1.25">1.25x</option>
+              </select>
+            </div>
+
+            <div class="pod-deck-row">
+              <div class="pod-btn-group">
+                <button type="button" class="pod-ctrl-btn toggle-on" id="btnSub" onclick="toggleSub()">💬 Subtitr: ON</button>
+                <button type="button" class="pod-ctrl-btn toggle-on" id="btnTrans" onclick="toggleTrans()">🇺🇿 Tarjima: ON</button>
+                <button type="button" class="pod-ctrl-btn toggle-on" id="btnHarakat" onclick="toggleHarakat()">عَـ Harakat: ON</button>
+              </div>
+              <button type="button" class="pod-ctrl-btn" onclick="repeatCurrentCue()" title="Hozirgi gapni qayta eshitish">🔁 Gapni takrorlash</button>
+            </div>
+
+            <div class="pod-loop-banner" id="loopBanner">
+              <span id="loopInfo">🔁 Takrorlash yoqilgan</span>
+              <button type="button" class="rep-btn" onclick="stopLoop()">To‘xtatish ✕</button>
+            </div>
+          </div>
+
+          <!-- Jonli subtitr va so'zma-so'z yashil kuzatuv -->
+          <div class="pod-live-sub" id="liveBox">
+            <div class="pod-sub-meta">
+              <span id="liveSpk" class="spk-pill luli">Luli (Ayol)</span>
+              <span id="liveTime">00:08</span>
+            </div>
+            <div class="pod-ar" id="liveAr"></div>
+            <div class="pod-uz" id="liveUz">Xush kelibsiz, aziz do'stlar, «Arab tilini o'rganish podkastining yangi soniga! Men Luliman.</div>
+          </div>
+        </div>
+
+        <div>
+          <div class="pod-tabs">
+            <button type="button" id="tabDialog" class="pod-tab-btn primary">📜 To‘liq dialog (72 qism)</button>
+            <button type="button" id="tabVocab" class="pod-tab-btn">📚 Asosiy lug‘at (18 ta)</button>
+          </div>
+
+          <div class="pod-script-list" id="list"></div>
+          <div class="pod-vocab-grid" id="vocabGrid"></div>
+        </div>
+      </div>
+
+      <!-- MULTFILM BO'LIMI -->
+      <div id="cartoonEmptySection" style="display:none;" class="card">
+        <span class="pill warn">🎬 Multfilm</span>
+        <h3 class="section-title" style="font-size:17px;">Multfilmlar bo‘limi</h3>
+        <p class="section-sub">Hozircha bu bo‘limga post yuklanmagan. Tez orada arabcha multfilmlar qo‘shiladi.</p>
+      </div>
+    </div>
+
+    <!-- SOZLAMALAR -->
+    <div class="screen" id="screenSettings">
+      <div class="card">
+        <span class="pill" data-t="setPill">Sozlamalar</span>
+        <h2 class="section-title" data-t="setTitle">Alifbo, 2 ta shrift, rang va fon</h2>
+
+        <div class="settings-lbl" data-t="scriptLbl">Alifbo turi:</div>
+        <div class="script-grid">
+          <button class="choice-card" id="sc-latin" onclick="setScript('latin')">
+            <b>O‘zbek lotin</b>
+            <span class="choice-sub">Shahar, chig‘ir, umr, g‘azal</span>
+          </button>
+          <button class="choice-card" id="sc-turkish" onclick="setScript('turkish')">
+            <b>Yangi alifbo</b>
+            <span class="choice-sub">Şahar, çığır, ömür, ğazal</span>
+          </button>
+          <button class="choice-card" id="sc-cyrillic" onclick="setScript('cyrillic')">
+            <b>Кирилл алифбоси</b>
+            <span class="choice-sub">Шаҳар, чиғир, умр, ғазал</span>
+          </button>
+          <button class="choice-card" id="sc-arabic" onclick="setScript('arabic')">
+            <b>العربية</b>
+            <span class="choice-sub ar-text">الْكُتُبُ • الْفِيدْيُو</span>
+          </button>
+        </div>
+
+        <div class="settings-lbl" data-t="fontLbl">2 ta arabcha shrift (lotin/kirillda Plus Jakarta Sans):</div>
+        <div class="font-grid">
+          <button class="choice-card" id="fn-amiri" onclick="applyFont('amiri', true)">
+            <b>1. Amiri</b>
+            <span class="choice-sub">Kitobiy shrift • Plus Jakarta Sans</span>
+            <span class="choice-ar" style="font-family:'Amiri',serif;">السَّلَامُ عَلَيْكُمْ</span>
+          </button>
+          <button class="choice-card" id="fn-naskh" onclick="applyFont('naskh', true)">
+            <b>2. Noto Naskh</b>
+            <span class="choice-sub">Ravon shrift • Plus Jakarta Sans</span>
+            <span class="choice-ar" style="font-family:'Noto Naskh Arabic',serif;">السَّلَامُ عَلَيْكُمْ</span>
+          </button>
+        </div>
+
+        <div class="color-bar">
+          <div>
+            <b style="font-size:13px;" data-t="colorTitle">🎨 Rang funksiyasi</b>
+            <div style="font-size:11.5px;color:var(--muted);" data-t="colorSub">Urg‘u rangini tanlang</div>
+          </div>
+          <div class="color-dots">
+            <button class="color-dot" style="background:#14533B;" onclick="setAccentColor('#14533B')"></button>
+            <button class="color-dot" style="background:#9A5B13;" onclick="setAccentColor('#9A5B13')"></button>
+            <button class="color-dot" style="background:#0D6E7D;" onclick="setAccentColor('#0D6E7D')"></button>
+            <button class="color-dot" style="background:#2A45A8;" onclick="setAccentColor('#2A45A8')"></button>
+            <button class="color-dot" style="background:#9B2C4F;" onclick="setAccentColor('#9B2C4F')"></button>
+            <input type="color" id="customColorPicker" value="#14533B" oninput="setAccentColor(this.value)" style="width:36px;height:30px;border:none;background:transparent;cursor:pointer;" />
+          </div>
+        </div>
+
+        <div class="settings-lbl" data-t="themeLbl">Fon va Sariq mutola:</div>
+        <div id="themeOptionsList"></div>
+      </div>
+    </div>
+
+    <!-- KIRISH -->
+    <div class="screen" id="screenAuth">
+      <div class="card" style="max-width:460px;margin:0 auto;">
+        <div style="display:flex;justify-content:space-between;align-items:center;margin-bottom:12px;">
+          <h2 class="section-title" id="authCardTitle">Ro‘yxatdan o‘tish</h2>
+        </div>
+
+        <div id="sessionInfoBox" style="display:none;margin-bottom:12px;" class="msg-box ok"></div>
+
+        <div class="seg-bar">
+          <button class="seg-tab active" id="tabRegBtn" onclick="switchAuthMode('register')">Ro‘yxatdan o‘tish</button>
+          <button class="seg-tab" id="tabLoginBtn" onclick="switchAuthMode('login')">Kirish</button>
+        </div>
+
+        <div id="boxRegister">
+          <div class="f-group">
+            <label class="f-label">Ismingiz</label>
+            <input type="text" id="regNameInput" class="f-input" placeholder="Ismingiz" autocomplete="off" />
+          </div>
+          <div class="f-group">
+            <label class="f-label">Email manzilingiz</label>
+            <input type="email" id="regEmailInput" class="f-input" placeholder="name@gmail.com" autocomplete="off" />
+          </div>
+          <button class="submit-green" id="btnSubmitReq" onclick="submitEmailRequest()">Ro‘yxatdan o‘tish</button>
+
+          <div id="phonePassSetupArea" style="display:none;margin-top:14px;padding-top:12px;border-top:1px dashed var(--border);">
+            <div class="f-group">
+              <label class="f-label">Telefon raqam</label>
+              <input type="tel" id="setupPhoneInput" class="f-input" placeholder="991234567" autocomplete="off" />
+            </div>
+            <div class="f-group">
+              <label class="f-label">Parol (kamida 6 belgi)</label>
+              <input type="password" id="setupPassInput" class="f-input" placeholder="••••••••" autocomplete="new-password" />
+            </div>
+            <button class="submit-green" id="btnSavePhone" onclick="savePhoneAndEnter()">Saqlab kirish</button>
+          </div>
+          <div class="msg-box" id="regMessage"></div>
+        </div>
+
+        <div id="boxLogin" style="display:none;">
+          <div class="f-group">
+            <label class="f-label">Email yoki telefon raqam</label>
+            <input type="text" id="loginIdInput" class="f-input" placeholder="Email yoki 991234567" autocomplete="off" />
+          </div>
+          <div class="f-group">
+            <label class="f-label">Parol</label>
+            <input type="password" id="loginPassInput" class="f-input" placeholder="••••••••" autocomplete="current-password" />
+          </div>
+          <button class="submit-green" id="btnLoginSubmit" onclick="loginAccount()">Kirish</button>
+          <div class="msg-box" id="loginMessage"></div>
+        </div>
+
+        <div id="adminPanelInline" style="display:none;margin-top:16px;padding-top:14px;border-top:1.5px solid var(--border);">
+          <div style="display:flex;justify-content:space-between;align-items:center;gap:8px;flex-wrap:wrap;">
+            <div>
+              <span class="pill warn" id="cloudStatusPill">Firebase tekshirilmoqda...</span>
+              <h3 class="section-title" style="font-size:17px;">Ruxsatlar (<span id="pendingCount">0</span>)</h3>
+            </div>
+            <div class="btn-row">
+              <button class="btn secondary" onclick="syncAllSources(true)">🔄</button>
+              <button class="btn danger" onclick="logoutAll()">Chiqish</button>
+            </div>
+          </div>
+          <div id="adminRequestsList" style="margin-top:10px;"></div>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <nav class="bottom-nav" id="bottomNav">
+    <button class="bnav-btn active" id="navBooks" onclick="openMainTab('screenBooks')">
+      <span class="bnav-ico">📚</span>
+      <span data-t="navBooks">Kitoblar</span>
+    </button>
+    <button class="bnav-btn" id="navErrors" onclick="openMainTab('screenErrors')">
+      <span class="bnav-badge" id="errNavBadge">0</span>
+      <span class="bnav-ico">❌</span>
+      <span data-t="navErrors">Xatolarim</span>
+    </button>
+    <button class="bnav-btn" id="navReports" onclick="openMainTab('screenReports')">
+      <span class="bnav-ico">📊</span>
+      <span data-t="navReports">Hisobotlar</span>
+    </button>
+    <button class="bnav-btn" id="navVideos" onclick="openMainTab('screenVideos')">
+      <span class="bnav-ico">🎬</span>
+      <span data-t="navVideos">Videolar</span>
+    </button>
+    <button class="bnav-btn" id="navSettings" onclick="openMainTab('screenSettings')">
+      <span class="bnav-ico">⚙️</span>
+      <span data-t="navSettings">Sozlamalar</span>
+    </button>
+    <button class="bnav-btn" id="navAuth" onclick="openMainTab('screenAuth')">
+      <span class="bnav-ico">👤</span>
+      <span data-t="navAuth">Kirish</span>
+    </button>
+  </nav>
+
+  <script type="application/json" id="podcastsData">{"defaultEpisodeId": "luli-yusuf-breakfast-dinner", "episodes": [{"id": "luli-yusuf-breakfast-dinner", "category": "podcast", "badge": "🎙️ Oson Arab Tili Podkasti • So‘zma-so‘z kuzatuv", "title": "Luli va Yusuf Munozarasi", "titleAr": "هَلِ الْفُطُورُ أَهَمُّ مِنَ الْعَشَاءِ؟", "videoUrl": "https://files.catbox.moe/2c9kby.mp4", "audioUrl": "podcast.mp3", "fallbackDuration": 1116, "cues": [{"t": 8, "s": "luli", "n": "Luli (Ayol)", "ar": "أَهْلًا بِكُمْ يَا أَصْدِقَاءُ فِي حَلْقَةٍ جَدِيدَةٍ مِنْ بُودْ كَاسْت تَعَلُّمِ الْعَرَبِيَّةِ. أَنَا لُولِي.", "uz": "Xush kelibsiz, aziz do'stlar, «Arab tilini o'rganish podkastining yangi soniga! Men Luliman."}, {"t": 15, "s": "yusuf", "n": "Yusuf (Erkak)", "ar": "وَأَنَا يُوسُفُ، أَهْلًا بِكُمْ فِي بُودْ كَاسْتِ الْعَرَبِيَّةِ السَّهْلَةِ. نَحْنُ هُنَا نَتَكَلَّمُ لُغَةً عَرَبِيَّةً بَسِيطَةً جِدًّا، لُغَةً عَرَبِيَّةً سَهْلَةً وَبَطِيئَةً لِكَيْ تَفْهَمُوا كُلَّ شَيْءٍ.", "uz": "Men esa Yusufman, «Oson arab tili podkastiga xush kelibsiz! Biz bu yerda juda sodda arab tilida, hamma narsani tushunishingiz uchun oson va sekin arab tilida gaplashamiz."}, {"t": 27, "s": "luli", "n": "Luli (Ayol)", "ar": "نَعَمْ، لُغَةٌ عَرَبِيَّةٌ وَاضِحَةٌ جِدًّا وَبِدُونِ كَلِمَاتٍ صَعْبَةٍ. الْيَوْمَ يَا أَصْدِقَاءُ حَلْقَتُنَا مُخْتَلِفَةٌ قَلِيلًا. الْيَوْمَ عِنْدَنَا نِقَاشٌ، عِنْدَنَا مُنَافَسَةٌ، عِنْدَنَا تَحَدٍّ بَيْنِي وَبَيْنَ يُوسُفَ.", "uz": "Ha, juda tushunarli va qiyin so'zlarsiz arab tilida. Bugun, do'stlar, sonimiz biroz o'zgacha. Bugun bizda bahs-munozara, musobaqa, men va Yusuf o'rtamizda bellashuv bor."}, {"t": 43, "s": "yusuf", "n": "Yusuf (Erkak)", "ar": "نَعَمْ، تَحَدٍّ كَبِيرٌ جِدًّا. الْيَوْمَ نَحْنُ لَنْ نَتَّفِقَ. أَنَا عِنْدِي رَأْيٌ وَلُولِي عِنْدَهَا رَأْيٌ مُخْتَلِفٌ تَمَامًا. مَوْضُوعُنَا الْيَوْمَ عَنِ الطَّعَامِ، وَلَكِنَّ السُّؤَالَ هُوَ: هَلِ الْفُطُورُ أَهَمُّ مِنَ الْعَشَاءِ؟", "uz": "Ha, juda katta bellashuv. Bugun biz bir fikrga kelmaymiz. Mening o'z fikrim bor, Lulining esa mutlaqo boshqa fikri bor. Bugungi mavzuimiz taom haqida, ammo savol shunday: nonushta kechki ovqatdan muhimroqmi?"}, {"t": 57, "s": "luli", "n": "Luli (Ayol)", "ar": "أَنَا أَقُولُ إِنَّ الْفُطُورَ هُوَ أَهَمُّ طَعَامٍ فِي الْيَوْمِ. الْفُطُورُ هُوَ الْمَلِكُ، هَذَا هُوَ فَرِيقُ الْفُطُورِ.", "uz": "Men aytamanki, nonushta kunning eng muhim taomi, nonushta qirol! Bu nonushta jamoasi."}, {"t": 65, "s": "yusuf", "n": "Yusuf (Erkak)", "ar": "وَأَنَا أَقُولُ لَا، أَنَا لَا أَتَّفِقُ مَعَكِ يَا لُولِي، أَنَا أَقُولُ أَنَّ الْعَشَاءَ هُوَ أَهَمُّ وَأَجْمَلُ طَعَامٍ فِي الْيَوْمِ. الْعَشَاءُ هُوَ الْمَلِكُ، وَهَذَا هُوَ فَرِيقُ الْعَشَاءِ.", "uz": "Men esa yo'q deyman, senga qo'shilmayman, Luli! Men aytamanki, kechki ovqat - kunning eng muhim va eng go'zal taomi. Kechki ovqat - qirol, bu esa kechki ovqat jamoasi!"}, {"t": 77, "s": "luli", "n": "Luli (Ayol)", "ar": "حَسَنًا يَا يُوسُفُ، الْيَوْمَ سَوْفَ نَتَنَاقَشُ. أَنَا سَأَتَكَلَّمُ عَنِ الْفُطُورِ وَأَنْتَ سَتَتَكَلَّمُ عَنِ الْعَشَاءِ، وَالْمُسْتَمِعُونَ سَوْفَ يُقَرِّرُونَ مَنْ هُوَ الْفَائِزُ.", "uz": "Yaxshi, Yusuf, bugun bahslashamiz. Men nonushta haqida gapiraman, sen esa kechki ovqat haqida gapirasan, tinglovchilar esa kim g'olib ekanini hal qilishadi."}, {"t": 89, "s": "yusuf", "n": "Yusuf (Erkak)", "ar": "فِكْرَةٌ مُمْتَازَةٌ. قَبْلَ أَنْ نَبْدَأَ هَذَا التَّحَدِّيَ يَا أَصْدِقَاءُ، إِذَا كُنْتُمْ تُحِبُّونَ هَذَا الْبُودْ كَاسْت مِنْ فَضْلِكُمُ اشْتَرِكُوا فِي الْقَنَاةِ، شَارِكُوا هَذَا الْبُودْ كَاسْت مَعَ أَصْدِقَائِكُمْ وَمَعَ كُلِّ شَخْصٍ يَتَعَلَّمُ اللَّغَةَ الْعَرَبِيَّةَ، هَذَا يُسَاعِدُنَا كَثِيرًا.", "uz": "Ajoyib fikr! Ushbu bellashuvni boshlashdan oldin, do'stlar, agar bu podkast sizga yoqsa, iltimos, kanalga obuna bo'ling, ushbu podkastni do'stlaringiz va arab tilini o'rganayotgan har bir kishi bilan ulashing, bu bizga katta yordam beradi."}, {"t": 106, "s": "luli", "n": "Luli (Ayol)", "ar": "شُكْرًا لَكُمْ. وَالْآنَ، هَلْ أَنْتَ جَاهِزٌ يَا يُوسُفُ لِهَذَا النَّقَاشِ؟", "uz": "Rahmat sizlarga! Endi esa, Yusuf, bu munozaraga tayyormisan?"}, {"t": 111, "s": "yusuf", "n": "Yusuf (Erkak)", "ar": "أَنَا جَاهِزٌ جِدًّا، وَأَنَا مُتَأَكِّدٌ أَنَّنِي سَوْفَ أَفُوزُ. الْعَشَاءُ أَفْضَلُ مِنَ الْفُطُورِ دَائِمًا.", "uz": "Men juda tayyorman va yutishimga ishonchim komil. Kechki ovqat har doim nonushtadan yaxshiroq."}, {"t": 118, "s": "luli", "n": "Luli (Ayol)", "ar": "سَنَرَى يَا يُوسُفُ، دَعْنَا نَبْدَأُ. أَنَا سَأَبْدَأُ الْكَلَامَ. يَا يُوسُفُ الْفُطُورُ هُوَ الْوَجْبَةُ الْأُولَى، الْفُطُورُ فِي الصَّبَاحِ، الصَّبَاحُ هُوَ بِدَايَةُ الْيَوْمِ. عِنْدَمَا نَسْتَيْقِظُ مِنَ النَّوْمِ الْجِسْمُ يَحْتَاجُ إِلَى طَعَامٍ.", "uz": "Ko'ramiz, Yusuf, qani boshlaylik. Gapni men boshlayman. Yusuf, nonushta birinchi taom, nonushta ertalab bo'ladi, tong esa kunning boshlanishi. Uyqudan uyg'onganimizda tana ovqatga muhtoj bo'ladi."}, {"t": 133, "s": "yusuf", "n": "Yusuf (Erkak)", "ar": "لِمَاذَا يَحْتَاجُ إِلَى طَعَامٍ؟ أَنَا أَسْتَيْقِظُ مِنَ النَّوْمِ وَلَا أُرِيدُ أَنْ آكُلَ أَبَدًا.", "uz": "Nega ovqatga muhtoj bo'lar ekan? Men uyqudan uyg'onaman va umuman ovqat yegim kelmaydi."}, {"t": 139, "s": "luli", "n": "Luli (Ayol)", "ar": "لِأَنَّكَ تَحْتَاجُ إِلَى طَاقَةٍ، طَاقَةٌ يَعْنِي قُوَّةٌ لِكَيْ تَعْمَلَ. أَنْتَ تَنَامُ فِي اللَّيْلِ لِمُدَّةِ سَبْعِ سَاعَاتٍ أَوْ ثَمَانِي سَاعَاتٍ، فِي هَذَا الْوَقْتِ أَنْتَ لَا تَأْكُلُ وَلَا تَشْرَبُ. عِنْدَمَا تَفْتَحُ عَيْنَيْكَ فِي الصَّبَاحِ مَعِدَتُكَ فَارِغَةٌ، الْمَعِدَةُ تَحْتَاجُ إِلَى طَعَامٍ لِكَيْ تُعْطِيَ الْعَقْلَ وَالْجِسْمَ نَشَاطًا.", "uz": "Chunki senga energiya kerak — energiya deganda ishlashing uchun kuch-quvvat tushuniladi. Sen kechasi yetti yoki sakkiz soat uxlaysan, bu vaqtda na yeysan, na ichasan. Ertalab ko'zlaringni ochganingda oshqozoning bo'sh bo'ladi, aql va tanaga tetiklik berish uchun oshqozonga ovqat kerak."}, {"t": 160, "s": "yusuf", "n": "Yusuf (Erkak)", "ar": "أَنَا لَا أَشْعُرُ بِهَذَا النَّشَاطِ يَا لُولِي. أَنَا أَسْتَيْقِظُ فِي السَّاعَةِ السَّابِعَةِ صَبَاحًا، أَكُونُ تَعْبَانًا جِدًّا، أَسْمَعُ صَوْتَ الْمُنَبِّهِ وَأُرِيدُ أَنْ أَنَامَ مَرَّةً أُخْرَى. أَنَا لَا أُفَكِّرُ فِي الطَّعَامِ أَبَدًا فِي الصَّبَاحِ، أَنَا أُفَكِّرُ فِي النَّوْمِ فَقَطْ.", "uz": "Men bu tetiklikni his qilmayman, Luli. Men ertalab soat yettida uyg'onaman, juda charchagan bo'laman, budilnik ovozini eshitaman-u, yana uxlagim keladi. Ertalab ovqat haqida umuman o'ylamayman, faqat uyqu haqida o'ylayman."}, {"t": 176, "s": "luli", "n": "Luli (Ayol)", "ar": "هَذَا لِأَنَّكَ لَا تُفْطِرُ. لَوْ كُنْتَ تَأْكُلُ فُطُورًا جَيِّدًا سَوْفَ تَشْعُرُ بِنَشَاطٍ كَبِيرٍ. أَنَا أَسْتَيْقِظُ فِي السَّاعَةِ السَّادِسَةِ صَبَاحًا، أَفْتَحُ النَّافِذَةَ، أَرَى الشَّمْسَ، أَسْمَعُ صَوْتَ الْعَصَافِيرِ، وَأَكُونُ جَوْعَانَةً جِدًّا وَسَعِيدَةً جِدًّا لِأَنَّنِي سَآكُلُ.", "uz": "Bu nonushta qilmaganing uchun! Agar yaxshi nonushta qilganingda edi, katta tetiklik his qilgan bo'larding. Men ertalab soat oltida uyg'onaman, derazani ochaman, quyoshni ko'raman, qushlarning sayrashini eshitaman va ovqat yeyishimdan juda och hamda juda xursand bo'laman."}, {"t": 194, "s": "yusuf", "n": "Yusuf (Erkak)", "ar": "يَا إِلَهِي! سَعِيدَةٌ فِي السَّاعَةِ السَّادِسَةِ صَبَاحًا؟ أَنَا أَكُونُ غَاضِبًا فِي الصَّبَاحِ. أَنَا أَغْسِلُ وَجْهِي بِسُرْعَةٍ، وَأَلْبَسُ مَلَابِسِي بِسُرْعَةٍ. لَا يُوجَدُ وَقْتٌ لِلْجُلُوسِ وَلَا يُوجَدُ وَقْتٌ لِرُؤْيَةِ الشَّمْسِ، وَلَا أَسْمَعُ صَوْتَ الْعَصَافِيرِ، أَنَا أَسْمَعُ صَوْتَ السَّيَّارَاتِ فَقَطْ.", "uz": "Yo Xudoyim! Ertalab soat oltida xursand bo'lasanmi? Men ertalab jahldor bo'laman. Tezda yuzimni yuvaman, tezda kiyimlarimni kiyaman. O'tirishga ham vaqt yo'q, quyoshni ko'rishga ham vaqt yo'q, qushlar ovozini ham eshitmayman - faqat mashinalar shovqinini eshitaman."}, {"t": 212, "s": "luli", "n": "Luli (Ayol)", "ar": "هَذِهِ هِيَ الْمُشْكِلَةُ يَا يُوسُفُ، أَنْتَ فِي عَجَلَةٍ دَائِمًا. الْفُطُورُ يَحْتَاجُ إِلَى وَقْتٍ، الْفُطُورُ يُعْطِيكَ فُرْصَةً لِلْجُلُوسِ وَالْهُدُوءِ قَبْلَ الْعَمَلِ. أَنَا أَجْلِسُ عَلَى الطَّاوِلَةِ، أَشْرَبُ الشَّايَ السَّاخِنَ مَعَ قَلِيلٍ مِنَ السُّكَّرِ، وَآكُلُ الْخُبْزَ الطَّازَجَ.", "uz": "Muammo ham shunda-da, Yusuf, sen doim shoshilib yurasan. Nonushta vaqt talab qiladi, nonushta senga ishdan oldin o'tirish va xotirjamlikka erishish imkonini beradi. Men stolga o'tiraman, ozgina shakar bilan issiq choy ichaman va yangi non yeyman."}, {"t": 229, "s": "yusuf", "n": "Yusuf (Erkak)", "ar": "وَمَاذَا تَأْكُلِينَ أَيْضًا مَعَ الْخُبْزِ الطَّازَجِ وَالشَّايِ فِي هَذَا الصَّبَاحِ الْهَادِئِ؟", "uz": "Bu sokin tongda yangi non va choy bilan yana nimalar yeysan?"}, {"t": 234, "s": "luli", "n": "Luli (Ayol)", "ar": "آكُلُ طَعَامًا مُفِيدًا وَصِحِّيًّا: آكُلُ الْجُبْنَ الْأَبْيَضَ، وَأَحْيَانًا الْبَيْضَ. الْبَيْضُ مُمْتَازٌ جِدًّا، فِيهِ بُرُوتِينٌ وَيُعْطِي طَاقَةً طَوِيلَةً. وَآكُلُ أَيْضًا بَعْضَ الْخَضْرَوَاتِ مِثْلَ الطَّمَاطِمِ وَالْخِيَارِ وَالْقَلِيلِ مِنَ الزَّيْتُونِ. هَذَا فُطُورٌ لَذِيذٌ وَيَجْعَلُنِي مُسْتَعِدَّةً لِيَوْمٍ طَوِيلٍ مِنَ الْعَمَلِ.", "uz": "Foydali va sog'lom taom yeyman: oq pishloq yeyman, ba'zan tuxum; tuxum juda a'lo, unda oqsil bor va uzoq muddatli energiya beradi. Yana pomidor, bodring va ozgina zaytun kabi sabzavotlarni ham yeyman. Bu mazali nonushta bo'lib, meni uzoq ish kuniga tayyor qiladi."}, {"t": 255, "s": "yusuf", "n": "Yusuf (Erkak)", "ar": "خُبْزٌ وَجُبْنٌ وَبَيْضٌ وَطَمَاطِمُ وَخِيَارٌ وَزَيْتُونٌ وَشَايٌ فِي الصَّبَاحِ الْبَاكِرِ؟ لَا لَا، مَعِدَتِي لَا تَقْبَلُ هَذَا، أَنَا فَرِيقِي هُوَ فَرِيقُ الْعَشَاءِ. أَنَا سَأَتَكَلَّمُ عَنِ الْعَشَاءِ الْآنَ.", "uz": "Erta tongda non, pishloq, tuxum, pomidor, bodring, zaytun va choymi? Yo'q-yo'q, oshqozonim buni qabul qilmaydi. Mening jamoam - kechki ovqat jamoasi. Endi men kechki ovqat haqida gapiraman."}, {"t": 269, "s": "luli", "n": "Luli (Ayol)", "ar": "تَفَضَّلْ يَا يُوسُفُ، دَافِعْ عَنْ فَرِيقِكَ. قُلْ لِي لِمَاذَا الْعَشَاءُ أَفْضَلُ وَأَهَمُّ مِنَ الْفُطُورِ؟", "uz": "Marhamat, Yusuf, jamoangni himoya qil. Menga ayt-chi, nega kechki ovqat nonushtadan yaxshiroq va muhimroq?"}, {"t": 276, "s": "yusuf", "n": "Yusuf (Erkak)", "ar": "يَا أَصْدِقَاءُ اسْمَعُونِي جَيِّدًا: الْعَشَاءُ هُوَ وَقْتُ الرَّاحَةِ. فِي الصَّبَاحِ نَحْنُ نَذْهَبُ إِلَى الْعَمَلِ، نَحْنُ نَدْرُسُ، نَحْنُ نَجْرِي فِي الشَّارِعِ. الصَّبَاحُ كُلُّهُ تَعَبٌ وَعَمَلٌ. وَلَكِنْ فِي الْمَسَاءِ، فِي اللَّيْلِ، نَحْنُ نَعُودُ إِلَى الْبَيْتِ.", "uz": "Do'stlar, meni yaxshilab eshiting: kechki ovqat - dam olish vaqti. Ertalab biz ishga boramiz, o'qiymiz, ko'chada yugurib-yelamiz; tong butunlay charchoq va ishdan iborat. Ammo kechqurun, tunda biz uyga qaytamiz."}, {"t": 291, "s": "luli", "n": "Luli (Ayol)", "ar": "نَعَمْ، نَعُودُ إِلَى الْبَيْتِ وَنَحْنُ نَشْعُرُ بِالتَّعَبِ.", "uz": "Ha, uyga charchoq his qilgan holda qaytamiz."}, {"t": 295, "s": "yusuf", "n": "Yusuf (Erkak)", "ar": "بِالضَّبْطِ، نَعُودُ وَنَحْنُ نَشْعُرُ بِالتَّعَبِ وَنَشْعُرُ بِالْجُوعِ الشَّدِيدِ. أَنَا أَعُودُ إِلَى بَيْتِي فِي السَّاعَةِ السَّادِسَةِ مَسَاءً أَوِ السَّابِعَةِ مَسَاءً. أَنَا عَمِلْتُ طَوَالَ الْيَوْمِ، أَنَا أَسْتَحِقُ طَعَامًا لَذِيذًا وَمُمْتَازًا. الْعَشَاءُ هُوَ الْجَائِزَةُ بَعْدَ يَوْمٍ طَوِيلٍ.", "uz": "Xuddi shunday! Charchagan va qattiq och qolgan holda qaytamiz. Men uyimga kechki soat olti yoki yettida qaytaman. Kun bo'yi ishladim, mazali va a'lo taomga haqliman. Kechki ovqat - uzoq kundan keyingi mukofotdir."}, {"t": 313, "s": "luli", "n": "Luli (Ayol)", "ar": "وَلَكِنْ مَاذَا تَأْكُلُ فِي هَذِهِ الْجَائِزَةِ يَا يُوسُفُ؟ هَلْ تَأْكُلُ طَعَامًا صِحِّيًّا؟", "uz": "Lekin bu mukofotda nimalar yeysan, Yusuf? Sog'lom taom yeysanmi?"}, {"t": 319, "s": "yusuf", "n": "Yusuf (Erkak)", "ar": "أَنَا آكُلُ طَعَامًا كَبِيرًا، طَعَامًا حَقِيقِيًّا! فِي الْفُطُورِ أَنْتِ تَأْكُلِينَ خُبْزًا وَجُبْنًا، هَذَا طَعَامٌ صَغِيرٌ. فِي الْعَشَاءِ أَنَا آكُلُ الدَّجَاجَ الْمُحَمَّرَ أَوِ اللَّحْمَ أَوِ السَّمَكَ، وَآكُلُ الْأَرُزَّ السَّاخِنَ أَوِ الْمَعْكَرُونَةَ اللَّذِيذَةَ. وَأَحْيَانًا إِذَا كُنْتُ مُتْعَبًا جِدًّا، أَطْلُبُ الْبِيتْزَا. الْبِيتْزَا فِي اللَّيْلِ شَيْءٌ رَائِعٌ!", "uz": "Men katta taom, haqiqiy taom yeyman! Nonushtada sen non va pishloq yeysan — bu kichkina ovqat. Kechki ovqatda esa men qovurilgan tovuq, go'sht yoki baliq yeyman, issiq guruch (palov) yoki mazali makaron yeyman. Ba'zan juda charchagan bo'lsam, pitsa buyurtma qilaman; kechasi pitsa ajoyib narsa!"}, {"t": 341, "s": "luli", "n": "Luli (Ayol)", "ar": "بِيتْزَا وَلَحْمٌ وَأَرُزٌّ فِي اللَّيْلِ؟ أَنَا لَا أَتَّفِقُ مَعَكَ أَبَدًا يَا يُوسُفُ، هَذَا خَطَأٌ كَبِيرٌ، هَذَا طَعَامٌ ثَقِيلٌ جِدًّا.", "uz": "Kechasi pitsa, go'sht va guruchmi? Senga aslo qo'shilmayman, Yusuf, bu katta xato, bu juda og'ir taom."}, {"t": 351, "s": "yusuf", "n": "Yusuf (Erkak)", "ar": "وَمَا الْمُشْكِلَةُ فِي الطَّعَامِ الثَّقِيلِ إِذَا كَانَ طَعْمُهُ لَذِيذًا؟ أَنَا أُحِبُّ الطَّعَامَ اللَّذِيذَ، وَأَنَا أَجْلِسُ عَلَى الْأَرِيكَةِ الْمُرِيحَةِ، أُشَاهِدُ التِّلْفَازَ، أُشَاهِدُ فِيلْمًا أَوْ مُبَارَاةَ كُرَةِ قَدَمٍ وَآكُلُ هَذَا الطَّعَامَ اللَّذِيذَ. هَذَا هُوَ السَّعَادَةُ الْحَقِيقِيَّةُ: لَا يُوجَدُ عَجَلَةٌ، لَا يُوجَدُ مُدِيرٌ فِي الْعَمَلِ، أَنَا وَالطَّعَامُ وَالتِّلْفَازُ.", "uz": "Agar ta'mi mazali bo'lsa, og'ir taomning nimasi yomon? Men mazali ovqatni yaxshi ko'raman: qulay divanda o'tiraman, televizor ko'raman, film yoki futbol o'yinini tomosha qilib shu mazali taomni yeyman. Haqiqiy baxt mana shu: shoshilish yo'q, ishda boshliq yo'q — men, taom va televizor."}, {"t": 373, "s": "luli", "n": "Luli (Ayol)", "ar": "أَنَا أَفْهَمُ أَنَّ هَذَا الشُّعُورَ مُرِيحٌ، وَلَكِنْ يَا يُوسُفُ فَكِّرْ فِي صِحَّتِكَ، فَكِّرْ فِي جِسْمِكَ. بَعْدَ هَذَا الْعَشَاءِ الْكَبِيرِ وَالثَّقِيلِ، مَاذَا تَفْعَلُ؟ أَنْتَ تَنَامُ، صَحِيحٌ؟", "uz": "Bu tuyg'u rohatbaxsh ekanini tushunaman, lekin, Yusuf, sog'lig'ing haqida o'yla, tanang haqida o'yla. Mana shu katta va og'ir kechki ovqatdan keyin nima qilasan? Uxlaysan, to'g'rimi?"}, {"t": 386, "s": "yusuf", "n": "Yusuf (Erkak)", "ar": "نَعَمْ، بَعْدَ الْعَشَاءِ وَالتِّلْفَازِ، أَنَا أَذْهَبُ إِلَى السَّرِيرِ لِكَيْ أَنَامَ.", "uz": "Ha, kechki ovqat va televizordan keyin uxlash uchun yotoqqa boraman."}, {"t": 391, "s": "luli", "n": "Luli (Ayol)", "ar": "وَهُنَا تَكْمُنُ الْمُشْكِلَةُ الْكَبِيرَةُ! جِسْمُكَ لَا يَحْتَاجُ إِلَى كُلِّ هَذِهِ الطَّاقَةِ مِنَ اللَّحْمِ وَالْأَرُزِّ وَالْبِيتْزَا لِكَيْ يَنَامَ. أَنْتَ تَأْكُلُ طَعَامًا كَثِيرًا ثُمَّ لَا تَتَحَرَّكُ، الْمَعِدَةُ تَتْعَبُ جِدًّا فِي هَضْمِ هَذَا الطَّعَامِ فِي اللَّيْلِ. لِذَلِكَ الْعَشَاءُ الثَّقِيلُ سَيِّئٌ جِدًّا.", "uz": "Katta muammo ham aynan shu yerda yotibdi! Tanang uxlash uchun go'sht, guruch va pitsadan keladigan buncha energiyaga muhtoj emas. Sen ko'p ovqat yeysan-u, keyin harakatlanmaysan, oshqozon tunda bu ovqatni hazm qilishda juda charchaydi. Shuning uchun og'ir kechki ovqat juda yomon."}, {"t": 411, "s": "yusuf", "n": "Yusuf (Erkak)", "ar": "وَلَكِنَّنِي أَكُونُ جَوْعَانًا، لَا أَسْتَطِيعُ أَنْ أَنَامَ وَأَنَا جَوْعَانُ. الْجُوعُ يُطَيِّرُ النَّوْمَ مِنْ عَيْنِي.", "uz": "Lekin men och bo'laman-ku, och holda uxlay olmayman, ochlik ko'zimdan uyquni qochiradi."}, {"t": 418, "s": "luli", "n": "Luli (Ayol)", "ar": "أَنَا لَا أَقُولُ لَكَ نَمْ وَأَنْتَ جَوْعَانُ، أَنَا أَقُولُ يَجِبُ أَنْ يَكُونَ الْعَشَاءُ طَعَامًا خَفِيفًا، طَعَامًا صَغِيرًا وَبَسِيطًا مِثْلَ الْفُطُورِ.", "uz": "Men senga och holda uxla demayapman, men kechki ovqat nonushta kabi yengil, kichik va sodda taom bo'lishi kerak deyapman."}, {"t": 428, "s": "yusuf", "n": "Yusuf (Erkak)", "ar": "عَشَاءٌ خَفِيفٌ؟ هَلْ تُرِيدِينَ مِنِّي أَنْ آكُلَ جُبْنًا وَزَيْتُونًا فِي اللَّيْلِ أَيْضًا؟", "uz": "Yengil kechki ovqatmi? Kechasi ham pishloq va zaytun yeyishimni xohlaysanmi?"}, {"t": 433, "s": "luli", "n": "Luli (Ayol)", "ar": "وَلِمَاذَا لَا؟ أَوْ يُمْكِنُكَ أَنْ تَأْكُلَ طَبَقًا مِنَ الشُّورَبَةِ الدَّافِئَةِ، شُورَبَةِ خُضَارٍ، أَوْ يُمْكِنُكَ أَنْ تَأْكُلَ سَلَطَةً كَبِيرَةً، أَوْ رُبَّمَا عُلْبَةَ زَبَادِي. الزَّبَادِي مُمْتَازٌ جِدًّا قَبْلَ النَّوْمِ، يُهَدِّئُ الْمَعِدَةَ وَيَجْعَلُكَ تَنَامُ نَوْمًا عَمِيقًا وَهَادِئًا.", "uz": "Nega endi yo'q? Yoki bir kosa iliq sho'rva — sabzavotli sho'rva yeyishing mumkin, yoki katta salat yeyishing mumkin, yoxud bir quti yogurt (qatiq); yogurt uyqudan oldin juda a'lo, oshqozonni tinchlantiradi va chuqur hamda sokin uxlashingni ta'minlaydi."}, {"t": 451, "s": "yusuf", "n": "Yusuf (Erkak)", "ar": "زَبَادِي وَشُورَبَةٌ بَعْدَ يَوْمِ عَمَلٍ طَوِيلٍ؟ هَذَا حَزِينٌ جِدًّا يَا لُولِي! أَنَا عَمِلْتُ ثَمَانِيَ سَاعَاتٍ وَفِي النِّهَايَةِ آكُلُ زَبَادِي؟ لَا، أَنَا أَرْفُضُ هَذَا. الْعَشَاءُ يَجِبُ أَنْ يَكُونَ كَبِيرًا لِيَجْعَلَنِي سَعِيدًا.", "uz": "Uzoq ish kunidan keyin yogurt va sho'rvami? Bu juda achinarli-ku, Luli! Men sakkiz soat ishladim-u, oxirida yogurt yeymanmi? Yo'q, men buni rad etaman, kechki ovqat meni xursand qilishi uchun katta bo'lishi kerak."}, {"t": 466, "s": "luli", "n": "Luli (Ayol)", "ar": "أَصْدِقَائِي الْمُسْتَمِعُونَ، نَحْنُ الْآنَ فِي مُنْتَصَفِ النِّقَاشِ. فَكِّرُوا قَلِيلًا: مَعَ مَنْ تَتَّفِقُونَ حَتَّى الْآنَ؟ هَلْ أَنْتُمْ مَعَ فَرِيقِ لُولِي: فَرِيقِ الصَّبَاحِ وَالنَّشَاطِ وَالْفُطُورِ الْكَبِيرِ لِيُعْطِيَ طَاقَةً وَالْعَشَاءِ الْخَفِيفِ؟ أَمْ أَنْتُمْ مَعَ فَرِيقِ يُوسُفَ: فَرِيقِ الْمَسَاءِ وَالرَّاحَةِ وَالتِّلْفَازِ وَالْعَشَاءِ الْكَبِيرِ كَجَائِزَةٍ بَعْدَ الْعَمَلِ؟ لَا تَقُولُوا شَيْئًا الْآنَ، فَقَطْ فَكِّرُوا فِي حَيَاتِكُمُ الْيَوْمِيَّةِ.", "uz": "Aziz tinglovchi do'stlarim, biz hozir bahsning o'rtasidamiz. Biroz o'ylab ko'ring: hozirgacha kimning fikriga qo'shilyapsiz? Siz Luli jamoasi — tong, tetiklik, energiya beruvchi katta nonushta va yengil kechki ovqat jamoasi tarafdamisiz? Yoki Yusuf jamoasi — oqshom, dam olish, televizor va ishdan keyingi mukofot sifatidagi katta kechki ovqat jamoasi tarafdamisiz? Hozir hech narsa demang, shunchaki kundalik hayotingiz haqida o'ylab ko'ring."}, {"t": 494, "s": "yusuf", "n": "Yusuf (Erkak)", "ar": "نَعَمْ يَا أَصْدِقَاءُ، فَكِّرُوا فِي طَعَامِكُمُ الْمُفَضَّلِ. وَلَكِنْ يَا لُولِي هُنَاكَ شَيْءٌ آخَرُ مُهِمٌّ جِدًّا يَجْعَلُ الْعَشَاءَ أَفْضَلَ مِنَ الْفُطُورِ: شَيْءٌ اجْتِمَاعِيٌّ.", "uz": "Ha, do'stlar, sevimli taomingiz haqida o'ylang. Lekin, Luli, kechki ovqatni nonushtadan yaxshiroq qiladigan yana bir juda muhim narsa bor: ijtimoiy jihat."}, {"t": 505, "s": "luli", "n": "Luli (Ayol)", "ar": "شَيْءٌ اجْتِمَاعِيٌّ؟ مَاذَا تَقْصِدُ؟", "uz": "Ijtimoiy jihat? Nimani nazarda tutyapsan?"}, {"t": 508, "s": "yusuf", "n": "Yusuf (Erkak)", "ar": "أَقْصِدُ الْعَائِلَةَ، النَّاسَ. فِي الصَّبَاحِ كُلُّ شَخْصٍ فِي الْعَائِلَةِ عِنْدَهُ وَقْتٌ مُخْتَلِفٌ: الْأَبُ يَخْرُجُ مُبَكِّرًا إِلَى الْعَمَلِ، الْأُمُّ تُجَهِّزُ الْأَطْفَالَ لِلْمَدْرَسَةِ، الْأَطْفَالُ يَخْرُجُونَ بِسُرْعَةٍ. لَا يُوجَدُ وَقْتٌ لِكَيْ تَجْلِسَ الْعَائِلَةُ كُلُّهَا مَعًا عَلَى طَاوِلَةِ الْفُطُورِ. الْجَمِيعُ مَشْغُولٌ وَمُسْتَعْجِلٌ.", "uz": "Oilani, odamlarni nazarda tutyapman. Ertalab oiladagi har bir kishining vaqti har xil bo'ladi: ota ishga barvaqt chiqib ketadi, ona bolalarni maktabga tayyorlaydi, bolalar shoshib chiqib ketishadi. Butun oila nonushta dasturxoni atrofida birga o'tirishi uchun vaqt yo'q, hamma band va shoshilgan."}, {"t": 528, "s": "luli", "n": "Luli (Ayol)", "ar": "هَذَا يَحْدُثُ فِي بَعْضِ الْأَيَّامِ نَعَمْ، أَيَّامِ الْعَمَلِ وَالدِّرَاسَةِ.", "uz": "Ha, bu ayrim kunlarda — ish va o'qish kunlarida sodir bo'ladi."}, {"t": 532, "s": "yusuf", "n": "Yusuf (Erkak)", "ar": "وَلَكِنْ فِي الْمَسَاءِ، فِي اللَّيْلِ، الْجَمِيعُ فِي الْبَيْتِ: الْأَبُ رَجَعَ مِنَ الْعَمَلِ، الْأُمُّ فِي الْبَيْتِ، الْأَطْفَالُ رَجَعُوا مِنَ الْمَدْرَسَةِ. الْعَشَاءُ هُوَ الْوَقْتُ الْوَحِيدُ فِي الْيَوْمِ الَّذِي تَجْلِسُ فِيهِ الْعَائِلَةُ مَعًا فِي مَكَانٍ وَاحِدٍ.", "uz": "Ammo kechqurun, tunda hamma uyda bo'ladi: ota ishdan qaytgan, ona uyda, bolalar maktabdan qaytishgan. Kechki ovqat - kun davomida oila bir joyda jamlanib o'tiradigan yagona vaqtdir."}, {"t": 547, "s": "luli", "n": "Luli (Ayol)", "ar": "هَذَا صَحِيحٌ، هَذِهِ نُقْطَةٌ قَوِيَّةٌ يَا يُوسُفُ.", "uz": "Bu to'g'ri, bu kuchli dalil bo'ldi, Yusuf."}, {"t": 552, "s": "yusuf", "n": "Yusuf (Erkak)", "ar": "نَعَمْ، نَحْنُ نَجْلِسُ عَلَى طَاوِلَةِ الْعَشَاءِ، نَأْكُلُ طَعَامًا دَافِئًا وَلَذِيذًا. الْأَبُ يَتَكَلَّمُ عَنْ عَمَلِهِ، الْأَطْفَالُ يَتَكَلَّمُونَ عَنْ أَصْدِقَائِهِمْ فِي الْمَدْرَسَةِ، نَحْنُ نَضْحَكُ وَنَتَكَلَّمُ وَنَتَشَارَكُ الْأَخْبَارَ. الْعَشَاءُ لَيْسَ فَقَطْ طَعَامًا، الْعَشَاءُ هُوَ وَقْتُ الْعَائِلَةِ، لِذَلِكَ الْعَشَاءُ هُوَ الْأَهَمُّ.", "uz": "Ha, biz kechki ovqat dasturxoni atrofida o'tiramiz, iliq va mazali taom yeymiz. Ota ishi haqida gapiradi, bolalar maktabdagi do'stlari haqida gapirishadi, kulamiz, suhbatlashamiz va yangiliklar bilan bo'lishamiz. Kechki ovqat shunchaki taom emas, kechki ovqat oila vaqti, shuning uchun kechki ovqat eng muhimidir."}, {"t": 575, "s": "luli", "n": "Luli (Ayol)", "ar": "أَنَا أَتَّفِقُ مَعَكَ أَنَّ وَقْتَ الْعَائِلَةِ مُهِمٌّ جِدًّا وَجَمِيلٌ جِدًّا. وَلَكِنْ أَنَا عِنْدِي رَدٌّ قَوِيٌّ عَلَى هَذِهِ النُّقْطَةِ.", "uz": "Oila vaqti juda muhim va juda go'zal ekaniga qo'shilaman. Lekin mening bu fikrga qarshi kuchli javobim bor."}, {"t": 586, "s": "yusuf", "n": "Yusuf (Erkak)", "ar": "تَفَضَّلِي، مَاذَا عِنْدَكِ؟", "uz": "Marhamat, qanday javobing bor?"}, {"t": 588, "s": "luli", "n": "Luli (Ayol)", "ar": "أَنْتَ تَتَكَلَّمُ عَنْ أَيَّامِ الْعَمَلِ، وَلَكِنْ مَاذَا عَنْ يَوْمِ الْإِجَازَةِ؟ يَوْمِ الْعُطْلَةِ، يَوْمِ السَّبْتِ أَوِ الْأَحَدِ أَوْ يَوْمِ الْجُمُعَةِ فِي الدُّوَلِ الْعَرَبِيَّةِ؟", "uz": "Sen ish kunlari haqida gapiryapsan, lekin dam olish kuni-chi? Ta'til kuni — shanba yoki yakshanba, yoxud arab davlatlaridagi juma kuni-chi?"}, {"t": 599, "s": "yusuf", "n": "Yusuf (Erkak)", "ar": "يَوْمُ الْإِجَازَةِ هُوَ يَوْمٌ جَمِيلٌ، نَعَمْ.", "uz": "Dam olish kuni go'zal kun, ha."}, {"t": 602, "s": "luli", "n": "Luli (Ayol)", "ar": "فِي يَوْمِ الْإِجَازَةِ الْعَائِلَةُ كُلُّهَا فِي الْبَيْتِ فِي الصَّبَاحِ، لَا يُوجَدُ مَدْرَسَةٌ وَلَا يُوجَدُ عَمَلٌ. وَفِي هَذَا الْيَوْمِ الْفُطُورُ هُوَ أَجْمَلُ شَيْءٍ فِي الْعَالَمِ.", "uz": "Dam olish kunida ertalab butun oila uyda bo'ladi, maktab ham yo'q, ish ham yo'q. Bu kunda esa nonushta dunyodagi eng go'zal narsadir."}, {"t": 615, "s": "yusuf", "n": "Yusuf (Erkak)", "ar": "مْمْ، فُطُورُ يَوْمِ الْإِجَازَةِ، نَعَمْ أَنَا أَعْرِفُ هَذَا الْفُطُورَ.", "uz": "Mmm, dam olish kuni nonushtasi, ha, men bu nonushtani bilaman."}, {"t": 621, "s": "luli", "n": "Luli (Ayol)", "ar": "فِي فُطُورِ الْإِجَازَةِ نَحْنُ نَسْتَيْقِظُ فِي السَّاعَةِ التَّاسِعَةِ أَوِ الْعَاشِرَةِ صَبَاحًا، نَحْنُ لَسْنَا مُسْتَعْجِلِينَ وَلَسْنَا مُتْعَبِينَ. الْأُمُّ وَالْأَبُ وَالْأَطْفَالُ يَدْخُلُونَ الْمَطْبَخَ مَعًا وَيُجَهِّزُونَ فُطُورًا كَبِيرًا جِدًّا وَرَائِعًا.", "uz": "Dam olish kuni nonushtasida biz ertalab soat to'qqiz yoki o'nda uyg'onamiz, shoshilmaymiz ham, charchamagan ham bo'lamiz. Ona, ota va bolalar birgalikda oshxonaga kirishadi va juda katta hamda ajoyib nonushta tayyorlashadi."}, {"t": 638, "s": "yusuf", "n": "Yusuf (Erkak)", "ar": "صَحِيحٌ، فِي بَلَدِي يَوْمَ الْإِجَازَةِ نَحْنُ نَأْكُلُ الْفُولَ: الْفُولَ الْمُدَمَّسَ السَّاخِنَ مَعَ زَيْتِ الزَّيْتُونِ وَالْكَمُّونِ وَالْخُبْزِ السَّاخِنِ جِدًّا مِنَ الْمَخْبَزِ.", "uz": "To'g'ri, mening yurtimda dam olish kunida biz ful yeymiz: zaytun moyi, zira va novvoyxonadan keltirilgan juda issiq non bilan dimlangan issiq ful (loviya taomi)."}, {"t": 650, "s": "luli", "n": "Luli (Ayol)", "ar": "يَا سَلَامُ! الْفُولُ لَذِيذٌ جِدًّا. وَفِي بَلَدِي نَحْنُ نَأْكُلُ الزَّعْتَرَ مَعَ زَيْتِ الزَّيْتُونِ، وَأَيْضًا الْحُمُّصَ، وَأَحْيَانًا نَشْتَرِي الْفَلَافِلَ السَّاخِنَةَ وَالْمُقَرْمِشَةَ، وَنَجْلِسُ كُلُّنَا مَعًا، نَشْرَبُ الشَّايَ وَنَتَكَلَّمُ وَنَضْحَكُ لِعِدَّةِ سَاعَاتٍ. فُطُورُ يَوْمِ الْإِجَازَةِ هُوَ أَيْضًا وَقْتٌ لِلْعَائِلَةِ، وَهُوَ أَفْضَلُ مِنَ الْعَشَاءِ لِأَنَّنَا نَشْعُرُ بِالنَّشَاطِ وَلَيْسَ بِالتَّعَبِ، نَحْنُ نَأْكُلُ وَنُخَطِّطُ لِيَوْمِنَا: أَيْنَ سَنَذْهَبُ الْيَوْمَ؟ مَاذَا سَنَفْعَلُ الْيَوْمَ؟", "uz": "Qanday ajoyib! Ful juda mazali. Mening yurtimda esa zaytun moyi bilan za'tar, shuningdek xummus yeymiz, ba'zan issiq va qarsildoq falafel sotib olamiz va hammamiz birga o'tiramiz, bir necha soat davomida choy ichamiz, suhbatlashamiz va kulamiz. Dam olish kuni nonushtasi ham oila vaqti bo'lib, u kechki ovqatdan yaxshiroq, chunki biz charchoq emas, tetiklik his qilamiz; ovqatlanamiz va kunimizni rejalashtiramiz: bugun qayerga boramiz, bugun nima qilamiz?"}, {"t": 686, "s": "yusuf", "n": "Yusuf (Erkak)", "ar": "وَاوْ! أَنْتِ جَعَلْتِنِي أَشْعُرُ بِالْجُوعِ الْآنَ يَا لُولِي، أَنَا أَشُمُّ رَائِحَةَ الْفَلَافِلِ وَالْفُولِ وَالْخُبْزِ السَّاخِنِ. أَنَا أَعْتَرِفُ: فُطُورُ الْإِجَازَةِ عَظِيمٌ، فُطُورُ الْإِجَازَةِ يَخْتَلِفُ تَمَامًا عَنْ فُطُورِ أَيَّامِ الْعَمَلِ.", "uz": "Voy! Hozir qornimni ochirib yubording, Luli, falafel, ful va issiq non hidini sezyapman. Tan olaman: dam olish kuni nonushtasi zo'r, u ish kunlari nonushtasidan mutlaqo farq qiladi."}, {"t": 702, "s": "luli", "n": "Luli (Ayol)", "ar": "إِذًا، هَلْ تَعْتَرِفُ أَنَّ الْفُطُورَ يُمْكِنُ أَنْ يَكُونَ وَقْتَ عَائِلَةٍ رَائِعًا وَيُمْكِنُ أَنْ يَكُونَ لَذِيذًا وَمُمْتِعًا؟", "uz": "Demak, nonushta ham ajoyib oila vaqti bo'la olishini hamda mazali va maroqli bo'lishi mumkinligini tan olasanmi?"}, {"t": 711, "s": "yusuf", "n": "Yusuf (Erkak)", "ar": "نَعَمْ، أَعْتَرِفُ أَنَّ فُطُورَ الْإِجَازَةِ مُمْتَازٌ، وَلَكِنَّنِي مَا زِلْتُ فِي فَرِيقِ الْعَشَاءِ لِأَنَّ الْعَشَاءَ يَحْدُثُ كُلَّ يَوْمٍ. أَنَا أَسْتَمْتِعُ بِالْعَشَاءِ سَبْعَةَ أَيَّامٍ فِي الْأُسْبُوعِ، وَلَكِنَّ فُطُورَ الْإِجَازَةِ يَحْدُثُ يَوْمًا وَاحِدًا أَوْ يَوْمَيْنِ فَقَطْ فِي الْأُسْبُوعِ.", "uz": "Ha, dam olish kuni nonushtasi a'lo ekanini tan olaman, lekin men baribir kechki ovqat jamoasidaman, chunki kechki ovqat har kuni bo'ladi. Men haftada yetti kun kechki ovqatdan zavqlanaman, dam olish kuni nonushtasi esa haftada faqat bir yoki ikki kun bo'ladi."}, {"t": 730, "s": "luli", "n": "Luli (Ayol)", "ar": "حَسَنًا يَا يُوسُفُ، أَنْتَ عَنِيدٌ جِدًّا. وَلَكِنْ دَعْنِي أَسْأَلُكَ سُؤَالًا عَنِ الصِّحَّةِ: أَنْتَ قُلْتَ إِنَّ الْعَشَاءَ الْكَبِيرَ يَجْعَلُكَ سَعِيدًا، وَلَكِنْ مَاذَا عَنِ الْأَطِبَّاءِ؟ مَاذَا يَقُولُونَ؟", "uz": "Yaxshi, Yusuf, juda o'jarsan. Lekin senga sog'liq haqida bir savol berishimga ruxsat ber: sen katta kechki ovqat seni xursand qilishini aytding, ammo shifokorlar-chi? Ular nima deyishadi?"}, {"t": 744, "s": "yusuf", "n": "Yusuf (Erkak)", "ar": "مَاذَا يَقُولُ الْأَطِبَّاءُ؟", "uz": "Shifokorlar nima deyishadi?"}, {"t": 746, "s": "luli", "n": "Luli (Ayol)", "ar": "الْأَطِبَّاءُ يَقُولُونَ دَائِمًا: الْفُطُورُ هُوَ الْوَجْبَةُ الْأَهَمُّ لِلصِّحَّةِ: يَجِبُ أَنْ تَأْكُلَ فُطُورًا كَبِيرًا مِثْلَ الْمَلِكِ، وَغَدَاءً مُتَوَسِّطًا مِثْلَ الْأَمِيرِ، وَعَشَاءً صَغِيرًا مِثْلَ الْفَقِيرِ.", "uz": "Shifokorlar doim shunday deyishadi: nonushta sog'liq uchun eng muhim taom; nonushtani qirol kabi katta, tushlikni shahzoda kabi o'rtacha, kechki ovqatni esa kambag'al kabi kichik yeyish kerak."}, {"t": 761, "s": "yusuf", "n": "Yusuf (Erkak)", "ar": "هَكَذَا يَقُولُونَ: الْمَلِكُ وَالْأَمِيرُ وَالْفَقِيرُ؟", "uz": "Shunday deyishadimi: qirol, shahzoda va kambag'al?"}, {"t": 764, "s": "luli", "n": "Luli (Ayol)", "ar": "نَعَمْ، هَذَا مَثَلٌ مَشْهُورٌ جِدًّا، لِأَنَّ الْجِسْمَ يَحْرِقُ الطَّعَامَ فِي الصَّبَاحِ وَفِي الظُّهْرِ، وَلَكِنْ فِي اللَّيْلِ الْجِسْمُ يُخَزِّنُ الطَّعَامَ. إِذَا أَكَلْتَ عَشَاءً كَبِيرًا وَنِمْتَ سَوْفَ يَزْدَادُ وَزْنُكَ، سَوْفَ تُصْبِحُ سَمِينًا، وَسَوْفَ تَشْعُرُ بِالتَّعَبِ فِي الْيَوْمِ التَّالِي.", "uz": "Ha, bu juda mashhur maqol, chunki tana ertalab va tushda ovqatni yoqadi (sarflaydi), tunda esa tana ovqatni zaxira qilib yig'adi. Agar katta kechki ovqat yeb uxlasang, vazning ortadi, semirib ketasan va ertasi kuni charchoq his qilasan."}, {"t": 784, "s": "yusuf", "n": "Yusuf (Erkak)", "ar": "هَذَا الْكَلَامُ يُخِيفُنِي قَلِيلًا، أَنَا لَا أُرِيدُ أَنْ يَزْدَادَ وَزْنِي وَلَا أُرِيدُ أَنْ أَكُونَ مُتْعَبًا وَمَرِيضًا.", "uz": "Bu gaplar meni biroz qo'rqityapti, men vaznim ortishini ham, charchagan va kasal bo'lishni ham xohlamayman."}, {"t": 792, "s": "luli", "n": "Luli (Ayol)", "ar": "لِذَلِكَ أَنَا أَقُولُ لَكَ وَلِجَمِيعِ الْأَصْدِقَاءِ: اهْتَمُّوا بِالْفُطُورِ! حَتَّى لَوْ كُنْتُمْ فِي عَجَلَةٍ، كُلُوا شَيْئًا صَغِيرًا وَمُفِيدًا: مَوْزَةً أَوْ تُفَّاحَةً أَوْ زَبَادِي قَبْلَ أَنْ تَذْهَبُوا إِلَى الْعَمَلِ، وَفِي الْمَسَاءِ لَا تَأْكُلُوا كَثِيرًا.", "uz": "Shuning uchun senga va barcha do'stlarga aytaman: nonushtaga e'tibor bering! Hatto shoshilib turgan bo'lsangiz ham, ishga ketishdan oldin kichik va foydali biror narsa — banan, olma yoki yogurt yeng, kechqurun esa ko'p yemang."}, {"t": 809, "s": "yusuf", "n": "Yusuf (Erkak)", "ar": "طَيِّبٌ يَا لُولِي، أَنَا سَوْفَ أُحَاوِلُ. أَنَا سَوْفَ أَسْتَيْقِظُ مُبَكِّرًا عَشْرَ دَقَائِقَ وَأُحَاوِلُ أَنْ آكُلَ مَوْزَةً وَأَشْرَبَ الْقَهْوَةَ فِي هُدُوءٍ، وَلَنْ آكُلَ وَجْبَةَ عَشَاءٍ ثَقِيلَةً جِدًّا، سَأُحَاوِلُ أَنْ آكُلَ السَّلَطَةَ أَحْيَانًا.", "uz": "Xo'p, Luli, men harakat qilib ko'raman. O'n daqiqa barvaqtroq uyg'onib, banan yeyishga va xotirjam qahva ichishga harakat qilaman, juda og'ir kechki ovqat yemayman, ba'zan salat yeyishga harakat qilaman."}, {"t": 825, "s": "luli", "n": "Luli (Ayol)", "ar": "هَذَا انْتِصَارٌ كَبِيرٌ لِي! هَلْ هَذَا يَعْنِي أَنَّنِي فُزْتُ فِي هَذَا النِّقَاشِ؟ هَلْ لُولِي وَفَرِيقُ الْفُطُورِ هُمُ الْفَائِزُونَ؟", "uz": "Bu men uchun katta g'alaba! Bu munozarada men yutdim deganimi? Luli va nonushta jamoasi g'olib bo'ldimi?"}, {"t": 835, "s": "yusuf", "n": "Yusuf (Erkak)", "ar": "لَا لَا، لَمْ تَفُوزِي! نَحْنُ فَقَطْ نَتَّفِقُ أَنَّ الصِّحَّةَ مُهِمَّةٌ، وَلَكِنْ فِي قَلْبِي أَنَا مَا زِلْتُ أُحِبُّ الْعَشَاءَ أَكْثَرَ. أَنَا أُحِبُّ طَعَامَ اللَّيْلِ، أُحِبُّ اللَّحْمَ وَالْبِيتْزَا وَالْجُلُوسَ أَمَامَ التِّلْفَازِ. أَنَا سَأَكُونُ حَذِرًا وَلَكِنَّنِي لَنْ أَتْرُكَ فَرِيقِي.", "uz": "Yo'q-yo'q, yutmading! Biz shunchaki sog'liq muhim ekaniga kelishdik, ammo qalbimda men hanuz kechki ovqatni ko'proq yaxshi ko'raman. Tungi taomni, go'sht va pitsani, televizor qarshisida o'tirishni yaxshi ko'raman. Ehtiyotkor bo'laman, lekin jamoamni tark etmayman."}, {"t": 855, "s": "luli", "n": "Luli (Ayol)", "ar": "حَسَنًا يَا يُوسُفُ، أَنَا أَحْتَرِمُ رَأْيَكَ، وَأَعْتَقِدُ أَنَّ النِّقَاشَ الْيَوْمَ كَانَ مُفِيدًا وَمُمْتِعًا جِدًّا. نَحْنُ تَكَلَّمْنَا عَنِ الْكَثِيرِ مِنَ الْأَشْيَاءِ الْمُهِمَّةِ وَاسْتَخْدَمْنَا كَلِمَاتٍ عَرَبِيَّةً كَثِيرَةً.", "uz": "Yaxshi, Yusuf, fikringni hurmat qilaman va bugungi munozara juda foydali hamda qiziqarli bo'ldi deb o'ylayman. Biz ko'plab muhim narsalar haqida gaplashdik va ko'p arabcha so'zlarni ishlatdik."}, {"t": 870, "s": "yusuf", "n": "Yusuf (Erkak)", "ar": "نَعَمْ، تَكَلَّمْنَا عَنْ أَطْعِمَةٍ مُخْتَلِفَةٍ وَعَنْ أَوْقَاتِ الْيَوْمِ وَعَنِ الْعَائِلَةِ وَالصِّحَّةِ. يَا أَصْدِقَاءُ هَلِ اسْتَمْتَعْتُمْ بِهَذَا النِّقَاشِ؟ قَبْلَ أَنْ نُنْهِيَ الْحَلْقَةَ دَعُونَا نُلَخِّصُ كُلَّ الْأَفْكَارِ وَالْكَلِمَاتِ الْمُهِمَّةِ الَّتِي اسْتَخْدَمْنَاهَا الْيَوْمَ فِي هَذَا التَّحَدِّي.", "uz": "Ha, turli taomlar, kunning vaqtlari, oila va sog'liq haqida suhbatlashdik. Do'stlar, bu munozaradan zavq oldingizmi? Sonni yakunlashdan oldin bugungi bellashuvda ishlatgan barcha muhim fikr va so'zlarimizni xulosa qilib olaylik."}, {"t": 888, "s": "luli", "n": "Luli (Ayol)", "ar": "فِكْرَةٌ مُمْتَازَةٌ. التَّلْخِيصُ دَائِمًا يُسَاعِدُ عَلَى تَذَكُّرِ الْكَلِمَاتِ الْجَدِيدَةِ. دَعُونَا نَبْدَأُ بِفَرِيقِي، فَرِيقِ الْفُطُورِ.", "uz": "Ajoyib fikr, xulosa qilish har doim yangi so'zlarni eslab qolishga yordam beradi. Keling, mening jamoam — nonushta jamoasidan boshlaylik."}, {"t": 897, "s": "yusuf", "n": "Yusuf (Erkak)", "ar": "حَسَنًا، لُولِي قَالَتْ أَنَّ الْفُطُورَ فِي الصَّبَاحِ مُهِمٌّ جِدًّا لِأَنَّهُ يُعْطِي الْجِسْمَ طَاقَةً، وَكَلِمَةُ طَاقَةٍ يَعْنِي قُوَّةً وَنَشَاطًا لِكَيْ نَعْمَلَ وَنَدْرُسَ.", "uz": "Yaxshi: Luli ertalabki nonushta juda muhim, chunki u tanaga energiya beradi dedi; «toqa» (energiya) so'zi ishlashimiz va o'qishimiz uchun kuch-quvvat va tetiklik demakdir."}, {"t": 909, "s": "luli", "n": "Luli (Ayol)", "ar": "وَقَالَتْ لُولِي إِنَّ الْفُطُورَ يَجِبُ أَنْ يَكُونَ طَعَامًا صِحِّيًّا وَمُفِيدًا مِثْلَ الْخُبْزِ وَالْجُبْنِ وَالْبَيْضِ وَالْخَضْرَوَاتِ، وَهَذِهِ الْأَطْعِمَةُ تَجْعَلُنَا مُسْتَعِدِّينَ لِلْيَوْمِ.", "uz": "Va Luli aytdiki, nonushta non, pishloq, tuxum va sabzavotlar kabi sog'lom va foydali taom bo'lishi kerak, bu taomlar bizni kunga tayyor qiladi."}, {"t": 922, "s": "yusuf", "n": "Yusuf (Erkak)", "ar": "ثُمَّ جَاءَ دَوْرِي، فَرِيقُ الْعَشَاءِ. أَنَا قُلْتُ إِنَّ الْعَشَاءَ فِي الْمَسَاءِ أَوْ فِي اللَّيْلِ هُوَ الْأَهَمُّ، لِمَاذَا؟ لِأَنَّهُ وَقْتُ الرَّاحَةِ بَعْدَ التَّعَبِ.", "uz": "So'ngra mening navbatim - kechki ovqat jamoasi keldi. Men kechqurun yoki tungi ovqat eng muhimi dedim, nega? Chunki u charchoqdan keyingi dam olish vaqti."}, {"t": 933, "s": "luli", "n": "Luli (Ayol)", "ar": "وَلَكِنَّ يُوسُفَ يُحِبُّ أَنْ يَأْكُلَ طَعَامًا ثَقِيلًا فِي الْعَشَاءِ مِثْلَ اللَّحْمِ وَالدَّجَاجِ وَالْأَرُزِّ وَالْبِيتْزَا، وَنَحْنُ تَعَلَّمْنَا الْيَوْمَ أَنَّ الطَّعَامَ الثَّقِيلَ فِي اللَّيْلِ فِكْرَةٌ سَيِّئَةٌ لِأَنَّنَا نَنَامُ بَعْدَهُ وَلَا نَتَحَرَّكُ.", "uz": "Lekin Yusuf kechki ovqatda go'sht, tovuq, guruch va pitsa kabi og'ir taom yeyishni yaxshi ko'radi, biz esa bugun tunda og'ir taom yeyish yomon fikr ekanini o'rgandik, chunki undan keyin uxlaymiz va harakatlanmaymiz."}, {"t": 949, "s": "yusuf", "n": "Yusuf (Erkak)", "ar": "وَلُولِي نَصَحَتْنِي وَنَصَحَتْكُمْ أَنْ تَأْكُلُوا طَعَامًا خَفِيفًا فِي الْمَسَاءِ؛ طَعَامٌ خَفِيفٌ يَعْنِي طَعَامًا صَغِيرًا وَمُرِيحًا لِلْمَعِدَةِ مِثْلَ الشُّورَبَةِ أَوِ السَّلَطَةِ أَوِ الزَّبَادِي.", "uz": "Luli esa menga va sizlarga kechqurun yengil taom yeyishni maslahat berdi; yengil taom — sho'rva, salat yoki yogurt kabi oshqozon uchun kichik va qulay taom demakdir."}, {"t": 962, "s": "luli", "n": "Luli (Ayol)", "ar": "وَتَكَلَّمْنَا أَيْضًا عَنْ شَيْءٍ جَمِيلٍ جِدًّا وَهُوَ الْعَائِلَةُ: يُوسُفُ قَالَ إِنَّ الْعَشَاءَ هُوَ وَقْتُ الْعَائِلَةِ فِي أَيَّامِ الْعَمَلِ، وَأَنَا قُلْتُ إِنَّ الْفُطُورَ هُوَ وَقْتُ الْعَائِلَةِ الْجَمِيلُ فِي يَوْمِ الْإِجَازَةِ أَوْ يَوْمِ الْعُطْلَةِ.", "uz": "Shuningdek, yana bir juda go'zal narsa — oila haqida gaplashdik: Yusuf ish kunlarida kechki ovqat oila vaqti ekanini aytdi, men esa dam olish yoki ta'til kunida nonushta go'zal oila vaqti ekanini aytdim."}, {"t": 978, "s": "yusuf", "n": "Yusuf (Erkak)", "ar": "وَفِي يَوْمِ الْإِجَازَةِ نَحْنُ نَأْكُلُ طَعَامًا مُمَيَّزًا مِثْلَ الْفُولِ الْمُدَمَّسِ وَالْفَلَافِلِ وَالزَّيْتِ وَالزَّعْتَرِ، وَكُلُّنَا اتَّفَقْنَا أَنَّ هَذَا الْفُطُورَ هُوَ مِنْ أَجْمَلِ الْأَوْقَاتِ.", "uz": "Dam olish kunida esa dimlangan ful, falafel, zaytun moyi va za'tar kabi o'zgacha taomlar yeymiz va hammamiz bu nonushta eng go'zal damlardan biri ekaniga qo'shildik."}, {"t": 991, "s": "luli", "n": "Luli (Ayol)", "ar": "وَفِي النِّهَايَةِ تَعَلَّمْنَا مَثَلًا يَقُولُ: كُلِ الْفُطُورَ مِثْلَ الْمَلِكِ، وَالْغَدَاءَ مِثْلَ الْأَمِيرِ، وَالْعَشَاءَ مِثْلَ الْفَقِيرِ، لِكَيْ نُحَافِظَ عَلَى صِحَّتِنَا.", "uz": "Va nihoyat, sog'lig'imizni asrashimiz uchun: «Nonushtani qirol kabi, tushlikni shahzoda kabi, kechki ovqatni esa kambag'al kabi ye» degan maqolni o'rgandik."}, {"t": 1003, "s": "yusuf", "n": "Yusuf (Erkak)", "ar": "تَلْخِيصٌ مُمْتَازٌ يَا لُولِي! أَنَا مُتَأَكِّدٌ أَنَّ الْمُسْتَمِعِينَ الْآنَ يَعْرِفُونَ كَيْفَ يَتَكَلَّمُونَ عَنْ طَعَامِهِمْ فِي الصَّبَاحِ وَفِي الْمَسَاءِ بِاللُّغَةِ الْعَرَبِيَّةِ بِسُهُولَةٍ تَامَّةٍ.", "uz": "A'lo xulosa, Luli! Ishonchim komilki, tinglovchilar endi ertalabki va kechki taomlari haqida arab tilida bemalol gapira olishadi."}, {"t": 1015, "s": "luli", "n": "Luli (Ayol)", "ar": "نَعَمْ، لَقَدِ اسْتَخْدَمْنَا كَلِمَاتٍ بَسِيطَةً وَجُمَلًا قَصِيرَةً وَوَاضِحَةً. أَصْدِقَائِي الْمُسْتَمِعِينَ، اسْتَمِعُوا إِلَى هَذَا النِّقَاشِ مَرَّةً ثَانِيَةً أَوْ ثَالِثَةً، اسْتَمِعُوا إِلَيْهِ وَأَنْتُمْ فِي السَّيَّارَةِ ذَاهِبُونَ إِلَى الْعَمَلِ، أَوْ وَأَنْتُمْ تَجْلِسُونَ فِي الْبَيْتِ فِي الْمَسَاءِ. التَّكْرَارُ مُهِمٌّ جِدًّا لِتَعَلُّمِ اللُّغَةِ.", "uz": "Ha, biz sodda so'zlar hamda qisqa va tushunarli gaplardan foydalandik. Aziz tinglovchi do'stlarim, ushbu munozarani ikkinchi yoki uchinchi marta ham tinglang; ishga mashinada ketayotganingizda yoki kechqurun uyda o'tirganingizda tinglang — til o'rganish uchun takrorlash juda muhim."}, {"t": 1038, "s": "yusuf", "n": "Yusuf (Erkak)", "ar": "وَالْآنَ جَاءَ دَوْرُكُمْ! نَحْنُ نُرِيدُ أَنْ نَسْمَعَ مِنْكُمْ، نَحْنُ نُرِيدُ أَنْ نَعْرِفَ مَنْ هُوَ الْفَائِزُ فِي هَذَا النِّقَاشِ. اكْتُبُوا لَنَا فِي التَّعْلِيقَاتِ أَوْ أَرْسِلُوا لَنَا رِسَالَةً.", "uz": "Endi esa sizning navbatingiz keldi! Sizlardan eshitishni xohlaymiz, bu bahsda kim g'olib ekanini bilishni istaymiz. Izohlarda bizga yozing yoki xabar yuboring."}, {"t": 1050, "s": "luli", "n": "Luli (Ayol)", "ar": "نَعَمْ، اكْتُبُوا فِي التَّعْلِيقَاتِ: هَلْ أَنْتُمْ فَرِيقُ الْفُطُورِ أَمْ أَنْتُمْ فَرِيقُ الْعَشَاءِ، وَلِمَاذَا؟ اكْتُبُوا جُمَلًا بَسِيطَةً، مَثَلًا: أَنَا فَرِيقُ الْفُطُورِ لِأَنَّنِي أُحِبُّ الْبَيْضَ وَالنَّشَاطَ، أَوْ أَنَا فَرِيقُ الْعَشَاءِ لِأَنَّنِي أُحِبُّ الرَّاحَةَ وَالْبِيتْزَا.", "uz": "Ha, izohlarda yozing: siz nonushta jamoasimisiz yoki kechki ovqat jamoasimi, va nima uchun? Sodda gaplar yozing, masalan: «Men nonushta jamoasiman, chunki tuxum va tetiklikni yaxshi ko'raman» yoki «Men kechki ovqat jamoasiman, chunki dam olish va pitsani yaxshi ko'raman»."}, {"t": 1070, "s": "yusuf", "n": "Yusuf (Erkak)", "ar": "نَحْنُ نَقْرَأُ كُلَّ التَّعْلِيقَاتِ وَنَحْنُ سُعَدَاءُ جِدًّا بِتَوَاصُلِكُمْ مَعَنَا. شُكْرًا لَكُمْ عَلَى وَقْتِكُمْ وَاسْتِمَاعِكُمْ لَنَا الْيَوْمَ فِي هَذَا التَّحَدِّي.", "uz": "Biz barcha izohlarni o'qiymiz va biz bilan muloqotda bo'lganingizdan juda xursandmiz. Vaqtingiz va bugungi bellashuvimizni tinglaganingiz uchun rahmat!"}, {"t": 1080, "s": "luli", "n": "Luli (Ayol)", "ar": "أَنْتُمْ رَائِعُونَ وَمُمْتَازُونَ لِأَنَّكُمْ تَسْتَمِرُّونَ فِي تَعَلُّمِ اللُّغَةِ الْعَرَبِيَّةِ. لَا تَتَوَقَّفُوا، اسْتَمِرُّوا فِي الِاسْتِمَاعِ وَالتَّدْرِيبِ كُلَّ يَوْمٍ. اللُّغَةُ الْعَرَبِيَّةُ لُغَةٌ جَمِيلَةٌ وَأَنْتُمْ فِي الطَّرِيقِ الصَّحِيحِ.", "uz": "Sizlar ajoyib va a'losiz, chunki arab tilini o'rganishda davom etyapsiz. To'xtamang, har kuni tinglash va mashq qilishda davom eting; arab tili go'zal tildir va siz to'g'ri yo'ldasiz."}, {"t": 1095, "s": "yusuf", "n": "Yusuf (Erkak)", "ar": "نَرَاكُمْ قَرِيبًا فِي حَلْقَةٍ جَدِيدَةٍ مِنَ الْبُودْ كَاسْت مَعَ مَوْضُوعٍ جَدِيدٍ وَمُنَاقَشَةٍ جَدِيدَةٍ، وَإِلَى ذَلِكَ الْوَقْتِ أَتَمَنَّى لَكُمْ فُطُورًا لَذِيذًا وَعَشَاءً لَذِيذًا أَيْضًا.", "uz": "Tez orada podkastning yangi sonida, yangi mavzu va yangi munozara bilan ko'rishguncha! Ungacha sizlarga mazali nonushta va mazali kechki ovqat tilayman."}, {"t": 1109, "s": "luli", "n": "Luli (Ayol)", "ar": "إِلَى اللِّقَاءِ يَا أَصْدِقَاءُ، مَعَ السَّلَامَةِ!", "uz": "Ko'rishguncha, do'stlar, xayr!"}, {"t": 1112, "s": "yusuf", "n": "Yusuf (Erkak)", "ar": "فِي أَمَانِ اللهِ، مَعَ السَّلَامَةِ!", "uz": "Allohning panohida bo'ling, xayr!"}], "vocabulary": [{"ar": "الْفُطُورُ / الْعَشَاءُ", "uz": "Nonushta / Kechki ovqat"}, {"ar": "مُنَافَسَةٌ / تَحَدٍّ", "uz": "Musobaqa / Bellashuv"}, {"ar": "طَاقَةٌ (قُوَّةٌ وَنَشَاطٌ)", "uz": "Energiya (kuch-quvvat va tetiklik)"}, {"ar": "مَعِدَةٌ فَارِغَةٌ", "uz": "Bo'sh oshqozon"}, {"ar": "فِي عَجَلَةٍ", "uz": "Shoshilib / shoshqaloqlikda"}, {"ar": "الْجُبْنُ الْأَبْيَضُ / الْبَيْضُ", "uz": "Oq pishloq / Tuxum"}, {"ar": "الدَّجَاجُ الْمُحَمَّرُ", "uz": "Qovurilgan tovuq"}, {"ar": "طَعَامٌ ثَقِيلٌ / خَفِيفٌ", "uz": "Og'ir taom / Yengil taom"}, {"ar": "هَضْمُ الطَّعَامِ", "uz": "Ovqat hazm qilish"}, {"ar": "عُلْبَةُ زَبَادِي", "uz": "Bir quti yogurt (qatiq)"}, {"ar": "شَيْءٌ اجْتِمَاعِيٌّ", "uz": "Ijtimoiy jihat / jamoaviy holat"}, {"ar": "يَوْمُ الْإِجَازَةِ / الْعُطْلَةِ", "uz": "Dam olish / ta'til kuni"}, {"ar": "الْفُولُ الْمُدَمَّسُ", "uz": "Dimlangan ful (arabcha loviya taomi)"}, {"ar": "الْفَلَافِلُ الْمُقَرْمِشَةُ", "uz": "Qarsildoq falafel"}, {"ar": "الزَّعْتَرُ وَزَيْتُ الزَّيْتُونِ", "uz": "Za'tar va zaytun moyi"}, {"ar": "يَزْدَادُ وَزْنُكَ", "uz": "Vazning ortadi"}, {"ar": "عَنِيدٌ / انْتِصَارٌ كَبِيرٌ", "uz": "O'jar / Katta g'alaba"}, {"ar": "التَّلْخِيصُ / التَّكْرَارُ", "uz": "Xulosa qilish / Takrorlash"}]}]}</script>
+
+  <script>
+    /* =========================================================================
+       KUNDALIK HIKMATLAR
+       ========================================================================= */
+    const BOOK_WISDOMS = [
+      { ar: "آفَةُ الْعِلْمِ النِّسْيَانُ.", tr: "“Ilmning ofati unutuvchanlikdir.”" },
+      { ar: "الْعِلْمُ صَيْدٌ وَضَبْطُهُ قَيْدٌ.", tr: "“Ilm bir ovdir, uni tutib saqlash esa yozib qo‘yish bilandir.”" },
+      { ar: "الْبَعِيدُ عَنِ الْعَيْنِ بَعِيدٌ عَنِ الْقَلْبِ.", tr: "“Ko‘zdan uzoq bo‘lgan — qalbdan ham uzoq bo‘ladi.”" },
+      { ar: "الْعَاقِلُ مَنْ عَقَلَ لِسَانَهُ.", tr: "“Aqlli odam — tilini tiya olgan kishidir.”" },
+      { ar: "أَدَبُ الْمَرْءِ خَيْرٌ مِنْ ذَهَبِهِ.", tr: "“Kishining odobi oltinidan yaxshiroqdir.”" },
+      { ar: "العِلْمُ فِي الصِّغَرِ كَالنَّقْشِ عَلَى الْحَجَرِ.", tr: "“Yoshlikda o‘rganilgan ilm toshga o‘yilgan naqsh kabidir.”" },
+      { ar: "السُّكُوتُ عَلَامَةُ الرِّضَاءِ.", tr: "“Sukut — rozilik alomatidir.”" },
+      { ar: "بَرَكَةُ الْعُمْرِ فِي حُسْنِ الْعَمَلِ.", tr: "“Umrning barakasi go‘zal amaldadir.”" }
+    ];
+    const WISDOM_IDX_KEY = "manhaj_top_wisdom_idx_v3";
+    let currentWisdomIdx = 0;
+
+    function syncWisdomVisibility() {
+      const banner = document.getElementById("topWisdomBanner");
+      const isBooksScreen = document.getElementById("screenBooks")?.classList.contains("active");
+      if (banner) banner.style.display = isBooksScreen ? "block" : "none";
+    }
+    function pickNextWisdomIndex() {
+      const prev = parseInt(localStorage.getItem(WISDOM_IDX_KEY) || "-1", 10);
+      let next = Math.floor(Math.random() * BOOK_WISDOMS.length);
+      if (BOOK_WISDOMS.length > 1 && next === prev) next = (prev + 1) % BOOK_WISDOMS.length;
+      localStorage.setItem(WISDOM_IDX_KEY, String(next));
+      return next;
+    }
+    function renderTopWisdom() {
+      const w = BOOK_WISDOMS[currentWisdomIdx] || BOOK_WISDOMS[0];
+      const arEl = document.getElementById("topWisdomAr");
+      const uzEl = document.getElementById("topWisdomUz");
+      const badgeEl = document.getElementById("wisdomBadgeLabel");
+      if (badgeEl) badgeEl.textContent = `✦ ${tStr("KUNDALIK HIKMAT")} #${currentWisdomIdx + 1}/${BOOK_WISDOMS.length}`;
+      if (arEl) arEl.textContent = w.ar;
+      if (uzEl) uzEl.textContent = tStr(w.tr);
+    }
+    function cycleTopWisdom(animated = true) {
+      currentWisdomIdx = pickNextWisdomIndex();
+      const grid = document.getElementById("wisdomContentGrid");
+      if (!animated || !grid) { renderTopWisdom(); return; }
+      grid.classList.add("is-fading");
+      setTimeout(() => { renderTopWisdom(); grid.classList.remove("is-fading"); }, 170);
+    }
+
+    /* =========================================================================
+       1. MANHAJ (KITOBLAR) BO'LIMI — QULFLANGAN VA NOMI YASHIRILGAN
+       ========================================================================= */
+    function renderBooks() {
+      const wrap = document.getElementById("booksList");
+      if (!wrap) return;
+      wrap.innerHTML = `
+        <div class="book-showcase-card locked-book">
+          <div class="book-banner geo-pattern">
+            <span class="book-badge-tag">🔒 ${tStr("Yopiq bo‘lim")}</span>
+            <h2 class="book-banner-title">🔒 ••••••••••••••••</h2>
+            <div class="book-banner-ar">الْقِسْمُ مُقْفَلٌ حَالِيًّا</div>
+          </div>
+          <div class="book-body">
+            <div class="book-tags">
+              <span class="mini-tag">🔒 ${tStr("Kitob nomi yashirilgan")}</span>
+              <span class="mini-tag">${tStr("Faqat admin ruxsati bilan")}</span>
+            </div>
+            <p class="section-sub" style="margin-bottom:4px;">
+              ${tStr("Manhaj bo‘limi hozircha qulflangan. Pastdagi «Videolar» bo‘limidagi podkast darsidan foydalanishingiz mumkin.")}
+            </p>
+            <button type="button" class="book-open-btn" disabled>
+              🔒 ${tStr("Manhaj bo‘limi qulflangan")}
+            </button>
+          </div>
+        </div>
+      `;
+    }
+
+    /* =========================================================================
+       2. VIDEOLAR BO'LIMI — PODKAST VA MULTFILM + LULI VA YUSUF MUNOZARASI (72 QISM)
+       ========================================================================= */
+    function selectVideoTab(tab) {
+      const podBtn = document.getElementById("catPodcastBtn");
+      const carBtn = document.getElementById("catCartoonBtn");
+      const podSec = document.getElementById("podcastPostSection");
+      const carSec = document.getElementById("cartoonEmptySection");
+      if (tab === "cartoon") {
+        podBtn?.classList.remove("active");
+        carBtn?.classList.add("active");
+        if (podSec) podSec.style.display = "none";
+        if (carSec) carSec.style.display = "block";
+        pausePodcastMedia();
+      } else {
+        carBtn?.classList.remove("active");
+        podBtn?.classList.add("active");
+        if (podSec) podSec.style.display = "grid";
+        if (carSec) carSec.style.display = "none";
+      }
+    }
+
+    function toggleMySavedWordsDrawer() {
+      const el = document.getElementById("vdSavedWordsDrawer");
+      if (!el) return;
+      el.style.display = el.style.display === "none" ? "block" : "none";
+      const wrap = document.getElementById("vdSavedWordsList");
+      if (wrap) {
+        wrap.innerHTML = vocabulary.map(v => `
+          <div style="display:flex;justify-content:space-between;align-items:center;padding:6px 0;border-bottom:1px dashed var(--border);gap:8px;">
+            <span style="font-size:12.5px;font-weight:700;">${tStr(v.uz)}</span>
+            <span class="ar-text" style="font-size:18px;font-weight:700;color:var(--accent);cursor:pointer;" onclick="speakWord('${v.ar.replace(/'/g, "\\'")}')">🔊 ${v.ar}</span>
+          </div>
+        `).join("");
+      }
+    }
+
+    let episodes = [];
+    let cues = [];
+    let vocabulary = [];
+    let currentEpisodeId = "luli-yusuf-breakfast-dinner";
+    let fallbackDuration = 1116;
+
+    function updateTabLabels() {
+      const tabD = document.getElementById("tabDialog");
+      const tabV = document.getElementById("tabVocab");
+      if (tabD) tabD.textContent = `📜 ${tStr("To‘liq dialog")} (${cues.length} ${tStr("qism")})`;
+      if (tabV) tabV.textContent = `📚 ${tStr("Asosiy lug‘at")} (${vocabulary.length} ${tStr("ta")})`;
+    }
+
+    function updateSavedWordsBadge() {
+      const cntEl = document.getElementById("vdMyWordsCount");
+      if (cntEl) cntEl.textContent = String(vocabulary.length);
+    }
+
+    function applyEpisodeData(ep) {
+      if (!ep) return;
+      currentEpisodeId = ep.id || currentEpisodeId;
+      cues = Array.isArray(ep.cues) ? ep.cues : [];
+      vocabulary = Array.isArray(ep.vocabulary) ? ep.vocabulary : [];
+      fallbackDuration = ep.fallbackDuration || fallbackDuration;
+
+      const badgeEl = document.getElementById("podEpisodeBadge");
+      const titleEl = document.getElementById("podEpisodeTitle");
+      const titleArEl = document.getElementById("podEpisodeTitleAr");
+      if (badgeEl && ep.badge) badgeEl.textContent = tStr(ep.badge);
+      if (titleEl && ep.title) titleEl.textContent = tStr(ep.title);
+      if (titleArEl && ep.titleAr) titleArEl.textContent = ep.titleAr;
+
+      if (vid && ep.videoUrl && vid.getAttribute("src") !== ep.videoUrl) {
+        vid.setAttribute("src", ep.videoUrl);
+      }
+      if (aud && ep.audioUrl && aud.getAttribute("src") !== ep.audioUrl) {
+        aud.setAttribute("src", ep.audioUrl);
+      }
+
+      activeIdx = 0;
+      lastWordIdx = -1;
+      stopLoop();
+      updateSavedWordsBadge();
+      updateTabLabels();
+
+      if (cues.length > 0) {
+        const spk = document.getElementById("liveSpk");
+        if (spk) {
+          spk.textContent = tStr(cues[0].n);
+          spk.className = `spk-pill ${cues[0].s}`;
+        }
+        const lt = document.getElementById("liveTime");
+        if (lt) lt.textContent = fmt(cues[0].t);
+        if (liveUz) liveUz.textContent = tStr(cues[0].uz);
+        renderLiveWords(0);
+      }
+      renderDialogList();
+      renderVocabList();
+    }
+
+    function loadPodcastsData() {
+      try {
+        const data = JSON.parse(document.getElementById("podcastsData").textContent);
+        episodes = Array.isArray(data.episodes) ? data.episodes : [];
+        const target = episodes.find(e => e.id === data.defaultEpisodeId) || episodes[0];
+        if (target) applyEpisodeData(target);
+      } catch (err) {
+        console.warn("Podkast ma'lumotlari o'qilmadi:", err);
+      }
+    }
+
+    const vid = document.getElementById('vid');
+    const aud = document.getElementById('aud');
+    const list = document.getElementById('list');
+    const vocabGrid = document.getElementById('vocabGrid');
+    const liveBox = document.getElementById('liveBox');
+    const liveAr = document.getElementById('liveAr');
+    const liveUz = document.getElementById('liveUz');
+    const loopBanner = document.getElementById('loopBanner');
+    const loopInfo = document.getElementById('loopInfo');
+    const btnPlayPause = document.getElementById('btnPlayPause');
+
+    let activeIdx = 0;
+    let lastWordIdx = -1;
+    let loopIdx = -1;
+    let remainingLoops = 0;
+
+    let showSub = true;
+    let showTrans = true;
+    let showHarakat = true;
+
+    const stripHarakat = str => str.replace(/[\u064B-\u065F\u0670]/g, '');
+    const formatAr = str => showHarakat ? str : stripHarakat(str);
+    const fmt = s => `${Math.floor(s / 60).toString().padStart(2, '0')}:${Math.floor(s % 60).toString().padStart(2, '0')}`;
+
+    function getCueEnd(i) {
+      return i < cues.length - 1 ? cues[i + 1].t : (vid.duration || fallbackDuration);
+    }
+
+    function pausePodcastMedia() {
+      if (vid && !vid.paused) vid.pause();
+      if (aud && !aud.paused) aud.pause();
+    }
+
+    function renderLiveWords(idx) {
+      if (!liveAr) return;
+      const c = cues[idx];
+      const words = formatAr(c.ar).split(/\s+/);
+      const startT = c.t;
+      const endT = getCueEnd(idx);
+      const dur = Math.max(0.5, endT - startT);
+
+      const weights = words.map(w => Math.max(2, stripHarakat(w).length));
+      const totalW = weights.reduce((a, b) => a + b, 0);
+      let acc = 0;
+
+      liveAr.innerHTML = words.map((w, wi) => {
+        const wTime = startT + (acc / totalW) * dur;
+        acc += weights[wi];
+        return `<span clas
