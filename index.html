@@ -1,68 +1,127 @@
 <!DOCTYPE html>
-<html lang="uz" data-theme="sepia">
+<html lang="uz" data-theme="sepia" data-font="amiri" data-script="latin">
 <head>
   <meta charset="UTF-8" />
-  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-  <title>Arab Podkast Platformasi</title>
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no" />
+  <title>Arab tili platformasi</title>
+
+  <meta name="mobile-web-app-capable" content="yes" />
+  <meta name="apple-mobile-web-app-capable" content="yes" />
+  <meta name="apple-mobile-web-app-status-bar-style" content="black-translucent" />
+  <meta name="apple-mobile-web-app-title" content="Arab tili" />
+  <meta name="theme-color" content="#8E4B16" />
+
+  <script>
+    (function createHomeScreenShortcutIcon() {
+      const canvas = document.createElement("canvas");
+      canvas.width = 512;
+      canvas.height = 512;
+      const ctx = canvas.getContext("2d");
+
+      const bgGrad = ctx.createLinearGradient(0, 0, 512, 512);
+      bgGrad.addColorStop(0, "#A45B18");
+      bgGrad.addColorStop(0.55, "#7E410E");
+      bgGrad.addColorStop(1, "#4A2406");
+      ctx.fillStyle = bgGrad;
+      ctx.fillRect(0, 0, 512, 512);
+
+      ctx.save();
+      ctx.strokeStyle = "rgba(255, 240, 196, 0.16)";
+      ctx.lineWidth = 3;
+      const step = 64;
+      for (let i = -512; i < 1024; i += step) {
+        ctx.beginPath();
+        ctx.moveTo(i, 0);
+        ctx.lineTo(i + 512, 512);
+        ctx.stroke();
+
+        ctx.beginPath();
+        ctx.moveTo(i + 512, 0);
+        ctx.lineTo(i, 512);
+        ctx.stroke();
+      }
+      ctx.restore();
+
+      ctx.save();
+      ctx.translate(256, 256);
+      ctx.rotate(Math.PI / 4);
+      ctx.strokeStyle = "rgba(255, 224, 148, 0.45)";
+      ctx.lineWidth = 5;
+      ctx.strokeRect(-122, -122, 244, 244);
+
+      ctx.strokeStyle = "rgba(255, 224, 148, 0.22)";
+      ctx.lineWidth = 2.5;
+      ctx.strokeRect(-142, -142, 284, 284);
+      ctx.restore();
+
+      ctx.strokeStyle = "rgba(255, 232, 175, 0.45)";
+      ctx.lineWidth = 6;
+      ctx.strokeRect(20, 20, 472, 472);
+
+      ctx.fillStyle = "#FFF9E6";
+      ctx.shadowColor = "rgba(0, 0, 0, 0.45)";
+      ctx.shadowBlur = 18;
+      ctx.shadowOffsetY = 6;
+      ctx.font = "700 230px 'Amiri', 'Noto Naskh Arabic', serif";
+      ctx.textAlign = "center";
+      ctx.textBaseline = "middle";
+      ctx.fillText("ع", 256, 268);
+
+      ctx.shadowColor = "transparent";
+      ctx.strokeStyle = "#F5CB6C";
+      ctx.lineWidth = 4;
+      ctx.beginPath();
+      ctx.moveTo(186, 405);
+      ctx.lineTo(326, 405);
+      ctx.stroke();
+
+      const pngDataUrl = canvas.toDataURL("image/png");
+
+      function upsertLink(rel, sizes) {
+        let el = document.querySelector(`link[rel="${rel}"]${sizes ? `[sizes="${sizes}"]` : ""}`);
+        if (!el) {
+          el = document.createElement("link");
+          el.rel = rel;
+          if (sizes) el.sizes = sizes;
+          document.head.appendChild(el);
+        }
+        el.href = pngDataUrl;
+      }
+
+      upsertLink("icon");
+      upsertLink("apple-touch-icon", "192x192");
+      upsertLink("apple-touch-icon", "512x512");
+
+      const manifestData = {
+        name: "Arab tili platformasi",
+        short_name: "Arab tili",
+        start_url: window.location.href,
+        display: "standalone",
+        background_color: "#F6EED8",
+        theme_color: "#8E4B16",
+        icons: [
+          { src: pngDataUrl, sizes: "192x192", type: "image/png" },
+          { src: pngDataUrl, sizes: "512x512", type: "image/png" }
+        ]
+      };
+
+      const blob = new Blob([JSON.stringify(manifestData)], { type: "application/json" });
+      const manifestUrl = URL.createObjectURL(blob);
+      let manifestLink = document.querySelector('link[rel="manifest"]');
+      if (!manifestLink) {
+        manifestLink = document.createElement("link");
+        manifestLink.rel = "manifest";
+        document.head.appendChild(manifestLink);
+      }
+      manifestLink.href = manifestUrl;
+    })();
+  </script>
+
+  <script src="https://telegram.org/js/telegram-web-app.js"></script>
   <link rel="preconnect" href="https://fonts.googleapis.com" />
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
-  <link href="https://fonts.googleapis.com/css2?family=Amiri:wght@400;700&family=Plus+Jakarta+Sans:wght@500;700;800&display=swap" rel="stylesheet" />
+  <link href="https://fonts.googleapis.com/css2?family=Amiri:ital,wght@0,400;0,700;1,400&family=Noto+Naskh+Arabic:wght@400;600;700&family=Plus+Jakarta+Sans:wght@400;500;600;700;800&family=Bricolage+Grotesque:opsz,wght@12..96,700;12..96,800&family=Onest:wght@400;500;600;700&display=swap" rel="stylesheet" />
   <link rel="stylesheet" href="./styles.css" />
-</head>
-<body>
-  <header class="topbar">
-    <div>
-      <div class="brand">🎙️ Arab Podkastlari</div>
-      <div class="sub" id="epCounter">Podkastlar yuklanmoqda...</div>
-    </div>
-    <div class="controls">
-      <button type="button" class="btn" id="btnSub" onclick="toggleSub()">💬 Subtitr: ON</button>
-      <button type="button" class="btn" id="btnUz" onclick="toggleUz()">🇺🇿 Tarjima: ON</button>
-      <button type="button" class="btn" id="btnTheme" onclick="toggleTheme()">🌗 Mavzu</button>
-    </div>
-  </header>
-
-  <main class="wrap">
-    <section class="ep-list" id="epList"></section>
-
-    <section class="player-box">
-      <div class="ep-head">
-        <h1 id="epTitle">—</h1>
-        <div class="ar-title" id="epArTitle"></div>
-      </div>
-
-      <video id="vid" class="video" controls playsinline preload="metadata"></video>
-
-      <div class="deck">
-        <button type="button" class="btn primary" id="btnPlay" onclick="togglePlay()">▶ Boshlash</button>
-        <button type="button" class="btn" onclick="prevCue()">⏮ Oldingi</button>
-        <button type="button" class="btn" onclick="nextCue()">⏭ Keyingi</button>
-        <select id="speed" class="select" onchange="changeSpeed(this.value)">
-          <option value="0.75">0.75x</option>
-          <option value="1" selected>1.0x</option>
-          <option value="1.25">1.25x</option>
-        </select>
-      </div>
-
-      <div class="live-box" id="liveBox">
-        <div class="live-meta">
-          <span class="speaker" id="liveSpeaker"></span>
-          <span id="liveTime">00:00</span>
-        </div>
-        <div class="ar-line" id="liveAr"></div>
-        <div class="uz-line" id="liveUz"></div>
-      </div>
-
-      <div class="tabs">
-        <button type="button" class="tab active" id="tabDialog" onclick="switchTab('dialog')">📜 Dialog</button>
-        <button type="button" class="tab" id="tabVocab" onclick="switchTab('vocab')">📚 Lug‘at</button>
-      </div>
-
-      <div id="dialogList" class="script-list"></div>
-      <div id="vocabList" class="vocab-grid" style="display:none;"></div>
-    </section>
-  </main>
-
-  <script src="./app.js"></script>
+  <script src="./app.js" defer></script>
 </body>
 </html>
