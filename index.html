@@ -1,138 +1,738 @@
-# ================================================================
-#  OG'ZAKI IMTIHON — AI OVOZ YARATISH (Google Colab uchun) — 3-versiya
-#  1) Chapdagi 📁 (Файлы) panelini oching -> ⬆ (yuklash) tugmasi ->
-#     kitoblar.html faylini tanlang (PDF emas!)
-#  2) Shu matnning hammasini bitta katakka qo'ying va ▶ ni bosing
-#  3) Oxirida 📁 panelida ovozlar.zip paydo bo'ladi -> ⋮ -> «Скачать»
-# ================================================================
-!pip -q install edge-tts requests
+<!DOCTYPE html>
+<html lang="uz">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no">
+<title>Og'zaki Imtihon — Arab tili</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Amiri:wght@400;700&family=Noto+Naskh+Arabic:wght@400;600;700&family=Inter:wght@400;500;600;700&display=swap" rel="stylesheet">
+<style>
+  :root {
+    --bg: #f6f1e7;
+    --card: #fffdf9;
+    --card-alt: #f0e8d8;
+    --border: #dfd3be;
+    --text: #2c241b;
+    --muted: #786a58;
+    --accent: #2e6f40;
+    --accent-soft: #e3f1e7;
+    --word-active: #147a32;
+    --word-bg: #c6ebd0;
+    --q-badge: #365899;
+    --a-badge: #2e6f40;
+    --shadow: 0 4px 14px rgba(44, 36, 27, 0.06);
+  }
 
-import asyncio, glob, json, os, re, subprocess, time
-import requests, edge_tts
+  * { box-sizing: border-box; -webkit-tap-highlight-color: transparent; }
 
-# ---------------- SOZLAMALAR ----------------
-VOICE_Q = "ar-SA-HamedNeural"    # savollar uchun ovoz (erkak)
-VOICE_A = "ar-SA-ZariyahNeural"  # javoblar uchun ovoz (ayol)
-RATE    = "-10%"                 # biroz sekinroq, o'quvchi uchun qulay
-PARALLEL = 4                     # bir vaqtda nechta gap yaratiladi
-# --------------------------------------------
+  body {
+    margin: 0;
+    background: var(--bg);
+    color: var(--text);
+    font-family: 'Inter', system-ui, -apple-system, sans-serif;
+    line-height: 1.5;
+    padding-bottom: 100px;
+  }
 
-# kitoblar.html ni Files panelidan topamiz (nomi kitoblar-2.html bo'lsa ham topadi)
-html = None
-for path in sorted(glob.glob("/content/**/*.html", recursive=True)):
-    txt = open(path, encoding="utf-8", errors="ignore").read()
-    if 'id="kBookData"' in txt:
-        html = txt; print("✓ Fayl topildi:", os.path.basename(path)); break
-if html is None:
-    raise SystemExit("❌ kitoblar.html topilmadi. Chapdagi 📁 panelida ⬆ tugmasi bilan "
-                     "kitoblar.html ni yuklang, keyin ▶ ni qayta bosing.")
-book = json.loads(re.search(r'id="kBookData">(.*?)</script>', html, re.S).group(1))
-print(f"✓ Kitob o'qildi: {len(book)} mavzu, {sum(len(t['qa']) for t in book)} savol-javob")
+  header {
+    position: sticky;
+    top: 0;
+    z-index: 20;
+    background: rgba(246, 241, 231, 0.95);
+    backdrop-filter: blur(8px);
+    border-bottom: 1px solid var(--border);
+    padding: 11px 14px;
+  }
 
-def clean(s):
-    s = re.sub(r"[/()«»\"]", " ", s)
-    s = re.sub(r"\.{2,}", " ", s)
-    s = re.sub(r"[–—]", " ", s)
-    return re.sub(r"\s+", " ", s).strip()
+  .header-inner {
+    max-width: 840px;
+    margin: 0 auto;
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 8px;
+    flex-wrap: wrap;
+  }
 
-async def synth(text, voice, path):
-    """Bitta gapni MP3 qiladi va har bir so'zning vaqtini qaytaradi."""
-    try:
-        comm = edge_tts.Communicate(text, voice, rate=RATE, boundary="WordBoundary")
-    except TypeError:
-        comm = edge_tts.Communicate(text, voice, rate=RATE)
-    words = []
-    with open(path, "wb") as f:
-        async for ch in comm.stream():
-            if ch["type"] == "audio":
-                f.write(ch["data"])
-            elif ch["type"] == "WordBoundary":
-                s = ch["offset"] / 1e7
-                words.append([round(s, 3), round(s + ch["duration"] / 1e7, 3)])
-    return words
+  .title-wrap h1 {
+    margin: 0;
+    font-size: 17px;
+    font-weight: 700;
+  }
 
-def duration(path):
-    out = subprocess.run(["ffprobe", "-v", "error", "-show_entries", "format=duration",
-                          "-of", "default=nw=1:nk=1", path], capture_output=True, text=True).stdout
-    return float(out.strip())
+  .title-wrap p {
+    margin: 1px 0 0;
+    font-size: 12px;
+    color: var(--muted);
+  }
 
-CATBOX_OK = True
-def upload_catbox(path):
-    """Catbox'ga yuklashga urinadi. Bo'lmasa None qaytaradi (skript to'xtamaydi)."""
-    global CATBOX_OK
-    if not CATBOX_OK:
-        return None
-    for attempt in range(2):
-        try:
-            with open(path, "rb") as f:
-                r = requests.post("https://catbox.moe/user/api.php",
-                                  data={"reqtype": "fileupload"},
-                                  files={"fileToUpload": f}, timeout=180)
-            if r.ok and r.text.startswith("https://"):
-                return r.text.strip()
-            print("   catbox javobi:", r.status_code, r.text[:120])
-        except Exception as e:
-            print("   catbox xatosi:", e)
-        time.sleep(4)
-    CATBOX_OK = False
-    print("   ℹ️ Catbox Colab'dan qabul qilmayapti — fayllar ZIP'ga yig'iladi, davom etamiz.")
-    return None
+  .header-actions {
+    display: flex;
+    gap: 6px;
+    align-items: center;
+    flex-wrap: wrap;
+  }
 
-async def make_topic(ti, topic):
-    os.makedirs(f"t{ti}", exist_ok=True)
-    jobs = []
-    for qi, qa in enumerate(topic["qa"]):
-        jobs.append((qi, "q", clean(qa["q"]), VOICE_Q))
-        jobs.append((qi, "a", clean(qa["a"]), VOICE_A))
-    sem = asyncio.Semaphore(PARALLEL)
-    results = {}
-    async def run(job):
-        qi, part, text, voice = job
-        path = f"t{ti}/{qi}{part}.mp3"
-        async with sem:
-            for attempt in range(4):
-                try:
-                    results[(qi, part)] = (path, await synth(text, voice, path))
-                    return
-                except Exception as e:
-                    await asyncio.sleep(3 * (attempt + 1))
-            raise RuntimeError(f"{ti+1}-mavzu {qi+1}{part} yaratilmadi")
-    await asyncio.gather(*(run(j) for j in jobs))
+  .btn {
+    border: 1px solid var(--border);
+    background: var(--card);
+    color: var(--text);
+    padding: 7px 11px;
+    border-radius: 10px;
+    font-size: 12.5px;
+    font-weight: 600;
+    cursor: pointer;
+    display: inline-flex;
+    align-items: center;
+    gap: 5px;
+    transition: 0.15s ease;
+  }
 
-    # Hamma gaplarni bitta MP3 ga ulaymiz va har birining boshlanish vaqtini yozamiz
-    order = [(qi, p) for qi in range(len(topic["qa"])) for p in ("q", "a")]
-    listfile = f"t{ti}/list.txt"
-    segs, pos = {}, 0.0
-    with open(listfile, "w") as lf:
-        for key in order:
-            path, words = results[key]
-            d = duration(path)
-            segs[f"{key[0]}{key[1]}"] = {"s": round(pos, 3), "e": round(pos + d, 3),
-                                         "w": [[round(pos + a, 3), round(pos + b, 3)] for a, b in words]}
-            pos += d
-            lf.write(f"file '{os.path.basename(path)}'\n")
-    out = f"mavzu_{ti+1:02d}.mp3"
-    subprocess.run(["ffmpeg", "-y", "-loglevel", "error", "-f", "concat", "-safe", "0",
-                    "-i", listfile, "-ac", "1", "-c:a", "libmp3lame", "-b:a", "48k", out], check=True)
-    os.makedirs("ovoz", exist_ok=True)
-    subprocess.run(["cp", out, "ovoz/" + out], check=True)
-    url = upload_catbox(out) or ("ovoz/" + out)
-    return {"url": url, "segs": segs}
+  .btn:active { transform: scale(0.97); }
+  .btn.active {
+    background: var(--accent);
+    color: #fff;
+    border-color: var(--accent);
+  }
 
-async def main():
-    result = {}
-    for ti, topic in enumerate(book):
-        t0 = time.time()
-        result[str(ti)] = await make_topic(ti, topic)
-        print(f"✓ {ti+1}-mavzu tayyor ({len(topic['qa'])} savol, {time.time()-t0:.0f} s): {result[str(ti)]['url']}")
-        json.dump(result, open("ovozlar.json", "w"), ensure_ascii=False)  # har mavzudan keyin saqlanadi
-    return result
+  .container {
+    max-width: 840px;
+    margin: 0 auto;
+    padding: 14px 14px 24px;
+  }
 
-await main()
-subprocess.run(["cp", "ovozlar.json", "ovoz/ovozlar.json"], check=True)
-subprocess.run("cd /content && rm -f ovozlar.zip && zip -qr ovozlar.zip ovoz", shell=True, check=True)
-size = os.path.getsize("ovozlar.zip") / 1e6
-print(f"\n🎉 Hammasi tayyor! ovozlar.zip ({size:.1f} MB) yaratildi.")
-print("👉 Chapdagi 📁 panelini oching (kerak bo'lsa ⟳ ni bosing),")
-print("   ovozlar.zip yonidagi ⋮ -> «Скачать» ni bosing.")
-print("   Keyin Claude'ga «ZIP yuklandi» deb yozing — joylashni birga qilamiz.")
+  /* Qidiruv va tezkor boshqaruv */
+  .search-box {
+    width: 100%;
+    padding: 10px 14px;
+    border-radius: 12px;
+    border: 1px solid var(--border);
+    background: var(--card);
+    color: var(--text);
+    font-size: 14px;
+    margin-bottom: 12px;
+    outline: none;
+  }
+  .search-box:focus { border-color: var(--accent); }
+
+  /* Mavzular paneli */
+  .topics-bar {
+    display: flex;
+    gap: 8px;
+    overflow-x: auto;
+    padding-bottom: 8px;
+    margin-bottom: 14px;
+    scrollbar-width: none;
+  }
+  .topics-bar::-webkit-scrollbar { display: none; }
+
+  .topic-chip {
+    flex: 0 0 auto;
+    background: var(--card);
+    border: 1px solid var(--border);
+    border-radius: 12px;
+    padding: 8px 13px;
+    font-size: 13px;
+    font-weight: 600;
+    color: var(--text);
+    cursor: pointer;
+    white-space: nowrap;
+  }
+
+  .topic-chip.active {
+    background: var(--accent);
+    color: #fff;
+    border-color: var(--accent);
+  }
+
+  /* Mavzu sarlavha kartasi */
+  .topic-header {
+    background: var(--card);
+    border: 1px solid var(--border);
+    border-radius: 16px;
+    padding: 14px 16px;
+    margin-bottom: 14px;
+    box-shadow: var(--shadow);
+    display: flex;
+    flex-wrap: wrap;
+    align-items: center;
+    justify-content: space-between;
+    gap: 10px;
+  }
+
+  .topic-title-ar {
+    font-family: 'Amiri', 'Noto Naskh Arabic', serif;
+    font-size: 25px;
+    font-weight: 700;
+    direction: rtl;
+  }
+
+  .topic-title-uz {
+    font-size: 13px;
+    color: var(--muted);
+  }
+
+  /* Savol-javob kartalari */
+  .qa-list {
+    display: flex;
+    flex-direction: column;
+    gap: 12px;
+  }
+
+  .qa-card {
+    background: var(--card);
+    border: 1px solid var(--border);
+    border-radius: 16px;
+    padding: 14px 16px;
+    box-shadow: var(--shadow);
+    transition: border-color 0.2s, box-shadow 0.2s;
+  }
+
+  .qa-card.playing-card {
+    border-color: var(--accent);
+    box-shadow: 0 6px 20px rgba(46, 111, 64, 0.14);
+  }
+
+  .qa-row {
+    display: flex;
+    align-items: flex-start;
+    justify-content: space-between;
+    gap: 10px;
+  }
+
+  .qa-row + .qa-row {
+    margin-top: 12px;
+    padding-top: 12px;
+    border-top: 1px dashed var(--border);
+  }
+
+  .play-mini {
+    flex: 0 0 38px;
+    height: 38px;
+    border-radius: 50%;
+    border: 1px solid var(--border);
+    background: var(--card-alt);
+    color: var(--text);
+    font-size: 14px;
+    cursor: pointer;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    margin-top: 4px;
+    transition: 0.15s;
+  }
+
+  .play-mini.active {
+    background: var(--accent);
+    color: #fff;
+    border-color: var(--accent);
+  }
+
+  .text-block {
+    flex: 1;
+    min-width: 0;
+  }
+
+  .badge {
+    display: inline-block;
+    font-size: 11px;
+    font-weight: 700;
+    padding: 2px 7px;
+    border-radius: 6px;
+    margin-bottom: 4px;
+    color: #fff;
+  }
+  .badge-q { background: var(--q-badge); }
+  .badge-a { background: var(--a-badge); }
+
+  .ar-text {
+    font-family: 'Amiri', 'Noto Naskh Arabic', serif;
+    font-size: 26px;
+    line-height: 2.0;
+    direction: rtl;
+    text-align: right;
+    word-spacing: 2px;
+  }
+
+  .ar-word {
+    display: inline-block;
+    padding: 0 3px;
+    border-radius: 6px;
+    transition: background-color 0.08s, color 0.08s;
+  }
+
+  .ar-word.active-word {
+    background: var(--word-bg);
+    color: var(--word-active);
+    font-weight: 700;
+  }
+
+  .uz-text {
+    font-size: 13.5px;
+    color: var(--muted);
+    margin-top: 4px;
+  }
+
+  .hidden-uz .uz-text { display: none; }
+  .hide-answer .answer-block { filter: blur(6px); user-select: none; cursor: pointer; }
+  .hide-answer .answer-block.revealed { filter: none; }
+
+  /* Pastki audio pleyer */
+  .player-bar {
+    position: fixed;
+    bottom: 0;
+    left: 0;
+    right: 0;
+    background: var(--card);
+    border-top: 1px solid var(--border);
+    padding: 10px 14px;
+    z-index: 30;
+    box-shadow: 0 -4px 16px rgba(44, 36, 27, 0.08);
+  }
+
+  .player-inner {
+    max-width: 840px;
+    margin: 0 auto;
+    display: flex;
+    align-items: center;
+    gap: 10px;
+  }
+
+  .player-main-btn {
+    width: 42px;
+    height: 42px;
+    border-radius: 50%;
+    border: none;
+    background: var(--accent);
+    color: #fff;
+    font-size: 16px;
+    cursor: pointer;
+    flex: 0 0 auto;
+  }
+
+  .player-info {
+    flex: 1;
+    min-width: 0;
+  }
+
+  .player-status {
+    font-size: 12.5px;
+    font-weight: 600;
+    white-space: nowrap;
+    overflow: hidden;
+    text-overflow: ellipsis;
+  }
+
+  .progress-wrap {
+    width: 100%;
+    height: 6px;
+    background: var(--card-alt);
+    border-radius: 99px;
+    margin-top: 6px;
+    overflow: hidden;
+    cursor: pointer;
+  }
+
+  .progress-fill {
+    height: 100%;
+    width: 0%;
+    background: var(--accent);
+    transition: width 0.1s linear;
+  }
+
+  .speed-btn {
+    font-size: 12px;
+    padding: 6px 9px;
+  }
+
+  .status-banner {
+    background: var(--accent-soft);
+    color: var(--accent);
+    border: 1px solid #bfe0c8;
+    border-radius: 12px;
+    padding: 9px 12px;
+    font-size: 12.5px;
+    margin-bottom: 12px;
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    gap: 8px;
+    flex-wrap: wrap;
+  }
+</style>
+</head>
+<body>
+
+<header>
+  <div class="header-inner">
+    <div class="title-wrap">
+      <h1>Og'zaki Imtihon</h1>
+      <p id="subStats">Yuklanmoqda...</p>
+    </div>
+    <div class="header-actions">
+      <button class="btn" id="toggleUzBtn" onclick="toggleUz()">Tarjima</button>
+      <button class="btn" id="selfTestBtn" onclick="toggleSelfTest()">🧠 Sinov</button>
+      <button class="btn" id="loopBtn" onclick="toggleLoop()">🔁 Takror</button>
+    </div>
+  </div>
+</header>
+
+<div class="container">
+  <div id="audioNotice" class="status-banner" style="display:none;"></div>
+  <input type="text" class="search-box" id="searchInput" placeholder="Savol yoki mavzu bo'yicha qidirish..." oninput="renderTopicView()">
+  <div class="topics-bar" id="topicsBar"></div>
+  <div id="topicView"></div>
+</div>
+
+<div class="player-bar">
+  <div class="player-inner">
+    <button class="player-main-btn" id="mainPlayBtn" onclick="togglePlayAll()">▶</button>
+    <div class="player-info">
+      <div class="player-status" id="playerStatus">Mavzuni tanlang va tinglang</div>
+      <div class="progress-wrap" id="progressWrap" onclick="seekAudio(event)">
+        <div class="progress-fill" id="progressFill"></div>
+      </div>
+    </div>
+    <button class="btn speed-btn" id="speedBtn" onclick="cycleSpeed()">1.0x</button>
+  </div>
+</div>
+
+<!-- =====================================================================
+     MA'LUMOTLAR BAZASI (kitoblar.html ichidagi id="kBookData" bilan 100% mos)
+     O'zingizning kitoblar.html faylingizdagi JSON'ni shu teg ichiga qo'ying
+====================================================================== -->
+<script type="application/json" id="kBookData">
+[
+  {
+    "title": "التَّعَارُفُ وَالدِّرَاسَةُ",
+    "uz": "Tanishuv va o'qish",
+    "qa": [
+      {
+        "q": "مَا اسْمُكَ وَمِنْ أَيْنَ أَنْتَ؟",
+        "q_uz": "Ismingiz nima va qayerdansiz?",
+        "a": "اِسْمِي يُوسُفُ، وَأَنَا مِنْ أُوزْبَكِسْتَانَ، مِنْ مَدِينَةِ طَشْقَنْدَ.",
+        "a_uz": "Ismim Yusuf, men O'zbekistondan, Toshkent shahridanman."
+      },
+      {
+        "q": "مَاذَا تَدْرُسُ فِي الْجَامِعَةِ؟",
+        "q_uz": "Universitetda nimani o'rganyapsiz?",
+        "a": "أَدْرُسُ اللُّغَةَ الْعَرَبِيَّةَ وَآدَابَهَا فِي كُلِّيَّةِ اللُّغَاتِ الشَّرْقِيَّةِ.",
+        "a_uz": "Sharq tillari fakultetida arab tili va adabiyotini o'rganyapman."
+      }
+    ]
+  },
+  {
+    "title": "السَّفَرُ وَالسِّيَاحَةُ",
+    "uz": "Sayohat va turizm",
+    "qa": [
+      {
+        "q": "إِلَى أَيْنَ تُرِيدُ أَنْ تُسَافِرَ فِي الْمُسْتَقْبَلِ؟",
+        "q_uz": "Kelajakda qayerga sayohat qilishni xohlaysiz?",
+        "a": "أُرِيدُ أَنْ أُسَافِرَ إِلَى مَكَّةَ الْمُكَرَّمَةِ وَالْمَدِينَةِ الْمُنَوَّرَةِ، ثُمَّ إِلَى الْقَاهِرَةِ.",
+        "a_uz": "Makka va Madinaga, so'ngra Qohiraga sayohat qilishni xohlayman."
+      }
+    ]
+  }
+]
+</script>
+
+<script>
+  let book = JSON.parse(document.getElementById('kBookData').textContent.trim());
+  let audioManifest = null;
+  let currentTopic = 0;
+  let showUz = true;
+  let selfTestMode = false;
+  let loopSegment = false;
+  let playbackSpeed = 1.0;
+
+  const audio = new Audio();
+  audio.preload = 'auto';
+  let activeSeg = null;
+  let playFullTopic = false;
+
+  // GitHub Pages'da ovozlar.json ni avtomatik yuklash
+  async function loadAudioManifest() {
+    const paths = ['./ovoz/ovozlar.json', './ovozlar.json'];
+    for (const url of paths) {
+      try {
+        const res = await fetch(url, { cache: 'no-cache' });
+        if (res.ok) {
+          audioManifest = await res.json();
+          showNotice("✅ AI ovozlar ulandi — real vaqtda so'zma-so'z yashil kuzatish faol.");
+          return;
+        }
+      } catch (e) {}
+    }
+    showNotice("ℹ️ Hozircha ovoz/ovozlar.json topilmadi (brauzer ovozi ishlamoqda). Colab ZIP'idagi ovoz/ papkasini GitHub'ga yuklang.");
+  }
+
+  function showNotice(msg) {
+    const el = document.getElementById('audioNotice');
+    el.textContent = msg;
+    el.style.display = 'flex';
+  }
+
+  function getTopicTitle(t, idx) {
+    return t.title || t.name || t.mavzu || `${idx + 1}-mavzu`;
+  }
+
+  function getTopicUz(t) {
+    return t.uz || t.subtitle || t.tarjima || '';
+  }
+
+  // So'zlarni span elementlariga ajratish
+  function renderArabicWords(text, ti, qi, part) {
+    const words = (text || '').trim().split(/\s+/);
+    return words.map((w, wi) =>
+      `<span class="ar-word" id="w-${ti}-${qi}-${part}-${wi}">${w}</span>`
+    ).join(' ');
+  }
+
+  function renderTopicsBar() {
+    const bar = document.getElementById('topicsBar');
+    bar.innerHTML = book.map((t, idx) => {
+      const label = getTopicUz(t) || getTopicTitle(t, idx);
+      return `
+        <button class="topic-chip ${idx === currentTopic ? 'active' : ''}" onclick="selectTopic(${idx})">
+          ${idx + 1}. ${label}
+        </button>
+      `;
+    }).join('');
+
+    const totalQA = book.reduce((sum, t) => sum + (t.qa ? t.qa.length : 0), 0);
+    document.getElementById('subStats').textContent = `${book.length} ta mavzu • ${totalQA} ta savol-javob`;
+  }
+
+  function renderTopicView() {
+    const t = book[currentTopic];
+    if (!t) return;
+    const view = document.getElementById('topicView');
+    const query = (document.getElementById('searchInput').value || '').trim().toLowerCase();
+
+    view.className = [
+      showUz ? '' : 'hidden-uz',
+      selfTestMode ? 'hide-answer' : ''
+    ].filter(Boolean).join(' ');
+
+    const qaList = (t.qa || []).map((item, qi) => ({ item, qi })).filter(({ item }) => {
+      if (!query) return true;
+      return (item.q || '').toLowerCase().includes(query) ||
+             (item.a || '').toLowerCase().includes(query) ||
+             (item.q_uz || '').toLowerCase().includes(query) ||
+             (item.a_uz || '').toLowerCase().includes(query);
+    });
+
+    const cardsHtml = qaList.map(({ item, qi }) => `
+      <div class="qa-card" id="card-${currentTopic}-${qi}">
+        <div class="qa-row">
+          <button class="play-mini" id="btn-${currentTopic}-${qi}-q" onclick="playPart(${currentTopic}, ${qi}, 'q')" title="Savolni eshitish">▶</button>
+          <div class="text-block">
+            <span class="badge badge-q">SAVOL ${qi + 1}</span>
+            <div class="ar-text">${renderArabicWords(item.q, currentTopic, qi, 'q')}</div>
+            ${item.q_uz ? `<div class="uz-text">${item.q_uz}</div>` : ''}
+          </div>
+        </div>
+        <div class="qa-row">
+          <button class="play-mini" id="btn-${currentTopic}-${qi}-a" onclick="playPart(${currentTopic}, ${qi}, 'a')" title="Javobni eshitish">▶</button>
+          <div class="text-block answer-block" onclick="this.classList.toggle('revealed')">
+            <span class="badge badge-a">JAVOB ${qi + 1}</span>
+            <div class="ar-text">${renderArabicWords(item.a, currentTopic, qi, 'a')}</div>
+            ${item.a_uz ? `<div class="uz-text">${item.a_uz}</div>` : ''}
+          </div>
+        </div>
+      </div>
+    `).join('');
+
+    const uzSub = getTopicUz(t);
+    view.innerHTML = `
+      <div class="topic-header">
+        <div>
+          <div class="topic-title-ar">${getTopicTitle(t, currentTopic)}</div>
+          <div class="topic-title-uz">${currentTopic + 1}-mavzu${uzSub ? ' — ' + uzSub : ''}</div>
+        </div>
+        <button class="btn active" onclick="playTopicFromStart(${currentTopic})">▶ Mavzuni to'liq tinglash</button>
+      </div>
+      <div class="qa-list">${cardsHtml || '<p style="color:var(--muted);text-align:center;">Hech narsa topilmadi.</p>'}</div>
+    `;
+  }
+
+  function selectTopic(idx) {
+    stopAudio();
+    currentTopic = idx;
+    renderTopicsBar();
+    renderTopicView();
+  }
+
+  function toggleUz() {
+    showUz = !showUz;
+    document.getElementById('toggleUzBtn').classList.toggle('active', !showUz);
+    renderTopicView();
+  }
+
+  function toggleSelfTest() {
+    selfTestMode = !selfTestMode;
+    document.getElementById('selfTestBtn').classList.toggle('active', selfTestMode);
+    renderTopicView();
+  }
+
+  function toggleLoop() {
+    loopSegment = !loopSegment;
+    document.getElementById('loopBtn').classList.toggle('active', loopSegment);
+  }
+
+  function cycleSpeed() {
+    const speeds = [1.0, 0.85, 0.75, 1.15];
+    playbackSpeed = speeds[(speeds.indexOf(playbackSpeed) + 1) % speeds.length];
+    audio.playbackRate = playbackSpeed;
+    document.getElementById('speedBtn').textContent = playbackSpeed + 'x';
+  }
+
+  function clearHighlights() {
+    document.querySelectorAll('.active-word').forEach(el => el.classList.remove('active-word'));
+    document.querySelectorAll('.play-mini.active').forEach(el => {
+      el.classList.remove('active');
+      el.textContent = '▶';
+    });
+    document.querySelectorAll('.playing-card').forEach(el => el.classList.remove('playing-card'));
+  }
+
+  function stopAudio() {
+    audio.pause();
+    if ('speechSynthesis' in window) speechSynthesis.cancel();
+    activeSeg = null;
+    playFullTopic = false;
+    clearHighlights();
+    document.getElementById('mainPlayBtn').textContent = '▶';
+    document.getElementById('progressFill').style.width = '0%';
+  }
+
+  function playPart(ti, qi, part) {
+    if (activeSeg && activeSeg.ti === ti && activeSeg.qi === qi && activeSeg.part === part && !audio.paused) {
+      stopAudio();
+      return;
+    }
+    stopAudio();
+    playFullTopic = false;
+    startSegment(ti, qi, part);
+  }
+
+  function playTopicFromStart(ti) {
+    stopAudio();
+    playFullTopic = true;
+    startSegment(ti, 0, 'q');
+  }
+
+  function togglePlayAll() {
+    if (!audio.paused || ('speechSynthesis' in window && speechSynthesis.speaking)) {
+      stopAudio();
+    } else {
+      playTopicFromStart(currentTopic);
+    }
+  }
+
+  function startSegment(ti, qi, part) {
+    clearHighlights();
+    const btn = document.getElementById(`btn-${ti}-${qi}-${part}`);
+    const card = document.getElementById(`card-${ti}-${qi}`);
+    if (btn) { btn.classList.add('active'); btn.textContent = '⏸'; }
+    if (card) {
+      card.classList.add('playing-card');
+      card.scrollIntoView({ behavior: 'smooth', block: 'nearest' });
+    }
+    document.getElementById('mainPlayBtn').textContent = '⏸';
+    document.getElementById('playerStatus').textContent =
+      `${ti + 1}-mavzu • ${qi + 1}-${part === 'q' ? 'savol' : 'javob'}`;
+
+    const topicAudio = audioManifest && audioManifest[String(ti)];
+    const segKey = `${qi}${part}`;
+
+    if (topicAudio && topicAudio.segs && topicAudio.segs[segKey]) {
+      const seg = topicAudio.segs[segKey];
+      activeSeg = { ti, qi, part, s: seg.s, e: seg.e, w: seg.w || [] };
+
+      const targetUrl = topicAudio.url;
+      if (!audio.src || !audio.src.includes(targetUrl.replace(/^\.\//, ''))) {
+        audio.src = targetUrl;
+      }
+      audio.playbackRate = playbackSpeed;
+      audio.currentTime = seg.s;
+      audio.play().catch(err => {
+        console.warn('Audio play error:', err);
+      });
+    } else {
+      const text = book[ti].qa[qi][part];
+      activeSeg = { ti, qi, part, s: 0, e: 0, w: [] };
+      if ('speechSynthesis' in window) {
+        const u = new SpeechSynthesisUtterance(text);
+        u.lang = 'ar-SA';
+        u.rate = 0.9 * playbackSpeed;
+        u.onend = () => onSegmentEnd();
+        speechSynthesis.speak(u);
+      }
+    }
+  }
+
+  function onSegmentEnd() {
+    if (!activeSeg) return;
+    const { ti, qi, part } = activeSeg;
+
+    if (loopSegment) {
+      startSegment(ti, qi, part);
+      return;
+    }
+
+    if (playFullTopic) {
+      if (part === 'q') {
+        startSegment(ti, qi, 'a');
+        return;
+      } else if (qi + 1 < book[ti].qa.length) {
+        startSegment(ti, qi + 1, 'q');
+        return;
+      }
+    }
+
+    stopAudio();
+    document.getElementById('playerStatus').textContent = 'Tugadi';
+  }
+
+  audio.addEventListener('timeupdate', () => {
+    if (!activeSeg) return;
+    const t = audio.currentTime;
+    const { ti, qi, part, s, e, w } = activeSeg;
+
+    if (e > s) {
+      const pct = Math.min(100, Math.max(0, ((t - s) / (e - s)) * 100));
+      document.getElementById('progressFill').style.width = pct + '%';
+    }
+
+    if (w && w.length) {
+      document.querySelectorAll('.active-word').forEach(el => el.classList.remove('active-word'));
+      for (let i = 0; i < w.length; i++) {
+        if (t >= w[i][0] - 0.05 && t <= w[i][1] + 0.08) {
+          const wordEl = document.getElementById(`w-${ti}-${qi}-${part}-${i}`);
+          if (wordEl) wordEl.classList.add('active-word');
+          break;
+        }
+      }
+    }
+
+    if (t >= e - 0.03) {
+      audio.pause();
+      onSegmentEnd();
+    }
+  });
+
+  function seekAudio(ev) {
+    if (!activeSeg || !activeSeg.e) return;
+    const rect = ev.currentTarget.getBoundingClientRect();
+    const ratio = Math.min(1, Math.max(0, (ev.clientX - rect.left) / rect.width));
+    audio.currentTime = activeSeg.s + ratio * (activeSeg.e - activeSeg.s);
+  }
+
+  renderTopicsBar();
+  renderTopicView();
+  loadAudioManifest();
+</script>
+</body>
+</html>
