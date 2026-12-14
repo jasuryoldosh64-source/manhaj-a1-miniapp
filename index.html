@@ -3,6 +3,8 @@
 <head>
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no">
+<meta name="apple-mobile-web-app-capable" content="yes">
+<meta name="mobile-web-app-capable" content="yes">
 <title>Og'zaki Imtihon — Arab tili</title>
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
@@ -32,15 +34,16 @@
     color: var(--text);
     font-family: 'Inter', system-ui, -apple-system, sans-serif;
     line-height: 1.5;
-    padding-bottom: 100px;
+    padding-bottom: 105px;
   }
 
   header {
     position: sticky;
     top: 0;
     z-index: 20;
-    background: rgba(246, 241, 231, 0.95);
+    background: rgba(246, 241, 231, 0.96);
     backdrop-filter: blur(8px);
+    -webkit-backdrop-filter: blur(8px);
     border-bottom: 1px solid var(--border);
     padding: 11px 14px;
   }
@@ -102,7 +105,6 @@
     padding: 14px 14px 24px;
   }
 
-  /* Qidiruv va tezkor boshqaruv */
   .search-box {
     width: 100%;
     padding: 10px 14px;
@@ -116,7 +118,6 @@
   }
   .search-box:focus { border-color: var(--accent); }
 
-  /* Mavzular paneli */
   .topics-bar {
     display: flex;
     gap: 8px;
@@ -146,7 +147,6 @@
     border-color: var(--accent);
   }
 
-  /* Mavzu sarlavha kartasi */
   .topic-header {
     background: var(--card);
     border: 1px solid var(--border);
@@ -173,7 +173,6 @@
     color: var(--muted);
   }
 
-  /* Savol-javob kartalari */
   .qa-list {
     display: flex;
     flex-direction: column;
@@ -278,7 +277,6 @@
   .hide-answer .answer-block { filter: blur(6px); user-select: none; cursor: pointer; }
   .hide-answer .answer-block.revealed { filter: none; }
 
-  /* Pastki audio pleyer */
   .player-bar {
     position: fixed;
     bottom: 0;
@@ -400,7 +398,6 @@
 
 <!-- =====================================================================
      MA'LUMOTLAR BAZASI (kitoblar.html ichidagi id="kBookData" bilan 100% mos)
-     O'zingizning kitoblar.html faylingizdagi JSON'ni shu teg ichiga qo'ying
 ====================================================================== -->
 <script type="application/json" id="kBookData">
 [
@@ -438,7 +435,13 @@
 </script>
 
 <script>
-  let book = JSON.parse(document.getElementById('kBookData').textContent.trim());
+  let book = [];
+  try {
+    book = JSON.parse(document.getElementById('kBookData').textContent.trim());
+  } catch (e) {
+    console.error("kBookData o'qishda xato:", e);
+  }
+
   let audioManifest = null;
   let currentTopic = 0;
   let showUz = true;
@@ -447,15 +450,25 @@
   let playbackSpeed = 1.0;
 
   const audio = new Audio();
-  audio.preload = 'auto';
+  audio.preload = 'metadata';
+  audio.setAttribute('playsinline', '');
   let activeSeg = null;
   let playFullTopic = false;
+  let currentAudioUrl = '';
 
-  // GitHub Pages'da ovozlar.json ni avtomatik yuklash
+  // GitHub Pages va ichki papkalar uchun to'liq URL yasash
+  function resolveAssetUrl(relPath) {
+    if (!relPath) return '';
+    if (/^https?:\/\//i.test(relPath)) return relPath;
+    const clean = relPath.replace(/^\.?\//, '');
+    return new URL(clean, window.location.href).href;
+  }
+
   async function loadAudioManifest() {
-    const paths = ['./ovoz/ovozlar.json', './ovozlar.json'];
-    for (const url of paths) {
+    const candidates = ['ovoz/ovozlar.json', 'ovozlar.json'];
+    for (const rel of candidates) {
       try {
+        const url = resolveAssetUrl(rel);
         const res = await fetch(url, { cache: 'no-cache' });
         if (res.ok) {
           audioManifest = await res.json();
@@ -464,7 +477,7 @@
         }
       } catch (e) {}
     }
-    showNotice("ℹ️ Hozircha ovoz/ovozlar.json topilmadi (brauzer ovozi ishlamoqda). Colab ZIP'idagi ovoz/ papkasini GitHub'ga yuklang.");
+    showNotice("ℹ️ Hozircha ovoz/ovozlar.json topilmadi (brauzer ovozi ishlamoqda). Colab ZIP'idagi ovoz/ papkasini GitHub repozitoriyga yuklang.");
   }
 
   function showNotice(msg) {
@@ -481,7 +494,6 @@
     return t.uz || t.subtitle || t.tarjima || '';
   }
 
-  // So'zlarni span elementlariga ajratish
   function renderArabicWords(text, ti, qi, part) {
     const words = (text || '').trim().split(/\s+/);
     return words.map((w, wi) =>
@@ -651,15 +663,24 @@
       const seg = topicAudio.segs[segKey];
       activeSeg = { ti, qi, part, s: seg.s, e: seg.e, w: seg.w || [] };
 
-      const targetUrl = topicAudio.url;
-      if (!audio.src || !audio.src.includes(targetUrl.replace(/^\.\//, ''))) {
-        audio.src = targetUrl;
+      const fullUrl = resolveAssetUrl(topicAudio.url);
+      if (currentAudioUrl !== fullUrl) {
+        currentAudioUrl = fullUrl;
+        audio.src = fullUrl;
       }
-      audio.playbackRate = playbackSpeed;
-      audio.currentTime = seg.s;
-      audio.play().catch(err => {
-        console.warn('Audio play error:', err);
-      });
+
+      const playFromTime = () => {
+        audio.playbackRate = playbackSpeed;
+        audio.currentTime = seg.s;
+        audio.play().catch(err => console.warn('Audio play error:', err));
+      };
+
+      if (audio.readyState >= 1) {
+        playFromTime();
+      } else {
+        audio.addEventListener('loadedmetadata', playFromTime, { once: true });
+        audio.load();
+      }
     } else {
       const text = book[ti].qa[qi][part];
       activeSeg = { ti, qi, part, s: 0, e: 0, w: [] };
