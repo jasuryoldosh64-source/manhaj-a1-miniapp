@@ -355,6 +355,90 @@ body { background: radial-gradient(120% 60% at 50% 0%, color-mix(in srgb, var(--
 .vc.has-img .vc-art { object-fit: cover; }
 .vc.has-img .vc-bar { padding: 22px 12px 8px; background: linear-gradient(rgba(0,0,0,0), rgba(0,0,0,.5)); }
 .vc.has-img:hover .vc-art { -webkit-filter: brightness(1.04); filter: brightness(1.04); }
+
+/* ---------- So'z tarjimasi ---------- */
+.v-tip { font-size: 12.5px; font-weight: 700; color: var(--muted); background: var(--surface); border: 1px dashed var(--border); border-radius: 14px; padding: 9px 12px; margin-bottom: 10px; }
+.v-w { cursor: pointer; border-radius: 7px; padding: 0 2px; transition: background .12s; }
+.v-w:hover, .w-tok:hover { background: var(--accent-soft); }
+.v-w.picked, .w-tok.picked { background: var(--gold-soft); color: var(--gold); box-shadow: 0 0 0 2px var(--gold); }
+.v-gloss { position: fixed; z-index: 60; left: 50%; bottom: 16px; bottom: calc(16px + env(safe-area-inset-bottom)); width: 92%; max-width: 420px; -webkit-transform: translateX(-50%); transform: translateX(-50%); background: var(--surface); color: var(--text); border: 1px solid var(--border); border-radius: 22px; padding: 16px 18px 14px; box-shadow: 0 24px 50px -18px rgba(0, 0, 0, .5); text-align: center; }
+.v-gloss[hidden] { display: none; }
+.v-gloss-x { position: absolute; top: 8px; right: 8px; width: 34px; height: 34px; border-radius: 50%; border: none; background: var(--surface-2); color: var(--muted); font-size: 14px; }
+.v-gloss-word { font-family: var(--ar-font), serif; font-size: 34px; font-weight: 700; line-height: 1.6; direction: rtl; color: var(--accent); padding: 0 30px; }
+.v-gloss-mean { font-size: 18px; font-weight: 800; margin-top: 2px; }
+.v-gloss-note { display: inline-block; margin-top: 8px; font-size: 12.5px; font-weight: 700; color: var(--gold); background: var(--gold-soft); border-radius: 999px; padding: 3px 12px; }
+.v-gloss-note[hidden] { display: none; }
+.v-gloss-row { margin-top: 12px; }
+.v-gloss-row .v-btn { margin: 3px; }
+.v-gloss-row .v-btn[hidden] { display: none; }
+
+/* ---------- So'z vaqtini to'g'rilash ---------- */
+.v-w.fixed, .w-tok.fixed { text-decoration: underline dotted rgba(22, 163, 74, .55); text-underline-offset: 6px; }
+.v-gloss-time { margin-top: 8px; font-size: 12px; font-weight: 700; color: var(--muted); font-variant-numeric: tabular-nums; }
+.v-gloss-fix { margin-top: 10px; text-align: center; border-top: 1px dashed var(--border); padding-top: 8px; }
+.v-gloss-fix summary { cursor: pointer; font-size: 13px; font-weight: 800; color: var(--accent); list-style: none; }
+.v-gloss-fix summary::-webkit-details-marker { display: none; }
+.v-gloss-adj { margin-top: 10px; font-size: 12.5px; font-weight: 800; color: var(--muted); }
+.v-gloss-adj span { margin: 0 4px; }
+.v-gloss-adj .gap { display: inline-block; width: 10px; }
+.v-gloss-adj button { border: 1px solid var(--border); background: var(--surface-2); color: var(--text); border-radius: 10px; padding: 7px 10px; font-weight: 800; font-size: 13px; margin: 2px; }
+.v-gloss-hint { font-size: 11.5px; color: var(--muted); margin: 8px 4px; }
+.v-wrec { position: fixed; z-index: 61; left: 50%; bottom: 16px; bottom: calc(16px + env(safe-area-inset-bottom)); width: 94%; max-width: 460px; -webkit-transform: translateX(-50%); transform: translateX(-50%); background: var(--surface); border: 2px solid var(--accent); border-radius: 22px; padding: 14px 16px; box-shadow: 0 24px 50px -18px rgba(0, 0, 0, .55); text-align: center; }
+.v-wrec[hidden] { display: none; }
+.v-wrec-top { font-size: 13px; font-weight: 800; color: var(--accent); }
+.v-wrec-words { font-family: var(--ar-font), serif; font-size: 22px; line-height: 1.9; direction: rtl; margin: 6px 0 2px; color: var(--muted); }
+.v-wrec-words .done { color: var(--ok-text); }
+.v-wrec-words .next { color: #fff; background: var(--accent); border-radius: 8px; padding: 0 5px; }
+.v-wrec p { margin: 4px 0 10px; font-size: 12px; color: var(--muted); }
+.v-wrec-row { margin-top: 8px; }
+.v-wrec-row .v-btn { margin: 3px; }
+
+/* ===== Yangi boshqaruv paneli (eski telefonlarda ham ustma-ust tushmaydi) ===== */
+.v-dock { margin-top: 10px; background: var(--surface-2); border-radius: 22px; padding: 8px 10px 10px; position: relative; }
+.v-dock-main { display: -webkit-flex; display: flex; -webkit-align-items: center; align-items: center; -webkit-justify-content: space-between; justify-content: space-between; min-height: 60px; }
+.v-transport { display: -webkit-flex; display: flex; -webkit-align-items: center; align-items: center; }
+.v-transport .v-ic { margin: 0 2px; }
+.v-dock .v-ic { width: 40px; height: 40px; background: transparent; border: none; color: var(--text); border-radius: 50%; display: -webkit-flex; display: flex; -webkit-align-items: center; align-items: center; -webkit-justify-content: center; justify-content: center; -webkit-flex: none; flex: none; }
+.v-dock .v-ic:hover { background: var(--surface); }
+.v-dock .v-ic.play { width: 56px; height: 56px; margin: 0 6px; background: var(--accent); color: #fff; box-shadow: 0 10px 22px -12px rgba(0, 0, 0, .5); }
+.v-dock .v-ic.play svg.i { width: 26px; height: 26px; }
+.v-speed { -webkit-flex: none; flex: none; min-width: 52px; height: 36px; border: none; border-radius: 999px; background: var(--surface); color: var(--text); font-weight: 800; font-size: 13px; padding: 0 10px; box-shadow: 0 1px 3px rgba(0, 0, 0, .08); }
+.v-dock-sub { display: -webkit-flex; display: flex; -webkit-flex-wrap: wrap; flex-wrap: wrap; -webkit-align-items: center; align-items: center; -webkit-justify-content: space-between; justify-content: space-between; margin-top: 6px; padding-top: 8px; border-top: 1px solid var(--border); }
+.v-view { display: -webkit-flex; display: flex; background: var(--surface); border-radius: 16px; padding: 3px; margin: 3px 0; box-shadow: 0 1px 3px rgba(0, 0, 0, .06); }
+.v-view button { border: none; background: transparent; color: var(--muted); border-radius: 13px; padding: 5px 9px 4px; margin: 0 1px; display: -webkit-flex; display: flex; -webkit-flex-direction: column; flex-direction: column; -webkit-align-items: center; align-items: center; min-width: 58px; line-height: 1.1; }
+.v-view button b { font-size: 15px; font-weight: 800; height: 20px; line-height: 20px; }
+.v-view button b.ar { font-family: var(--ar-font), serif; font-size: 19px; }
+.v-view button span { font-size: 10.5px; font-weight: 700; margin-top: 1px; }
+.v-view button[aria-pressed="true"] { background: var(--accent); color: #fff; }
+.v-acts { display: -webkit-flex; display: flex; -webkit-align-items: center; align-items: center; margin: 3px 0; }
+.v-act { border: none; background: var(--surface); color: var(--text); border-radius: 999px; height: 40px; padding: 0 12px; margin-left: 6px; display: -webkit-flex; display: flex; -webkit-align-items: center; align-items: center; font-size: 12.5px; font-weight: 800; box-shadow: 0 1px 3px rgba(0, 0, 0, .06); }
+.v-act svg.i { width: 18px; height: 18px; margin-right: 5px; }
+.v-act-ic { width: 40px; padding: 0; -webkit-justify-content: center; justify-content: center; }
+.v-act-ic svg.i { margin: 0; }
+.v-act[aria-pressed="true"] { background: var(--spoken-bg); color: var(--spoken-text); }
+.v-act-ic[aria-pressed="true"] { background: var(--accent); color: #fff; }
+.v-act.warn { position: relative; }
+.v-act.warn:after { content: ""; position: absolute; top: 2px; right: 2px; width: 9px; height: 9px; border-radius: 50%; background: var(--gold); box-shadow: 0 0 0 2px var(--surface); }
+@media (max-width: 420px) {
+  .v-dock { padding: 6px 6px 8px; }
+  .v-dock .v-ic { width: 36px; height: 36px; }
+  .v-dock .v-ic.play { width: 52px; height: 52px; margin: 0 3px; }
+  .v-transport .v-ic { margin: 0 1px; }
+  .v-view button { min-width: 52px; padding: 5px 6px 4px; }
+  .v-act { padding: 0 10px; margin-left: 4px; }
+  .v-act span { display: none; }
+  .v-act svg.i { margin-right: 0; }
+  .v-act { width: 40px; padding: 0; -webkit-justify-content: center; justify-content: center; }
+  #vRepBtn[aria-pressed="true"] { width: auto; padding: 0 10px; }
+  #vRepBtn[aria-pressed="true"] span { display: inline; margin-left: 4px; }
+}
+@media (max-width: 420px) {
+  .v-view button { min-width: 46px; padding: 5px 4px 4px; }
+  .v-view button span { font-size: 9.5px; }
+  .v-act { width: 38px; height: 38px; margin-left: 3px; }
+  #vRepBtn[aria-pressed="true"] { padding: 0 8px; }
+  .v-dock-sub { -webkit-flex-wrap: nowrap; flex-wrap: nowrap; }
+}
 </style>
 </head>
 <body>
@@ -374,7 +458,6 @@ body { background: radial-gradient(120% 60% at 50% 0%, color-mix(in srgb, var(--
       <h1 class="vg-title">VIDEO DARSLAR</h1>
       <div class="vg-pill">Boshlang'ich daraja • Arab tili</div>
     </div>
-    <button type="button" class="v-chip" id="vWordsChip">Lug'at <b id="vWordsCount">0</b></button>
   </header>
 
   <div class="v-seg v-top" role="group" aria-label="Bo'lim">
@@ -414,33 +497,36 @@ body { background: radial-gradient(120% 60% at 50% 0%, color-mix(in srgb, var(--
           <span id="vDur">00:00</span>
         </div>
 
-        <div class="v-ctrls">
-          <select class="v-select" id="vSpeed" aria-label="Tezlik">
-            <option value="0.5">0.5x</option>
-            <option value="0.75">0.75x</option>
-            <option value="1" selected>1x</option>
-            <option value="1.25">1.25x</option>
-          </select>
-          <div class="mid">
-            <button type="button" class="v-ic" id="vBack10" aria-label="10 soniya orqaga"><svg class="i" viewBox="0 0 24 24"><path d="M3 12a9 9 0 1 0 3-6.7L3 8"/><path d="M3 3v5h5"/></svg></button>
-            <button type="button" class="v-ic" id="vPrev" aria-label="Oldingi gap"><svg class="i" viewBox="0 0 24 24"><path d="M19 5v14L8 12z"/><path d="M5 5v14"/></svg></button>
-            <button type="button" class="v-ic play" id="vPlay" aria-label="Boshlash yoki to'xtatish"></button>
-            <button type="button" class="v-ic" id="vNext" aria-label="Keyingi gap"><svg class="i" viewBox="0 0 24 24"><path d="M5 5v14l11-7z"/><path d="M19 5v14"/></svg></button>
-            <button type="button" class="v-ic" id="vFwd10" aria-label="10 soniya oldinga"><svg class="i" viewBox="0 0 24 24"><path d="M21 12a9 9 0 1 1-3-6.7L21 8"/><path d="M21 3v5h-5"/></svg></button>
+        <div class="v-dock">
+          <div class="v-dock-main">
+            <button type="button" class="v-speed" id="vSpeedBtn" aria-label="Tezlik">1x</button>
+            <select id="vSpeed" hidden aria-hidden="true">
+              <option value="0.5">0.5x</option><option value="0.75">0.75x</option><option value="1" selected>1x</option><option value="1.25">1.25x</option>
+            </select>
+            <div class="v-transport">
+              <button type="button" class="v-ic" id="vBack10" aria-label="10 soniya orqaga"><svg class="i" viewBox="0 0 24 24"><path d="M3 12a9 9 0 1 0 3-6.7L3 8"/><path d="M3 3v5h5"/></svg></button>
+              <button type="button" class="v-ic" id="vPrev" aria-label="Oldingi gap"><svg class="i" viewBox="0 0 24 24"><path d="M19 5v14L8 12z"/><path d="M5 5v14"/></svg></button>
+              <button type="button" class="v-ic play" id="vPlay" aria-label="Boshlash yoki to'xtatish"></button>
+              <button type="button" class="v-ic" id="vNext" aria-label="Keyingi gap"><svg class="i" viewBox="0 0 24 24"><path d="M5 5v14l11-7z"/><path d="M19 5v14"/></svg></button>
+              <button type="button" class="v-ic" id="vFwd10" aria-label="10 soniya oldinga"><svg class="i" viewBox="0 0 24 24"><path d="M21 12a9 9 0 1 1-3-6.7L21 8"/><path d="M21 3v5h-5"/></svg></button>
+            </div>
+            <button type="button" class="v-ic v-full" id="vFull" aria-label="To'liq ekran"><svg class="i" viewBox="0 0 24 24"><path d="M4 9V4h5M20 9V4h-5M4 15v5h5M20 15v5h-5"/></svg></button>
           </div>
-          <button type="button" class="v-ic" id="vFull" aria-label="To'liq ekran"><svg class="i" viewBox="0 0 24 24"><path d="M4 9V4h5M20 9V4h-5M4 15v5h5M20 15v5h-5"/></svg></button>
-        </div>
 
-        <div class="v-opts">
-          <button type="button" class="v-tog" id="vTogSub" aria-pressed="true">💬 Subtitr</button>
-          <button type="button" class="v-tog" id="vTogTr" aria-pressed="true">🇺🇿 Tarjima</button>
-          <button type="button" class="v-tog" id="vTogHar" aria-pressed="true">عَـ Harakat</button>
-          <span class="v-sep"></span>
-          <button type="button" class="v-tog" id="vRep1">🔁 1×</button>
-          <button type="button" class="v-tog" id="vRep3" aria-pressed="false">🔁 3×</button>
-          <button type="button" class="v-tog" id="vRepInf" aria-pressed="false">🔁 ∞</button>
-          <span class="v-sep"></span>
-          <button type="button" class="v-tog" id="vSyncBtn" aria-pressed="false">⏱ Sinxron</button>
+          <div class="v-dock-sub">
+            <div class="v-view" role="group" aria-label="Ko'rinish">
+              <button type="button" id="vTogSub" aria-pressed="true"><b class="ar">ع</b><span>Arabcha</span></button>
+              <button type="button" id="vTogTr" aria-pressed="true"><b>UZ</b><span>Tarjima</span></button>
+              <button type="button" id="vTogHar" aria-pressed="true"><b class="ar">ـَـ</b><span>Harakat</span></button>
+            </div>
+            <div class="v-acts">
+              <button type="button" class="v-act" id="vRep1" aria-label="Gapni qayta eshitish"><svg class="i" viewBox="0 0 24 24"><path d="M3 12a9 9 0 1 0 3-6.7L3 8"/><path d="M3 3v5h5"/></svg><span>Qayta</span></button>
+              <button type="button" class="v-act" id="vRepBtn" aria-pressed="false" aria-label="Takrorlash rejimi"><svg class="i" viewBox="0 0 24 24"><path d="M17 2l4 4-4 4"/><path d="M3 11V9a3 3 0 0 1 3-3h15"/><path d="M7 22l-4-4 4-4"/><path d="M21 13v2a3 3 0 0 1-3 3H3"/></svg><span id="vRepLbl">Takror</span></button>
+              <button type="button" class="v-act v-act-ic" id="vSyncBtn" aria-pressed="false" aria-label="Sinxronlash"><svg class="i" viewBox="0 0 24 24"><circle cx="12" cy="13" r="8"/><path d="M12 9v4l2.5 2.5M9 2h6"/></svg></button>
+              <button type="button" id="vRep3" hidden></button>
+              <button type="button" id="vRepInf" hidden></button>
+            </div>
+          </div>
         </div>
 
         <div class="v-loop" id="vLoop"><span id="vLoopInfo"></span><button type="button" class="v-mini" id="vLoopStop">To'xtatish ✕</button></div>
@@ -487,12 +573,8 @@ body { background: radial-gradient(120% 60% at 50% 0%, color-mix(in srgb, var(--
       </div>
 
       <div class="v-side">
-        <div class="v-seg" role="group" aria-label="Ko'rinish">
-          <button type="button" id="vShowDlg" aria-pressed="true"></button>
-          <button type="button" id="vShowVoc" aria-pressed="false"></button>
-        </div>
+        <div class="v-tip">💡 Har bir arabcha so'zni bossangiz, tarjimasi chiqadi.</div>
         <div class="v-list" id="vList"></div>
-        <div class="v-vocab" id="vVocab" hidden></div>
       </div>
     </div>
     </div>
@@ -506,6 +588,15 @@ body { background: radial-gradient(120% 60% at 50% 0%, color-mix(in srgb, var(--
     </div>
   </section>
 </main>
+<div class="v-gloss" id="vGloss" hidden role="dialog" aria-label="So'z tarjimasi">
+  <button type="button" class="v-gloss-x" id="vGlossClose" aria-label="Yopish">✕</button>
+  <div class="v-gloss-word" id="vGlossWord"></div>
+  <div class="v-gloss-mean" id="vGlossMean"></div>
+  <div class="v-gloss-note" id="vGlossNote"></div>
+  <div class="v-gloss-row">
+    <button type="button" class="v-btn pri" id="vGlossSeek">▶ Shu so'zdan davom etish</button>
+  </div>
+</div>
 <div class="v-toast" id="vToast" role="status"></div>
 
 <script type="application/json" id="vData">{"defaultEpisodeId": "luli-yusuf-breakfast-dinner", "episodes": [
@@ -765,6 +856,7 @@ body { background: radial-gradient(120% 60% at 50% 0%, color-mix(in srgb, var(--
 {"ar": "يُجَدِّدُ النَّشَاطَ", "uz": "G‘ayratni / tetiklikni yangilaydi"}
 ]}
 ]}</script>
+<script type="application/json" id="vGlossData">{"اب":"ota","ابتسم":"tabassum qil","ابدا":"aslo, hech qachon","ابيض":"oq","اترك":"tark etaman","اتركوا":"qoldiring","اتفق":"qo'shilaman, rozi bo'laman","اتفقنا":"kelishdik","اتمنى":"tilayman","اثنان":"ikki","اثنتان":"ikki (ta)","اجازة":"dam olish, ta'til","اجتماعي":"ijtimoiy","اجرب":"sinab ko'ray","اجلس":"o'tiraman","اجلك":"sen uchun","اجمل":"eng go'zal","احاول":"harakat qilaman","احب":"yaxshi ko'raman","احترم":"hurmat qilaman","احد":"bitta; yakshanba (al-ahad)","احدا":"bitta","احدة":"bitta","احمر":"qizil","احيانا":"ba'zan","اخبار":"yangiliklar","اخذت":"oldim","اخر":"boshqa","اخرى":"boshqa, yana bir","اخضر":"yashil","ادع":"duo qil","ادعمونا":"bizni qo'llab-quvvatlang","اذا":"agar","اذن":"unday bo'lsa","اذهب":"boraman","اذهبي":"bor (ayolga)","ارز":"guruch","ارسلوا":"yuboring","ارض":"yer","ارغة":"bo'sh","ارفض":"rad etaman","اركب":"minaman","اركبي":"min (ayolga)","ارم":"ot, tashla","ارى":"ko'raman","اريد":"xohlayman","اريكة":"divan","ازرق":"ko'k","اسالك":"sendan so'rayman","اسبوع":"hafta","استحق":"loyiqman, haqliman","استخدمنا":"ishlatdik","استخدمناها":"ishlatgan (narsalarimiz)","استرحت":"dam olding(mi)","استطيع":"qila olaman","استماع":"tinglash","استماعكم":"tinglaganingiz","استمتع":"zavqlanaman","استمتعتم":"zavq oldingizmi","استمتعوا":"zavqlaning","استمروا":"davom eting","استمع":"quloq sol","استمعوا":"tinglang","استيقظ":"uyg'onaman","اسرع":"tezroq","اسفل":"past","اسم":"ism, nom","اسمع":"eshitaman","اسمعوني":"meni eshiting","اسمه":"uning nomi","اسهل":"osonroq","اسوق":"haydayman","اشاهد":"tomosha qilaman","اشتركوا":"obuna bo'ling","اشرب":"ichaman","اشعر":"his qilaman","اشم":"hid sezaman","اشياء":"narsalar","اصابت":"tegdi","اصبح":"bo'ldi, aylandi","اصدقاء":"do'stlar","اصدقائكم":"do'stlaringiz","اصدقائنا":"do'stlarimiz","اصدقائهم":"ularning do'stlari","اصدقائي":"do'stlarim","اصرخ":"qichqiraman","اصطدم":"urilaman","اصطدمت":"urildim","اصفر":"sariq","اصواتا":"ovozlar","اضحة":"aniq, tushunarli","اضحك":"kulaman","اضغطوا":"bosing","اضواء":"chiroqlar","اطباء":"shifokorlar","اطعمة":"taomlar","اطفال":"bolalar","اطلب":"buyurtma qilaman","اعترف":"tan olaman","اعتقد":"o'ylayman","اعجبتكم":"sizga yoqqan bo'lsa","اعرف":"bilaman","اعلى":"yuqori, eng baland","اعمل":"ishlayman","اعود":"qaytaman","اغسل":"yuvaman","افتح":"ochaman","افضل":"yaxshiroq, eng yaxshi","افكار":"fikrlar","افكر":"o'ylayman","افهم":"tushunaman","افوز":"yutaman","اقصد":"nazarda tutyapman","اقول":"aytaman","اكتبوا":"yozing","اكثر":"ko'proq","اكل":"yeyish, ovqat","اكلت":"yeding","اكلنا":"yedik","اكون":"bo'laman","الة":"apparat, mashina","العاب":"o'yinlar","الى":"-ga, tomon","ام":"yoki; ona","امام":"oldida, qarshisida","امان":"xavfsizlik, omonlik","امضينا":"o'tkazdik","امن":"xavfsiz","امنة":"xavfsiz","امير":"shahzoda","ان":"-ki; albatta","انا":"men","اناس":"odamlar","انام":"uxlayman","انت":"sen","انتصار":"g'alaba","انتم":"sizlar","انتهت":"tugadi","انسان":"inson, odam","انظر":"qara","انظري":"qara (ayolga)","انني":"men ...ki","اه":"oh!","اهتموا":"e'tibor bering","اهلا":"xush kelibsiz, salom","اهم":"muhimroq, eng muhim","او":"yoki","اوقات":"vaqtlar","اولا":"avval, birinchi","اولى":"birinchi","اي":"hech qanday; qaysi","ايام":"kunlar","ايديهم":"qo'llarini","ايس":"ays (muzqaymoq)","ايضا":"ham, shuningdek","اين":"qayerda, qayerga","باب":"eshik","بارد":"sovuq","باكر":"erta","بايدينا":"qo'llarimiz bilan","ببطء":"sekin","بتواصلكم":"muloqotingizdan","بجائزة":"sovrin","بداية":"boshlanish","بدب":"ayiqcha (bilan)","بدون":"-siz, holda","برتقال":"apelsin","برحلتنا":"sayohatimizdan","بروتين":"oqsil (protein)","بس":"kiyaman","بسرعة":"tez, tezda","بسلام":"eson-omon","بسم":"nomi bilan (bismillah)","بسهولة":"osonlik bilan","بسيارتك":"mashinangga","بسيطا":"sodda","بسيطة":"sodda","بطل":"qahramon","بطيئة":"sekin","بعد":"keyin, so'ng","بعده":"undan keyin","بعدها":"undan so'ng","بعض":"ba'zi, biroz","بعيدا":"uzoqda","بفريقي":"jamoamdan","بك":"senga","بكل":"har bir bilan","بكم":"sizlarga","بلدي":"yurtim","بلعبة":"o'yin","بماذا":"nimadan, nima bilan","بنا":"biz bilan (hayya bina - qani ketdik)","بنات":"qizlar","بنشاط":"tetik","بني":"jigarrang","به":"u bilan, uni","بها":"u bilan","بهذا":"bu bilan, buni","بهذه":"bu bilan","بوابة":"darvoza","بود":"pod-","بودكاست":"podkast","بوم":"bum!","بيت":"uy","بيتزا":"pitsa","بيتي":"uyim","بيض":"tuxum","بين":"o'rtasida","بيني":"men bilan","بيوت":"uylar","تاخذ":"olasan","تاسعة":"to'qqizinchi (soat 9)","تاكل":"yeysan","تاكلوا":"yemang, yeng","تاكلين":"yeysan (ayolga)","تاكيد":"albatta","تالي":"keyingi","تامة":"to'liq","تبدا":"boshlaydi","تتحرك":"harakatlanasan","تتعب":"charchaydi","تتفقون":"qo'shilasizlar","تتكلم":"gapirasan","تتوقفوا":"to'xtamang","تجربة":"tajriba","تجعلنا":"bizni ... qiladi","تجلس":"o'tiradi","تجلسون":"o'tirasizlar","تجهز":"tayyorlaydi","تحب":"yaxshi ko'rasan","تحبون":"yaxshi ko'rasizlar","تحت":"ostida","تحتاج":"muhtoj, kerak","تحد":"bellashuv","تحدثنا":"gaplashdik","تحدي":"bellashuv, sinov","تختار":"tanlaysan","تدريب":"mashq","تدور":"aylanadi","تذاكر":"chiptalar","تذكر":"eslash","تذكرة":"chipta","تذكرتين":"ikkita chipta","تذكروا":"eslang","تذهبوا":"borasizlar","تركب":"minasan","تركبون":"minasizlar","ترمي":"otasan","تريدين":"xohlaysan (ayolga)","تساعدنا":"bizga yordam beradi","تستمرون":"davom etyapsizlar","تستمعون":"tinglayapsizlar","تسعدنا":"bizni xursand qiladi","تسمع":"eshityapsan","تشبه":"o'xshaydi","تشرب":"ichasan","تشعر":"his qilasan","تشعرون":"his qilasizlar","تشمل":"o'z ichiga oladi","تصادم":"to'qnashuv","تصبح":"bo'lib qolasan","تصعد":"ko'tariladi","تصنع":"yasaydi","تضحك":"kulasan","تعب":"charchoq","تعبانا":"charchagan","تعترف":"tan olasan(mi)","تعرفنا":"tanishdik","تعرفين":"bilasan(mi)","تعطي":"beradi","تعلم":"o'rganish","تعلمنا":"o'rgandik","تعلمناه":"o'rganganimiz","تعليقا":"izoh","تعليقات":"izohlar","تعليقاتكم":"izohlaringiz","تعمل":"ishlaysan","تفاح":"olma","تفاحة":"olma (bitta)","تفتح":"ochasan","تفضل":"marhamat","تفضلي":"marhamat (ayolga)","تفطر":"nonushta qilasan","تفعل":"qilasan","تفكيركم":"tafakkuringiz","تفهموا":"tushunishingiz","تفوز":"yutasan","تفوزي":"yutmading","تقبل":"qabul qiladi","تقترحين":"taklif qilasan","تقديم":"taqdim etish","تقصد":"nazarda tutyapsan","تقصدين":"nazarda tutyapsan (ayolga)","تقط":"olaman (rasmga)","تقلق":"xavotir olma","تقلقوا":"xavotir olmang","تقولوا":"aytmang","تكرار":"takrorlash","تكلمنا":"gaplashdik","تكمن":"yotibdi, yashiringan","تكونوا":"bo'lgan bo'lsangiz","تلخيص":"xulosa","تلعب":"o'ynaysan","تلفاز":"televizor","تماما":"butunlay","تنام":"uxlaysan","تنزل":"tushadi","تنسوا":"unutmang","تنسى":"unutasan","توفيق":"omad","توقع":"yiqitasan","تي":"-ki, qaysiki","ثالثة":"uchinchi","ثانية":"ikkinchi; soniya","ثقيل":"og'ir","ثقيلا":"og'ir","ثقيلة":"og'ir","ثلاثاء":"seshanba","ثلاثة":"uch","ثم":"keyin","ثماني":"sakkiz","جاء":"keldi","جائزة":"mukofot, sovrin","جائع":"och","جاهز":"tayyor","جبة":"taom (vajba)","جبن":"pishloq","جبنا":"pishloq","جدا":"juda","جديد":"yangi","جديدة":"yangi","جربتم":"sinab ko'rganmisiz","جزءا":"qismi","جسم":"tana","جسمك":"tanang","جعلتني":"meni ... qilding","جلوس":"o'tirish","جمال":"go'zallik","جمعة":"juma","جمل":"gaplar","جملا":"gaplar","جميع":"hamma","جميعا":"hammamiz","جميل":"go'zal","جميلا":"go'zal","جميلة":"go'zal","جهي":"yuzim","جو":"havo","جوائز":"sovrinlar","جوع":"ochlik","جوعان":"och","جوعانا":"och","جوعانة":"och (ayol)","جيد":"yaxshi","جيدا":"yaxshilab","جيدة":"yaxshi","حار":"issiq","حافلة":"avtobus","حان":"vaqti keldi","حتى":"hatto; -gacha","حدث":"sodir bo'ldi","حذرا":"ehtiyotkor","حركة":"harakat","حزام":"kamar","حزين":"achinarli, g'amgin","حسنا":"yaxshi, xo'p","حصان":"ot","حقيقيا":"haqiqiy","حقيقية":"haqiqiy","حلقات":"sonlar (epizodlar)","حلقة":"son (epizod)","حلقتنا":"sonimiz","حلو":"shirin","حلوا":"shirin","حلوة":"shirin","حلوى":"shirinlik","حلويات":"shirinliklar","حماس":"hayajon, zavq","حمد":"hamd (Alhamdulillah)","حمراء":"qizil","حمص":"xummus","حياة":"hayot","حياتكم":"hayotingiz","خاص":"maxsus, o'zgacha","خاصة":"maxsus","خبز":"non","خبزا":"non","خشبي":"yog'och","خضار":"sabzavot","خضروات":"sabzavotlar","خطا":"xato","خطر":"xavf","خطير":"xavfli","خطيرة":"xavfli","خفة":"chaqqonlik","خفيف":"yengil","خفيفا":"yengil","خلفنا":"orqamizda","خوف":"qo'rquv","خيار":"bodring","خيوطا":"iplar, tolalar","خيول":"otlar","دائرة":"doira","دائما":"doim","دافئا":"iliq","دافئة":"iliq","دافع":"himoya qil","دب":"ayiq","دجاج":"tovuq","دخول":"kirish","دراسة":"o'qish","دعنا":"qani ... (keling)","دعني":"menga ruxsat ber","دعونا":"keling","دقائق":"daqiqalar","دكاكين":"do'konchalar","دكان":"do'kon","دوارة":"aylanuvchi","دوران":"aylanish","دوركم":"navbatingiz","دوري":"navbatim","دول":"davlatlar","ذاهبون":"ketayotgan","ذلك":"o'sha, shu","ذهاب":"borish","ذي":"-ki, qaysiki","ذين":"-ki (ko'plik)","رئيسية":"asosiy","رائحة":"hid","رائع":"ajoyib","رائعا":"ajoyib","رائعة":"ajoyib","رائعون":"ajoyibsiz","راحة":"dam olish, rohat","راي":"fikr","رايك":"fikring","راينا":"ko'rdik","ربما":"balki","رجع":"qaytdi","رجعوا":"qaytishdi","رجل":"kishi, erkak","رحلتنا":"sayohatimiz","رد":"javob","ردي":"pushti","رديا":"pushti","رسالة":"xabar, xat","رصة":"imkoniyat","رفيعة":"ingichka","ركز":"diqqatni jamla","رمي":"otish","رمينا":"otdik","رياح":"shamol","ريق":"jamoa","ريقك":"jamoang","ريقي":"jamoam","زبادي":"yogurt, qatiq","زجاجات":"shishalar","زجاجة":"shisha","زجاجتين":"ikki shisha","زر":"tugma","زرقاء":"ko'k","زعتر":"za'tar","زلت":"hanuz (ma zilt)","زنك":"vazning","زني":"vaznim","زيارة":"tashrif","زيت":"moy","زيتون":"zaytun","زيتونا":"zaytun","سؤال":"savol","سؤالا":"savol","سابدا":"boshlayman","سابعة":"yettinchi (soat 7)","ساتكلم":"gapiraman","ساجرب":"sinab ko'raman","ساحاول":"harakat qilaman","ساحتفظ":"saqlayman","ساخن":"issiq","ساخنة":"issiq","سادسة":"oltinchi (soat 6)","ساذهب":"boraman","ساركب":"minaman","ساشاهدك":"seni tomosha qilaman","ساطعة":"yorqin","ساعات":"soatlar","ساعة":"soat","ساكل":"yeyman","ساكون":"bo'laman","سالتقط":"olaman (rasmga)","سانتظرك":"seni kutaman","سبت":"shanba","سبع":"yetti","سبعة":"yetti","ستتكلم":"gapirasan","سحابة":"bulut","سحر":"sehr","سر":"sir","سرعة":"tezlik","سرير":"karavot","سريع":"tez","سريعة":"tez","سعادة":"baxt","سعداء":"xursand","سعر":"narx","سعيدا":"xursand","سعيدة":"xursand","سكر":"shakar","سلام":"tinchlik, salom","سلامة":"salomatlik","سلطة":"salat","سماء":"osmon","سمك":"baliq","سمينا":"semiz","سنتحدث":"gaplashamiz","سنذهب":"boramiz","سنرى":"ko'ramiz","سنشتري":"sotib olamiz","سنعود":"qaytamiz","سنفعل":"qilamiz","سهل":"oson","سهلة":"oson","سوف":"-adi (kelasi zamon)","سيئ":"yomon","سيئة":"yomon","سيارات":"mashinalar","سيارة":"mashina","سيارتك":"mashinang","سيارتي":"mashinam","شارع":"ko'cha","شاركوا":"ulashing","شاي":"choy","شجرة":"daraxt","شخص":"kishi, odam","شديد":"qattiq, kuchli","شعرك":"soching","شعور":"tuyg'u","شكرا":"rahmat","شمس":"quyosh","شوارع":"ko'chalar","شوربة":"sho'rva","شيء":"narsa","شيئا":"biror narsa","صباح":"tong, ertalab","صباحا":"ertalab","صحة":"sog'liq","صحتك":"sog'lig'ing","صحتنا":"sog'lig'imiz","صحيا":"sog'lom","صحيح":"to'g'ri","صديقي":"do'stim","صعبة":"qiyin","صعدنا":"ko'tarildik","صغار":"kichiklar, bolalar","صغير":"kichik","صغيرا":"kichik","صغيرة":"kichik","صلنا":"yetib keldik","صوت":"ovoz","صوتا":"ovoz","صورة":"rasm","ضبط":"aynan, xuddi","ضحك":"kulgi","ضحكنا":"kuldik","ضخمة":"ulkan","ضغط":"bosim","ضلكم":"iltimos (min fadlikum)","ضيق":"siqilish, tashvish","طازج":"yangi (uzilgan)","طاقة":"energiya, quvvat","طاولة":"stol","طبع":"albatta (bit-tab')","طبقا":"bir likopcha","طبيعي":"tabiiy","طريق":"yo'l","طعام":"taom, ovqat","طعاما":"taom","طعامكم":"taomingiz","طعامهم":"taomlari","طعمه":"ta'mi","طعمها":"ta'mi","طق":"taq","طلبا":"iltimos","طماطم":"pomidor","طوال":"davomida","طور":"nonushta","طورا":"nonushta","طويل":"uzoq, uzun","طويلة":"uzoq, uzun","طيب":"xo'p","ظهر":"tush (payt)","عائلات":"oilalar","عائلة":"oila","عائلتكم":"oilangiz","عاب":"o'yinlar","عابا":"o'yinlar","عاشرة":"o'ninchi (soat 10)","عال":"baland","عالم":"dunyo","عاليا":"baland","عالية":"baland","عب":"o'ynayman","عبة":"o'yin","عجلة":"shoshilish; g'ildirak","عدت":"qaytdim","عربية":"arabcha","عشاء":"kechki ovqat","عشر":"o'n","عصافير":"qushlar","عصير":"sharbat","عطش":"chanqoq","عطلة":"dam olish kuni","عظيم":"zo'r, ulug'","عقل":"aql","علبة":"quti","على":"ustida, -ga","عليكم":"sizlarga","عمل":"ish","عملت":"ishladim","عمله":"ishi","عميقا":"chuqur","عن":"haqida","عندك":"senda bor","عندما":"qachonki, -ganda","عندنا":"bizda bor","عنده":"unda bor","عندها":"unda bor (ayol)","عندي":"menda bor","عنك":"sen-chi","عنكم":"sizlar-chi","عنيد":"o'jar","عودة":"qaytish","عيني":"ko'zim","عينيك":"ko'zlaring","غاضبا":"jahldor","غالية":"qimmat","غة":"til","غداء":"tushlik","غرفتي":"xonam","غريب":"g'alati","غزل":"yigirilgan ip (g'azl)","غير":"emas, -siz","فائز":"g'olib","فائزون":"g'oliblar","فجاة":"to'satdan","فرح":"quvonch","فريق":"jamoa","فزت":"yutdim","فزنا":"yutdik","فشار":"popkorn","فطور":"nonushta","فقط":"faqat","فقير":"kambag'al","فكر":"o'yla","فلا":"unday bo'lsa ... yo'q","فلافل":"falafel","فم":"og'iz","فمي":"og'zim","فول":"ful (loviya)","في":"-da, ichida","فيه":"unda, uning ichida","قال":"aytdi","قالت":"aytdi (ayol)","قبل":"oldin","قتا":"vaqt","قتكم":"vaqtingiz","قد":"allaqachon","قدم":"oyoq (kurat qadam - futbol)","قريبا":"tez orada","قريبة":"yaqin","قصيرة":"qisqa","قطار":"poyezd","قطن":"paxta","قعت":"yiqildi","قل":"ayt","قلبي":"qalbim","قلت":"aytding, aytdim","قلق":"xavotir","قلوبنا":"qalblarimiz","قليل":"oz","قليلا":"biroz","قماش":"mato","قناة":"kanal","قهوة":"qahva","قوة":"kuch","قوي":"kuchli","قويا":"kuchli","قوية":"kuchli","قيادة":"haydash","كاست":"-kast","كان":"edi","كانت":"edi (ayol)","كبار":"kattalar","كبير":"katta","كبيرا":"katta","كبيرة":"katta","كثير":"ko'p","كثيرا":"ko'p","كثيرة":"ko'p","كجائزة":"mukofot sifatida","كذلك":"shunday","كرة":"to'p","كروا":"o'ylang","كريم":"krim (ays krim - muzqaymoq)","كل":"har bir, hamma","كلام":"gap","كلمات":"so'zlar","كلمة":"so'z","كلنا":"hammamiz","كله":"hammasi","كلها":"hammasi","كلوا":"yeng","كمون":"zira","كنت":"edim, eding","كنتم":"edingiz","كيف":"qanday","لا":"yo'q, -ma","لاتذكر":"eslab yurish uchun","لان":"chunki","لانك":"chunki sen","لانكم":"chunki sizlar","لاننا":"chunki biz","لانني":"chunki men","لانه":"chunki u","لانها":"chunki u","لتعلم":"o'rganish uchun","لثانية":"bir soniya","لجميع":"hammaga","لحم":"go'sht","لذلك":"shuning uchun","لذيذ":"mazali","لذيذا":"mazali","لذيذة":"mazali","لرؤية":"ko'rish uchun","لزميلتي":"hamkasbimga","لسنا":"emasmiz","لشراء":"sotib olish uchun","لعب":"o'yin, o'ynash","لعبة":"o'yin, attraksion","لعبتكم":"o'yiningiz","لعبنا":"o'ynadik","لعدة":"bir necha","لغة":"til","لقاء":"uchrashuv (ila-l-liqa - ko'rishguncha)","لقد":"albatta, allaqachon","لك":"senga, sen uchun","لكل":"har bir uchun","لكم":"sizlarga","لكن":"lekin","لكنني":"lekin men","لكنه":"lekin u","لكي":"uchun, -sin deb","لله":"Allohga","لم":"-madi (o'tgan zamon inkori)","لماذا":"nega","لمدة":"davomida","لن":"-maydi (kelasi zamon inkori)","لنا":"bizga","لناكل":"yeyishimiz uchun","لندخل":"kirishimiz uchun","لنستمر":"davom etishimiz uchun","لنستيقظ":"uyg'onishimiz uchun","له":"unga","لها":"unga","لهذا":"bunga, buning uchun","لو":"agar","لولي":"Luli (ism)","لون":"rang","لونه":"rangi","لي":"menga, men uchun","ليجعلني":"meni ... qilishi uchun","ليس":"emas","ليست":"emas (ayol)","ليعطي":"berishi uchun","ليل":"tun, kecha","ليلا":"kechasi","ليوم":"kun uchun","ليومنا":"kunimiz uchun","ما":"nima; -ma","ماء":"suv","ماذا":"nima","مالح":"sho'r","ماهر":"mohir","مباراة":"o'yin, musobaqa","مبكرا":"erta, barvaqt","متابعة":"obuna, kuzatish","متاخر":"kech","متاكد":"ishonchim komil","متعبا":"charchagan","متعبين":"charchagan","متوسطا":"o'rtacha","متى":"qachon","مثل":"kabi; maqol","مثلا":"masalan; maqol","محل":"do'kon","محمر":"qovurilgan","مخبز":"novvoyxona","مختلف":"boshqacha","مختلفة":"boshqacha, turli","مخيف":"qo'rqinchli","مدرسة":"maktab","مدمس":"dimlangan","مدير":"boshliq","مدينة":"shahar (madinatul malahi - istirohat bog'i)","مذهلة":"hayratlanarli","مرة":"marta","مرتب":"tartibli","مرتفعة":"baland","مريح":"qulay","مريحا":"qulay","مريحة":"qulay","مريضا":"kasal","مساء":"kechqurun","مستعجل":"shoshilgan","مستعجلين":"shoshilgan","مستعد":"tayyor","مستعدة":"tayyor (ayol)","مستعدين":"tayyor","مستمر":"doimiy","مستمعون":"tinglovchilar","مستمعين":"tinglovchilar","مشغول":"band","مشكلة":"muammo","مشهور":"mashhur","مشي":"yurish","مصنوعة":"yasalgan","مضحكة":"kulgili","مضيء":"yorug'","مطاط":"rezina","مطبخ":"oshxona","مع":"bilan","معا":"birga","معدة":"oshqozon","معدتك":"oshqozoning","معدتي":"oshqozonim","معك":"sen bilan","معكرونة":"makaron","معنا":"biz bilan","مغلق":"yopiq","مفضل":"sevimli","مفضلة":"sevimli","مفيد":"foydali","مفيدا":"foydali","مفيدة":"foydali","مقرمشة":"qarsildoq","مقعد":"o'rindiq","مكان":"joy","مكتب":"idora, kassa","ملابسي":"kiyimlarim","ملاهي":"o'yingohlar (istirohat bog'i)","ملح":"tuz","ملك":"qirol, podshoh","مليء":"to'la","مليئا":"to'la","مم":"mmm","ممتاز":"a'lo","ممتازا":"a'lo","ممتازة":"a'lo","ممتازون":"a'losiz","ممتع":"qiziqarli, maroqli","ممتعا":"qiziqarli","ممتعة":"qiziqarli","مميزا":"o'zgacha","من":"-dan; kim","منافسة":"musobaqa","مناقشة":"munozara","منبه":"budilnik","منتصف":"o'rta","منظر":"manzara","منكم":"sizlardan","مني":"mendan","مهارة":"mahorat","مهم":"muhim","مهمة":"muhim","موت":"o'lim","موزة":"banan","موسيقى":"musiqa","موضوع":"mavzu","موضوعنا":"mavzuimiz","ناس":"odamlar","ناعم":"mayin, yumshoq","نافذة":"deraza","نافورة":"favvora","ناكل":"yeymiz","نبتسم":"tabassum qilamiz","نبحث":"qidiramiz","نبدا":"boshlaymiz","نتحدث":"gaplashamiz","نتحرك":"harakatlanamiz","نتشارك":"bo'lishamiz","نتعلم":"o'rganamiz","نتفق":"kelishamiz","نتكلم":"gaplashamiz","نتمنى":"tilaymiz","نتناقش":"bahslashamiz","نجري":"yuguramiz","نجلس":"o'tiramiz","نحافظ":"asraymiz","نحبها":"yaxshi ko'radigan","نحتاج":"muhtojmiz, kerak","نحن":"biz","نخرج":"chiqamiz","نخطط":"rejalashtiramiz","ندخل":"kiramiz","ندرس":"o'qiymiz","ندفع":"to'laymiz","نذهب":"boramiz","نراكم":"ko'rishguncha","نرتاح":"dam olamiz","نركب":"minamiz","نريد":"xohlaymiz","نزلنا":"tushdik","نستيقظ":"uyg'onamiz","نسمع":"eshitamiz","نشاط":"tetiklik, g'ayrat","نشاطا":"tetiklik","نشتري":"sotib olamiz","نشتريها":"sotib oladigan","نشرب":"ichamiz","نشربه":"ichadigan","نشعر":"his qilamiz","نصحتكم":"sizlarga maslahat berdi","نصحتني":"menga maslahat berdi","نصطدم":"urilamiz","نصعد":"ko'tarilamiz","نضحك":"kulamiz","نطلب":"so'raymiz","نعرف":"bilamiz","نعم":"ha","نعمل":"ishlaymiz","نعود":"qaytamiz","نفرح":"quvonamiz","نفس":"o'sha, bir xil","نفعل":"qilamiz","نقاش":"bahs, munozara","نقرا":"o'qiymiz","نقطة":"nuqta; dalil","نلتقط":"olamiz (rasmga)","نلخص":"xulosa qilamiz","نلعب":"o'ynaymiz","نلوح":"silkiymiz","نم":"uxla","نمت":"uxlasang","نمل":"chumoli","ننام":"uxlaymiz","ننهي":"tugatamiz","نهاية":"oxir","نوع":"tur","نوم":"uyqu","نوما":"uyqu","ها":"ha (kulgi)","هادئ":"sokin","هادئا":"sokin","هادئة":"sokin","هدوء":"xotirjamlik","هدية":"sovg'a","هذا":"bu","هذه":"bu","هضم":"hazm qilish","هكذا":"shunday","هل":"-mi (savol)","هم":"ular","هنا":"bu yerda","هناك":"u yerda; bor","هو":"u","هواء":"havo","هي":"u (ayol)","هيا":"qani, yur","واضحة":"aniq","وانا":"va men","وانها":"va u","واو":"voy!","وجبة":"taom","وحيد":"yagona","وردي":"pushti","ورقة":"qog'oz","وعن":"va haqida","وفي":"va -da","وقت":"vaqt","ولا":"va yo'q","ولن":"va -maydi","وما":"va nima","ومع":"va bilan","وهو":"va u","وهي":"va u (ayol)","وووش":"vu-u-ush!","يا":"ey, -jon (murojaat)","ياكل":"yeydi","يبدو":"ko'rinadi","يبيع":"sotadi","يتعلم":"o'rganadi","يتعلمون":"o'rganadi(lar)","يتكلم":"gapiradi","يتكلمون":"gapirishadi","يتوقف":"to'xtaydi","يجب":"kerak","يجدد":"yangilaydi","يجعل":"qiladi","يجعلان":"qiladi (ikkisi)","يجعلك":"seni ... qiladi","يجعلني":"meni ... qiladi","يجلب":"keltiradi","يجهزون":"tayyorlashadi","يحب":"yaxshi ko'radi","يحبه":"uni yaxshi ko'radi","يحبون":"yaxshi ko'rishadi","يحتاج":"muhtoj","يحتاجون":"muhtoj","يحدث":"sodir bo'ladi","يحرق":"yoqadi","يختلف":"farq qiladi","يخرج":"chiqadi","يخرجون":"chiqishadi","يخزن":"zaxira qiladi","يخيفني":"meni qo'rqitadi","يدخلون":"kirishadi","يدك":"qo'lingda","يذوب":"eriydi","يرفعون":"ko'tarishadi","يزداد":"ortadi","يس":"-mi? (alaysa - shunday emasmi)","يساعد":"yordam beradi","يساعدنا":"bizga yordam beradi","يسمونه":"uni ... deb atashadi","يشبه":"o'xshaydi","يشعر":"his qiladi","يصرخون":"qichqirishadi","يصعد":"ko'tariladi","يطل":"qarab turadi","يطير":"uchiradi, qochiradi","يعرفون":"bilishadi","يعطي":"beradi","يعطيك":"senga beradi","يعني":"degani, ya'ni","يقررون":"hal qilishadi","يقول":"aytadi","يقولون":"aytishadi","يك":"senga (ilayki)","يكون":"bo'ladi","يلما":"film","يمر":"o'tadi","يمكن":"mumkin","يمكنك":"qila olasan","يمكننا":"qila olamizmi","يمين":"o'ng","ينا":"bizga (ilayna)","ينام":"uxlaydi","ينزل":"tushadi","يه":"unga (ilayhi)","يها":"unda (fiha)","يهدئ":"tinchlantiradi","يوجد":"bor","يوسف":"Yusuf (ism)","يوم":"kun","يوما":"kun; bir kun","يومية":"kundalik","يومين":"ikki kun"}</script>
 <script>
 (function () {
   "use strict";
@@ -795,7 +887,7 @@ body { background: radial-gradient(120% 60% at 50% 0%, color-mix(in srgb, var(--
   let ov = null;                 // qo'lda belgilangan vaqtlar
   let idx = -2, wIdx = -1, raf = 0;
   let loop = null;               // { i, left } left=0 => cheksiz
-  let resumeAt = 0, lastSave = 0;
+  let resumeAt = 0, lastSave = 0, clip = null, wov = {}, curTimes = [], wrec = null;
   let hasAudio = false, statsDone = false, weights = [], totalW = 1, tokens = [];
   const show = { sub: true, tr: true, har: true };
   const rec = { on: false, i: 0, times: [] };
@@ -830,6 +922,7 @@ body { background: radial-gradient(120% 60% at 50% 0%, color-mix(in srgb, var(--
     ov = LS.get("vcues_" + ep.id); if (!Array.isArray(ov) || ov.length !== cues.length) ov = null;
     loop = null; idx = -2; wIdx = -1; rec.on = false;
     resumeAt = +LS.get("vpos_" + ep.id) || 0;
+    wov = LS.get("vwords_" + ep.id) || {}; wrec = null;
     hasAudio = Boolean(ep.audioUrl);
 
     box.classList.remove("error", "playing");
@@ -843,9 +936,6 @@ body { background: radial-gradient(120% 60% at 50% 0%, color-mix(in srgb, var(--
     $("vBadge").textContent = ep.badge || "Podkast";
     $("vTitle").textContent = ep.title || "";
     $("vTitleAr").textContent = ep.titleAr || "";
-    $("vWordsCount").textContent = vocab.length;
-    $("vShowDlg").textContent = "📜 Dialog (" + cues.length + ")";
-    $("vShowVoc").textContent = "📚 Lug'at (" + vocab.length + ")";
     LS.set("vLastEp", ep.id);
     renderList(); renderVocab(); renderLoop(); renderSync(); renderPlay();
     update(true);
@@ -966,6 +1056,7 @@ body { background: radial-gradient(120% 60% at 50% 0%, color-mix(in srgb, var(--
     if (push !== false) { try { history.pushState({ vEp: id }, "", "#video=" + encodeURIComponent(id)); } catch (err) {} }
   }
   function closePlayer(fromHistory) {
+    closeGloss(false);
     if (!vid.paused) vid.pause();
     savePos();
     $("vPlayer").hidden = true; $("vGallery").hidden = false;
@@ -983,7 +1074,7 @@ body { background: radial-gradient(120% 60% at 50% 0%, color-mix(in srgb, var(--
     list.innerHTML = cues.map((c, i) => `
       <div class="v-cue ${c.s}" id="vc-${i}" data-cue="${i}">
         <div class="top"><span class="spk ${c.s}">#${i + 1} · ${esc(c.n)}</span><span>${fmt(T(i))}</span></div>
-        <div class="v-ar">${esc(formatAr(c.ar))}</div>
+        <div class="v-ar">${wordsHtml(c.ar, i)}</div>
         <div class="v-uz">${esc(c.uz)}</div>
         <div class="acts">
           <button type="button" data-rep="1" data-i="${i}">▶ 1×</button>
@@ -996,12 +1087,26 @@ body { background: radial-gradient(120% 60% at 50% 0%, color-mix(in srgb, var(--
   }
 
   function renderVocab() {
+    if (!$("vVocab")) return;
     $("vVocab").innerHTML = vocab.map(v => `
       <button type="button" class="v-word" data-say="${esc(v.ar)}">
         <div class="v-ar">🔊 ${esc(formatAr(v.ar))}</div>
         <div class="v-uz">${esc(v.uz)}</div>
       </button>`).join("");
   }
+
+  /* ---------- SO'Z VAQTLARI ---------- */
+  function wordsOf(i) { return formatAr(cues[i].ar).split(/\s+/).filter(Boolean); }
+  function wordTimes(i) {
+    const words = wordsOf(i), o = wov[i];
+    if (o && o.length === words.length) return o.map(p => [p[0], p[1]]);
+    const ws = words.map(w => Math.max(2, stripH(w).length));
+    const tw = ws.reduce((a, b) => a + b, 0) || 1;
+    const s = T(i), d = Math.max(0.3, endT(i) - s);
+    let acc = 0;
+    return ws.map(x => { const a = s + acc / tw * d; acc += x; return [a, s + acc / tw * d]; });
+  }
+  function saveW() { LS.set("vwords_" + ep.id, wov); }
 
   function renderLive(i) {
     const live = $("vLive");
@@ -1010,15 +1115,12 @@ body { background: radial-gradient(120% 60% at 50% 0%, color-mix(in srgb, var(--
     if (!c) { $("vLiveAr").innerHTML = ""; $("vLiveUz").textContent = ""; return; }
     const spk = $("vLiveSpk"); spk.textContent = c.n; spk.className = "spk " + c.s;
     $("vLiveNum").textContent = "#" + (k + 1) + " / " + cues.length;
-    const words = formatAr(c.ar).split(/\s+/).filter(Boolean);
-    weights = words.map(w => Math.max(2, stripH(w).length));
-    totalW = weights.reduce((a, b) => a + b, 0) || 1;
-    const s = T(k), d = Math.max(0.3, endT(k) - s);
-    let acc = 0;
-    $("vLiveAr").innerHTML = words.map((w, wi) => {
-      const at = s + (acc / totalW) * d; acc += weights[wi];
-      return `<span class="w-tok" data-at="${at.toFixed(2)}">${esc(w)}</span>`;
-    }).join(" ");
+    const words = wordsOf(k);
+    curTimes = wordTimes(k);
+    const fixed = !!wov[k];
+    $("vLiveAr").innerHTML = words.map((w, wi) =>
+      `<span class="w-tok${fixed ? " fixed" : ""}" data-ci="${k}" data-k="${wi}" data-at="${curTimes[wi][0].toFixed(2)}" data-end="${curTimes[wi][1].toFixed(2)}">${esc(w)}</span>`
+    ).join(" ");
     tokens = Array.from($("vLiveAr").querySelectorAll(".w-tok"));
     $("vLiveUz").textContent = c.uz;
     wIdx = -1;
@@ -1046,6 +1148,8 @@ body { background: radial-gradient(120% 60% at 50% 0%, color-mix(in srgb, var(--
     }
     if (!cues.length) return;
 
+    if (clip && !vid.paused && t >= clip.end) { vid.pause(); clip = null; return; }
+    if (wrec && !vid.paused && t > endT(wrec.ci) + 1.5) { vid.pause(); toast("Gap tugadi. «↩ Orqaga» bilan qaytib, davom eting"); }
     if (loop && !vid.paused) {
       const s = T(loop.i), e = endT(loop.i);
       if (t >= e - 0.06 || t < s - 0.5) {
@@ -1065,10 +1169,8 @@ body { background: radial-gradient(120% 60% at 50% 0%, color-mix(in srgb, var(--
     }
     if (i < 0) { tokens.forEach(el => el.classList.remove("spoken", "done")); return; }
 
-    const s = T(i), d = Math.max(0.3, endT(i) - s);
-    const target = Math.max(0, Math.min(1, (t - s) / d)) * totalW;
-    let acc = 0, w = weights.length - 1;
-    for (let k = 0; k < weights.length; k++) { acc += weights[k]; if (target <= acc) { w = k; break; } }
+    let w = 0;
+    for (let k = 0; k < curTimes.length; k++) { if (t >= curTimes[k][0]) w = k; else break; }
     if (w !== wIdx) {
       wIdx = w;
       tokens.forEach((el, k) => { el.classList.toggle("spoken", k === w); el.classList.toggle("done", k < w); });
@@ -1088,6 +1190,9 @@ body { background: radial-gradient(120% 60% at 50% 0%, color-mix(in srgb, var(--
     const b = $("vLoop");
     $("vRep3").setAttribute("aria-pressed", String(!!loop && loop.mode === 3));
     $("vRepInf").setAttribute("aria-pressed", String(!!loop && loop.mode === 0));
+    const on = !!loop && loop.mode !== 1;
+    $("vRepBtn").setAttribute("aria-pressed", String(on));
+    $("vRepLbl").textContent = !on ? "Takror" : loop.mode === 0 ? "∞" : loop.left + "×";
     if (!loop || loop.mode === 1) { b.classList.remove("show"); return; }
     b.classList.add("show");
     $("vLoopInfo").textContent = loop.mode === 0
@@ -1161,7 +1266,7 @@ body { background: radial-gradient(120% 60% at 50% 0%, color-mix(in srgb, var(--
     toast("📍 " + (i + 1) + "-gap " + fmt(ov[i]) + " ga o'rnatildi");
   }
   function exportTimes() {
-    const txt = JSON.stringify({ episode: ep.id, times: cues.map((_, i) => +T(i).toFixed(2)) });
+    const txt = JSON.stringify({ episode: ep.id, times: cues.map((_, i) => +T(i).toFixed(2)), words: wov });
     const done = () => toast("📋 Nusxa olindi. Uni menga yuboring, umumiy faylga joylayman");
     if (navigator.clipboard && navigator.clipboard.writeText) {
       navigator.clipboard.writeText(txt).then(done, () => fallbackCopy(txt, done));
@@ -1174,10 +1279,164 @@ body { background: radial-gradient(120% 60% at 50% 0%, color-mix(in srgb, var(--
     ta.remove();
   }
   function resetSync() {
-    cfg = { offset: 0, autoFit: false }; ov = null;
-    LS.del("vsync_" + ep.id); LS.del("vcues_" + ep.id);
+    cfg = { offset: 0, autoFit: false }; ov = null; wov = {};
+    LS.del("vsync_" + ep.id); LS.del("vcues_" + ep.id); LS.del("vwords_" + ep.id);
     refreshTimes(); toast("↺ Asl vaqtlar tiklandi");
   }
+
+
+  /* ---------- SO'Z TARJIMASI (har bir arabcha so'zni bosganda) ---------- */
+  const GLOSS = JSON.parse($("vGlossData").textContent);
+  const PNOTE = { "وال": "وَ = va", "فال": "فَ = so'ng, esa", "بال": "بِـ = bilan, -da", "كال": "كَـ = kabi", "لل": "لِـ = uchun, -ga", "و": "وَ = va", "ف": "فَ = so'ng, esa" };
+  const ROOT_WF = ["اضحة","جبة","جهي","قتا","قتكم","زنك","زني","صلنا","قعت","رصة","ريق","ريقك","ريقي","طور","طورا","ضلكم","كروا","يلما","يها","ردي","رديا","احد","احدا","احدة","ارغة"];
+  const normW = w => w.replace(/[\u064B-\u0652\u0670\u0640]/g, "").replace(/[^\u0621-\u064A]/g, "").replace(/[أإآ]/g, "ا");
+  function lookup(raw) {
+    const w = normW(raw); if (!w) return null;
+    let b = w, pre = "";
+    const P = ["وال", "فال", "بال", "كال", "لل", "ال"];
+    for (let k = 0; k < P.length; k++) {
+      if (w.indexOf(P[k]) === 0 && w.length - P[k].length >= 2) { b = w.slice(P[k].length); pre = P[k]; break; }
+    }
+    if (!pre && (w[0] === "و" || w[0] === "ف") && w.length > 3) { b = w.slice(1); pre = w[0]; }
+    const note = (pre && PNOTE[pre] && ROOT_WF.indexOf(b) < 0) ? PNOTE[pre] : "";
+    return { mean: GLOSS[b] || GLOSS[w] || "", note };
+  }
+  function wordsHtml(ar, i) {
+    const words = wordsOf(i), tm = wordTimes(i), fx = wov[i] ? " fixed" : "";
+    return words.map((w, k) =>
+      `<span class="v-w${fx}" data-ci="${i}" data-k="${k}" data-at="${tm[k][0].toFixed(2)}" data-end="${tm[k][1].toFixed(2)}">${esc(w)}</span>`
+    ).join(" ");
+  }
+  let glossWas = false, glossEl = null, glossPos = 0, clipped = false;
+  function ttsOk() {
+    try { return !!(window.speechSynthesis && speechSynthesis.getVoices().some(v => /^ar/i.test(v.lang))); } catch (e) { return false; }
+  }
+  function openGloss(el) {
+    if (glossEl) glossEl.classList.remove("picked");
+    glossEl = el; el.classList.add("picked");
+    const r = lookup(el.textContent) || { mean: "", note: "" };
+    $("vGlossWord").textContent = el.textContent.replace(/[.,،؟?!:؛«»"]/g, "");
+    $("vGlossMean").textContent = r.mean || "Tarjima topilmadi";
+    $("vGlossNote").textContent = r.note;
+    $("vGlossNote").hidden = !r.note;
+    $("vGlossSeek").hidden = !el.dataset.at;
+    if ($("vGloss").hidden) { glossWas = !vid.paused; glossPos = vid.currentTime || 0; if (glossWas) vid.pause(); }
+
+    $("vGloss").hidden = false;
+  }
+  function closeGloss(resume) {
+    if ($("vGloss").hidden) return;
+    $("vGloss").hidden = true;
+    if (glossEl) { glossEl.classList.remove("picked"); glossEl = null; }
+    if (clipped) { clip = null; vid.pause(); seek(glossPos); clipped = false; }
+    if (resume !== false && glossWas) play();
+    glossWas = false;
+  }
+  $("vGlossClose").onclick = e => { e.stopPropagation(); closeGloss(); };
+  /* Talaffuz: so'zni videodagi asl ovozdan eshittirish */
+  function playWord() {
+    if (!glossEl || !glossEl.dataset.at) return;
+    if (box.classList.contains("error")) {
+      if (ttsOk()) say($("vGlossWord").textContent); else toast("Ovoz uchun video yuklanishi kerak");
+      return;
+    }
+    const at = +glossEl.dataset.at, end = +glossEl.dataset.end || at + 0.8;
+    const fixed = !!wov[+glossEl.dataset.ci];
+    loop = null; renderLoop();
+    clip = { end: end + (fixed ? 0.06 : 0.25) }; clipped = true;
+    seek(Math.max(0, at - (fixed ? 0.03 : 0.15))); play();
+  }
+
+
+  const fmtMs = s => fmt(s) + "." + Math.floor((s % 1) * 10);
+  function showWordTime() {
+    if (!glossEl) return;
+    const ci = +glossEl.dataset.ci;
+    $("vGlossTime").textContent = "⏱ " + fmtMs(+glossEl.dataset.at) + " – " + fmtMs(+glossEl.dataset.end) + (wov[ci] ? "  ✓ aniq belgilangan" : "  (taxminiy)");
+  }
+  function refindGloss(ci, k, wasLive) {
+    if (idx === ci) renderLive(ci);
+    const card = $("vc-" + ci);
+    if (card) card.querySelector(".v-ar").innerHTML = wordsHtml(cues[ci].ar, ci);
+    const el = wasLive && idx === ci ? $("vLiveAr").querySelector('[data-k="' + k + '"]') : (card && card.querySelector('.v-w[data-k="' + k + '"]'));
+    if (el) { glossEl = el; el.classList.add("picked"); }
+    showWordTime();
+  }
+  function adjWord(which, delta) {
+    if (!glossEl) return;
+    const ci = +glossEl.dataset.ci, k = +glossEl.dataset.k, wasLive = glossEl.classList.contains("w-tok");
+    if (!wov[ci]) wov[ci] = wordTimes(ci).map(p => [+p[0].toFixed(2), +p[1].toFixed(2)]);
+    const arr = wov[ci], p = arr[k];
+    if (which === "s") {
+      p[0] = Math.max(0, +(p[0] + delta).toFixed(2));
+      if (p[0] > p[1] - 0.1) p[0] = +(p[1] - 0.1).toFixed(2);
+      if (k > 0 && arr[k - 1][1] > p[0]) arr[k - 1][1] = p[0];
+    } else {
+      p[1] = +(p[1] + delta).toFixed(2);
+      if (p[1] < p[0] + 0.1) p[1] = +(p[0] + 0.1).toFixed(2);
+      if (k < arr.length - 1 && arr[k + 1][0] < p[1]) arr[k + 1][0] = p[1];
+    }
+    saveW(); refindGloss(ci, k, wasLive); playWord();
+  }
+  Array.prototype.forEach.call(document.querySelectorAll("[data-wadj]"), btn => {
+    btn.onclick = e => { e.stopPropagation(); const a = btn.dataset.wadj; adjWord(a[0], a[1] === "+" ? 0.1 : -0.1); };
+  });
+
+  /* ---------- GAPNI SO'ZMA-SO'Z BELGILASH ---------- */
+  let wrecRate = 1;
+  function startWrec() {
+    if (!glossEl) return;
+    const ci = +glossEl.dataset.ci;
+    clip = null; clipped = false; glossWas = false;
+    closeGloss(false);
+    loop = null; renderLoop();
+    wrec = { ci, k: 0, times: [], words: wordsOf(ci) };
+    wrecRate = vid.playbackRate || 1;
+    setRate(0.75);
+    $("vWrec").hidden = false; showWrec();
+    seek(Math.max(0, T(ci) - 0.5)); play();
+  }
+  function setRate(r) { vid.playbackRate = r; aud.playbackRate = r; $("vWrecSlow").textContent = r <= 0.5 ? "🐇 0.75x" : "🐢 0.5x"; }
+  function showWrec() {
+    const n = wrec.words.length;
+    $("vWrecPos").textContent = (wrec.ci + 1) + "-gap · " + Math.min(wrec.k + 1, n) + " / " + n + "-so'z";
+    $("vWrecWords").innerHTML = wrec.words.map((w, k) => `<span class="${k < wrec.k ? "done" : k === wrec.k ? "next" : ""}">${esc(w)}</span>`).join(" ");
+  }
+  function markWrec() {
+    if (!wrec) return;
+    if (vid.paused) { play(); return; }
+    wrec.times[wrec.k] = Math.max(0, +(vid.currentTime - 0.08).toFixed(2));
+    wrec.k++;
+    if (wrec.k >= wrec.words.length) finishWrec(); else showWrec();
+  }
+  function undoWrec() {
+    if (!wrec || wrec.k === 0) return;
+    wrec.k--; wrec.times.length = wrec.k;
+    seek(Math.max(0, (wrec.k > 0 ? wrec.times[wrec.k - 1] : T(wrec.ci)) - 0.5));
+    showWrec(); play();
+  }
+  function finishWrec() {
+    const ci = wrec.ci, tm = wrec.times, n = tm.length;
+    const arr = tm.map((a, k) => [a, k < n - 1 ? tm[k + 1] : Math.max(endT(ci), a + 0.3)]);
+    for (let k = 1; k < n; k++) if (arr[k][0] < arr[k - 1][0] + 0.05) { arr[k][0] = +(arr[k - 1][0] + 0.05).toFixed(2); arr[k - 1][1] = arr[k][0]; }
+    wov[ci] = arr.map(p => [+p[0].toFixed(2), +(+p[1]).toFixed(2)]); saveW();
+    endWrec();
+    toast("✓ " + (ci + 1) + "-gap: " + n + " ta so'z aniq belgilandi");
+  }
+  function endWrec() {
+    const ci = wrec ? wrec.ci : -1;
+    wrec = null; vid.pause(); setRate(wrecRate);
+    $("vWrec").hidden = true;
+    if (ci >= 0) { const card = $("vc-" + ci); if (card) card.querySelector(".v-ar").innerHTML = wordsHtml(cues[ci].ar, ci); idx = -2; update(true); }
+  }
+
+  $("vGlossSeek").onclick = e => {
+    e.stopPropagation();
+    const at = glossEl && +glossEl.dataset.at;
+    clip = null; clipped = false;
+    closeGloss(false);
+    if (at || at === 0) { seek(at); play(); }
+  };
 
   /* ---------- O'YNATISH TUGMALARI ---------- */
   function renderPlay() {
@@ -1186,6 +1445,7 @@ body { background: radial-gradient(120% 60% at 50% 0%, color-mix(in srgb, var(--
     box.classList.toggle("playing", playing);
   }
   function toggle() {
+    clip = null;
     if (vid.paused) {
       if (!statsDone && typeof window.recordCompletedTaskForToday === "function") {
         statsDone = true; window.recordCompletedTaskForToday("Podkast tinglash", ep.title);
@@ -1220,7 +1480,13 @@ body { background: radial-gradient(120% 60% at 50% 0%, color-mix(in srgb, var(--
   $("vNext").onclick = () => goCue(Math.min(cues.length - 1, idx + 1));
   $("vBack10").onclick = () => seek((vid.currentTime || 0) - 10);
   $("vFwd10").onclick = () => seek(Math.min(dur(), (vid.currentTime || 0) + 10));
-  $("vSpeed").onchange = e => { const r = parseFloat(e.target.value) || 1; vid.playbackRate = r; aud.playbackRate = r; };
+  $("vSpeed").onchange = e => { const r = parseFloat(e.target.value) || 1; vid.playbackRate = r; aud.playbackRate = r; $("vSpeedBtn").textContent = r + "x"; };
+  $("vSpeedBtn").onclick = () => {
+    const sel = $("vSpeed"), n = sel.options.length;
+    sel.selectedIndex = (sel.selectedIndex + 1) % n;
+    sel.onchange({ target: sel });
+    toast("Tezlik: " + sel.value + "x");
+  };
   $("vFull").onclick = () => {
     if (box.requestFullscreen) box.requestFullscreen().catch(() => {});
     else if (vid.webkitEnterFullscreen) vid.webkitEnterFullscreen();
@@ -1240,6 +1506,12 @@ body { background: radial-gradient(120% 60% at 50% 0%, color-mix(in srgb, var(--
   $("vRep1").onclick = () => startLoop(Math.max(0, idx), 1);
   $("vRep3").onclick = () => startLoop(Math.max(0, idx), 3);
   $("vRepInf").onclick = () => startLoop(Math.max(0, idx), 0);
+  $("vRepBtn").onclick = () => {
+    const i = Math.max(0, idx);
+    if (!loop || loop.mode === 1) { startLoop(i, 3); toast("🔁 Gap 3 marta takrorlanadi"); }
+    else if (loop.mode === 3) { startLoop(loop.i, 0); toast("🔁 Gap to'xtatmaguningizcha takrorlanadi"); }
+    else { loop = null; renderLoop(); renderList(); toast("Takrorlash o'chirildi"); }
+  };
   $("vLoopStop").onclick = () => { loop = null; renderLoop(); renderList(); };
   $("vSyncBtn").onclick = e => {
     const on = !root.classList.contains("sync-on");
@@ -1250,12 +1522,14 @@ body { background: radial-gradient(120% 60% at 50% 0%, color-mix(in srgb, var(--
   $("vFit").onchange = e => { cfg.autoFit = e.target.checked; saveCfg(); refreshTimes(); };
 
   document.addEventListener("click", e => {
-    const t = e.target.closest("[data-open],[data-rep],[data-pin],[data-cue],[data-say],[data-sync],.w-tok");
+    const t = e.target.closest("[data-open],[data-rep],[data-pin],[data-cue],[data-say],[data-sync],.w-tok,.v-w,#vGloss");
+    if (!t || t.id !== "vGloss") { if (!$("vGloss").hidden && !(t && (t.classList.contains("w-tok") || t.classList.contains("v-w")))) closeGloss(); }
     if (!t) return;
     if (t.dataset.open) { openPlayer(t.dataset.open); return; }
     if (t.dataset.rep !== undefined) { e.stopPropagation(); startLoop(+t.dataset.i, +t.dataset.rep); return; }
     if (t.dataset.pin !== undefined) { e.stopPropagation(); pinCue(+t.dataset.pin); return; }
-    if (t.classList.contains("w-tok")) { seek(+t.dataset.at); play(); return; }
+    if (t.id === "vGloss") return;
+    if (t.classList.contains("w-tok") || t.classList.contains("v-w")) { e.stopPropagation(); openGloss(t); return; }
     if (t.dataset.say) { say(t.dataset.say); return; }
     if (t.dataset.sync) {
       const a = t.dataset.sync;
@@ -1282,16 +1556,8 @@ body { background: radial-gradient(120% 60% at 50% 0%, color-mix(in srgb, var(--
     speechSynthesis.speak(u);
   }
 
-  function showSide(dlg) {
-    $("vShowDlg").setAttribute("aria-pressed", String(dlg));
-    $("vShowVoc").setAttribute("aria-pressed", String(!dlg));
-    list.hidden = !dlg; $("vVocab").hidden = dlg;
-  }
-  $("vShowDlg").onclick = () => { showSide(true); scrollToCue(Math.max(0, idx)); };
-  $("vShowVoc").onclick = () => showSide(false);
-  $("vWordsChip").onclick = () => { showSide(false); $("vVocab").scrollIntoView({ behavior: "smooth", block: "start" }); };
-
   function showTab(pod) {
+    closeGloss(false);
     $("vTabPod").setAttribute("aria-pressed", String(pod));
     $("vTabCar").setAttribute("aria-pressed", String(!pod));
     $("vPodcast").hidden = !pod; $("vCartoon").hidden = pod;
@@ -1303,7 +1569,7 @@ body { background: radial-gradient(120% 60% at 50% 0%, color-mix(in srgb, var(--
 
   document.addEventListener("keydown", e => {
     if (/INPUT|SELECT|TEXTAREA/.test(e.target.tagName) || $("vPodcast").hidden || $("vPlayer").hidden) return;
-    if (e.code === "Space") { e.preventDefault(); if (rec.on) markRec(); else toggle(); }
+    if (e.code === "Space") { e.preventDefault(); if (wrec) markWrec(); else if (rec.on) markRec(); else toggle(); }
     else if (e.code === "ArrowRight") { e.preventDefault(); goCue(Math.min(cues.length - 1, idx + 1)); }
     else if (e.code === "ArrowLeft") { e.preventDefault(); goCue(Math.max(0, idx - 1)); }
   });
